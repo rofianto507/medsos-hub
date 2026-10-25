@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="module_category_medsos" model="ir.module.category">
+            <field name="name">Social Media (Medsos)</field>
+            <field name="sequence">60</field>
+        </record>
+
+        <!-- Odoo 19: groups are attached to a privilege (dropdown on the user form) -->
+        <record id="privilege_medsos" model="res.groups.privilege">
+            <field name="name">Medsos</field>
+            <field name="category_id" ref="module_category_medsos"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="group_medsos_user" model="res.groups">
+            <field name="name">User</field>
+            <field name="sequence">10</field>
+            <field name="privilege_id" ref="privilege_medsos"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Create content, generate, schedule and publish posts, read analytics.</field>
+        </record>
+
+        <record id="group_medsos_manager" model="res.groups">
+            <field name="name">Manager</field>
+            <field name="sequence">20</field>
+            <field name="privilege_id" ref="privilege_medsos"/>
+            <field name="implied_ids" eval="[(4, ref('group_medsos_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Manage platforms, API credentials, accounts and templates.</field>
+        </record>
+
+    </data>
+
+    <data>
+        <!-- Multi-company rules -->
+        <record id="rule_medsos_account_company" model="ir.rule">
+            <field name="name">Medsos Account: multi-company</field>
+            <field name="model_id" ref="model_medsos_account"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_medsos_content_company" model="ir.rule">
+            <field name="name">Medsos Content: multi-company</field>
+            <field name="model_id" ref="model_medsos_content"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_medsos_post_company" model="ir.rule">
+            <field name="name">Medsos Post: multi-company</field>
+            <field name="model_id" ref="model_medsos_post"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+        <record id="rule_medsos_insight_company" model="ir.rule">
+            <field name="name">Medsos Insight: multi-company</field>
+            <field name="model_id" ref="model_medsos_post_insight"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,295 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_post_list" model="ir.ui.view">
+        <field name="name">medsos.post.list</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <list string="Posts" multi_edit="1"
+                  decoration-success="state == 'published'" decoration-danger="state == 'failed'"
+                  decoration-info="state == 'scheduled'" decoration-muted="state == 'cancelled'">
+                <header>
+                    <button name="action_schedule" type="object" string="Schedule"/>
+                    <button name="action_publish_now" type="object" string="Publish Now"/>
+                    <button name="action_fetch_insights" type="object" string="Fetch Insights"/>
+                </header>
+                <field name="name"/>
+                <field name="account_id"/>
+                <field name="platform_id" optional="show"/>
+                <field name="post_type" optional="show"/>
+                <field name="scheduled_date"/>
+                <field name="published_date" optional="show"/>
+                <field name="impressions" optional="hide"/>
+                <field name="reach" optional="show"/>
+                <field name="views" optional="hide"/>
+                <field name="likes" optional="hide"/>
+                <field name="comments" optional="hide"/>
+                <field name="shares" optional="hide"/>
+                <field name="saves" optional="hide"/>
+                <field name="engagement" optional="show"/>
+                <field name="engagement_rate" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'"
+                       decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
+                       decoration-warning="state == 'publishing'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_kanban" model="ir.ui.view">
+        <field name="name">medsos.post.kanban</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" default_group_by="state" sample="1"
+                    group_create="0" group_edit="0" group_delete="0" records_draggable="0">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="account_id" class="fw-bold"/>
+                        <field name="content_id" class="text-muted"/>
+                        <field name="caption" class="small text-truncate" style="max-height: 3em;"/>
+                        <div class="small mt-1">
+                            <i class="fa fa-clock-o me-1" title="Scheduled"/><field name="scheduled_date"/>
+                        </div>
+                        <div class="small" invisible="state != 'published'">
+                            <i class="fa fa-eye me-1" title="Reach"/><field name="reach"/>
+                            <i class="fa fa-heart ms-2 me-1" title="Engagement"/><field name="engagement"/>
+                            <span class="ms-2"><field name="engagement_rate"/> %</span>
+                        </div>
+                        <footer class="pt-1">
+                            <field name="platform_id" class="badge text-bg-light"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_calendar" model="ir.ui.view">
+        <field name="name">medsos.post.calendar</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <calendar string="Publishing Calendar" date_start="scheduled_date" color="account_id"
+                      mode="month" quick_create="0" event_open_popup="1">
+                <field name="account_id" filters="1"/>
+                <field name="platform_id" filters="1"/>
+                <field name="post_type"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_form" model="ir.ui.view">
+        <field name="name">medsos.post.form</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <form string="Post">
+                <header>
+                    <button name="action_publish_now" type="object" string="Publish Now"
+                            class="btn-primary" invisible="state not in ('draft', 'scheduled', 'failed', 'publishing')"
+                            confirm="Publish this post to the platform now?"/>
+                    <button name="action_schedule" type="object" string="Schedule"
+                            invisible="state not in ('draft', 'failed')"/>
+                    <button name="action_fetch_insights" type="object" string="Fetch Insights"
+                            class="btn-primary" invisible="state != 'published'"/>
+                    <button name="action_open_external" type="object" string="Open Post"
+                            icon="fa-external-link" invisible="not external_url"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state in ('draft', 'published')"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('published', 'cancelled')"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,scheduled,published"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="not error_message">
+                        <field name="error_message"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Post title (internal)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="account_id" options="{'no_create': True}"
+                                   readonly="state == 'published'"/>
+                            <field name="platform_id"/>
+                            <field name="content_id" readonly="state == 'published'"/>
+                            <field name="template_id" readonly="state == 'published'"/>
+                            <field name="post_type" readonly="state == 'published'"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_date" readonly="state == 'published'"/>
+                            <field name="published_date" invisible="not published_date"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="external_id" invisible="not external_id"/>
+                            <field name="external_url" widget="url" invisible="not external_url"/>
+                            <field name="external_container_id" invisible="not external_container_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Caption &amp; Media" name="caption">
+                            <field name="caption" placeholder="Caption..."
+                                   readonly="state == 'published'"/>
+                            <div class="small text-muted">
+                                <field name="char_count" class="oe_inline"/> /
+                                <field name="char_limit" class="oe_inline"/> characters
+                                <field name="is_over_limit" invisible="1"/>
+                                <span class="text-danger ms-2" invisible="not is_over_limit">
+                                    Caption exceeds the platform limit!
+                                </span>
+                            </div>
+                            <group>
+                                <field name="link_url" widget="url" readonly="state == 'published'"/>
+                            </group>
+                            <field name="media_ids" readonly="state == 'published'"
+                                   domain="[('content_id', '=', content_id)]"
+                                   options="{'no_create': True}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="media_type"/>
+                                    <field name="file_name"/>
+                                    <field name="external_url"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Insights" name="insights" invisible="state != 'published'">
+                            <group>
+                                <group string="Visibility">
+                                    <field name="impressions"/>
+                                    <field name="reach"/>
+                                    <field name="views"/>
+                                    <field name="clicks"/>
+                                </group>
+                                <group string="Interactions">
+                                    <field name="likes"/>
+                                    <field name="comments"/>
+                                    <field name="shares"/>
+                                    <field name="saves"/>
+                                    <field name="engagement"/>
+                                    <field name="engagement_rate"/>
+                                    <field name="last_insight_date"/>
+                                </group>
+                            </group>
+                            <field name="insight_ids" readonly="1">
+                                <list>
+                                    <field name="date"/>
+                                    <field name="impressions"/>
+                                    <field name="reach"/>
+                                    <field name="views"/>
+                                    <field name="likes"/>
+                                    <field name="comments"/>
+                                    <field name="shares"/>
+                                    <field name="saves"/>
+                                    <field name="engagement"/>
+                                    <field name="engagement_rate"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="API Log" name="logs">
+                            <field name="log_ids" readonly="1">
+                                <list decoration-danger="status == 'error'"
+                                      decoration-success="status == 'success'">
+                                    <field name="date"/>
+                                    <field name="action"/>
+                                    <field name="status"/>
+                                    <field name="message"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <field name="date"/>
+                                        <field name="action"/>
+                                        <field name="status"/>
+                                        <field name="message"/>
+                                    </group>
+                                    <field name="response" class="font-monospace"/>
+                                </form>
+                            </field>
+                            <field name="retry_count" invisible="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_search" model="ir.ui.view">
+        <field name="name">medsos.post.search</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="caption"/>
+                <field name="content_id"/>
+                <field name="account_id"/>
+                <field name="platform_id"/>
+                <filter name="my" string="My Posts" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="filter_scheduled" string="Scheduled Date" date="scheduled_date"/>
+                <filter name="filter_published" string="Published Date" date="published_date"/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
+                <filter name="group_account" string="Account" context="{'group_by': 'account_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_type" string="Post Type" context="{'group_by': 'post_type'}"/>
+                <filter name="group_content" string="Content" context="{'group_by': 'content_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_pivot" model="ir.ui.view">
+        <field name="name">medsos.post.pivot</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <pivot string="Post Performance" sample="1">
+                <field name="platform_id" type="row"/>
+                <field name="published_date" interval="month" type="col"/>
+                <field name="reach" type="measure"/>
+                <field name="engagement" type="measure"/>
+                <field name="engagement_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_graph" model="ir.ui.view">
+        <field name="name">medsos.post.graph</field>
+        <field name="model">medsos.post</field>
+        <field name="arch" type="xml">
+            <graph string="Post Performance" type="bar" sample="1">
+                <field name="platform_id"/>
+                <field name="engagement" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_medsos_post" model="ir.actions.act_window">
+        <field name="name">Posts</field>
+        <field name="res_model">medsos.post</field>
+        <field name="view_mode">list,kanban,calendar,form,pivot,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No post yet</p>
+            <p>Open a content and click "Generate Posts" to create posts for your accounts.</p>
+        </field>
+    </record>
+
+    <record id="action_medsos_post_calendar" model="ir.actions.act_window">
+        <field name="name">Publishing Calendar</field>
+        <field name="res_model">medsos.post</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('state', '!=', 'cancelled')]</field>
+    </record>
+
+    <record id="action_medsos_post_performance" model="ir.actions.act_window">
+        <field name="name">Post Performance</field>
+        <field name="res_model">medsos.post</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="domain">[('state', '=', 'published')]</field>
+    </record>
+
+</odoo>

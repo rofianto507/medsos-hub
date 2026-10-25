@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_medsos_root" name="Medsos" sequence="45"
+              web_icon="medsos,static/description/icon.png"
+              groups="medsos.group_medsos_user"/>
+
+    <!-- Content -->
+    <menuitem id="menu_medsos_content_root" name="Content" parent="menu_medsos_root" sequence="10"/>
+    <menuitem id="menu_medsos_content" name="Contents" parent="menu_medsos_content_root"
+              action="action_medsos_content" sequence="10"/>
+    <menuitem id="menu_medsos_post" name="Posts" parent="menu_medsos_content_root"
+              action="action_medsos_post" sequence="20"/>
+    <menuitem id="menu_medsos_calendar" name="Publishing Calendar" parent="menu_medsos_content_root"
+              action="action_medsos_post_calendar" sequence="30"/>
+
+    <!-- Analytics -->
+    <menuitem id="menu_medsos_analytics" name="Analytics" parent="menu_medsos_root" sequence="20"/>
+    <menuitem id="menu_medsos_post_performance" name="Post Performance" parent="menu_medsos_analytics"
+              action="action_medsos_post_performance" sequence="10"/>
+    <menuitem id="menu_medsos_insight" name="Insight History" parent="menu_medsos_analytics"
+              action="action_medsos_post_insight" sequence="20"/>
+
+    <!-- Accounts -->
+    <menuitem id="menu_medsos_account" name="Accounts" parent="menu_medsos_root"
+              action="action_medsos_account" sequence="30"/>
+
+    <!-- Configuration -->
+    <menuitem id="menu_medsos_config" name="Configuration" parent="menu_medsos_root" sequence="90"/>
+    <menuitem id="menu_medsos_platform" name="Platforms" parent="menu_medsos_config"
+              action="action_medsos_platform" sequence="10" groups="medsos.group_medsos_manager"/>
+    <menuitem id="menu_medsos_template" name="Caption Templates" parent="menu_medsos_config"
+              action="action_medsos_content_template" sequence="20"/>
+    <menuitem id="menu_medsos_category" name="Categories / Pillars" parent="menu_medsos_config"
+              action="action_medsos_content_category" sequence="30"/>
+    <menuitem id="menu_medsos_tag" name="Tags" parent="menu_medsos_config"
+              action="action_medsos_tag" sequence="40"/>
+    <menuitem id="menu_medsos_hashtag" name="Hashtag Library" parent="menu_medsos_config"
+              action="action_medsos_hashtag" sequence="50"/>
+
+</odoo>

@@ -1,0 +1,22 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_medsos_platform_user,medsos.platform user,model_medsos_platform,group_medsos_user,1,0,0,0
+access_medsos_platform_manager,medsos.platform manager,model_medsos_platform,group_medsos_manager,1,1,1,1
+access_medsos_account_user,medsos.account user,model_medsos_account,group_medsos_user,1,0,0,0
+access_medsos_account_manager,medsos.account manager,model_medsos_account,group_medsos_manager,1,1,1,1
+access_medsos_content_category_user,medsos.content.category user,model_medsos_content_category,group_medsos_user,1,0,0,0
+access_medsos_content_category_manager,medsos.content.category manager,model_medsos_content_category,group_medsos_manager,1,1,1,1
+access_medsos_tag_user,medsos.tag user,model_medsos_tag,group_medsos_user,1,1,1,0
+access_medsos_tag_manager,medsos.tag manager,model_medsos_tag,group_medsos_manager,1,1,1,1
+access_medsos_hashtag_user,medsos.hashtag user,model_medsos_hashtag,group_medsos_user,1,1,1,0
+access_medsos_hashtag_manager,medsos.hashtag manager,model_medsos_hashtag,group_medsos_manager,1,1,1,1
+access_medsos_content_template_user,medsos.content.template user,model_medsos_content_template,group_medsos_user,1,0,0,0
+access_medsos_content_template_manager,medsos.content.template manager,model_medsos_content_template,group_medsos_manager,1,1,1,1
+access_medsos_content_user,medsos.content user,model_medsos_content,group_medsos_user,1,1,1,1
+access_medsos_media_user,medsos.media user,model_medsos_media,group_medsos_user,1,1,1,1
+access_medsos_post_user,medsos.post user,model_medsos_post,group_medsos_user,1,1,1,1
+access_medsos_post_log_user,medsos.post.log user,model_medsos_post_log,group_medsos_user,1,0,0,0
+access_medsos_post_log_manager,medsos.post.log manager,model_medsos_post_log,group_medsos_manager,1,1,1,1
+access_medsos_post_insight_user,medsos.post.insight user,model_medsos_post_insight,group_medsos_user,1,1,1,0
+access_medsos_post_insight_manager,medsos.post.insight manager,model_medsos_post_insight,group_medsos_manager,1,1,1,1
+access_medsos_generate_wizard_user,medsos.generate.wizard user,model_medsos_generate_wizard,group_medsos_user,1,1,1,1
+access_medsos_generate_wizard_line_user,medsos.generate.wizard.line user,model_medsos_generate_wizard_line,group_medsos_user,1,1,1,1

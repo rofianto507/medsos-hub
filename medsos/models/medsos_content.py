@@ -1,0 +1,209 @@
+from urllib.parse import quote
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError, ValidationError
+
+
+class MedsosContent(models.Model):
+    _name = 'medsos.content'
+    _description = 'Source Content'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _order = 'create_date desc, id desc'
+
+    code = fields.Char('Reference', readonly=True, copy=False, default='/')
+    name = fields.Char('Title', required=True, tracking=True)
+    category_id = fields.Many2one('medsos.content.category', string='Category / Pillar',
+                                  tracking=True)
+    tag_ids = fields.Many2many('medsos.tag', string='Tags')
+    hashtag_ids = fields.Many2many('medsos.hashtag', string='Hashtags')
+    summary = fields.Text('Summary / Hook',
+                          help='Short text used as the main caption by most templates.')
+    body = fields.Html('Body')
+    cta = fields.Char('Call to Action')
+    source_url = fields.Char('Link / Source URL')
+    media_ids = fields.One2many('medsos.media', 'content_id', string='Media')
+    media_count = fields.Integer(compute='_compute_media_count')
+    cover_image = fields.Binary(compute='_compute_cover_image')
+    user_id = fields.Many2one('res.users', string='Author', default=lambda self: self.env.user,
+                              tracking=True)
+    company_id = fields.Many2one('res.company', required=True,
+                                 default=lambda self: self.env.company)
+    target_account_ids = fields.Many2many(
+        'medsos.account', string='Target Accounts',
+        help='Default accounts proposed by the post generator.')
+    color = fields.Integer('Color Index')
+    active = fields.Boolean(default=True)
+    state = fields.Selection([
+        ('draft', 'Draft'),
+        ('ready', 'Ready'),
+        ('done', 'Distributed'),
+        ('cancel', 'Cancelled'),
+    ], default='draft', required=True, tracking=True, copy=False)
+
+    post_ids = fields.One2many('medsos.post', 'content_id', string='Posts')
+    post_count = fields.Integer(compute='_compute_post_counts')
+    scheduled_post_count = fields.Integer(compute='_compute_post_counts')
+    published_post_count = fields.Integer(compute='_compute_post_counts')
+
+    # ── Aggregated analytics (from latest insight of each post) ──────
+    total_impressions = fields.Integer(compute='_compute_analytics', store=True)
+    total_reach = fields.Integer(compute='_compute_analytics', store=True)
+    total_views = fields.Integer(compute='_compute_analytics', store=True)
+    total_likes = fields.Integer(compute='_compute_analytics', store=True)
+    total_comments = fields.Integer(compute='_compute_analytics', store=True)
+    total_shares = fields.Integer(compute='_compute_analytics', store=True)
+    total_saves = fields.Integer(compute='_compute_analytics', store=True)
+    total_engagement = fields.Integer(compute='_compute_analytics', store=True)
+    avg_engagement_rate = fields.Float('Avg. Engagement Rate (%)', digits=(16, 2),
+                                       compute='_compute_analytics', store=True,
+                                       aggregator='avg')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            if vals.get('code', '/') == '/':
+                vals['code'] = self.env['ir.sequence'].next_by_code('medsos.content') or '/'
+        return super().create(vals_list)
+
+    @api.depends('media_ids')
+    def _compute_media_count(self):
+        for rec in self:
+            rec.media_count = len(rec.media_ids)
+
+    @api.depends('media_ids.file', 'media_ids.media_type')
+    def _compute_cover_image(self):
+        for rec in self:
+            image = rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file)[:1]
+            rec.cover_image = image.file if image else False
+
+    @api.depends('post_ids.state')
+    def _compute_post_counts(self):
+        for rec in self:
+            rec.post_count = len(rec.post_ids)
+            rec.scheduled_post_count = len(rec.post_ids.filtered(lambda p: p.state == 'scheduled'))
+            rec.published_post_count = len(rec.post_ids.filtered(lambda p: p.state == 'published'))
+
+    @api.depends('post_ids.state', 'post_ids.impressions', 'post_ids.reach', 'post_ids.views',
+                 'post_ids.likes', 'post_ids.comments', 'post_ids.shares', 'post_ids.saves',
+                 'post_ids.engagement', 'post_ids.engagement_rate')
+    def _compute_analytics(self):
+        for rec in self:
+            posts = rec.post_ids.filtered(lambda p: p.state == 'published')
+            rec.total_impressions = sum(posts.mapped('impressions'))
+            rec.total_reach = sum(posts.mapped('reach'))
+            rec.total_views = sum(posts.mapped('views'))
+            rec.total_likes = sum(posts.mapped('likes'))
+            rec.total_comments = sum(posts.mapped('comments'))
+            rec.total_shares = sum(posts.mapped('shares'))
+            rec.total_saves = sum(posts.mapped('saves'))
+            rec.total_engagement = sum(posts.mapped('engagement'))
+            rates = [r for r in posts.mapped('engagement_rate') if r]
+            rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
+
+    # ── Actions ───────────────────────────────────────────────────────
+    def action_set_ready(self):
+        self.write({'state': 'ready'})
+
+    def action_set_done(self):
+        self.write({'state': 'done'})
+
+    def action_cancel(self):
+        self.write({'state': 'cancel'})
+
+    def action_reset_draft(self):
+        self.write({'state': 'draft'})
+
+    def action_open_generate_wizard(self):
+        self.ensure_one()
+        if not self.summary and not self.body and not self.media_ids:
+            raise UserError(self.env._('Fill in the summary, body or media before generating posts.'))
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Generate Posts'),
+            'res_model': 'medsos.generate.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_content_id': self.id},
+        }
+
+    def action_view_posts(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Posts'),
+            'res_model': 'medsos.post',
+            'view_mode': 'list,kanban,calendar,form',
+            'domain': [('content_id', '=', self.id)],
+            'context': {'default_content_id': self.id},
+        }
+
+
+class MedsosMedia(models.Model):
+    _name = 'medsos.media'
+    _description = 'Content Media'
+    _order = 'sequence, id'
+
+    content_id = fields.Many2one('medsos.content', required=True, ondelete='cascade', index=True)
+    name = fields.Char(required=True, default='Media')
+    sequence = fields.Integer(default=10)
+    media_type = fields.Selection([
+        ('image', 'Image'),
+        ('video', 'Video'),
+    ], required=True, default='image')
+    file = fields.Binary(attachment=True)
+    file_name = fields.Char()
+    external_url = fields.Char(
+        'Public URL',
+        help='Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is used. '
+             'Instagram, Threads and TikTok download media from this URL, so it must be '
+             'reachable from the internet.')
+    alt_text = fields.Char('Alt Text')
+    duration = fields.Integer('Duration (s)', help='Video duration in seconds.')
+
+    @api.constrains('file', 'external_url')
+    def _check_source(self):
+        for rec in self:
+            if not rec.file and not rec.external_url:
+                raise ValidationError(self.env._('Media "%s" needs a file or a public URL.', rec.name))
+
+    @api.onchange('file_name')
+    def _onchange_file_name(self):
+        if self.file_name:
+            ext = self.file_name.rsplit('.', 1)[-1].lower()
+            if ext in ('mp4', 'mov', 'avi', 'webm', 'mkv'):
+                self.media_type = 'video'
+            elif ext in ('jpg', 'jpeg', 'png', 'gif', 'webp'):
+                self.media_type = 'image'
+            if not self.name or self.name == 'Media':
+                self.name = self.file_name
+
+    def _get_attachment(self):
+        self.ensure_one()
+        return self.env['ir.attachment'].sudo().search([
+            ('res_model', '=', self._name),
+            ('res_id', '=', self.id),
+            ('res_field', '=', 'file'),
+        ], limit=1)
+
+    def _get_public_url(self):
+        """Public URL the platform servers can download the media from."""
+        self.ensure_one()
+        if self.external_url:
+            return self.external_url
+        attachment = self._get_attachment()
+        if not attachment:
+            raise UserError(self.env._('Media "%s" has no file.', self.name))
+        token = attachment.generate_access_token()[0]
+        icp = self.env['ir.config_parameter'].sudo()
+        base_url = icp.get_param('medsos.public_base_url') or icp.get_param('web.base.url')
+        filename = quote(self.file_name or attachment.name or 'media')
+        return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{filename}?access_token={token}"
+
+    def _get_binary(self):
+        """Raw bytes + mimetype (used by APIs that require direct upload, e.g. X)."""
+        self.ensure_one()
+        attachment = self._get_attachment()
+        if not attachment:
+            raise UserError(self.env._('Media "%s" must be uploaded as a file for this platform.',
+                                       self.name))
+        return attachment.raw, attachment.mimetype

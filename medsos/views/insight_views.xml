@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_post_insight_list" model="ir.ui.view">
+        <field name="name">medsos.post.insight.list</field>
+        <field name="model">medsos.post.insight</field>
+        <field name="arch" type="xml">
+            <list string="Insights" create="0">
+                <field name="date"/>
+                <field name="post_id"/>
+                <field name="account_id"/>
+                <field name="platform_id"/>
+                <field name="content_id" optional="hide"/>
+                <field name="impressions" sum="Total"/>
+                <field name="reach" sum="Total"/>
+                <field name="views" sum="Total"/>
+                <field name="likes" sum="Total"/>
+                <field name="comments" sum="Total"/>
+                <field name="shares" sum="Total"/>
+                <field name="saves" sum="Total"/>
+                <field name="clicks" optional="hide" sum="Total"/>
+                <field name="engagement" sum="Total"/>
+                <field name="engagement_rate" avg="Average"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_insight_form" model="ir.ui.view">
+        <field name="name">medsos.post.insight.form</field>
+        <field name="model">medsos.post.insight</field>
+        <field name="arch" type="xml">
+            <form string="Insight" create="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="post_id"/>
+                            <field name="account_id"/>
+                            <field name="platform_id"/>
+                            <field name="content_id"/>
+                            <field name="date"/>
+                        </group>
+                        <group>
+                            <field name="impressions"/>
+                            <field name="reach"/>
+                            <field name="views"/>
+                            <field name="likes"/>
+                            <field name="comments"/>
+                            <field name="shares"/>
+                            <field name="saves"/>
+                            <field name="clicks"/>
+                            <field name="followers_count"/>
+                            <field name="engagement"/>
+                            <field name="engagement_rate"/>
+                        </group>
+                    </group>
+                    <separator string="Raw API Response"/>
+                    <field name="raw_data" class="font-monospace"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_insight_pivot" model="ir.ui.view">
+        <field name="name">medsos.post.insight.pivot</field>
+        <field name="model">medsos.post.insight</field>
+        <field name="arch" type="xml">
+            <pivot string="Insight Analysis" sample="1">
+                <field name="platform_id" type="row"/>
+                <field name="date" interval="week" type="col"/>
+                <field name="reach" type="measure"/>
+                <field name="engagement" type="measure"/>
+                <field name="engagement_rate" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_insight_graph" model="ir.ui.view">
+        <field name="name">medsos.post.insight.graph</field>
+        <field name="model">medsos.post.insight</field>
+        <field name="arch" type="xml">
+            <graph string="Insight Trend" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="platform_id"/>
+                <field name="engagement" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_insight_search" model="ir.ui.view">
+        <field name="name">medsos.post.insight.search</field>
+        <field name="model">medsos.post.insight</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="post_id"/>
+                <field name="account_id"/>
+                <field name="platform_id"/>
+                <field name="content_id"/>
+                <field name="category_id"/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
+                <filter name="group_account" string="Account" context="{'group_by': 'account_id'}"/>
+                <filter name="group_content" string="Content" context="{'group_by': 'content_id'}"/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_medsos_post_insight" model="ir.actions.act_window">
+        <field name="name">Insight History</field>
+        <field name="res_model">medsos.post.insight</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No insight yet</p>
+            <p>Insights are fetched automatically every 6 hours for published posts.</p>
+        </field>
+    </record>
+
+</odoo>

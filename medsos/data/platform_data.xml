@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: limits and API versions can be adjusted by the customer -->
+    <data noupdate="1">
+
+        <record id="platform_facebook" model="medsos.platform">
+            <field name="name">Facebook</field>
+            <field name="code">facebook</field>
+            <field name="sequence">10</field>
+            <field name="color">4</field>
+            <field name="website_url">https://www.facebook.com</field>
+            <field name="api_base_url">https://graph.facebook.com</field>
+            <field name="api_version">v23.0</field>
+            <field name="auth_url">https://www.facebook.com/v23.0/dialog/oauth</field>
+            <field name="token_url">https://graph.facebook.com/v23.0/oauth/access_token</field>
+            <field name="scopes">pages_show_list,pages_read_engagement,pages_manage_posts,read_insights</field>
+            <field name="max_caption_length">63206</field>
+            <field name="max_hashtags">10</field>
+            <field name="max_media_count">10</field>
+            <field name="max_video_duration">14400</field>
+            <field name="support_text_only" eval="True"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="True"/>
+            <field name="recommended_ratio">1:1, 4:5, 16:9</field>
+            <field name="note">Publishing uses a Page access token. Account ID = Facebook Page ID.</field>
+        </record>
+
+        <record id="platform_instagram" model="medsos.platform">
+            <field name="name">Instagram</field>
+            <field name="code">instagram</field>
+            <field name="sequence">20</field>
+            <field name="color">9</field>
+            <field name="website_url">https://www.instagram.com</field>
+            <field name="api_base_url">https://graph.facebook.com</field>
+            <field name="api_version">v23.0</field>
+            <field name="auth_url">https://www.facebook.com/v23.0/dialog/oauth</field>
+            <field name="token_url">https://graph.facebook.com/v23.0/oauth/access_token</field>
+            <field name="scopes">instagram_basic,instagram_content_publish,instagram_manage_insights,pages_show_list,pages_read_engagement</field>
+            <field name="max_caption_length">2200</field>
+            <field name="max_hashtags">5</field>
+            <field name="max_media_count">10</field>
+            <field name="max_video_duration">900</field>
+            <field name="support_text_only" eval="False"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="False"/>
+            <field name="recommended_ratio">4:5, 1:1 (feed), 9:16 (reels/story)</field>
+            <field name="note">Business/Creator account linked to a Facebook Page. Account ID = Instagram Business Account ID. Media must be reachable through a public HTTPS URL. Images: JPEG only.</field>
+        </record>
+
+        <record id="platform_threads" model="medsos.platform">
+            <field name="name">Threads</field>
+            <field name="code">threads</field>
+            <field name="sequence">30</field>
+            <field name="color">0</field>
+            <field name="website_url">https://www.threads.net</field>
+            <field name="api_base_url">https://graph.threads.net</field>
+            <field name="api_version">v1.0</field>
+            <field name="auth_url">https://threads.net/oauth/authorize</field>
+            <field name="token_url">https://graph.threads.net/oauth/access_token</field>
+            <field name="scopes">threads_basic,threads_content_publish,threads_manage_insights</field>
+            <field name="max_caption_length">500</field>
+            <field name="max_hashtags">1</field>
+            <field name="max_media_count">20</field>
+            <field name="max_video_duration">300</field>
+            <field name="support_text_only" eval="True"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="True"/>
+            <field name="recommended_ratio">4:5, 1:1, 9:16</field>
+            <field name="note">Threads allows one topic tag per post. Long-lived tokens last 60 days and are refreshed automatically.</field>
+        </record>
+
+        <record id="platform_x" model="medsos.platform">
+            <field name="name">X (Twitter)</field>
+            <field name="code">x</field>
+            <field name="sequence">40</field>
+            <field name="color">0</field>
+            <field name="website_url">https://x.com</field>
+            <field name="api_base_url">https://api.x.com</field>
+            <field name="api_version">2</field>
+            <field name="auth_url">https://x.com/i/oauth2/authorize</field>
+            <field name="token_url">https://api.x.com/2/oauth2/token</field>
+            <field name="scopes">tweet.read tweet.write users.read media.write offline.access</field>
+            <field name="max_caption_length">280</field>
+            <field name="max_hashtags">2</field>
+            <field name="max_media_count">4</field>
+            <field name="max_video_duration">140</field>
+            <field name="support_text_only" eval="True"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="False"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="True"/>
+            <field name="recommended_ratio">16:9, 1:1</field>
+            <field name="note">OAuth 2.0 user-context token. 280 characters for standard accounts (links count as 23). Video upload is planned for a next version.</field>
+        </record>
+
+        <record id="platform_tiktok" model="medsos.platform">
+            <field name="name">TikTok</field>
+            <field name="code">tiktok</field>
+            <field name="sequence">50</field>
+            <field name="color">1</field>
+            <field name="website_url">https://www.tiktok.com</field>
+            <field name="api_base_url">https://open.tiktokapis.com</field>
+            <field name="api_version">v2</field>
+            <field name="auth_url">https://www.tiktok.com/v2/auth/authorize/</field>
+            <field name="token_url">https://open.tiktokapis.com/v2/oauth/token/</field>
+            <field name="scopes">user.info.basic,user.info.stats,video.publish,video.list</field>
+            <field name="max_caption_length">2200</field>
+            <field name="max_hashtags">5</field>
+            <field name="max_media_count">35</field>
+            <field name="max_video_duration">600</field>
+            <field name="support_text_only" eval="False"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="False"/>
+            <field name="recommended_ratio">9:16</field>
+            <field name="note">Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY).</field>
+        </record>
+
+    </data>
+</odoo>

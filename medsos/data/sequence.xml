@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_medsos_content" model="ir.sequence">
+            <field name="name">Medsos Content</field>
+            <field name="code">medsos.content</field>
+            <field name="prefix">CNT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

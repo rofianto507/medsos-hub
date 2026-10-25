@@ -1,0 +1,103 @@
+<section class="oe_container" style="padding: 32px 16px;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        <h1 style="color: #5b36d6; font-weight: 700;">Medsos &mdash; Social Media Content Hub</h1>
+        <h3 style="color: #555; font-weight: 400;">
+            Write once. Generate posts for every platform. Schedule, publish and measure &mdash; all inside Odoo 19.
+        </h3>
+        <p style="margin-top: 16px;">
+            <span style="background: #1877f2; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">Facebook Pages</span>
+            <span style="background: #d6249f; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">Instagram Business</span>
+            <span style="background: #111; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">Threads</span>
+            <span style="background: #111; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">X (Twitter)</span>
+            <span style="background: #fe2c55; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">TikTok</span>
+        </p>
+        <img src="banner.png" alt="Medsos banner" style="max-width: 100%; margin-top: 24px; border-radius: 8px;"/>
+    </div>
+</section>
+
+<section class="oe_container" style="padding: 32px 16px; background: #f7f5fd;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="text-align: center; color: #5b36d6;">Key Features</h2>
+        <table style="width: 100%; margin-top: 16px;">
+            <tr>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>1. Content Generator</h4>
+                    <p>Create one <b>source content</b> (title, hook, body, media, hashtags, link) and generate
+                        ready-to-upload posts for each account. Captions are built from per-platform
+                        <b>templates</b> and automatically fitted to the platform limits (characters, hashtags,
+                        media count, supported formats). Review and edit every caption before creating posts.</p>
+                </td>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>2. Scheduling &amp; Calendar</h4>
+                    <p>Schedule posts on a <b>publishing calendar</b>, spread posts with a configurable interval,
+                        and let the scheduler publish them automatically. Asynchronous publishing
+                        (Instagram/Threads containers, TikTok processing) is resumed automatically.</p>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>3. Direct Publishing via Official APIs</h4>
+                    <p>Publish text, image, carousel, reels/video and stories through the official
+                        Meta Graph API, Threads API, X API v2 and TikTok Content Posting API.
+                        Every API call is logged on the post for easy troubleshooting.</p>
+                </td>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>4. Analytics &amp; Engagement</h4>
+                    <p>Insights are collected periodically: <b>impressions, reach, views, likes, comments,
+                        shares, saves/bookmarks, clicks</b>. Medsos computes <b>engagement</b> and
+                        <b>engagement rate</b> per post, account, content and category, with pivot and graph
+                        reports to compare what works best.</p>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>5. Master Data</h4>
+                    <p>Platforms (limits &amp; API settings), business accounts, content categories/pillars,
+                        tags, hashtag library and caption templates &mdash; all preconfigured for the 5 platforms.</p>
+                </td>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>6. Security</h4>
+                    <p>Two access levels (User / Manager). API tokens and app secrets are visible to managers only.
+                        Multi-company record rules included.</p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</section>
+
+<section class="oe_container" style="padding: 32px 16px;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="text-align: center; color: #5b36d6;">How It Works</h2>
+        <ol style="font-size: 15px; line-height: 1.8;">
+            <li>Configuration &rsaquo; Platforms: fill in your developer App ID / Secret.</li>
+            <li>Accounts: register your business accounts and paste their access tokens, then click <i>Test Connection</i>.</li>
+            <li>Content &rsaquo; Contents: write your content and attach media.</li>
+            <li>Click <i>Generate Posts</i>, review the captions, choose a schedule and create the posts.</li>
+            <li>Posts are published on time; insights are refreshed every 6 hours.</li>
+        </ol>
+    </div>
+</section>
+
+<section class="oe_container" style="padding: 32px 16px; background: #f7f5fd;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
+        <h2 style="text-align: center; color: #5b36d6;">Requirements &amp; Data Disclosure</h2>
+        <ul style="font-size: 14px; line-height: 1.8;">
+            <li>A developer app on each platform you use (Meta for Developers, X Developer Portal, TikTok for Developers)
+                with the publishing and insight permissions approved by the platform.</li>
+            <li>Your Odoo server must be reachable through a public HTTPS URL: Instagram, Threads and TikTok download
+                media from that URL (configurable with the <code>medsos.public_base_url</code> system parameter).</li>
+            <li>Python library <code>requests</code> (included in standard Odoo installations).</li>
+            <li><b>Data flow:</b> this module only sends the content you choose to publish, and requests profile and
+                post statistics, to the platforms you connect, using your own credentials. No data is sent to
+                Sel Studio or any other third party, and no usage statistics are collected.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="oe_container" style="padding: 32px 16px;">
+    <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center;">
+        <h3>Need help or customization?</h3>
+        <p>Contact us at <a href="mailto:support@selstudio.id">support@selstudio.id</a> &middot;
+            <a href="https://selstudio.id" target="_blank">selstudio.id</a></p>
+    </div>
+</section>

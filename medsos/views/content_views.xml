@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_content_list" model="ir.ui.view">
+        <field name="name">medsos.content.list</field>
+        <field name="model">medsos.content</field>
+        <field name="arch" type="xml">
+            <list string="Contents" decoration-muted="state == 'cancel'">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="post_count" string="Posts"/>
+                <field name="published_post_count" string="Published"/>
+                <field name="total_reach" optional="show"/>
+                <field name="total_engagement" optional="show"/>
+                <field name="avg_engagement_rate" optional="show"/>
+                <field name="create_date" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'ready'"
+                       decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_content_kanban" model="ir.ui.view">
+        <field name="name">medsos.content.kanban</field>
+        <field name="model">medsos.content</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" default_group_by="state" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="cover_image" widget="image" class="mb-2"
+                               options="{'size': [0, 120]}"/>
+                        <field name="name" class="fw-bold fs-5"/>
+                        <field name="category_id" class="text-muted"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <div class="mt-1 small">
+                            <i class="fa fa-paper-plane me-1" title="Posts"/><field name="post_count"/>
+                            <i class="fa fa-eye ms-3 me-1" title="Reach"/><field name="total_reach"/>
+                            <i class="fa fa-heart ms-3 me-1" title="Engagement"/><field name="total_engagement"/>
+                        </div>
+                        <footer class="pt-1">
+                            <field name="code" class="text-muted small"/>
+                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_medsos_content_form" model="ir.ui.view">
+        <field name="name">medsos.content.form</field>
+        <field name="model">medsos.content</field>
+        <field name="arch" type="xml">
+            <form string="Content">
+                <header>
+                    <button name="action_open_generate_wizard" type="object" string="Generate Posts"
+                            class="btn-primary" invisible="state == 'cancel'"/>
+                    <button name="action_set_ready" type="object" string="Mark as Ready"
+                            invisible="state != 'draft'"/>
+                    <button name="action_set_done" type="object" string="Mark as Distributed"
+                            invisible="state != 'ready'"/>
+                    <button name="action_reset_draft" type="object" string="Reset to Draft"
+                            invisible="state == 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state in ('cancel', 'done')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,ready,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-paper-plane">
+                            <field name="post_count" widget="statinfo" string="Posts"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-calendar">
+                            <field name="scheduled_post_count" widget="statinfo" string="Scheduled"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-line-chart">
+                            <field name="avg_engagement_rate" widget="statinfo" string="Avg. ER %"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <div class="oe_title">
+                        <field name="code" readonly="1" class="text-muted"/>
+                        <h1><field name="name" placeholder="Content title"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="tag_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color'}"/>
+                            <field name="hashtag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="target_account_ids" widget="many2many_tags"
+                                   options="{'color_field': 'color', 'no_create': True}"/>
+                            <field name="source_url" widget="url"/>
+                            <field name="cta"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Content" name="content">
+                            <label for="summary"/>
+                            <field name="summary" placeholder="Short hook / summary used in captions..."/>
+                            <label for="body"/>
+                            <field name="body" placeholder="Full content (article, script, press release)..."/>
+                        </page>
+                        <page string="Media" name="media">
+                            <field name="media_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="media_type"/>
+                                    <field name="file" filename="file_name"/>
+                                    <field name="file_name" column_invisible="1"/>
+                                    <field name="external_url" optional="show"/>
+                                    <field name="duration" optional="hide"/>
+                                    <field name="alt_text" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Posts" name="posts">
+                            <field name="post_ids" readonly="1">
+                                <list decoration-success="state == 'published'"
+                                      decoration-danger="state == 'failed'">
+                                    <field name="account_id"/>
+                                    <field name="platform_id"/>
+                                    <field name="post_type"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="published_date"/>
+                                    <field name="reach"/>
+                                    <field name="engagement"/>
+                                    <field name="engagement_rate"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Analytics" name="analytics">
+                            <group>
+                                <group string="Visibility">
+                                    <field name="total_impressions"/>
+                                    <field name="total_reach"/>
+                                    <field name="total_views"/>
+                                </group>
+                                <group string="Interactions">
+                                    <field name="total_likes"/>
+                                    <field name="total_comments"/>
+                                    <field name="total_shares"/>
+                                    <field name="total_saves"/>
+                                    <field name="total_engagement"/>
+                                    <field name="avg_engagement_rate"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_content_search" model="ir.ui.view">
+        <field name="name">medsos.content.search</field>
+        <field name="model">medsos.content</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_id"/>
+                <field name="tag_ids"/>
+                <field name="user_id"/>
+                <filter name="my" string="My Contents" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="ready" string="Ready" domain="[('state', '=', 'ready')]"/>
+                <filter name="done" string="Distributed" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="filter_create_date" string="Created On" date="create_date"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                <filter name="group_user" string="Author" context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_medsos_content" model="ir.actions.act_window">
+        <field name="name">Contents</field>
+        <field name="res_model">medsos.content</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first source content</p>
+            <p>Write once, then generate ready-to-publish posts for every platform.</p>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,333 @@
+"""Meta connectors: Facebook Pages, Instagram (Graph API) and Threads.
+
+API references (verify the API version regularly, Meta deprecates versions ~every 2 years):
+* Facebook Pages API : https://developers.facebook.com/docs/pages-api
+* Instagram Graph   : https://developers.facebook.com/docs/instagram-platform/content-publishing
+* Threads API       : https://developers.facebook.com/docs/threads
+"""
+import json
+
+from .base import BaseConnector, MedsosApiError, MedsosPublishPending
+
+
+def _insight_values(data):
+    """Convert a Graph ``/insights`` response to {metric_name: value}."""
+    result = {}
+    for item in data.get('data', []):
+        name = item.get('name')
+        if 'total_value' in item:
+            value = item['total_value'].get('value')
+        else:
+            values = item.get('values') or [{}]
+            value = values[-1].get('value')
+        if isinstance(value, dict):  # breakdowns -> sum
+            value = sum(v for v in value.values() if isinstance(v, (int, float)))
+        result[name] = value or 0
+    return result
+
+
+class _MetaGraphConnector(BaseConnector):
+    default_base_url = 'https://graph.facebook.com'
+    default_version = 'v23.0'
+
+    def _get(self, path, **params):
+        params.setdefault('access_token', self.token)
+        return self._request('GET', f'{self.base_url}/{path}', params=params)
+
+    def _post(self, path, **data):
+        data.setdefault('access_token', self.token)
+        return self._request('POST', f'{self.base_url}/{path}', data=data)
+
+    def _try_insights(self, path, metric_sets):
+        """Try several metric lists (newest first) because Meta regularly deprecates metrics."""
+        last_error = None
+        for metrics in metric_sets:
+            try:
+                return _insight_values(self._get(path, metric=metrics)), None
+            except MedsosApiError as e:
+                last_error = e
+        return {}, last_error
+
+    def refresh_token(self):
+        """Exchange the current token for a long-lived one (~60 days)."""
+        app_id, app_secret = self.platform.app_id, self.platform.app_secret
+        if not (app_id and app_secret):
+            raise MedsosApiError('Fill in the App ID and App Secret on the platform first.')
+        data = self._request('GET', f'{self.base_url}/oauth/access_token', params={
+            'grant_type': 'fb_exchange_token',
+            'client_id': app_id,
+            'client_secret': app_secret,
+            'fb_exchange_token': self.token,
+        })
+        return {'access_token': data['access_token'], 'expires_in': data.get('expires_in')}
+
+
+class FacebookConnector(_MetaGraphConnector):
+    """Publishes to a Facebook Page. ``account.access_token`` must be a Page access token."""
+
+    def fetch_profile(self):
+        data = self._get(self.external_id,
+                         fields='id,name,username,link,followers_count,fan_count,picture{url}')
+        return {
+            'external_id': data.get('id'),
+            'username': data.get('username') or data.get('name'),
+            'profile_url': data.get('link'),
+            'followers_count': data.get('followers_count') or data.get('fan_count'),
+            'avatar_url': (data.get('picture') or {}).get('data', {}).get('url'),
+        }
+
+    def publish(self, post):
+        page_id = self.external_id
+        media = self._media(post)
+        videos = media.filtered(lambda m: m.media_type == 'video')
+        caption = post.caption or ''
+
+        if videos:
+            video = videos[0]
+            url = f"https://graph-video.facebook.com/{self.platform.api_version or self.default_version}"
+            data = self._request('POST', f'{url}/{page_id}/videos', data={
+                'file_url': video._get_public_url(),
+                'description': self._caption(post),
+                'access_token': self.token,
+            })
+            post_id = data.get('id')
+        elif len(media) == 1:
+            data = self._post(f'{page_id}/photos', url=media._get_public_url(),
+                              message=self._caption(post), published='true')
+            post_id = data.get('post_id') or data.get('id')
+        elif media:
+            attached = {}
+            for i, item in enumerate(media):
+                photo = self._post(f'{page_id}/photos', url=item._get_public_url(),
+                                   published='false')
+                attached[f'attached_media[{i}]'] = json.dumps({'media_fbid': photo['id']})
+            data = self._post(f'{page_id}/feed', message=self._caption(post), **attached)
+            post_id = data.get('id')
+        else:
+            payload = {'message': caption}
+            if post.link_url:
+                payload['link'] = post.link_url
+            data = self._post(f'{page_id}/feed', **payload)
+            post_id = data.get('id')
+
+        if not post_id:
+            raise MedsosApiError(f'Unexpected response: {data}')
+        permalink = f'https://www.facebook.com/{post_id}'
+        try:
+            permalink = self._get(post_id, fields='permalink_url').get('permalink_url') or permalink
+        except MedsosApiError:
+            pass
+        return {'external_id': post_id, 'external_url': permalink, 'raw': data}
+
+    def fetch_insights(self, post):
+        post_id = post.external_id
+        base = self._get(post_id, fields='reactions.summary(total_count).limit(0),'
+                                         'comments.summary(total_count).limit(0),shares')
+        metrics, error = self._try_insights(f'{post_id}/insights', [
+            'post_impressions,post_impressions_unique,post_clicks',
+            'post_impressions_unique',
+        ])
+        return {
+            'likes': (base.get('reactions') or {}).get('summary', {}).get('total_count', 0),
+            'comments': (base.get('comments') or {}).get('summary', {}).get('total_count', 0),
+            'shares': (base.get('shares') or {}).get('count', 0),
+            'impressions': metrics.get('post_impressions', 0),
+            'reach': metrics.get('post_impressions_unique', 0),
+            'clicks': metrics.get('post_clicks', 0),
+            'raw': {'fields': base, 'insights': metrics, 'insight_error': str(error or '')},
+        }
+
+
+class _ContainerMixin:
+    """Two-step publishing used by Instagram and Threads: create container -> publish."""
+
+    container_endpoint = ''
+    publish_endpoint = ''
+    status_fields = ''
+
+    def _container_status(self, container_id):
+        raise NotImplementedError
+
+    def _create_container(self, post):
+        raise NotImplementedError
+
+    def _wait_container(self, container_id, attempts=10):
+        def check():
+            status = self._container_status(container_id)
+            if status in ('ERROR', 'EXPIRED'):
+                raise MedsosApiError(f'Media container {container_id} status: {status}')
+            return status in ('FINISHED', 'PUBLISHED') and status
+        return self._wait(check, attempts=attempts, delay=3)
+
+    def publish(self, post):
+        container_id = post.external_container_id or self._create_container(post)
+        if not self._wait_container(container_id):
+            raise MedsosPublishPending(
+                'Media is still being processed by the platform.', container_id=container_id)
+        data = self._post(f'{self.external_id}/{self.publish_endpoint}', creation_id=container_id)
+        media_id = data.get('id')
+        if not media_id:
+            raise MedsosApiError(f'Unexpected response: {data}')
+        permalink = False
+        try:
+            permalink = self._get(media_id, fields='permalink').get('permalink')
+        except MedsosApiError:
+            pass
+        return {'external_id': media_id, 'external_url': permalink, 'raw': data}
+
+
+class InstagramConnector(_ContainerMixin, _MetaGraphConnector):
+    """Instagram Business / Creator account through the Facebook Graph API.
+
+    ``account.external_id`` = Instagram Business Account ID,
+    ``account.access_token`` = Page (or user) token with instagram_content_publish permission.
+    """
+
+    publish_endpoint = 'media_publish'
+
+    def fetch_profile(self):
+        data = self._get(self.external_id, fields='id,username,name,profile_picture_url,'
+                                                  'followers_count,follows_count,media_count')
+        return {
+            'external_id': data.get('id'),
+            'username': data.get('username'),
+            'profile_url': f"https://www.instagram.com/{data.get('username')}" if data.get('username') else None,
+            'followers_count': data.get('followers_count'),
+            'following_count': data.get('follows_count'),
+            'media_count': data.get('media_count'),
+            'avatar_url': data.get('profile_picture_url'),
+        }
+
+    def _container_status(self, container_id):
+        return self._get(container_id, fields='status_code').get('status_code')
+
+    def _media_payload(self, item, **extra):
+        payload = dict(extra)
+        if item.media_type == 'video':
+            payload.setdefault('media_type', 'VIDEO')
+            payload['video_url'] = item._get_public_url()
+        else:
+            payload['image_url'] = item._get_public_url()
+        return payload
+
+    def _create_container(self, post):
+        ig_id = self.external_id
+        media = self._media(post)
+        if not media:
+            raise MedsosApiError('Instagram requires at least one image or video.')
+        caption = self._caption(post)
+
+        if post.post_type == 'story':
+            payload = self._media_payload(media[0], media_type='STORIES')
+        elif len(media) > 1:
+            children = []
+            for item in media:
+                child = self._post(f'{ig_id}/media',
+                                   **self._media_payload(item, is_carousel_item='true'))
+                if item.media_type == 'video' and not self._wait_container(child['id'], attempts=20):
+                    raise MedsosApiError('A carousel video is still processing, try again later.')
+                children.append(child['id'])
+            payload = {'media_type': 'CAROUSEL', 'children': ','.join(children), 'caption': caption}
+        elif media.media_type == 'video':
+            payload = self._media_payload(media, media_type='REELS', caption=caption)
+        else:
+            payload = self._media_payload(media, caption=caption)
+
+        data = self._post(f'{ig_id}/media', **payload)
+        if not data.get('id'):
+            raise MedsosApiError(f'Unexpected response: {data}')
+        return data['id']
+
+    def fetch_insights(self, post):
+        media_id = post.external_id
+        base = self._get(media_id, fields='like_count,comments_count,permalink')
+        metrics, error = self._try_insights(f'{media_id}/insights', [
+            'reach,saved,shares,views,total_interactions',
+            'reach,saved,shares',
+            'reach',
+        ])
+        views = metrics.get('views', 0)
+        return {
+            'likes': base.get('like_count', 0),
+            'comments': base.get('comments_count', 0),
+            'reach': metrics.get('reach', 0),
+            'saves': metrics.get('saved', 0),
+            'shares': metrics.get('shares', 0),
+            'views': views,
+            'impressions': views,  # Instagram replaced "impressions" with "views"
+            'raw': {'fields': base, 'insights': metrics, 'insight_error': str(error or '')},
+        }
+
+
+class ThreadsConnector(_ContainerMixin, _MetaGraphConnector):
+    """Threads API. ``account.external_id`` = Threads user ID (or ``me``)."""
+
+    default_base_url = 'https://graph.threads.net'
+    default_version = 'v1.0'
+    publish_endpoint = 'threads_publish'
+
+    def fetch_profile(self):
+        data = self._get('me', fields='id,username,name,threads_profile_picture_url')
+        followers = 0
+        try:
+            insights = self._get(f"{data['id']}/threads_insights", metric='followers_count')
+            followers = _insight_values(insights).get('followers_count', 0)
+        except MedsosApiError:
+            pass
+        return {
+            'external_id': data.get('id'),
+            'username': data.get('username'),
+            'profile_url': f"https://www.threads.net/@{data.get('username')}" if data.get('username') else None,
+            'followers_count': followers,
+            'avatar_url': data.get('threads_profile_picture_url'),
+        }
+
+    def refresh_token(self):
+        data = self._request('GET', 'https://graph.threads.net/refresh_access_token', params={
+            'grant_type': 'th_refresh_token',
+            'access_token': self.token,
+        })
+        return {'access_token': data['access_token'], 'expires_in': data.get('expires_in')}
+
+    def _container_status(self, container_id):
+        return self._get(container_id, fields='status,error_message').get('status')
+
+    def _item_payload(self, item, **extra):
+        if item.media_type == 'video':
+            return dict(extra, media_type='VIDEO', video_url=item._get_public_url())
+        return dict(extra, media_type='IMAGE', image_url=item._get_public_url())
+
+    def _create_container(self, post):
+        user_id = self.external_id
+        media = self._media(post)
+        text = self._caption(post)
+        if len(media) > 1:
+            children = [
+                self._post(f'{user_id}/threads', **self._item_payload(m, is_carousel_item='true'))['id']
+                for m in media
+            ]
+            payload = {'media_type': 'CAROUSEL', 'children': ','.join(children), 'text': text}
+        elif media:
+            payload = self._item_payload(media, text=text)
+        else:
+            payload = {'media_type': 'TEXT', 'text': text}
+        data = self._post(f'{user_id}/threads', **payload)
+        if not data.get('id'):
+            raise MedsosApiError(f'Unexpected response: {data}')
+        return data['id']
+
+    def fetch_insights(self, post):
+        metrics, error = self._try_insights(f'{post.external_id}/insights', [
+            'views,likes,replies,reposts,quotes,shares',
+            'views,likes,replies,reposts,quotes',
+        ])
+        if error and not metrics:
+            raise error
+        return {
+            'views': metrics.get('views', 0),
+            'impressions': metrics.get('views', 0),
+            'likes': metrics.get('likes', 0),
+            'comments': metrics.get('replies', 0),
+            'shares': metrics.get('reposts', 0) + metrics.get('quotes', 0) + metrics.get('shares', 0),
+            'raw': metrics,
+        }

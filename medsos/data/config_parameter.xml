@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Public base URL used to build media URLs that Meta/TikTok download.
+             Empty = use web.base.url. Must be reachable from the internet (HTTPS). -->
+        <record id="param_public_base_url" model="ir.config_parameter">
+            <field name="key">medsos.public_base_url</field>
+            <field name="value"></field>
+        </record>
+        <!-- Insights are refreshed for posts published in the last N days -->
+        <record id="param_insight_days" model="ir.config_parameter">
+            <field name="key">medsos.insight_days</field>
+            <field name="value">30</field>
+        </record>
+    </data>
+</odoo>

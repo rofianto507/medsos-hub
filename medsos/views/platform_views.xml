@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_platform_list" model="ir.ui.view">
+        <field name="name">medsos.platform.list</field>
+        <field name="model">medsos.platform</field>
+        <field name="arch" type="xml">
+            <list string="Platforms">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="provider"/>
+                <field name="api_version"/>
+                <field name="max_caption_length"/>
+                <field name="max_hashtags"/>
+                <field name="max_media_count"/>
+                <field name="account_count" string="Accounts"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_platform_form" model="ir.ui.view">
+        <field name="name">medsos.platform.form</field>
+        <field name="model">medsos.platform</field>
+        <field name="arch" type="xml">
+            <form string="Platform">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_accounts"
+                                icon="fa-users">
+                            <field name="account_count" widget="statinfo" string="Accounts"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="icon" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Platform name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="provider"/>
+                            <field name="website_url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Content Specification" name="spec">
+                            <group>
+                                <group string="Limits">
+                                    <field name="max_caption_length"/>
+                                    <field name="max_hashtags"/>
+                                    <field name="max_media_count"/>
+                                    <field name="max_video_duration"/>
+                                    <field name="recommended_ratio"/>
+                                </group>
+                                <group string="Supported Formats">
+                                    <field name="support_text_only"/>
+                                    <field name="support_image"/>
+                                    <field name="support_video"/>
+                                    <field name="support_carousel"/>
+                                    <field name="support_link"/>
+                                </group>
+                            </group>
+                            <field name="note" placeholder="Notes..."/>
+                        </page>
+                        <page string="API Configuration" name="api"
+                              groups="medsos.group_medsos_manager">
+                            <group>
+                                <group string="Endpoints">
+                                    <field name="api_base_url"/>
+                                    <field name="api_version"/>
+                                    <field name="auth_url"/>
+                                    <field name="token_url"/>
+                                    <field name="scopes"/>
+                                </group>
+                                <group string="Developer App">
+                                    <field name="app_id"/>
+                                    <field name="app_secret" password="True"/>
+                                    <field name="redirect_uri"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_medsos_platform" model="ir.actions.act_window">
+        <field name="name">Platforms</field>
+        <field name="res_model">medsos.platform</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+</odoo>

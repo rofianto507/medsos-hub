@@ -1,0 +1,215 @@
+import base64
+import logging
+from datetime import timedelta
+
+import requests
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from ..services import get_connector
+from ..services.base import MedsosApiError
+
+_logger = logging.getLogger(__name__)
+
+
+class MedsosAccount(models.Model):
+    _name = 'medsos.account'
+    _description = 'Social Media Business Account'
+    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _order = 'platform_id, name'
+
+    name = fields.Char(required=True, tracking=True)
+    platform_id = fields.Many2one('medsos.platform', required=True, ondelete='restrict',
+                                  tracking=True)
+    platform_code = fields.Selection(related='platform_id.code', store=True)
+    account_type = fields.Selection([
+        ('page', 'Facebook Page'),
+        ('business', 'Business Account'),
+        ('creator', 'Creator Account'),
+        ('personal', 'Personal Account'),
+    ], default='business', required=True)
+    external_id = fields.Char(
+        'Platform Account ID', copy=False, tracking=True,
+        help='Facebook Page ID, Instagram Business Account ID, Threads User ID, '
+             'X User ID or TikTok Open ID.')
+    parent_external_id = fields.Char(
+        'Parent ID', help='e.g. the Facebook Page ID linked to an Instagram Business account.')
+    username = fields.Char()
+    profile_url = fields.Char('Profile URL')
+    avatar = fields.Image(max_width=256, max_height=256)
+    color = fields.Integer('Color Index')
+    active = fields.Boolean(default=True)
+    company_id = fields.Many2one('res.company', required=True,
+                                 default=lambda self: self.env.company)
+    user_ids = fields.Many2many('res.users', string='Managers',
+                                default=lambda self: self.env.user)
+
+    # ── Credentials (restricted to managers, read with sudo by connectors) ──
+    access_token = fields.Char(copy=False, groups='medsos.group_medsos_manager')
+    refresh_token = fields.Char(copy=False, groups='medsos.group_medsos_manager')
+    token_expiry = fields.Datetime('Token Expiry', copy=False)
+    token_status = fields.Selection([
+        ('none', 'No Token'),
+        ('valid', 'Valid'),
+        ('expiring', 'Expiring Soon'),
+        ('expired', 'Expired'),
+    ], compute='_compute_token_status')
+
+    state = fields.Selection([
+        ('draft', 'Not Connected'),
+        ('connected', 'Connected'),
+        ('error', 'Error'),
+        ('disabled', 'Disabled'),
+    ], default='draft', required=True, tracking=True, copy=False)
+    last_error = fields.Text(copy=False)
+    last_sync = fields.Datetime('Last Sync', copy=False)
+
+    # ── Profile statistics ────────────────────────────────────────────
+    followers_count = fields.Integer('Platform Followers', copy=False)
+    following_count = fields.Integer('Following', copy=False)
+    media_count = fields.Integer('Total Posts on Platform', copy=False)
+
+    post_ids = fields.One2many('medsos.post', 'account_id', string='Posts')
+    post_count = fields.Integer(compute='_compute_post_stats')
+    published_count = fields.Integer(compute='_compute_post_stats')
+    total_reach = fields.Integer(compute='_compute_post_stats')
+    total_engagement = fields.Integer(compute='_compute_post_stats')
+    avg_engagement_rate = fields.Float('Avg. Engagement Rate (%)', digits=(16, 2),
+                                       compute='_compute_post_stats')
+
+    _external_uniq = models.Constraint(
+        'UNIQUE(platform_id, external_id)',
+        'This platform account is already registered.')
+
+    @api.depends('token_expiry')
+    def _compute_token_status(self):
+        now = fields.Datetime.now()
+        has_token = {rec.id: bool(rec.access_token) for rec in self.sudo()}
+        for rec in self:
+            if not has_token.get(rec.id):
+                rec.token_status = 'none'
+            elif not rec.token_expiry:
+                rec.token_status = 'valid'
+            elif rec.token_expiry < now:
+                rec.token_status = 'expired'
+            elif rec.token_expiry < now + timedelta(days=7):
+                rec.token_status = 'expiring'
+            else:
+                rec.token_status = 'valid'
+
+    @api.depends('post_ids.state', 'post_ids.reach', 'post_ids.engagement')
+    def _compute_post_stats(self):
+        for rec in self:
+            published = rec.post_ids.filtered(lambda p: p.state == 'published')
+            rec.post_count = len(rec.post_ids)
+            rec.published_count = len(published)
+            rec.total_reach = sum(published.mapped('reach'))
+            rec.total_engagement = sum(published.mapped('engagement'))
+            rates = [r for r in published.mapped('engagement_rate') if r]
+            rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
+
+    # ── Connector helpers ─────────────────────────────────────────────
+    def _get_connector(self):
+        self.ensure_one()
+        return get_connector(self)
+
+    def _notify(self, title, message, notif_type='success'):
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': title,
+                'message': message,
+                'type': notif_type,
+                'sticky': False,
+                'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
+            },
+        }
+
+    def _apply_profile(self, profile):
+        vals = {
+            'state': 'connected',
+            'last_error': False,
+            'last_sync': fields.Datetime.now(),
+        }
+        for key in ('username', 'profile_url', 'followers_count', 'following_count',
+                    'media_count', 'external_id'):
+            if profile.get(key) not in (None, ''):
+                vals[key] = profile[key]
+        if profile.get('avatar_url'):
+            try:
+                resp = requests.get(profile['avatar_url'], timeout=15)
+                if resp.ok:
+                    vals['avatar'] = base64.b64encode(resp.content)
+            except requests.RequestException as e:
+                _logger.info('Medsos: cannot download avatar for %s: %s', self.name, e)
+        self.write(vals)
+
+    def action_test_connection(self):
+        self.ensure_one()
+        try:
+            profile = self._get_connector().fetch_profile()
+        except MedsosApiError as e:
+            self.write({'state': 'error', 'last_error': str(e)})
+            return self._notify(self.env._('Connection Failed'), str(e), 'danger')
+        self._apply_profile(profile)
+        return self._notify(self.env._('Connected'),
+                            self.env._('Account %s is connected.', self.name))
+
+    def action_refresh_token(self):
+        self.ensure_one()
+        try:
+            self._refresh_token()
+        except MedsosApiError as e:
+            self.write({'state': 'error', 'last_error': str(e)})
+            return self._notify(self.env._('Token Refresh Failed'), str(e), 'danger')
+        return self._notify(self.env._('Token Refreshed'),
+                            self.env._('A new access token has been stored.'))
+
+    def _refresh_token(self):
+        self.ensure_one()
+        result = self._get_connector().refresh_token()
+        vals = {'access_token': result['access_token']}
+        if result.get('refresh_token'):
+            vals['refresh_token'] = result['refresh_token']
+        if result.get('expires_in'):
+            vals['token_expiry'] = fields.Datetime.now() + timedelta(seconds=int(result['expires_in']))
+        self.sudo().write(vals)
+
+    def action_disable(self):
+        self.write({'state': 'disabled'})
+
+    def action_reset(self):
+        self.write({'state': 'draft', 'last_error': False})
+
+    def action_view_posts(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Posts'),
+            'res_model': 'medsos.post',
+            'view_mode': 'list,kanban,calendar,form',
+            'domain': [('account_id', '=', self.id)],
+            'context': {'default_account_id': self.id},
+        }
+
+    # ── Cron ──────────────────────────────────────────────────────────
+    @api.model
+    def _cron_refresh_tokens(self):
+        """Refresh tokens that expire within the next 7 days."""
+        limit_date = fields.Datetime.now() + timedelta(days=7)
+        accounts = self.search([
+            ('state', '=', 'connected'),
+            ('token_expiry', '!=', False),
+            ('token_expiry', '<', limit_date),
+        ])
+        for account in accounts:
+            try:
+                account._refresh_token()
+                self.env.cr.commit()
+            except Exception as e:  # noqa: BLE001 - keep cron alive for other accounts
+                self.env.cr.rollback()
+                account.write({'state': 'error', 'last_error': str(e)})
+                self.env.cr.commit()
+                _logger.warning('Medsos: token refresh failed for %s: %s', account.name, e)

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_account_list" model="ir.ui.view">
+        <field name="name">medsos.account.list</field>
+        <field name="model">medsos.account</field>
+        <field name="arch" type="xml">
+            <list string="Accounts" decoration-success="state == 'connected'"
+                  decoration-danger="state == 'error'" decoration-muted="state == 'disabled'">
+                <field name="avatar" widget="image" options="{'size': [32, 32]}"/>
+                <field name="name"/>
+                <field name="platform_id"/>
+                <field name="username"/>
+                <field name="account_type" optional="hide"/>
+                <field name="followers_count"/>
+                <field name="published_count" string="Published"/>
+                <field name="avg_engagement_rate" optional="show"/>
+                <field name="token_status" widget="badge"
+                       decoration-success="token_status == 'valid'"
+                       decoration-warning="token_status == 'expiring'"
+                       decoration-danger="token_status in ('expired', 'none')"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'connected'"
+                       decoration-danger="state == 'error'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_account_kanban" model="ir.ui.view">
+        <field name="name">medsos.account.kanban</field>
+        <field name="model">medsos.account</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color" default_group_by="platform_id" sample="1">
+                <field name="state"/>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <field name="avatar" widget="image" options="{'size': [48, 48]}"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="username" class="text-muted"/>
+                            <div class="mt-1">
+                                <i class="fa fa-users me-1" title="Followers"/>
+                                <field name="followers_count"/>
+                                <span class="ms-3"><i class="fa fa-paper-plane me-1" title="Published"/>
+                                    <field name="published_count"/></span>
+                            </div>
+                            <footer class="pt-1">
+                                <field name="state" widget="label_selection"
+                                       options="{'classes': {'connected': 'success', 'error': 'danger', 'draft': 'default', 'disabled': 'default'}}"/>
+                                <field name="user_ids" widget="many2many_avatar_user" class="ms-auto"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_medsos_account_form" model="ir.ui.view">
+        <field name="name">medsos.account.form</field>
+        <field name="model">medsos.account</field>
+        <field name="arch" type="xml">
+            <form string="Account">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connection"
+                            class="btn-primary" groups="medsos.group_medsos_manager"/>
+                    <button name="action_refresh_token" type="object" string="Refresh Token"
+                            invisible="state == 'draft'" groups="medsos.group_medsos_manager"/>
+                    <button name="action_disable" type="object" string="Disable"
+                            invisible="state == 'disabled'" groups="medsos.group_medsos_manager"/>
+                    <button name="action_reset" type="object" string="Reset"
+                            invisible="state not in ('disabled', 'error')"
+                            groups="medsos.group_medsos_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-paper-plane">
+                            <field name="post_count" widget="statinfo" string="Posts"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-line-chart">
+                            <field name="avg_engagement_rate" widget="statinfo" string="Avg. ER %"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-eye">
+                            <field name="total_reach" widget="statinfo" string="Reach"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
+                            invisible="active"/>
+                    <field name="avatar" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Account name"/></h1>
+                        <field name="username" placeholder="username"/>
+                    </div>
+                    <div class="alert alert-danger" role="alert" invisible="not last_error">
+                        <field name="last_error"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="platform_id" options="{'no_create': True}"/>
+                            <field name="platform_code" invisible="1"/>
+                            <field name="account_type"/>
+                            <field name="external_id"/>
+                            <field name="parent_external_id"
+                                   invisible="platform_code != 'instagram'"/>
+                            <field name="profile_url" widget="url"/>
+                        </group>
+                        <group>
+                            <field name="user_ids" widget="many2many_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="last_sync"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Statistics" name="stats">
+                            <group>
+                                <group>
+                                    <field name="followers_count"/>
+                                    <field name="following_count"/>
+                                    <field name="media_count"/>
+                                </group>
+                                <group>
+                                    <field name="published_count"/>
+                                    <field name="total_reach"/>
+                                    <field name="total_engagement"/>
+                                    <field name="avg_engagement_rate"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Credentials" name="credentials"
+                              groups="medsos.group_medsos_manager">
+                            <group>
+                                <field name="access_token" password="True"/>
+                                <field name="refresh_token" password="True"/>
+                                <field name="token_expiry"/>
+                                <field name="token_status" widget="badge"/>
+                            </group>
+                            <div class="text-muted">
+                                Paste the access token generated from the platform developer
+                                portal (Meta Graph API Explorer, X / TikTok OAuth flow), then click
+                                "Test Connection". The token is only visible to Medsos managers.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_account_search" model="ir.ui.view">
+        <field name="name">medsos.account.search</field>
+        <field name="model">medsos.account</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="username"/>
+                <field name="platform_id"/>
+                <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
+                <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_medsos_account" model="ir.actions.act_window">
+        <field name="name">Accounts</field>
+        <field name="res_model">medsos.account</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Connect your first business account</p>
+            <p>Register Facebook Pages, Instagram Business, Threads, X and TikTok accounts.</p>
+        </field>
+    </record>
+
+</odoo>

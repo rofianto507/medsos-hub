@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_generate_wizard_form" model="ir.ui.view">
+        <field name="name">medsos.generate.wizard.form</field>
+        <field name="model">medsos.generate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Posts">
+                <field name="step" invisible="1"/>
+                <group invisible="step != 'select'">
+                    <group>
+                        <field name="content_id" readonly="1"/>
+                        <field name="account_ids" widget="many2many_tags"
+                               options="{'color_field': 'color', 'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="scheduled_date"/>
+                        <field name="interval_minutes" invisible="not scheduled_date"/>
+                        <field name="auto_schedule" invisible="not scheduled_date"/>
+                    </group>
+                </group>
+                <div invisible="step != 'select'" class="text-muted">
+                    One post is generated per selected account, using the default caption
+                    template of its platform. You can review and edit every caption on the next step.
+                </div>
+                <div invisible="step != 'preview'">
+                    <field name="line_ids" nolabel="1">
+                        <list editable="bottom" create="0">
+                            <field name="include" widget="boolean_toggle"/>
+                            <field name="account_id" readonly="1"/>
+                            <field name="platform_id" optional="hide"/>
+                            <field name="template_id" options="{'no_create': True}"/>
+                            <field name="post_type"/>
+                            <field name="caption"/>
+                            <field name="char_count" string="Chars"/>
+                            <field name="char_limit" string="Limit" optional="show"/>
+                            <field name="media_ids" widget="many2many_tags" optional="show"/>
+                            <field name="scheduled_date" optional="show"/>
+                            <field name="warning" decoration-warning="warning" optional="show"/>
+                        </list>
+                    </field>
+                </div>
+                <footer>
+                    <button name="action_generate_preview" type="object" string="Generate Preview"
+                            class="btn-primary" invisible="step != 'select'"/>
+                    <button name="action_create_posts" type="object" string="Create Posts"
+                            class="btn-primary" invisible="step != 'preview'"/>
+                    <button name="action_generate_preview" type="object" string="Regenerate"
+                            invisible="step != 'preview'"/>
+                    <button name="action_back" type="object" string="Back"
+                            invisible="step != 'preview'"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

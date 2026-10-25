@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.log
+.vscode/
+.idea/
+.claude/settings.local.json
+*.swp
+.DS_Store
+Thumbs.db

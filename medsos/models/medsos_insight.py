@@ -1,0 +1,43 @@
+from odoo import api, fields, models
+
+
+class MedsosPostInsight(models.Model):
+    """Snapshot of a post's metrics at a given time.
+
+    Engagement = likes + comments + shares + saves
+    Engagement rate = engagement / reach (fallback: impressions, views, followers) * 100
+    """
+    _name = 'medsos.post.insight'
+    _description = 'Post Insight Snapshot'
+    _order = 'date desc, id desc'
+
+    post_id = fields.Many2one('medsos.post', required=True, ondelete='cascade', index=True)
+    account_id = fields.Many2one(related='post_id.account_id', store=True)
+    platform_id = fields.Many2one(related='post_id.platform_id', store=True)
+    content_id = fields.Many2one(related='post_id.content_id', store=True)
+    category_id = fields.Many2one(related='post_id.content_id.category_id', store=True)
+    company_id = fields.Many2one(related='post_id.company_id', store=True)
+    date = fields.Datetime(default=fields.Datetime.now, required=True, index=True)
+
+    impressions = fields.Integer()
+    reach = fields.Integer()
+    views = fields.Integer()
+    likes = fields.Integer()
+    comments = fields.Integer()
+    shares = fields.Integer()
+    saves = fields.Integer('Saves / Bookmarks')
+    clicks = fields.Integer()
+    followers_count = fields.Integer('Followers at Snapshot')
+
+    engagement = fields.Integer(compute='_compute_engagement', store=True)
+    engagement_rate = fields.Float('Engagement Rate (%)', digits=(16, 2),
+                                   compute='_compute_engagement', store=True, aggregator='avg')
+    raw_data = fields.Text('Raw Response')
+
+    @api.depends('likes', 'comments', 'shares', 'saves', 'reach', 'impressions', 'views',
+                 'followers_count')
+    def _compute_engagement(self):
+        for rec in self:
+            rec.engagement = rec.likes + rec.comments + rec.shares + rec.saves
+            base = rec.reach or rec.impressions or rec.views or rec.followers_count
+            rec.engagement_rate = (rec.engagement / base * 100.0) if base else 0.0

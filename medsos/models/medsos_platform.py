@@ -1,0 +1,89 @@
+from odoo import api, fields, models
+
+PLATFORM_CODES = [
+    ('facebook', 'Facebook'),
+    ('instagram', 'Instagram'),
+    ('threads', 'Threads'),
+    ('x', 'X (Twitter)'),
+    ('tiktok', 'TikTok'),
+]
+
+PROVIDER_BY_CODE = {
+    'facebook': 'meta',
+    'instagram': 'meta',
+    'threads': 'meta',
+    'x': 'x',
+    'tiktok': 'tiktok',
+}
+
+
+class MedsosPlatform(models.Model):
+    _name = 'medsos.platform'
+    _description = 'Social Media Platform'
+    _order = 'sequence, id'
+
+    name = fields.Char(required=True, translate=True)
+    code = fields.Selection(PLATFORM_CODES, required=True,
+                            help='Technical code used to select the API connector.')
+    provider = fields.Selection([
+        ('meta', 'Meta Graph API'),
+        ('x', 'X API v2'),
+        ('tiktok', 'TikTok API'),
+    ], compute='_compute_provider', store=True)
+    sequence = fields.Integer(default=10)
+    active = fields.Boolean(default=True)
+    color = fields.Integer('Color Index')
+    icon = fields.Image(max_width=128, max_height=128)
+    website_url = fields.Char('Website')
+
+    # ── API configuration (developer app) ─────────────────────────────
+    api_base_url = fields.Char('API Base URL')
+    api_version = fields.Char('API Version',
+                              help='e.g. v23.0 for Meta Graph API. Update when the platform '
+                                   'deprecates the version.')
+    auth_url = fields.Char('OAuth Authorize URL')
+    token_url = fields.Char('OAuth Token URL')
+    scopes = fields.Char('OAuth Scopes')
+    app_id = fields.Char('App ID / Client Key', groups='medsos.group_medsos_manager')
+    app_secret = fields.Char('App Secret / Client Secret', groups='medsos.group_medsos_manager')
+    redirect_uri = fields.Char('Redirect URI')
+
+    # ── Content specification ─────────────────────────────────────────
+    max_caption_length = fields.Integer('Max Caption Length', default=2200)
+    max_hashtags = fields.Integer('Max Hashtags', default=30)
+    max_media_count = fields.Integer('Max Media per Post', default=10)
+    max_video_duration = fields.Integer('Max Video Duration (s)')
+    support_text_only = fields.Boolean('Text-only Post', default=True)
+    support_image = fields.Boolean('Image', default=True)
+    support_video = fields.Boolean('Video', default=True)
+    support_carousel = fields.Boolean('Carousel / Multi Media', default=True)
+    support_link = fields.Boolean('Clickable Link in Caption', default=True)
+    recommended_ratio = fields.Char('Recommended Aspect Ratio')
+    note = fields.Text('Notes')
+
+    account_ids = fields.One2many('medsos.account', 'platform_id', string='Accounts')
+    account_count = fields.Integer(compute='_compute_account_count')
+
+    _code_uniq = models.Constraint('UNIQUE(code)', 'Platform code must be unique.')
+
+    @api.depends('code')
+    def _compute_provider(self):
+        for rec in self:
+            rec.provider = PROVIDER_BY_CODE.get(rec.code)
+
+    def _compute_account_count(self):
+        data = dict(self.env['medsos.account']._read_group(
+            [('platform_id', 'in', self.ids)], ['platform_id'], ['__count']))
+        for rec in self:
+            rec.account_count = data.get(rec, 0)
+
+    def action_view_accounts(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.name,
+            'res_model': 'medsos.account',
+            'view_mode': 'list,kanban,form',
+            'domain': [('platform_id', '=', self.id)],
+            'context': {'default_platform_id': self.id},
+        }

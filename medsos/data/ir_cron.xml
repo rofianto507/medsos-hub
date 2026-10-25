@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_medsos_publish" model="ir.cron">
+            <field name="name">Medsos: Publish Scheduled Posts</field>
+            <field name="model_id" ref="model_medsos_post"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_publish_scheduled()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_medsos_insight" model="ir.cron">
+            <field name="name">Medsos: Fetch Post Insights</field>
+            <field name="model_id" ref="model_medsos_post"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_fetch_insights()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">6</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_medsos_token" model="ir.cron">
+            <field name="name">Medsos: Refresh Access Tokens</field>
+            <field name="model_id" ref="model_medsos_account"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_refresh_tokens()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>
