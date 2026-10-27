@@ -12,7 +12,7 @@ class MedsosContent(models.Model):
 
     code = fields.Char('Reference', readonly=True, copy=False, default='/')
     name = fields.Char('Title', required=True, tracking=True)
-    category_id = fields.Many2one('medsos.content.category', string='Category / Pillar',
+    category_id = fields.Many2one('medsos.content.category', string='Category',
                                   tracking=True)
     tag_ids = fields.Many2many('medsos.tag', string='Tags')
     hashtag_ids = fields.Many2many('medsos.hashtag', string='Hashtags')

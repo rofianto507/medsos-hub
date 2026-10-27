@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Category / Pillar -->
+    <!-- Category -->
     <record id="view_medsos_content_category_list" model="ir.ui.view">
         <field name="name">medsos.content.category.list</field>
         <field name="model">medsos.content.category</field>
@@ -17,7 +17,7 @@
     </record>
 
     <record id="action_medsos_content_category" model="ir.actions.act_window">
-        <field name="name">Categories / Pillars</field>
+        <field name="name">Categories</field>
         <field name="res_model">medsos.content.category</field>
         <field name="view_mode">list</field>
         <field name="context">{'active_test': False}</field>

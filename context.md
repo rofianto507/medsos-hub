@@ -30,7 +30,7 @@ berkala → dihitung engagement & engagement rate untuk mengukur efektivitas kon
 
 | Item | Nilai |
 |---|---|
-| Folder repo | `C:\odoo_custom_addons\repo_medsos\` (git, branch **`19.0`**, belum ada remote & belum ada commit) |
+| Folder repo | `C:\odoo_custom_addons\repo_medsos\` (git, branch **`19.0`**, remote `origin` = https://github.com/rofianto507/medsos, **private**; commit dilakukan user sendiri dengan akun `rofianto507`, tanpa trailer Co-Authored-By) |
 | Folder modul | `C:\odoo_custom_addons\repo_medsos\medsos\` |
 | Odoo server | `C:\Program Files\Odoo 19.0.20251203\server\` (service Windows `odoo-server-19.0`) |
 | Python Odoo | `C:\Program Files\Odoo 19.0.20251203\python\python.exe` |
@@ -60,7 +60,9 @@ MSYS_NO_PATHCONV=1 "$PY" odoo-bin -c odoo.conf --addons-path="$AP" -d medsos -u 
 ```
 
 Catatan: `odoo.conf` memiliki `logfile`, jadi output log tidak muncul di console — pakai `--logfile`.
-Setelah mengubah Python/manifest, service Odoo perlu di-restart agar UI web memuat kode baru.
+Setelah mengubah Python/manifest **atau `addons_path` di `odoo.conf`**, service Odoo perlu di-restart agar UI web memuat kode baru.
+Gejala lupa restart: `KeyError: 'medsos.content'` / 404 di RPC, dan log `module medsos: not installable, skipped` + `Missing model medsos.*`
+(proses service lama masih memakai `addons_path` lama). Registry DB baru dimuat saat request pertama setelah restart.
 
 ---
 
@@ -73,7 +75,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
 ├── README.md
 ├── .gitignore
 └── medsos/
-    ├── __manifest__.py            ← license, price, currency, images, icon, support
+    ├── __manifest__.py            ← license, price, currency, images, support
     ├── __init__.py                ← import services, models, wizard
     ├── services/                  ← lapisan API (tanpa ORM model)
     │   ├── __init__.py            ← registry CONNECTORS + get_connector(account)
@@ -108,7 +110,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
 |---|---|---|
 | `medsos.platform` | Master platform (5 record default, `noupdate`) | `code` (facebook/instagram/threads/x/tiktok, unik), `provider`, `api_base_url`, `api_version`, `app_id`/`app_secret` (grup manager), batas: `max_caption_length`, `max_hashtags`, `max_media_count`, `max_video_duration`, `support_*` |
 | `medsos.account` | Akun bisnis per platform (mail.thread) | `platform_id`, `external_id` (Page ID / IG Business ID / Threads ID / X ID / TikTok open_id), `access_token`/`refresh_token` (grup manager), `token_expiry`, `token_status` (compute), `state` (draft/connected/error/disabled), `followers_count`, statistik agregat |
-| `medsos.content.category` | Kategori / pilar konten | `name` unik |
+| `medsos.content.category` | Kategori konten (menu Configuration › Categories) | `name` unik |
 | `medsos.tag` | Label konten | `name` unik |
 | `medsos.hashtag` | Pustaka hashtag (disimpan tanpa `#`) | `platform_ids` (kosong = semua platform) |
 | `medsos.content.template` | Template caption per platform | `caption_template` dengan placeholder `{title} {summary} {body} {cta} {link} {hashtags} {account} {username} {category} {date}`, `is_default`, `post_type`, `max_length`, `max_hashtags`, `summary_max_length`, `include_link`, `tone` (untuk AI nanti) |
@@ -176,7 +178,7 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 
 - Repo git (GitHub: beri akses user `online-odoo` jika private) → daftarkan URL
   `ssh://git@github.com/<user>/<repo>#19.0`. Modul harus berada **langsung di root repo**.
-- Manifest: `license` (OPL-1), `price` + `currency` (EUR/USD), `images` (banner), `icon`, `author`, `support`.
+- Manifest: `license` (OPL-1), `price` + `currency` (EUR/USD), `images` (banner), `author`, `support`. **Jangan** isi key `icon` dengan path relatif (`static/description/icon.png` dibaca relatif ke addons-root, bukan modul, sehingga ikon jatuh ke placeholder base); cukup letakkan `static/description/icon.png`, Odoo menemukannya otomatis. Setelah mengganti ikon jalankan `ir.module.module.update_list()` (Apps → Update Apps List).
 - `static/description/icon.png` (PNG asli), `index.html` (HTML tersanitasi, **tanpa JS**, gambar hanya png/gif/jpeg).
 - Screenshot: tambahkan file `*_screenshot.png` (mis. `main_screenshot.png`) ke `images` — yang pertama berakhiran `_screenshot` jadi gambar besar. **Belum ada — perlu diambil dari UI.**
 - Dependensi hanya modul standar Odoo / modul di Apps Store (✓ base, web, mail).
@@ -212,7 +214,7 @@ Sudah terinstall & lulus test di DB `medsos`.
 3. **AI caption generator** (field `tone` sudah ada) — provider configurable (Claude/Gemini/OpenAI)
    lewat `res.config.settings`; acuan modul lama `content_generator`. Wajib disclosure di index.html.
 4. Upload video ke X (chunked INIT/APPEND/FINALIZE) & Facebook Reels API.
-5. Dashboard OWL (KPI: reach, ER, best time to post, top content per pilar).
+5. Dashboard OWL (KPI: reach, ER, best time to post, top content per kategori).
 6. Komentar/inbox: tarik komentar & balas dari Odoo.
 7. Validasi media (ukuran, rasio, durasi, format JPEG IG) sebelum publish.
 8. Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
@@ -222,6 +224,8 @@ Sudah terinstall & lulus test di DB `medsos`.
 
 ## 10. Catatan Kerja dengan AI Agent
 
+- Menu root Medsos memakai `sequence="1"` (tampil paling awal, sebelum Discuss = 5).
+- Jika mengganti teks UI membuat `msgid` dobel di `.po/.pot`, gabungkan entrinya (polib, `wrapwidth=0`) agar tidak ada duplicate msgid.
 - Setiap tambah teks UI → export `.pot` → tambah terjemahan di `id.po` (script generator pernah
   dibuat di scratchpad; cukup edit `id.po` manual untuk perubahan kecil).
 - Jangan simpan token/secret di kode atau data XML; hanya di record (field ber-`groups`).

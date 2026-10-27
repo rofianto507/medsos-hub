@@ -41,7 +41,6 @@ Medsos - Social Media Content Hub
         'views/menu.xml',
     ],
     'images': ['static/description/banner.png'],
-    'icon': 'static/description/icon.png',
     'license': 'OPL-1',
     'price': 99.0,
     'currency': 'USD',

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_medsos_root" name="Medsos" sequence="45"
+    <menuitem id="menu_medsos_root" name="Medsos" sequence="1"
               web_icon="medsos,static/description/icon.png"
               groups="medsos.group_medsos_user"/>
 
@@ -31,7 +31,7 @@
               action="action_medsos_platform" sequence="10" groups="medsos.group_medsos_manager"/>
     <menuitem id="menu_medsos_template" name="Caption Templates" parent="menu_medsos_config"
               action="action_medsos_content_template" sequence="20"/>
-    <menuitem id="menu_medsos_category" name="Categories / Pillars" parent="menu_medsos_config"
+    <menuitem id="menu_medsos_category" name="Categories" parent="menu_medsos_config"
               action="action_medsos_content_category" sequence="30"/>
     <menuitem id="menu_medsos_tag" name="Tags" parent="menu_medsos_config"
               action="action_medsos_tag" sequence="40"/>

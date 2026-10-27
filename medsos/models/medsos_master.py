@@ -3,7 +3,7 @@ from odoo import api, fields, models
 
 class MedsosContentCategory(models.Model):
     _name = 'medsos.content.category'
-    _description = 'Content Category / Pillar'
+    _description = 'Content Category'
     _order = 'sequence, name'
 
     name = fields.Char(required=True, translate=True)
