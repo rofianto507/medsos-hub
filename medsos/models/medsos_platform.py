@@ -1,5 +1,7 @@
 from odoo import api, fields, models
 
+from ..services.prompts import default_prompt
+
 PLATFORM_CODES = [
     ('facebook', 'Facebook'),
     ('instagram', 'Instagram'),
@@ -59,6 +61,10 @@ class MedsosPlatform(models.Model):
     support_carousel = fields.Boolean('Carousel / Multi Media', default=True)
     support_link = fields.Boolean('Clickable Link in Caption', default=True)
     recommended_ratio = fields.Char('Recommended Aspect Ratio')
+    ai_prompt = fields.Text(
+        'AI Prompt',
+        help='Instructions given to the AI that describe the style of this platform. '
+             'Leave empty to use the built-in prompt.')
     note = fields.Text('Notes')
 
     account_ids = fields.One2many('medsos.account', 'platform_id', string='Accounts')
@@ -76,6 +82,14 @@ class MedsosPlatform(models.Model):
             [('platform_id', 'in', self.ids)], ['platform_id'], ['__count']))
         for rec in self:
             rec.account_count = data.get(rec, 0)
+
+    def _get_ai_prompt(self):
+        self.ensure_one()
+        return (self.ai_prompt or '').strip() or default_prompt(self.code)
+
+    def action_load_default_prompt(self):
+        for rec in self:
+            rec.ai_prompt = default_prompt(rec.code)
 
     def action_view_accounts(self):
         self.ensure_one()

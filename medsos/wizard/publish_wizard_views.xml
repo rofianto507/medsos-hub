@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_publish_wizard_form" model="ir.ui.view">
+        <field name="name">medsos.publish.wizard.form</field>
+        <field name="model">medsos.publish.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Schedule / Publish">
+                <group>
+                    <group>
+                        <field name="generated_id" readonly="1"/>
+                        <field name="platform_id"/>
+                        <field name="account_ids" widget="many2many_tags"
+                               options="{'color_field': 'color', 'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="mode" widget="radio"/>
+                        <field name="scheduled_date" invisible="mode != 'schedule'"
+                               required="mode == 'schedule'"/>
+                        <field name="interval_minutes" invisible="mode != 'schedule'"/>
+                    </group>
+                </group>
+                <div class="text-muted">
+                    Only connected accounts of the same platform as the generated content can be selected.
+                    One post is created per account.
+                </div>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button special="cancel" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_medsos" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.medsos</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="40"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Medsos" string="Medsos" name="medsos"
+                     groups="medsos.group_medsos_manager">
+                    <block title="AI Content Generator">
+                        <div class="col-12 o_setting_box">
+                            <div class="alert alert-success mb-0" role="status"
+                                 invisible="not medsos_llm_api_key">
+                                <i class="fa fa-check-circle me-1"/><b>AI is ready.</b>
+                                Open a source content and click "Generate Content" to write the captions.
+                            </div>
+                            <div class="alert alert-warning mb-0" role="status"
+                                 invisible="medsos_llm_api_key">
+                                <i class="fa fa-exclamation-triangle me-1"/><b>AI is not set up yet.</b>
+                                <ol class="mb-0 mt-1 ps-4">
+                                    <li>Choose an AI provider.</li>
+                                    <li>Paste your API key.</li>
+                                    <li>Click "Test Connection", then "Save".</li>
+                                </ol>
+                            </div>
+                        </div>
+                        <setting string="AI Provider"
+                                 help="The service that writes the captions. Each provider needs its own API key.">
+                            <field name="medsos_llm_provider"/>
+                        </setting>
+                        <setting string="AI API Key" id="medsos_api_key"
+                                 help="Source content (title, summary, body, link) is sent to the selected provider when you generate content.">
+                            <field name="medsos_llm_api_key" password="True"
+                                   placeholder="Paste the API key here"/>
+                            <div class="mt-2 text-success" invisible="not medsos_llm_api_key">
+                                <i class="fa fa-lock me-1"/>Key saved
+                            </div>
+                            <div class="mt-2 text-muted" invisible="medsos_llm_provider != 'anthropic'">
+                                Get a key at
+                                <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>.
+                            </div>
+                            <div class="mt-2 text-muted" invisible="medsos_llm_provider != 'gemini'">
+                                Get a key at
+                                <a href="https://aistudio.google.com/apikey" target="_blank">aistudio.google.com/apikey</a>.
+                                Google offers a free usage tier for testing (limits apply).
+                            </div>
+                            <div class="mt-2 text-muted" invisible="medsos_llm_provider != 'openai'">
+                                Get a key at
+                                <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a>.
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_medsos_test_llm" type="object"
+                                        string="Test Connection" class="btn-secondary"
+                                        icon="fa-plug"
+                                        invisible="not medsos_llm_api_key"/>
+                            </div>
+                        </setting>
+                        <setting string="AI Model" invisible="medsos_llm_provider != 'anthropic'"
+                                 help="Bigger models write better captions but cost more and are slower.">
+                            <field name="medsos_llm_model_anthropic"/>
+                        </setting>
+                        <setting string="AI Model" invisible="medsos_llm_provider != 'gemini'"
+                                 help="Bigger models write better captions but cost more and are slower.">
+                            <field name="medsos_llm_model_gemini"/>
+                        </setting>
+                        <setting string="AI Model" invisible="medsos_llm_provider != 'openai'"
+                                 help="Bigger models write better captions but cost more and are slower.">
+                            <field name="medsos_llm_model_openai"/>
+                        </setting>
+                        <setting string="Model Name" invisible="not medsos_llm_model_is_custom"
+                                 help="Type the model name exactly as in the documentation of the provider.">
+                            <field name="medsos_llm_model_is_custom" invisible="1"/>
+                            <field name="medsos_llm_model_custom" placeholder="e.g. gemini-2.5-flash"/>
+                        </setting>
+                        <!-- AI Creativity (medsos.llm_creativity: precise / balanced / creative) is not shown:
+                             the default "creative" suits social media. Change the system parameter to override. -->
+                    </block>
+                    <block title="Generate Content Defaults">
+                        <setting string="Caption Language"
+                                 help="Preselected in the Generate Content window. Empty = same language as the source content.">
+                            <field name="medsos_default_language"
+                                   options="{'no_create': True, 'no_open': True}"
+                                   placeholder="Same as source content"/>
+                        </setting>
+                        <setting string="Tone" help="Writing style preselected in the Generate Content window.">
+                            <field name="medsos_default_tone"/>
+                        </setting>
+                        <setting string="Variants per Platform"
+                                 help="How many different captions are written for each platform by default.">
+                            <field name="medsos_default_count"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -70,6 +70,16 @@
                             </group>
                             <field name="note" placeholder="Notes..."/>
                         </page>
+                        <page string="AI Prompt" name="ai_prompt">
+                            <div class="text-muted mb-2">
+                                Describes the style of this platform to the AI when content is generated.
+                                Leave empty to use the built-in prompt, or load it and tune it.
+                            </div>
+                            <button name="action_load_default_prompt" type="object"
+                                    string="Load Default Prompt" class="btn-secondary mb-2"/>
+                            <field name="ai_prompt" nolabel="1" class="font-monospace"
+                                   placeholder="Built-in prompt is used when empty..."/>
+                        </page>
                         <page string="API Configuration" name="api"
                               groups="medsos.group_medsos_manager">
                             <group>

@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_generated_list" model="ir.ui.view">
+        <field name="name">medsos.generated.list</field>
+        <field name="model">medsos.generated</field>
+        <field name="arch" type="xml">
+            <list string="Generated Content"
+                  decoration-success="state == 'published'" decoration-danger="state == 'failed'"
+                  decoration-info="state == 'scheduled'">
+                <field name="name"/>
+                <field name="content_id" optional="hide"/>
+                <field name="platform_id"/>
+                <field name="post_type" optional="show"/>
+                <field name="char_count" string="Chars" optional="show"/>
+                <field name="post_count" string="Posts"/>
+                <field name="published_count" string="Published" optional="show"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'published'"
+                       decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
+                       decoration-warning="state == 'partial'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_generated_form" model="ir.ui.view">
+        <field name="name">medsos.generated.form</field>
+        <field name="model">medsos.generated</field>
+        <field name="arch" type="xml">
+            <form string="Generated Content">
+                <header>
+                    <button name="action_open_publish_wizard" type="object"
+                            string="Schedule / Publish" class="btn-primary"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,scheduled,published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-paper-plane">
+                            <field name="post_count" widget="statinfo" string="Posts"/>
+                        </button>
+                        <button class="oe_stat_button" type="object" name="action_view_posts"
+                                icon="fa-check">
+                            <field name="published_count" widget="statinfo" string="Published"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Title (internal)"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="content_id" readonly="id"/>
+                            <field name="platform_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="variant_no"/>
+                            <field name="post_type"/>
+                        </group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="link_url" widget="url"/>
+                            <field name="ai_model"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-warning" role="alert" invisible="not notes">
+                        <field name="notes"/>
+                    </div>
+                    <notebook>
+                        <page string="Caption &amp; Media" name="caption">
+                            <field name="caption" placeholder="Caption..."/>
+                            <div class="small text-muted">
+                                <field name="char_count" class="oe_inline"/> /
+                                <field name="char_limit" class="oe_inline"/> characters
+                                <field name="is_over_limit" invisible="1"/>
+                                <span class="text-danger ms-2" invisible="not is_over_limit">
+                                    Caption exceeds the platform limit!
+                                </span>
+                            </div>
+                            <field name="media_ids" domain="[('content_id', '=', content_id)]"
+                                   options="{'no_create': True}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="avatar_128" widget="image" options="{'size': [64, 64]}"
+                                           string="Preview"/>
+                                    <field name="name"/>
+                                    <field name="media_type"/>
+                                    <field name="file_name"/>
+                                    <field name="external_url"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Posts" name="posts">
+                            <field name="post_ids" readonly="1">
+                                <list decoration-success="state == 'published'"
+                                      decoration-danger="state == 'failed'">
+                                    <field name="account_id"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="published_date"/>
+                                    <field name="reach"/>
+                                    <field name="engagement"/>
+                                    <field name="engagement_rate"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_generated_search" model="ir.ui.view">
+        <field name="name">medsos.generated.search</field>
+        <field name="model">medsos.generated</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="content_id"/>
+                <field name="platform_id"/>
+                <filter name="draft" string="Not Published" domain="[('state', '=', 'draft')]"/>
+                <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
+                <filter name="failed" string="Failed" domain="[('state', '=', 'failed')]"/>
+                <separator/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
+                <filter name="group_content" string="Content" context="{'group_by': 'content_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_medsos_generated" model="ir.actions.act_window">
+        <field name="name">Generated Content</field>
+        <field name="res_model">medsos.generated</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No generated content yet</p>
+            <p>Open a source content and click "Generate Content" to create a caption for each platform.</p>
+        </field>
+    </record>
+
+</odoo>

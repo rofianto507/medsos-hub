@@ -2,6 +2,7 @@ from urllib.parse import quote
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import html2plaintext
 
 
 class MedsosContent(models.Model):
@@ -14,10 +15,9 @@ class MedsosContent(models.Model):
     name = fields.Char('Title', required=True, tracking=True)
     category_id = fields.Many2one('medsos.content.category', string='Category',
                                   tracking=True)
-    tag_ids = fields.Many2many('medsos.tag', string='Tags')
     hashtag_ids = fields.Many2many('medsos.hashtag', string='Hashtags')
     summary = fields.Text('Summary / Hook',
-                          help='Short text used as the main caption by most templates.')
+                          help='Short hook given to the AI as the main message of the content.')
     body = fields.Html('Body')
     cta = fields.Char('Call to Action')
     source_url = fields.Char('Link / Source URL')
@@ -28,9 +28,6 @@ class MedsosContent(models.Model):
                               tracking=True)
     company_id = fields.Many2one('res.company', required=True,
                                  default=lambda self: self.env.company)
-    target_account_ids = fields.Many2many(
-        'medsos.account', string='Target Accounts',
-        help='Default accounts proposed by the post generator.')
     color = fields.Integer('Color Index')
     active = fields.Boolean(default=True)
     state = fields.Selection([
@@ -40,6 +37,8 @@ class MedsosContent(models.Model):
         ('cancel', 'Cancelled'),
     ], default='draft', required=True, tracking=True, copy=False)
 
+    generated_ids = fields.One2many('medsos.generated', 'content_id', string='Generated Content')
+    generated_count = fields.Integer(compute='_compute_generated_count')
     post_ids = fields.One2many('medsos.post', 'content_id', string='Posts')
     post_count = fields.Integer(compute='_compute_post_counts')
     scheduled_post_count = fields.Integer(compute='_compute_post_counts')
@@ -65,6 +64,10 @@ class MedsosContent(models.Model):
                 vals['code'] = self.env['ir.sequence'].next_by_code('medsos.content') or '/'
         return super().create(vals_list)
 
+    @api.model
+    def _plain_text(self, html):
+        return html2plaintext(html or '').strip() if html else ''
+
     @api.depends('media_ids')
     def _compute_media_count(self):
         for rec in self:
@@ -75,6 +78,11 @@ class MedsosContent(models.Model):
         for rec in self:
             image = rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file)[:1]
             rec.cover_image = image.file if image else False
+
+    @api.depends('generated_ids')
+    def _compute_generated_count(self):
+        for rec in self:
+            rec.generated_count = len(rec.generated_ids)
 
     @api.depends('post_ids.state')
     def _compute_post_counts(self):
@@ -116,13 +124,24 @@ class MedsosContent(models.Model):
     def action_open_generate_wizard(self):
         self.ensure_one()
         if not self.summary and not self.body and not self.media_ids:
-            raise UserError(self.env._('Fill in the summary, body or media before generating posts.'))
+            raise UserError(self.env._('Fill in the summary, body or media before generating content.'))
         return {
             'type': 'ir.actions.act_window',
-            'name': self.env._('Generate Posts'),
+            'name': self.env._('Generate Content'),
             'res_model': 'medsos.generate.wizard',
             'view_mode': 'form',
             'target': 'new',
+            'context': {'default_content_id': self.id, 'dialog_size': 'extra-large'},
+        }
+
+    def action_view_generated(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Generated Content'),
+            'res_model': 'medsos.generated',
+            'view_mode': 'list,form',
+            'domain': [('content_id', '=', self.id)],
             'context': {'default_content_id': self.id},
         }
 
@@ -152,6 +171,11 @@ class MedsosMedia(models.Model):
     ], required=True, default='image')
     file = fields.Binary(attachment=True)
     file_name = fields.Char()
+    avatar_128 = fields.Image(
+        'Preview', compute='_compute_avatar_128', store=True, readonly=False, attachment=True,
+        max_width=128, max_height=128,
+        help='Thumbnail shown in lists. Named avatar_128 so the avatar tags widget can use it. '
+             'Computed from image files; for videos the browser captures a frame on upload.')
     external_url = fields.Char(
         'Public URL',
         help='Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is used. '
@@ -159,6 +183,17 @@ class MedsosMedia(models.Model):
              'reachable from the internet.')
     alt_text = fields.Char('Alt Text')
     duration = fields.Integer('Duration (s)', help='Video duration in seconds.')
+
+    @api.depends('file', 'media_type')
+    def _compute_avatar_128(self):
+        for rec in self:
+            if rec.media_type == 'image':
+                rec.avatar_128 = rec.file
+            elif not rec.file:
+                rec.avatar_128 = False
+            else:
+                # video: keep the frame the browser captured on upload
+                rec.avatar_128 = rec.avatar_128
 
     @api.constrains('file', 'external_url')
     def _check_source(self):
@@ -198,6 +233,10 @@ class MedsosMedia(models.Model):
         base_url = icp.get_param('medsos.public_base_url') or icp.get_param('web.base.url')
         filename = quote(self.file_name or attachment.name or 'media')
         return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{filename}?access_token={token}"
+
+    def action_open_file(self):
+        self.ensure_one()
+        return {'type': 'ir.actions.act_url', 'url': self._get_public_url(), 'target': 'new'}
 
     def _get_binary(self):
         """Raw bytes + mimetype (used by APIs that require direct upload, e.g. X)."""

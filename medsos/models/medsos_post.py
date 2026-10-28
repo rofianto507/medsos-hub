@@ -3,7 +3,7 @@ import logging
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 from ..services.base import MedsosApiError, MedsosPublishPending
 
@@ -31,12 +31,13 @@ class MedsosPost(models.Model):
     name = fields.Char(compute='_compute_name', store=True, readonly=False)
     content_id = fields.Many2one('medsos.content', string='Source Content', index=True,
                                  ondelete='set null', tracking=True)
+    generated_id = fields.Many2one('medsos.generated', string='Generated Content', index=True,
+                                   ondelete='set null', tracking=True)
     account_id = fields.Many2one('medsos.account', required=True, ondelete='restrict',
                                  index=True, tracking=True)
     platform_id = fields.Many2one(related='account_id.platform_id', store=True)
     platform_code = fields.Selection(related='account_id.platform_code', store=True)
     company_id = fields.Many2one(related='account_id.company_id', store=True)
-    template_id = fields.Many2one('medsos.content.template', string='Template')
     user_id = fields.Many2one('res.users', string='Responsible',
                               default=lambda self: self.env.user)
     color = fields.Integer(related='account_id.color')
@@ -85,6 +86,14 @@ class MedsosPost(models.Model):
     engagement_rate = fields.Float('Engagement Rate (%)', digits=(16, 2),
                                    compute='_compute_latest_insight', store=True,
                                    aggregator='avg')
+
+    @api.constrains('generated_id', 'account_id')
+    def _check_account_platform(self):
+        for rec in self.filtered('generated_id'):
+            if rec.account_id.platform_id != rec.generated_id.platform_id:
+                raise ValidationError(self.env._(
+                    'Account "%(account)s" is not a %(platform)s account.',
+                    account=rec.account_id.name, platform=rec.generated_id.platform_id.name))
 
     @api.depends('content_id.name', 'account_id.name')
     def _compute_name(self):

@@ -22,10 +22,12 @@
             <tr>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>1. Content Generator</h4>
-                    <p>Create one <b>source content</b> (title, hook, body, media, hashtags, link) and generate
-                        ready-to-upload posts for each account. Captions are built from per-platform
-                        <b>templates</b> and automatically fitted to the platform limits (characters, hashtags,
-                        media count, supported formats). Review and edit every caption before creating posts.</p>
+                    <p>Create one <b>source content</b> (title, hook, body, media, hashtags, link) and let an <b>AI (LLM)</b>
+                        write several different captions for each platform. Every platform has its own editable
+                        <b>prompt</b> tuned to its style and limits (characters, hashtags, links), so Facebook,
+                        Instagram, Threads, X and TikTok each get captions that fit. Choose how many variants you
+                        want, review and edit them, then schedule or publish each one to the accounts of the
+                        matching platform. Works with Claude, Gemini or OpenAI (your own API key).</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>2. Scheduling &amp; Calendar</h4>
@@ -53,7 +55,7 @@
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>5. Master Data</h4>
                     <p>Platforms (limits &amp; API settings), business accounts, content categories,
-                        tags, hashtag library and caption templates &mdash; all preconfigured for the 5 platforms.</p>
+                        hashtag library and AI prompts &mdash; all preconfigured for the 5 platforms.</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>6. Security</h4>
@@ -71,8 +73,10 @@
         <ol style="font-size: 15px; line-height: 1.8;">
             <li>Configuration &rsaquo; Platforms: fill in your developer App ID / Secret.</li>
             <li>Accounts: register your business accounts and paste their access tokens, then click <i>Test Connection</i>.</li>
-            <li>Content &rsaquo; Contents: write your content and attach media.</li>
-            <li>Click <i>Generate Posts</i>, review the captions, choose a schedule and create the posts.</li>
+            <li>Settings &rsaquo; Medsos: choose the AI provider and enter your API key.</li>
+            <li>Content &rsaquo; Source Contents: write your content and attach media.</li>
+            <li>Click <i>Generate Content</i>, pick the platforms and the number of variants, review the captions.</li>
+            <li>Open a generated content, click <i>Schedule / Publish</i> and choose the accounts of that platform.</li>
             <li>Posts are published on time; insights are refreshed every 6 hours.</li>
         </ol>
     </div>
@@ -87,8 +91,11 @@
             <li>Your Odoo server must be reachable through a public HTTPS URL: Instagram, Threads and TikTok download
                 media from that URL (configurable with the <code>medsos.public_base_url</code> system parameter).</li>
             <li>Python library <code>requests</code> (included in standard Odoo installations).</li>
-            <li><b>Data flow:</b> this module only sends the content you choose to publish, and requests profile and
-                post statistics, to the platforms you connect, using your own credentials. No data is sent to
+            <li>An API key of the AI provider you choose (Anthropic, Google Gemini or OpenAI) to generate captions.</li>
+            <li><b>Data flow:</b> this module sends the content you choose to publish, and requests profile and
+                post statistics, to the platforms you connect, using your own credentials. When you click
+                <i>Generate Content</i>, the source content (title, summary, body, call to action, link, category
+                and hashtags) is sent to the AI provider you configured, using your own API key. No data is sent to
                 Sel Studio or any other third party, and no usage statistics are collected.</li>
         </ul>
     </div>

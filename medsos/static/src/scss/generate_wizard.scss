@@ -1,0 +1,12 @@
+// Generate Content wizard: caption cards, two per row.
+.o_medsos_lines .o_kanban_renderer.o_kanban_ungrouped .o_kanban_record {
+    flex: 1 1 calc(50% - 16px);
+    max-width: calc(50% - 8px);
+    min-width: 320px;
+}
+
+.o_medsos_lines .o_medsos_caption {
+    white-space: pre-wrap;
+    max-height: 280px;
+    overflow-y: auto;
+}

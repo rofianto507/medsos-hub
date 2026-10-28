@@ -1,15 +1,16 @@
 {
     'name': 'Medsos - Social Media Content Hub',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Generate, schedule, publish and analyze social media content '
                '(Facebook, Instagram, Threads, X, TikTok)',
     'description': """
 Medsos - Social Media Content Hub
 =================================
-* Master data: platforms, business accounts, categories, tags, hashtags and
-  caption templates.
-* Content generator: turn one source content into several ready-to-upload
-  posts tailored for each platform / account.
+* Master data: platforms, business accounts, categories, hashtags and
+  AI prompts.
+* AI content generator: turn one source content into several different,
+  ready-to-publish captions per platform (LLM prompts tuned for each platform),
+  then schedule / publish them to the accounts of that platform.
 * Scheduling & automatic publishing (cron) to Facebook Pages, Instagram
   Business, Threads, X (Twitter) and TikTok through their official APIs.
 * Analytics: impressions, reach, views, likes, comments, shares, saves /
@@ -28,18 +29,25 @@ Medsos - Social Media Content Hub
         'data/sequence.xml',
         'data/config_parameter.xml',
         'data/platform_data.xml',
-        'data/template_data.xml',
         'data/ir_cron.xml',
         'wizard/generate_wizard_views.xml',
+        'wizard/publish_wizard_views.xml',
         'views/platform_views.xml',
         'views/account_views.xml',
         'views/master_views.xml',
-        'views/template_views.xml',
         'views/content_views.xml',
+        'views/generated_views.xml',
         'views/post_views.xml',
         'views/insight_views.xml',
+        'views/res_config_settings_views.xml',
         'views/menu.xml',
     ],
+    'assets': {
+        'web.assets_backend': [
+            'medsos/static/src/js/media_file_field.js',
+            'medsos/static/src/scss/generate_wizard.scss',
+        ],
+    },
     'images': ['static/description/banner.png'],
     'license': 'OPL-1',
     'price': 99.0,

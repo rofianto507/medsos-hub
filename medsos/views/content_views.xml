@@ -5,11 +5,10 @@
         <field name="name">medsos.content.list</field>
         <field name="model">medsos.content</field>
         <field name="arch" type="xml">
-            <list string="Contents" decoration-muted="state == 'cancel'">
+            <list string="Source Contents" decoration-muted="state == 'cancel'">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="category_id"/>
-                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
                 <field name="post_count" string="Posts"/>
                 <field name="published_post_count" string="Published"/>
@@ -35,7 +34,6 @@
                                options="{'size': [0, 120]}"/>
                         <field name="name" class="fw-bold fs-5"/>
                         <field name="category_id" class="text-muted"/>
-                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                         <div class="mt-1 small">
                             <i class="fa fa-paper-plane me-1" title="Posts"/><field name="post_count"/>
                             <i class="fa fa-eye ms-3 me-1" title="Reach"/><field name="total_reach"/>
@@ -57,7 +55,7 @@
         <field name="arch" type="xml">
             <form string="Content">
                 <header>
-                    <button name="action_open_generate_wizard" type="object" string="Generate Posts"
+                    <button name="action_open_generate_wizard" type="object" string="Generate Content"
                             class="btn-primary" invisible="state == 'cancel'"/>
                     <button name="action_set_ready" type="object" string="Mark as Ready"
                             invisible="state != 'draft'"/>
@@ -71,6 +69,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_generated"
+                                icon="fa-magic">
+                            <field name="generated_count" widget="statinfo" string="Generated"/>
+                        </button>
                         <button class="oe_stat_button" type="object" name="action_view_posts"
                                 icon="fa-paper-plane">
                             <field name="post_count" widget="statinfo" string="Posts"/>
@@ -93,14 +95,10 @@
                     <group>
                         <group>
                             <field name="category_id"/>
-                            <field name="tag_ids" widget="many2many_tags"
-                                   options="{'color_field': 'color'}"/>
                             <field name="hashtag_ids" widget="many2many_tags"/>
                         </group>
                         <group>
                             <field name="user_id" widget="many2one_avatar_user"/>
-                            <field name="target_account_ids" widget="many2many_tags"
-                                   options="{'color_field': 'color', 'no_create': True}"/>
                             <field name="source_url" widget="url"/>
                             <field name="cta"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -116,8 +114,10 @@
                         </page>
                         <page string="Media" name="media">
                             <field name="media_ids">
-                                <list editable="bottom">
+                                <list>
                                     <field name="sequence" widget="handle"/>
+                                    <field name="avatar_128" widget="image" options="{'size': [64, 64]}"
+                                           string="Preview" readonly="1" force_save="1"/>
                                     <field name="name"/>
                                     <field name="media_type"/>
                                     <field name="file" filename="file_name"/>
@@ -125,6 +125,19 @@
                                     <field name="external_url" optional="show"/>
                                     <field name="duration" optional="hide"/>
                                     <field name="alt_text" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Generated" name="generated">
+                            <field name="generated_ids">
+                                <list create="0" decoration-success="state == 'published'"
+                                      decoration-danger="state == 'failed'">
+                                    <field name="platform_id"/>
+                                    <field name="post_type"/>
+                                    <field name="char_count"/>
+                                    <field name="post_count"/>
+                                    <field name="published_count"/>
+                                    <field name="state" widget="badge"/>
                                 </list>
                             </field>
                         </page>
@@ -168,6 +181,50 @@
         </field>
     </record>
 
+    <record id="view_medsos_media_form" model="ir.ui.view">
+        <field name="name">medsos.media.form</field>
+        <field name="model">medsos.media</field>
+        <field name="arch" type="xml">
+            <form string="Media">
+                <sheet>
+                    <div class="text-center mb-3" invisible="media_type != 'video' or not avatar_128">
+                        <field name="avatar_128" widget="image" nolabel="1" readonly="1" force_save="1"
+                               options="{'size': [0, 240]}"/>
+                    </div>
+                    <div class="text-center mb-3" invisible="media_type != 'image' or not file">
+                        <field name="file" widget="image" nolabel="1" readonly="1"
+                               options="{'size': [0, 420]}"/>
+                    </div>
+                    <div class="text-center mb-3" invisible="media_type != 'image' or file or not external_url">
+                        <field name="external_url" widget="image_url" nolabel="1" readonly="1"
+                               options="{'size': [0, 420]}"/>
+                    </div>
+                    <div class="alert alert-info" role="alert" invisible="media_type != 'video'">
+                        Video files cannot be previewed here. Use "Open File" to play it in a new tab.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="content_id" readonly="1" invisible="not content_id"/>
+                            <field name="name"/>
+                            <field name="media_type"/>
+                            <field name="duration" invisible="media_type != 'video'"/>
+                        </group>
+                        <group>
+                            <field name="file" widget="medsos_media_file" filename="file_name"
+                                   options="{'accepted_file_extensions': 'image/*,video/*'}"/>
+                            <field name="file_name" invisible="1"/>
+                            <field name="external_url"/>
+                            <field name="alt_text"/>
+                        </group>
+                    </group>
+                    <button name="action_open_file" type="object" string="Open File"
+                            class="btn-secondary" icon="fa-external-link"
+                            invisible="not id or (not file and not external_url)"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
     <record id="view_medsos_content_search" model="ir.ui.view">
         <field name="name">medsos.content.search</field>
         <field name="model">medsos.content</field>
@@ -176,7 +233,6 @@
                 <field name="name"/>
                 <field name="code"/>
                 <field name="category_id"/>
-                <field name="tag_ids"/>
                 <field name="user_id"/>
                 <filter name="my" string="My Contents" domain="[('user_id', '=', uid)]"/>
                 <separator/>
@@ -194,7 +250,7 @@
     </record>
 
     <record id="action_medsos_content" model="ir.actions.act_window">
-        <field name="name">Contents</field>
+        <field name="name">Source Contents</field>
         <field name="res_model">medsos.content</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">

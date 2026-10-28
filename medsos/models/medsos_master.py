@@ -15,17 +15,6 @@ class MedsosContentCategory(models.Model):
     _name_uniq = models.Constraint('UNIQUE(name)', 'Category name must be unique.')
 
 
-class MedsosTag(models.Model):
-    _name = 'medsos.tag'
-    _description = 'Content Tag'
-    _order = 'name'
-
-    name = fields.Char(required=True)
-    color = fields.Integer('Color Index')
-
-    _name_uniq = models.Constraint('UNIQUE(name)', 'Tag name must be unique.')
-
-
 class MedsosHashtag(models.Model):
     _name = 'medsos.hashtag'
     _description = 'Hashtag Library'

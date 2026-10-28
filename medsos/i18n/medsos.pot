@@ -6,14 +6,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-25 07:01+0000\n"
-"PO-Revision-Date: 2026-10-25 07:01+0000\n"
+"POT-Creation-Date: 2026-10-28 01:08+0000\n"
+"PO-Revision-Date: 2026-10-28 01:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_generated.py:0
+msgid ""
+"\"%(name)s\" cannot be deleted: it has scheduled or published posts. Cancel "
+"or delete those posts first."
+msgstr ""
 
 #. module: medsos
 #. odoo-python
@@ -35,13 +43,34 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%(platform)s content can only be published to %(platform)s accounts."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(platform)s: %(error)s"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid ""
+"%(provider)s answered with the model \"%(model)s\". You can generate content"
+" now."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%s does not support video."
 msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/wizard/generate_wizard.py:0
+#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "%s requires at least one media."
 msgstr ""
 
@@ -52,13 +81,33 @@ msgid "%s supports only one media per post."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__max_hashtags model:ir.model.fields,help:medsos.field_medsos_content_template__max_length
-msgid "0 = use the platform limit."
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+".\n"
+"                                Google offers a free usage tier for testing (limits apply)."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__count__10
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_count__10
+msgid "10"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"<i class=\"fa fa-check-circle me-1\"/><b>AI is ready.</b>\n"
+"                                Open a source content and click \"Generate Content\" to write the captions."
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-clock-o me-1\" title=\"Scheduled\"/>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "<i class=\"fa fa-exclamation-triangle me-1\"/><b>AI is not set up yet.</b>"
 msgstr ""
 
 #. module: medsos
@@ -82,6 +131,11 @@ msgid "<i class=\"fa fa-heart ms-3 me-1\" title=\"Engagement\"/>"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "<i class=\"fa fa-lock me-1\"/>Key saved"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
 msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Posts\"/>"
 msgstr ""
@@ -97,6 +151,7 @@ msgid "<i class=\"fa fa-users me-1\" title=\"Followers\"/>"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "<span class=\"text-danger ms-2\" invisible=\"not is_over_limit\">\n"
@@ -114,6 +169,44 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "A new access token has been stored."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_api_key
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "AI API Key"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "AI Content Generator"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_creativity
+msgid "AI Creativity"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__ai_model
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__ai_model
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_anthropic
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_gemini
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_openai
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "AI Model"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__ai_prompt
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid "AI Prompt"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_provider
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "AI Provider"
 msgstr ""
 
 #. module: medsos
@@ -142,8 +235,18 @@ msgid "Access Token"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__account_id model:ir.model.fields,field_description:medsos.field_medsos_post__account_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__account_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Account"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Account \"%(account)s\" is not a %(platform)s account."
 msgstr ""
 
 #. module: medsos
@@ -169,18 +272,18 @@ msgid "Account Type"
 msgstr ""
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "Account is not connected yet."
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Account name"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_account model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids model:ir.ui.menu,name:medsos.menu_medsos_account model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
+#: model:ir.actions.act_window,name:medsos.action_medsos_account
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__account_ids
+#: model:ir.ui.menu,name:medsos.menu_medsos_account
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
 msgid "Accounts"
 msgstr ""
 
@@ -190,33 +293,58 @@ msgid "Action"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_needaction model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_needaction
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_needaction
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction
 msgid "Action Needed"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__active model:ir.model.fields,field_description:medsos.field_medsos_content__active model:ir.model.fields,field_description:medsos.field_medsos_content_category__active model:ir.model.fields,field_description:medsos.field_medsos_content_template__active model:ir.model.fields,field_description:medsos.field_medsos_hashtag__active model:ir.model.fields,field_description:medsos.field_medsos_platform__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__active
 msgid "Active"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_ids model:ir.model.fields,field_description:medsos.field_medsos_content__activity_ids model:ir.model.fields,field_description:medsos.field_medsos_post__activity_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_ids
 msgid "Activities"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_exception_decoration model:ir.model.fields,field_description:medsos.field_medsos_content__activity_exception_decoration model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_decoration
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_exception_decoration
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_exception_decoration
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_exception_decoration
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_state model:ir.model.fields,field_description:medsos.field_medsos_content__activity_state model:ir.model.fields,field_description:medsos.field_medsos_post__activity_state
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_state
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_state
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_state
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_state
 msgid "Activity State"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_type_icon model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_icon model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_type_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_type_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already has an active post for: %s."
 msgstr ""
 
 #. module: medsos
@@ -225,8 +353,14 @@ msgid "Alt Text"
 msgstr ""
 
 #. module: medsos
-#: model:ir.ui.menu,name:medsos.menu_medsos_analytics model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model:ir.ui.menu,name:medsos.menu_medsos_analytics
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Analytics"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__anthropic
+msgid "Anthropic (Claude)"
 msgstr ""
 
 #. module: medsos
@@ -240,26 +374,32 @@ msgid "App Secret / Client Secret"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Archived"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_attachment_count model:ir.model.fields,field_description:medsos.field_medsos_content__message_attachment_count model:ir.model.fields,field_description:medsos.field_medsos_post__message_attachment_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_attachment_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_attachment_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_attachment_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__user_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__user_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 msgid "Author"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__caption_template
-msgid ""
-"Available placeholders:\n"
-"{title} {summary} {body} {cta} {link} {hashtags}\n"
-"{account} {username} {category} {date}"
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Auto (same as source content)"
 msgstr ""
 
 #. module: medsos
@@ -273,12 +413,14 @@ msgid "Average"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Avg. ER %"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__avg_engagement_rate model:ir.model.fields,field_description:medsos.field_medsos_content__avg_engagement_rate
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__avg_engagement_rate
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__avg_engagement_rate
 msgid "Avg. Engagement Rate (%)"
 msgstr ""
 
@@ -288,8 +430,23 @@ msgid "Back"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_creativity__balanced
+msgid "Balanced"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Bigger models write better captions but cost more and are slower."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__body
 msgid "Body"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid "Built-in prompt is used when empty..."
 msgstr ""
 
 #. module: medsos
@@ -303,38 +460,36 @@ msgid "Call to Action"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Cancel"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__cancel model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__cancelled
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__cancel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__cancelled
 msgid "Cancelled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__caption model:ir.model.fields,field_description:medsos.field_medsos_post__caption
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__caption
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__caption
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__caption
 msgid "Caption"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Caption & Media"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_content_template
-msgid "Caption Generator Template"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__caption_template model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_form
-msgid "Caption Template"
-msgstr ""
-
-#. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_content_template model:ir.ui.menu,name:medsos.menu_medsos_template model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_list
-msgid "Caption Templates"
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__language_id
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Caption Language"
 msgstr ""
 
 #. module: medsos
@@ -345,23 +500,27 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Caption is longer than the %s limit, please shorten it."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Caption or media is required."
 msgstr ""
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "Caption was shortened to fit the %s limit."
-msgstr ""
-
-#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Caption..."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__carousel model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__carousel model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__carousel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__carousel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__carousel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__carousel
 msgid "Carousel"
 msgstr ""
 
@@ -371,17 +530,25 @@ msgid "Carousel / Multi Media"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__tone__casual
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__casual
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__casual
 msgid "Casual"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list model:ir.actions.act_window,name:medsos.action_medsos_content_category model:ir.ui.menu,name:medsos.menu_medsos_category
+#: model:ir.actions.act_window,name:medsos.action_medsos_content_category
+#: model:ir.ui.menu,name:medsos.menu_medsos_category
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list
 msgid "Categories"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__category_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model:ir.model.fields,field_description:medsos.field_medsos_content__category_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__category_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__category_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__category_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__category_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Category"
 msgstr ""
 
@@ -396,13 +563,39 @@ msgid "Char Count"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__char_count
 msgid "Characters"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Chars"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Choose an AI provider."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-haiku-5-5
+msgid "Claude Haiku 5.5 (fastest, cheapest)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-opus-5-5
+msgid "Claude Opus 5.5 (best quality)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-sonnet-5-5
+msgid "Claude Sonnet 5.5 (balanced, recommended)"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Click \"Test Connection\", then \"Save\"."
 msgstr ""
 
 #. module: medsos
@@ -411,33 +604,58 @@ msgid "Clickable Link in Caption"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__clicks model:ir.model.fields,field_description:medsos.field_medsos_post_insight__clicks
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__clicks
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__clicks
 msgid "Clicks"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code model:ir.model.fields,field_description:medsos.field_medsos_platform__code model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__code
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code
 msgid "Code"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__color model:ir.model.fields,field_description:medsos.field_medsos_content__color model:ir.model.fields,field_description:medsos.field_medsos_content_category__color model:ir.model.fields,field_description:medsos.field_medsos_platform__color model:ir.model.fields,field_description:medsos.field_medsos_post__color model:ir.model.fields,field_description:medsos.field_medsos_tag__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_color
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__color
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__color
 msgid "Color Index"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
 msgid "Comments"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id model:ir.model.fields,field_description:medsos.field_medsos_content__company_id model:ir.model.fields,field_description:medsos.field_medsos_post__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id
 msgid "Company"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_res_config_settings
+msgid "Config Settings"
 msgstr ""
 
 #. module: medsos
 #: model:ir.ui.menu,name:medsos.menu_medsos_config
 msgid "Configuration"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
+msgid "Confirm"
 msgstr ""
 
 #. module: medsos
@@ -447,7 +665,9 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_account.py:0 model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__connected model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: code:addons/medsos/models/medsos_account.py:0
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__connected
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 msgid "Connected"
 msgstr ""
 
@@ -458,12 +678,36 @@ msgid "Connection Failed"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Connection failed"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Connection successful"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_creativity__precise
+msgid "Consistent"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__external_container_id
 msgid "Container / Publish ID"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__content_id model:ir.model.fields,field_description:medsos.field_medsos_media__content_id model:ir.ui.menu,name:medsos.menu_medsos_content_root model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__content_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__content_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__content_id
+#: model:ir.ui.menu,name:medsos.menu_medsos_content_root
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Content"
 msgstr ""
 
@@ -483,18 +727,8 @@ msgid "Content Specification"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_tag
-msgid "Content Tag"
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Content title"
-msgstr ""
-
-#. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_content model:ir.ui.menu,name:medsos.menu_medsos_content model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
-msgid "Contents"
 msgstr ""
 
 #. module: medsos
@@ -504,7 +738,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Create Posts"
+msgid "Create Generated Content"
 msgstr ""
 
 #. module: medsos
@@ -523,13 +757,42 @@ msgid "Created On"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content_template__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_uid model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid model:ir.model.fields,field_description:medsos.field_medsos_tag__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date model:ir.model.fields,field_description:medsos.field_medsos_content__create_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date model:ir.model.fields,field_description:medsos.field_medsos_content_template__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_date model:ir.model.fields,field_description:medsos.field_medsos_media__create_date model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date model:ir.model.fields,field_description:medsos.field_medsos_post__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date model:ir.model.fields,field_description:medsos.field_medsos_tag__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_date
 msgid "Created on"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_creativity__creative
+msgid "Creative"
 msgstr ""
 
 #. module: medsos
@@ -543,23 +806,37 @@ msgid "Credentials"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date model:ir.model.fields,field_description:medsos.field_medsos_post_log__date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_custom
+msgid "Custom Model Name"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__date
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__cta
-msgid "Default Call to Action"
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_default_language
+msgid "Default Caption Language"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content__target_account_ids
-msgid "Default accounts proposed by the post generator."
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_default_tone
+msgid "Default Tone"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__is_default
-msgid "Default for Platform"
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_default_count
+msgid "Default Variants per Platform"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"Describes the style of this platform to the AI when content is generated.\n"
+"                                Leave empty to use the built-in prompt, or load it and tune it."
 msgstr ""
 
 #. module: medsos
@@ -583,17 +860,34 @@ msgid "Disabled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name model:ir.model.fields,field_description:medsos.field_medsos_content__display_name model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name model:ir.model.fields,field_description:medsos.field_medsos_content_template__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name model:ir.model.fields,field_description:medsos.field_medsos_hashtag__display_name model:ir.model.fields,field_description:medsos.field_medsos_media__display_name model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name model:ir.model.fields,field_description:medsos.field_medsos_post__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name model:ir.model.fields,field_description:medsos.field_medsos_tag__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__done model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__done
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 msgid "Distributed"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__draft model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__draft model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__draft
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__draft
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Draft"
 msgstr ""
 
@@ -608,17 +902,21 @@ msgid "Endpoints"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement
 msgid "Engagement"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement_rate model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement_rate
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement_rate
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement_rate
 msgid "Engagement Rate (%)"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__error model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__status__error model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__error
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__status__error
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 msgid "Error"
 msgstr ""
 
@@ -638,18 +936,14 @@ msgid "Expiring Soon"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__extra_hashtags
-msgid "Extra Hashtags"
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__instruction
+msgid "Extra Instructions"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook model:medsos.platform,name:medsos.platform_facebook
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook
+#: model:medsos.platform,name:medsos.platform_facebook
 msgid "Facebook"
-msgstr ""
-
-#. module: medsos
-#: model:medsos.content.template,name:medsos.template_facebook_default
-msgid "Facebook - Standard"
 msgstr ""
 
 #. module: medsos
@@ -659,21 +953,29 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__external_id
-msgid "Facebook Page ID, Instagram Business Account ID, Threads User ID, X User ID or TikTok Open ID."
+msgid ""
+"Facebook Page ID, Instagram Business Account ID, Threads User ID, X User ID "
+"or TikTok Open ID."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__failed model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__failed
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__failed
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Failed"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__feed model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__feed model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__feed
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__feed
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__feed
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__feed
 msgid "Feed Post"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Fetch Insights"
 msgstr ""
 
@@ -689,17 +991,29 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_content.py:0
-msgid "Fill in the summary, body or media before generating posts."
+#: code:addons/medsos/models/medsos_generated.py:0
+msgid "Fill in the caption or media before publishing."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "Fill in the summary, body or media before generating content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
 msgid "Followers"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_partner_ids model:ir.model.fields,field_description:medsos.field_medsos_content__message_partner_ids model:ir.model.fields,field_description:medsos.field_medsos_post__message_partner_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_partner_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_partner_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_partner_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
@@ -714,12 +1028,16 @@ msgid "Following"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__activity_type_icon model:ir.model.fields,help:medsos.field_medsos_content__activity_type_icon model:ir.model.fields,help:medsos.field_medsos_post__activity_type_icon
+#: model:ir.model.fields,help:medsos.field_medsos_account__activity_type_icon
+#: model:ir.model.fields,help:medsos.field_medsos_content__activity_type_icon
+#: model:ir.model.fields,help:medsos.field_medsos_generated__activity_type_icon
+#: model:ir.model.fields,help:medsos.field_medsos_post__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__tone__formal
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__formal
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__formal
 msgid "Formal"
 msgstr ""
 
@@ -729,19 +1047,57 @@ msgid "Full content (article, script, press release)..."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4_1-mini
+msgid "GPT-4.1 mini (balanced)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o
+msgid "GPT-4o (best quality)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o-mini
+msgid "GPT-4o mini (fast, cheap, recommended)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_5-flash-lite
+msgid "Gemini 3.5 Flash-Lite (fastest, cheapest, recommended)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_6-flash
+msgid "Gemini 3.6 Flash (balanced)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_8-flash
+msgid "Gemini 3.8 Flash (best quality)"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_content.py:0 code:addons/medsos/wizard/generate_wizard.py:0 model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Generate Posts"
+#: code:addons/medsos/models/medsos_content.py:0
+#: code:addons/medsos/wizard/generate_wizard.py:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Generate Content"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_generate_wizard_line
-msgid "Generate Posts - Preview Line"
+msgid "Generate Content - Preview Line"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Generate Content Defaults"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_generate_wizard
-msgid "Generate Posts from Content"
+msgid "Generate Content for Platforms"
 msgstr ""
 
 #. module: medsos
@@ -750,13 +1106,50 @@ msgid "Generate Preview"
 msgstr ""
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "Generated Posts"
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__generated_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid "Generated"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__has_message model:ir.model.fields,field_description:medsos.field_medsos_content__has_message model:ir.model.fields,field_description:medsos.field_medsos_post__has_message
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+#: code:addons/medsos/wizard/generate_wizard.py:0
+#: model:ir.actions.act_window,name:medsos.action_medsos_generated
+#: model:ir.model,name:medsos.model_medsos_generated
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__generated_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__generated_id
+#: model:ir.ui.menu,name:medsos.menu_medsos_generated
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+msgid "Generated Content"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__generated_count
+msgid "Generated Count"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__notes
+msgid "Generator Notes"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Get a key at"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__gemini
+msgid "Google Gemini"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__has_message
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__has_message
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__has_message
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__has_message
 msgid "Has Message"
 msgstr ""
 
@@ -766,7 +1159,9 @@ msgid "Hashtag"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_hashtag model:ir.model,name:medsos.model_medsos_hashtag model:ir.ui.menu,name:medsos.menu_medsos_hashtag
+#: model:ir.actions.act_window,name:medsos.action_medsos_hashtag
+#: model:ir.model,name:medsos.model_medsos_hashtag
+#: model:ir.ui.menu,name:medsos.menu_medsos_hashtag
 msgid "Hashtag Library"
 msgstr ""
 
@@ -776,47 +1171,82 @@ msgid "Hashtag already exists."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__hashtag_ids model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__hashtag_ids
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
 msgid "Hashtags"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__tone__humorous
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "How many different captions are written for each platform by default."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__humorous
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__humorous
 msgid "Humorous"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__id model:ir.model.fields,field_description:medsos.field_medsos_content__id model:ir.model.fields,field_description:medsos.field_medsos_content_category__id model:ir.model.fields,field_description:medsos.field_medsos_content_template__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id model:ir.model.fields,field_description:medsos.field_medsos_hashtag__id model:ir.model.fields,field_description:medsos.field_medsos_media__id model:ir.model.fields,field_description:medsos.field_medsos_platform__id model:ir.model.fields,field_description:medsos.field_medsos_post__id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id model:ir.model.fields,field_description:medsos.field_medsos_post_log__id model:ir.model.fields,field_description:medsos.field_medsos_tag__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__id
 msgid "ID"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_exception_icon model:ir.model.fields,field_description:medsos.field_medsos_content__activity_exception_icon model:ir.model.fields,field_description:medsos.field_medsos_platform__icon model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_exception_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_exception_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_exception_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__activity_exception_icon model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_icon model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_icon
+#: model:ir.model.fields,help:medsos.field_medsos_account__activity_exception_icon
+#: model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_icon
+#: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_icon
+#: model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__message_needaction model:ir.model.fields,help:medsos.field_medsos_content__message_needaction model:ir.model.fields,help:medsos.field_medsos_post__message_needaction
+#: model:ir.model.fields,help:medsos.field_medsos_account__message_needaction
+#: model:ir.model.fields,help:medsos.field_medsos_content__message_needaction
+#: model:ir.model.fields,help:medsos.field_medsos_generated__message_needaction
+#: model:ir.model.fields,help:medsos.field_medsos_post__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__message_has_error model:ir.model.fields,help:medsos.field_medsos_content__message_has_error model:ir.model.fields,help:medsos.field_medsos_post__message_has_error
+#: model:ir.model.fields,help:medsos.field_medsos_account__message_has_error
+#: model:ir.model.fields,help:medsos.field_medsos_content__message_has_error
+#: model:ir.model.fields,help:medsos.field_medsos_generated__message_has_error
+#: model:ir.model.fields,help:medsos.field_medsos_post__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_image model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__image
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_image
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__image
 msgid "Image"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__impressions model:ir.model.fields,field_description:medsos.field_medsos_post_insight__impressions
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__impressions
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__impressions
 msgid "Impressions"
 msgstr ""
 
@@ -826,22 +1256,19 @@ msgid "Include"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__include_link
-msgid "Include Link"
-msgstr ""
-
-#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__status__info
 msgid "Info"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__tone__informative
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__informative
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__informative
 msgid "Informative"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__insight model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_form
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__insight
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_form
 msgid "Insight"
 msgstr ""
 
@@ -851,7 +1278,9 @@ msgid "Insight Analysis"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_post_insight model:ir.model.fields,field_description:medsos.field_medsos_post__insight_ids model:ir.ui.menu,name:medsos.menu_medsos_insight
+#: model:ir.actions.act_window,name:medsos.action_medsos_post_insight
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__insight_ids
+#: model:ir.ui.menu,name:medsos.menu_medsos_insight
 msgid "Insight History"
 msgstr ""
 
@@ -862,7 +1291,9 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_list
+#: code:addons/medsos/models/medsos_post.py:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_list
 msgid "Insights"
 msgstr ""
 
@@ -878,38 +1309,63 @@ msgid "Insights updated."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__instagram model:medsos.platform,name:medsos.platform_instagram
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__instagram
+#: model:medsos.platform,name:medsos.platform_instagram
 msgid "Instagram"
 msgstr ""
 
 #. module: medsos
-#: model:medsos.content.template,name:medsos.template_instagram_default
-msgid "Instagram - Feed / Reels"
+#: model:ir.model.fields,help:medsos.field_medsos_platform__ai_prompt
+msgid ""
+"Instructions given to the AI that describe the style of this platform. Leave"
+" empty to use the built-in prompt."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Interactions"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__external_container_id
-msgid "Intermediate ID for asynchronous publishing (Instagram/Threads container, TikTok publish_id)."
+msgid ""
+"Intermediate ID for asynchronous publishing (Instagram/Threads container, "
+"TikTok publish_id)."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__interval_minutes
-msgid "Interval Between Posts (min)"
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__interval_minutes
+msgid "Interval Between Accounts (min)"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_is_follower model:ir.model.fields,field_description:medsos.field_medsos_content__message_is_follower model:ir.model.fields,field_description:medsos.field_medsos_post__message_is_follower
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_is_follower
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_is_follower
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_is_follower
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_is_follower
 msgid "Is Follower"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__is_over_limit
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__is_over_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__is_over_limit
 msgid "Is Over Limit"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__language_id
+msgid ""
+"Language of the captions. Leave empty to write in the language of the source"
+" content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_default_language
+msgid ""
+"Language preselected in the Generate Content window. Empty = same as the "
+"source content."
 msgstr ""
 
 #. module: medsos
@@ -928,18 +1384,37 @@ msgid "Last Sync"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content_template__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_uid model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid model:ir.model.fields,field_description:medsos.field_medsos_tag__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date model:ir.model.fields,field_description:medsos.field_medsos_content__write_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date model:ir.model.fields,field_description:medsos.field_medsos_content_template__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_date model:ir.model.fields,field_description:medsos.field_medsos_media__write_date model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date model:ir.model.fields,field_description:medsos.field_medsos_post__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date model:ir.model.fields,field_description:medsos.field_medsos_tag__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
 msgid "Last Updated on"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__post_type
-msgid "Leave empty to let the generator decide based on the attached media."
 msgstr ""
 
 #. module: medsos
@@ -948,13 +1423,9 @@ msgid "Leave empty to use the hashtag on every platform."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
 msgid "Likes"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Limit"
 msgstr ""
 
 #. module: medsos
@@ -963,6 +1434,7 @@ msgid "Limits"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__link_url
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__link_url
 msgid "Link"
 msgstr ""
@@ -973,8 +1445,8 @@ msgid "Link / Source URL"
 msgstr ""
 
 #. module: medsos
-#: model:medsos.content.template,cta:medsos.template_instagram_default
-msgid "Link in bio"
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid "Load Default Prompt"
 msgstr ""
 
 #. module: medsos
@@ -1008,12 +1480,15 @@ msgid "Mark as Ready"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__max_length model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_limit model:ir.model.fields,field_description:medsos.field_medsos_platform__max_caption_length model:ir.model.fields,field_description:medsos.field_medsos_post__char_limit
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_limit
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_limit
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__max_caption_length
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__char_limit
 msgid "Max Caption Length"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__max_hashtags model:ir.model.fields,field_description:medsos.field_medsos_platform__max_hashtags
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__max_hashtags
 msgid "Max Hashtags"
 msgstr ""
 
@@ -1028,7 +1503,12 @@ msgid "Max Video Duration (s)"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__media_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Media"
 msgstr ""
 
@@ -1061,8 +1541,15 @@ msgid "Media Type"
 msgstr ""
 
 #. module: medsos
-#: model:ir.ui.menu,name:medsos.menu_medsos_root model:res.groups.privilege,name:medsos.privilege_medsos
+#: model:ir.ui.menu,name:medsos.menu_medsos_root
+#: model:res.groups.privilege,name:medsos.privilege_medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Medsos"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_is_custom
+msgid "Medsos Llm Model Is Custom"
 msgstr ""
 
 #. module: medsos
@@ -1086,12 +1573,18 @@ msgid "Message"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_has_error model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_has_error
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_has_error
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_ids model:ir.model.fields,field_description:medsos.field_medsos_content__message_ids model:ir.model.fields,field_description:medsos.field_medsos_post__message_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_ids
 msgid "Messages"
 msgstr ""
 
@@ -1101,7 +1594,25 @@ msgid "Meta Graph API"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__my_activity_date_deadline model:ir.model.fields,field_description:medsos.field_medsos_content__my_activity_date_deadline model:ir.model.fields,field_description:medsos.field_medsos_post__my_activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__mode
+msgid "Mode"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Model Name"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_llm_model_custom
+msgid "Model name exactly as written in the documentation of the provider."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__my_activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__my_activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__my_activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
@@ -1116,28 +1627,47 @@ msgid "My Posts"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__name model:ir.model.fields,field_description:medsos.field_medsos_content_category__name model:ir.model.fields,field_description:medsos.field_medsos_content_template__name model:ir.model.fields,field_description:medsos.field_medsos_media__name model:ir.model.fields,field_description:medsos.field_medsos_platform__name model:ir.model.fields,field_description:medsos.field_medsos_post__name model:ir.model.fields,field_description:medsos.field_medsos_tag__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__name
 msgid "Name"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_date_deadline model:ir.model.fields,field_description:medsos.field_medsos_content__activity_date_deadline model:ir.model.fields,field_description:medsos.field_medsos_post__activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_summary model:ir.model.fields,field_description:medsos.field_medsos_content__activity_summary model:ir.model.fields,field_description:medsos.field_medsos_post__activity_summary
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_summary
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_summary
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_summary
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_type_id model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_id model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_type_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_type_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__token_status__none
 msgid "No Token"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_generated
+msgid "No generated content yet"
 msgstr ""
 
 #. module: medsos
@@ -1151,24 +1681,24 @@ msgid "No post yet"
 msgstr ""
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "No template for %s, a basic caption was used."
-msgstr ""
-
-#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__draft
 msgid "Not Connected"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__draft
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+msgid "Not Published"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
+#: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Not scheduled: %s"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__note model:ir.model.fields,field_description:medsos.field_medsos_platform__note model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__note
 msgid "Notes"
 msgstr ""
 
@@ -1184,22 +1714,39 @@ msgid "Nothing to create: include at least one line."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_needaction_counter model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction_counter model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_needaction_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_needaction_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_has_error_counter model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error_counter model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__count
+msgid "Number of different captions the AI writes for each selected platform."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_has_error_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_has_error_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__message_needaction_counter model:ir.model.fields,help:medsos.field_medsos_content__message_needaction_counter model:ir.model.fields,help:medsos.field_medsos_post__message_needaction_counter
+#: model:ir.model.fields,help:medsos.field_medsos_account__message_needaction_counter
+#: model:ir.model.fields,help:medsos.field_medsos_content__message_needaction_counter
+#: model:ir.model.fields,help:medsos.field_medsos_generated__message_needaction_counter
+#: model:ir.model.fields,help:medsos.field_medsos_post__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__message_has_error_counter model:ir.model.fields,help:medsos.field_medsos_content__message_has_error_counter model:ir.model.fields,help:medsos.field_medsos_post__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_account__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_content__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_generated__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_post__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
@@ -1219,10 +1766,10 @@ msgid "OAuth Token URL"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid ""
-"One post is generated per selected account, using the default caption\n"
-"                    template of its platform. You can review and edit every caption on the next step."
+"Only connected accounts of the same platform as the generated content can be selected.\n"
+"                    One post is created per account."
 msgstr ""
 
 #. module: medsos
@@ -1238,18 +1785,52 @@ msgid "Only published posts have insights."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+msgid "Open File"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Open Post"
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post
-msgid "Open a content and click \"Generate Posts\" to create posts for your accounts."
+msgid ""
+"Open a generated content and click \"Schedule / Publish\" to create posts "
+"for your accounts."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_generated
+msgid ""
+"Open a source content and click \"Generate Content\" to create a caption for"
+" each platform."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__openai
+msgid "OpenAI"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__instruction
+msgid ""
+"Optional guidance added to the AI prompt, e.g. \"mention the 20% discount\" "
+"or \"target small business owners\"."
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_media__external_url
-msgid "Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is used. Instagram, Threads and TikTok download media from this URL, so it must be reachable from the internet."
+msgid ""
+"Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is "
+"used. Instagram, Threads and TikTok download media from this URL, so it must"
+" be reachable from the internet."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Optional: e.g. mention the 20% discount..."
 msgstr ""
 
 #. module: medsos
@@ -1258,8 +1839,25 @@ msgid "Other"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__custom
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__custom
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__custom
+msgid "Other (type the model name)"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__parent_external_id
 msgid "Parent ID"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__partial
+msgid "Partially Published"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Paste the API key here"
 msgstr ""
 
 #. module: medsos
@@ -1271,27 +1869,33 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Paste your API key."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__account_type__personal
 msgid "Personal Account"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__tone__persuasive
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__persuasive
+#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__persuasive
 msgid "Persuasive"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_form
-msgid ""
-"Placeholders: <code>{title}</code> <code>{summary}</code> <code>{body}</code>\n"
-"                        <code>{cta}</code> <code>{link}</code> <code>{hashtags}</code>\n"
-"                        <code>{account}</code> <code>{username}</code> <code>{category}</code>\n"
-"                        <code>{date}</code>. When the caption exceeds the limit, hashtags are\n"
-"                        dropped first, then the summary/body is shortened."
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_id model:ir.model.fields,field_description:medsos.field_medsos_content_template__platform_id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_id model:ir.model.fields,field_description:medsos.field_medsos_post__platform_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__platform_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__platform_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Platform"
 msgstr ""
 
@@ -1321,12 +1925,18 @@ msgid "Platform name"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_platform model:ir.model.fields,field_description:medsos.field_medsos_hashtag__platform_ids model:ir.ui.menu,name:medsos.menu_medsos_platform model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
+#: model:ir.actions.act_window,name:medsos.action_medsos_platform
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__platform_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__platform_ids
+#: model:ir.ui.menu,name:medsos.menu_medsos_platform
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
 msgid "Platforms"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__post_id model:ir.model.fields,field_description:medsos.field_medsos_post_log__post_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__post_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__post_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Post"
 msgstr ""
 
@@ -1342,7 +1952,9 @@ msgid "Post API Log"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__post_count model:ir.model.fields,field_description:medsos.field_medsos_content__post_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__post_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__post_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_count
 msgid "Post Count"
 msgstr ""
 
@@ -1352,12 +1964,18 @@ msgid "Post Insight Snapshot"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_post_performance model:ir.ui.menu,name:medsos.menu_medsos_post_performance model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_graph model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_pivot
+#: model:ir.actions.act_window,name:medsos.action_medsos_post_performance
+#: model:ir.ui.menu,name:medsos.menu_medsos_post_performance
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_graph
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_pivot
 msgid "Post Performance"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type model:ir.model.fields,field_description:medsos.field_medsos_post__post_type model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_type
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__post_type
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Post Type"
 msgstr ""
 
@@ -1385,17 +2003,38 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_account.py:0 code:addons/medsos/models/medsos_content.py:0 model:ir.actions.act_window,name:medsos.action_medsos_post model:ir.model.fields,field_description:medsos.field_medsos_account__post_ids model:ir.model.fields,field_description:medsos.field_medsos_content__post_ids model:ir.ui.menu,name:medsos.menu_medsos_post model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: code:addons/medsos/models/medsos_account.py:0
+#: code:addons/medsos/models/medsos_content.py:0
+#: code:addons/medsos/models/medsos_generated.py:0
+#: code:addons/medsos/wizard/publish_wizard.py:0
+#: model:ir.actions.act_window,name:medsos.action_medsos_post
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__post_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__post_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_ids
+#: model:ir.ui.menu,name:medsos.menu_medsos_post
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Posts"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__post_type
-msgid "Preferred Post Type"
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"Preselected in the Generate Content window. Empty = same language as the "
+"source content."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Preview"
 msgstr ""
 
@@ -1416,12 +2055,15 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__publish
+#: code:addons/medsos/models/medsos_post.py:0
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__publish
 msgid "Publish"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Publish Now"
 msgstr ""
 
@@ -1431,17 +2073,26 @@ msgid "Publish this post to the platform now?"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Published"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__published_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__published_count
 msgid "Published Count"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__published_date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__published_date
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Published Date"
 msgstr ""
 
@@ -1480,7 +2131,9 @@ msgid "Publishing"
 msgstr ""
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_post_calendar model:ir.ui.menu,name:medsos.menu_medsos_calendar model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_calendar
+#: model:ir.actions.act_window,name:medsos.action_medsos_post_calendar
+#: model:ir.ui.menu,name:medsos.menu_medsos_calendar
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_calendar
 msgid "Publishing Calendar"
 msgstr ""
 
@@ -1496,17 +2149,21 @@ msgid "Raw API Response"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__raw_data model:ir.model.fields,field_description:medsos.field_medsos_post_log__response
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__raw_data
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__response
 msgid "Raw Response"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__reach model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__reach
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Reach"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__ready model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__ready
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 msgid "Ready"
 msgstr ""
 
@@ -1521,7 +2178,9 @@ msgid "Redirect URI"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__reel model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__reel model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__reel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__reel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__reel
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__reel
 msgid "Reel / Short Video"
 msgstr ""
 
@@ -1531,7 +2190,8 @@ msgid "Reference"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Refresh Token"
 msgstr ""
 
@@ -1542,7 +2202,8 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
-msgid "Register Facebook Pages, Instagram Business, Threads, X and TikTok accounts."
+msgid ""
+"Register Facebook Pages, Instagram Business, Threads, X and TikTok accounts."
 msgstr ""
 
 #. module: medsos
@@ -1551,17 +2212,22 @@ msgid "Reset"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Reset to Draft"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__user_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__user_id
 msgid "Responsible"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_user_id model:ir.model.fields,field_description:medsos.field_medsos_content__activity_user_id model:ir.model.fields,field_description:medsos.field_medsos_post__activity_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
@@ -1571,32 +2237,60 @@ msgid "Retry Count"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__saves model:ir.model.fields,field_description:medsos.field_medsos_post_insight__saves
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"Review the captions below. Click a card to edit it, and switch off the ones you\n"
+"                        do not want to keep."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Same as source content"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__saves
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__saves
 msgid "Saves / Bookmarks"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Schedule"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__scheduled_date
+#. odoo-python
+#: code:addons/medsos/models/medsos_generated.py:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
+msgid "Schedule / Publish"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_publish_wizard
+msgid "Schedule / Publish Generated Content"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__scheduled_date
 msgid "Schedule From"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__auto_schedule
-msgid "Schedule Immediately"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__scheduled model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__scheduled
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__scheduled
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Scheduled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__scheduled_date model:ir.model.fields,field_description:medsos.field_medsos_post__scheduled_date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__scheduled_date
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Scheduled Date"
 msgstr ""
 
@@ -1612,18 +2306,28 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "Select at least one target account."
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Select at least one account."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__sequence model:ir.model.fields,field_description:medsos.field_medsos_content_template__sequence model:ir.model.fields,field_description:medsos.field_medsos_hashtag__sequence model:ir.model.fields,field_description:medsos.field_medsos_media__sequence model:ir.model.fields,field_description:medsos.field_medsos_platform__sequence
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Select at least one platform."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__sequence
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__sequence
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__sequence
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__sequence
 msgid "Sequence"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__auto_schedule
-msgid "Set the posts to \"Scheduled\" (when valid) instead of leaving them as drafts."
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Set the schedule date first."
 msgstr ""
 
 #. module: medsos
@@ -1633,7 +2337,8 @@ msgid "Set the scheduled date of \"%s\" first."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__shares model:ir.model.fields,field_description:medsos.field_medsos_post_insight__shares
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__shares
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__shares
 msgid "Shares"
 msgstr ""
 
@@ -1644,12 +2349,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_content__summary
-msgid "Short text used as the main caption by most templates."
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__summary_max_length
-msgid "Shorten the summary/body to this length. 0 = no limit (platform limit still applies)."
+msgid "Short hook given to the AI as the main message of the content."
 msgstr ""
 
 #. module: medsos
@@ -1673,22 +2373,39 @@ msgid "Social Media Post"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_content model:ir.model.fields,field_description:medsos.field_medsos_post__content_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__content_id
+#: model:ir.model,name:medsos.model_medsos_content
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__content_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__content_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__content_id
 msgid "Source Content"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__extra_hashtags
-msgid "Space or comma separated, e.g. \"#brand #promo\"."
+#: model:ir.actions.act_window,name:medsos.action_medsos_content
+#: model:ir.ui.menu,name:medsos.menu_medsos_content
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
+msgid "Source Contents"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__interval_minutes
-msgid "Spread the posts: each next post is scheduled N minutes after the previous one."
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"Source content (title, summary, body, link) is sent to the selected provider"
+" when you generate content."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__state model:ir.model.fields,field_description:medsos.field_medsos_content__state model:ir.model.fields,field_description:medsos.field_medsos_post__state
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__interval_minutes
+msgid ""
+"Spread the posts: each next account is scheduled N minutes after the "
+"previous one."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__state
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__state
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__state
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__state
 msgid "State"
 msgstr ""
 
@@ -1698,12 +2415,19 @@ msgid "Statistics"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Status"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__activity_state model:ir.model.fields,help:medsos.field_medsos_content__activity_state model:ir.model.fields,help:medsos.field_medsos_post__activity_state
+#: model:ir.model.fields,help:medsos.field_medsos_account__activity_state
+#: model:ir.model.fields,help:medsos.field_medsos_content__activity_state
+#: model:ir.model.fields,help:medsos.field_medsos_generated__activity_state
+#: model:ir.model.fields,help:medsos.field_medsos_post__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -1717,7 +2441,16 @@ msgid "Step"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_llm_api_key
+msgid ""
+"Stored as a system parameter. Source content is sent to this provider when "
+"you generate content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__story
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__story
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
 msgid "Story"
 msgstr ""
 
@@ -1732,52 +2465,28 @@ msgid "Summary / Hook"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__summary_max_length
-msgid "Summary Max Length"
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Supported Formats"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.constraint,message:medsos.constraint_medsos_tag_name_uniq
-msgid "Tag name must be unique."
-msgstr ""
-
-#. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_tag model:ir.model.fields,field_description:medsos.field_medsos_content__tag_ids model:ir.ui.menu,name:medsos.menu_medsos_tag model_terms:ir.ui.view,arch_db:medsos.view_medsos_tag_list
-msgid "Tags"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__target_account_ids model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__account_ids
-msgid "Target Accounts"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__platform_code model:ir.model.fields,help:medsos.field_medsos_platform__code model:ir.model.fields,help:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_generated__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_platform__code
+#: model:ir.model.fields,help:medsos.field_medsos_post__platform_code
 msgid "Technical code used to select the API connector."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__template_id model:ir.model.fields,field_description:medsos.field_medsos_post__template_id
-msgid "Template"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_template_form
-msgid "Template name"
-msgstr ""
-
-#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Test Connection"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__text model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__text model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__text
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__text
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__text
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__text
 msgid "Text / Thread"
 msgstr ""
 
@@ -1787,9 +2496,34 @@ msgid "Text-only Post"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"The AI writes the selected number of different captions for each platform, following the\n"
+"                    prompt of that platform. This can take a few seconds per platform. You can review and edit\n"
+"                    every caption on the next step. Scheduling and publishing to the accounts is done\n"
+"                    afterwards, from the generated content."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid ""
+"The AI wrote only %(got)s of the %(wanted)s requested variants. Click "
+"Regenerate to try again."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "The platform is still processing the media. Publishing will continue automatically."
+msgid ""
+"The platform is still processing the media. Publishing will continue "
+"automatically."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"The service that writes the captions. Each provider needs its own API key."
 msgstr ""
 
 #. module: medsos
@@ -1804,23 +2538,23 @@ msgid "This post has no public URL yet."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__threads model:medsos.platform,name:medsos.platform_threads
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__threads
+#: model:medsos.platform,name:medsos.platform_threads
 msgid "Threads"
 msgstr ""
 
 #. module: medsos
-#: model:medsos.content.template,name:medsos.template_threads_default
-msgid "Threads - Short"
+#: model:ir.model.fields,help:medsos.field_medsos_media__avatar_128
+msgid ""
+"Thumbnail shown in lists. Named avatar_128 so the avatar tags widget can use"
+" it. Computed from image files; for videos the browser captures a frame on "
+"upload."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok model:medsos.platform,name:medsos.platform_tiktok
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok
+#: model:medsos.platform,name:medsos.platform_tiktok
 msgid "TikTok"
-msgstr ""
-
-#. module: medsos
-#: model:medsos.content.template,name:medsos.template_tiktok_default
-msgid "TikTok - Video Caption"
 msgstr ""
 
 #. module: medsos
@@ -1831,6 +2565,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__name
 msgid "Title"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+msgid "Title (internal)"
 msgstr ""
 
 #. module: medsos
@@ -1856,7 +2595,8 @@ msgid "Token Status"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__tone
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__tone
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Tone"
 msgstr ""
 
@@ -1871,7 +2611,8 @@ msgid "Total Comments"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__total_engagement model:ir.model.fields,field_description:medsos.field_medsos_content__total_engagement
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__total_engagement
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__total_engagement
 msgid "Total Engagement"
 msgstr ""
 
@@ -1891,7 +2632,8 @@ msgid "Total Posts on Platform"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__total_reach model:ir.model.fields,field_description:medsos.field_medsos_content__total_reach
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__total_reach
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__total_reach
 msgid "Total Reach"
 msgstr ""
 
@@ -1911,18 +2653,16 @@ msgid "Total Views"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__activity_exception_decoration model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_decoration model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_decoration
+#: model:ir.model.fields,help:medsos.field_medsos_account__activity_exception_decoration
+#: model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_decoration
+#: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_decoration
+#: model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content_template__use_body
-msgid "Use Body when Summary is Empty"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__is_default
-msgid "Used automatically by the generator for this platform."
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Type the model name exactly as in the documentation of the provider."
 msgstr ""
 
 #. module: medsos
@@ -1941,7 +2681,23 @@ msgid "Valid"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video model:ir.model.fields.selection,name:medsos.selection__medsos_content_template__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__variant_no
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__variant_no
+msgid "Variant"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__count
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Variants per Platform"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
 msgid "Video"
 msgstr ""
 
@@ -1951,18 +2707,32 @@ msgid "Video duration in seconds."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__views model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+msgid ""
+"Video files cannot be previewed here. Use \"Open File\" to play it in a new "
+"tab."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__views
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
 msgid "Views"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Visibility"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__warning
 msgid "Warning"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generated__notes
+msgid "Warnings raised while the caption was generated."
 msgstr ""
 
 #. module: medsos
@@ -1986,18 +2756,14 @@ msgid "Write once, then generate ready-to-publish posts for every platform."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content_template__tone
-msgid "Writing tone. Reserved for the AI caption generator (roadmap)."
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Writing style preselected in the Generate Content window."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__x model:medsos.platform,name:medsos.platform_x
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__x
+#: model:medsos.platform,name:medsos.platform_x
 msgid "X (Twitter)"
-msgstr ""
-
-#. module: medsos
-#: model:medsos.content.template,name:medsos.template_x_default
-msgid "X - Tweet"
 msgstr ""
 
 #. module: medsos
@@ -2012,8 +2778,20 @@ msgid "account_id"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "aistudio.google.com/apikey"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "characters"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "console.anthropic.com"
 msgstr ""
 
 #. module: medsos
@@ -2023,19 +2801,38 @@ msgid "content_id"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "e.g. gemini-2.5-flash"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__parent_external_id
 msgid "e.g. the Facebook Page ID linked to an Instagram Business account."
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_platform__api_version
-msgid "e.g. v23.0 for Meta Graph API. Update when the platform deprecates the version."
+msgid ""
+"e.g. v23.0 for Meta Graph API. Update when the platform deprecates the "
+"version."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_generated.py:0
+msgid "generated_id"
 msgstr ""
 
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
+#: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "id"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "platform.openai.com/api-keys"
 msgstr ""
 
 #. module: medsos

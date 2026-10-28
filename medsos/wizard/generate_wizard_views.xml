@@ -5,45 +5,96 @@
         <field name="name">medsos.generate.wizard.form</field>
         <field name="model">medsos.generate.wizard</field>
         <field name="arch" type="xml">
-            <form string="Generate Posts">
+            <form string="Generate Content">
                 <field name="step" invisible="1"/>
                 <group invisible="step != 'select'">
                     <group>
                         <field name="content_id" readonly="1"/>
-                        <field name="account_ids" widget="many2many_tags"
+                        <field name="platform_ids" widget="many2many_tags"
                                options="{'color_field': 'color', 'no_create': True}"/>
+                        <field name="count"/>
+                        <field name="language_id" options="{'no_create': True, 'no_open': True}"
+                               placeholder="Auto (same as source content)"/>
+                        <field name="tone"/>
                     </group>
                     <group>
-                        <field name="scheduled_date"/>
-                        <field name="interval_minutes" invisible="not scheduled_date"/>
-                        <field name="auto_schedule" invisible="not scheduled_date"/>
+                        <field name="instruction" placeholder="Optional: e.g. mention the 20% discount..."/>
                     </group>
                 </group>
                 <div invisible="step != 'select'" class="text-muted">
-                    One post is generated per selected account, using the default caption
-                    template of its platform. You can review and edit every caption on the next step.
+                    The AI writes the selected number of different captions for each platform, following the
+                    prompt of that platform. This can take a few seconds per platform. You can review and edit
+                    every caption on the next step. Scheduling and publishing to the accounts is done
+                    afterwards, from the generated content.
                 </div>
                 <div invisible="step != 'preview'">
-                    <field name="line_ids" nolabel="1">
-                        <list editable="bottom" create="0">
-                            <field name="include" widget="boolean_toggle"/>
-                            <field name="account_id" readonly="1"/>
-                            <field name="platform_id" optional="hide"/>
-                            <field name="template_id" options="{'no_create': True}"/>
-                            <field name="post_type"/>
-                            <field name="caption"/>
-                            <field name="char_count" string="Chars"/>
-                            <field name="char_limit" string="Limit" optional="show"/>
-                            <field name="media_ids" widget="many2many_tags" optional="show"/>
-                            <field name="scheduled_date" optional="show"/>
-                            <field name="warning" decoration-warning="warning" optional="show"/>
-                        </list>
+                    <div class="text-muted mb-2">
+                        Review the captions below. Click a card to edit it, and switch off the ones you
+                        do not want to keep.
+                    </div>
+                    <field name="line_ids" nolabel="1" class="o_medsos_lines">
+                        <kanban create="0" delete="0" records_draggable="0">
+                            <field name="platform_color"/>
+                            <field name="is_over_limit"/>
+                            <field name="warning"/>
+                            <templates>
+                                <t t-name="card">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span t-attf-class="o_tag o_tag_color_#{record.platform_color.raw_value} me-2">
+                                            <field name="platform_id"/>
+                                        </span>
+                                        <span class="text-muted me-2">#<field name="variant_no"/></span>
+                                        <field name="post_type" widget="badge" class="me-auto"/>
+                                        <field name="include" widget="boolean_toggle"/>
+                                    </div>
+                                    <div class="o_medsos_caption mb-2">
+                                        <field name="caption"/>
+                                    </div>
+                                    <field name="media_ids" widget="many2many_tags_avatar" class="mb-2"/>
+                                    <div class="small"
+                                         t-att-class="record.is_over_limit.raw_value ? 'text-danger fw-bold' : 'text-muted'">
+                                        <field name="char_count"/>
+                                        <t t-if="record.char_limit.raw_value"> / <field name="char_limit"/></t>
+                                        characters
+                                    </div>
+                                    <div t-if="record.warning.raw_value"
+                                         class="alert alert-warning small mt-2 mb-0 p-2">
+                                        <field name="warning"/>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                        <form>
+                            <group>
+                                <group>
+                                    <field name="platform_id" readonly="1"/>
+                                    <field name="variant_no" readonly="1"/>
+                                    <field name="post_type"/>
+                                    <field name="include"/>
+                                </group>
+                                <group>
+                                    <field name="content_id" invisible="1"/>
+                                    <field name="media_ids" widget="many2many_tags_avatar"
+                                           domain="[('content_id', '=', content_id)]"
+                                           options="{'no_create': True}"/>
+                                    <field name="ai_model" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="caption" placeholder="Caption..."/>
+                            <div class="small text-muted">
+                                <field name="char_count" class="oe_inline"/> /
+                                <field name="char_limit" class="oe_inline"/> characters
+                            </div>
+                            <div class="alert alert-warning" role="alert" invisible="not warning">
+                                <field name="warning"/>
+                            </div>
+                        </form>
                     </field>
                 </div>
                 <footer>
                     <button name="action_generate_preview" type="object" string="Generate Preview"
                             class="btn-primary" invisible="step != 'select'"/>
-                    <button name="action_create_posts" type="object" string="Create Posts"
+                    <button name="action_create_generated" type="object" string="Create Generated Content"
                             class="btn-primary" invisible="step != 'preview'"/>
                     <button name="action_generate_preview" type="object" string="Regenerate"
                             invisible="step != 'preview'"/>
