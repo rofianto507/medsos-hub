@@ -1,5 +1,7 @@
+import json
+
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from ..services.base import MedsosApiError
 from ..services.llm import (
@@ -15,13 +17,16 @@ class ResConfigSettings(models.TransientModel):
     medsos_llm_provider = fields.Selection(
         PROVIDERS, string='AI Provider', config_parameter='medsos.llm_provider', default='anthropic')
     medsos_llm_model_anthropic = fields.Selection(
-        MODEL_CHOICES['anthropic'], string='AI Model', config_parameter='medsos.llm_model_anthropic',
+        selection='_medsos_model_selection_anthropic', string='AI Model',
+        config_parameter='medsos.llm_model_anthropic',
         default=DEFAULT_MODELS['anthropic'])
     medsos_llm_model_gemini = fields.Selection(
-        MODEL_CHOICES['gemini'], string='AI Model', config_parameter='medsos.llm_model_gemini',
+        selection='_medsos_model_selection_gemini', string='AI Model',
+        config_parameter='medsos.llm_model_gemini',
         default=DEFAULT_MODELS['gemini'])
     medsos_llm_model_openai = fields.Selection(
-        MODEL_CHOICES['openai'], string='AI Model', config_parameter='medsos.llm_model_openai',
+        selection='_medsos_model_selection_openai', string='AI Model',
+        config_parameter='medsos.llm_model_openai',
         default=DEFAULT_MODELS['openai'])
     medsos_llm_model_custom = fields.Char(
         'Custom Model Name', config_parameter='medsos.llm_model_custom',
@@ -44,17 +49,45 @@ class ResConfigSettings(models.TransientModel):
         VARIANT_COUNTS, string='Default Variants per Platform', config_parameter='medsos.default_count',
         default='3')
 
+    def _medsos_model_options(self, provider):
+        """Models of the provider: the list loaded from its API, else the built-in one."""
+        icp = self.env['ir.config_parameter'].sudo()
+        try:
+            loaded = json.loads(icp.get_param(f'medsos.llm_models_{provider}') or '[]')
+        except ValueError:
+            loaded = []
+        options = [tuple(item) for item in loaded] or [
+            choice for choice in MODEL_CHOICES[provider] if choice[0] != CUSTOM_MODEL]
+        return options + [(CUSTOM_MODEL, self.env._('Other (type the model name)'))]
+
+    @api.model
+    def _medsos_model_selection_anthropic(self):
+        return self._medsos_model_options('anthropic')
+
+    @api.model
+    def _medsos_model_selection_gemini(self):
+        return self._medsos_model_options('gemini')
+
+    @api.model
+    def _medsos_model_selection_openai(self):
+        return self._medsos_model_options('openai')
+
     @api.model
     def default_get(self, fields):
-        """Show a model saved earlier that is no longer in the list as a custom model name."""
+        """A saved model missing from the list is shown as a custom model name."""
         res = super().default_get(fields)
-        for provider, choices in MODEL_CHOICES.items():
+        icp = self.env['ir.config_parameter'].sudo()
+        for provider in MODEL_CHOICES:
             field = f'medsos_llm_model_{provider}'
             stored = res.get(field)
-            if stored and stored not in dict(choices):
-                res[field] = CUSTOM_MODEL
-                if provider == res.get('medsos_llm_provider'):
-                    res['medsos_llm_model_custom'] = stored
+            options = self._medsos_model_options(provider)
+            if stored and stored not in dict(options):
+                if icp.get_param(f'medsos.llm_model_{provider}'):
+                    res[field] = CUSTOM_MODEL
+                    if provider == res.get('medsos_llm_provider'):
+                        res['medsos_llm_model_custom'] = stored
+                else:
+                    res[field] = options[0][0]  # never chosen: take the first model of the list
         return res
 
     @api.depends('medsos_llm_provider', 'medsos_llm_model_anthropic', 'medsos_llm_model_gemini',
@@ -93,9 +126,33 @@ class ResConfigSettings(models.TransientModel):
                        provider=dict(PROVIDERS)[client.provider], model=client.model),
             'success')
 
-    def _medsos_notify(self, title, message, notif_type, sticky=False):
-        return {
-            'type': 'ir.actions.client',
-            'tag': 'display_notification',
-            'params': {'title': title, 'message': message, 'type': notif_type, 'sticky': sticky},
-        }
+    def action_medsos_load_models(self):
+        """Fetch the models available for the key from the provider and use them in the dropdown.
+
+        The form is saved first (the page reloads to refresh the dropdown).
+        """
+        self.ensure_one()
+        if not self.env.is_admin():
+            raise AccessError(self.env._('Only administrators can change these settings.'))
+        client = self._medsos_llm_client()
+        try:
+            models = client.list_models()
+        except MedsosApiError as e:
+            return self._medsos_notify(self.env._('Could not load the models'), str(e), 'danger', sticky=True)
+        if not models:
+            return self._medsos_notify(
+                self.env._('No model found'), self.env._('The provider returned no usable model.'), 'warning')
+        self.set_values()
+        labelled = [[mid, label if label == mid else f'{label} ({mid})'] for mid, label in models]
+        self.env['ir.config_parameter'].sudo().set_param(
+            f'medsos.llm_models_{client.provider}', json.dumps(labelled))
+        return self._medsos_notify(
+            self.env._('Models loaded'),
+            self.env._('%(count)s models are available for this key. Pick one in "AI Model".', count=len(models)),
+            'success', next_action={'type': 'ir.actions.client', 'tag': 'reload'})
+
+    def _medsos_notify(self, title, message, notif_type, sticky=False, next_action=None):
+        params = {'title': title, 'message': message, 'type': notif_type, 'sticky': sticky}
+        if next_action:
+            params['next'] = next_action
+        return {'type': 'ir.actions.client', 'tag': 'display_notification', 'params': params}

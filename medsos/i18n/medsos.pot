@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-28 01:08+0000\n"
-"PO-Revision-Date: 2026-10-28 01:08+0000\n"
+"POT-Creation-Date: 2026-10-29 01:39+0000\n"
+"PO-Revision-Date: 2026-10-29 01:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -27,6 +27,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "%(count)s media not used (platform restrictions)."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "%(count)s models are available for this key. Pick one in \"AI Model\"."
 msgstr ""
 
 #. module: medsos
@@ -436,7 +442,9 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
-msgid "Bigger models write better captions but cost more and are slower."
+msgid ""
+"Bigger models write better captions but cost more and are slower. Click Load"
+" Models to refresh this list from the provider."
 msgstr ""
 
 #. module: medsos
@@ -579,21 +587,6 @@ msgid "Choose an AI provider."
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-haiku-5-5
-msgid "Claude Haiku 5.5 (fastest, cheapest)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-opus-5-5
-msgid "Claude Opus 5.5 (best quality)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-sonnet-5-5
-msgid "Claude Sonnet 5.5 (balanced, recommended)"
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Click \"Test Connection\", then \"Save\"."
 msgstr ""
@@ -729,6 +722,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Content title"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Could not load the models"
 msgstr ""
 
 #. module: medsos
@@ -1044,36 +1043,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Full content (article, script, press release)..."
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4_1-mini
-msgid "GPT-4.1 mini (balanced)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o
-msgid "GPT-4o (best quality)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o-mini
-msgid "GPT-4o mini (fast, cheap, recommended)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_5-flash-lite
-msgid "Gemini 3.5 Flash-Lite (fastest, cheapest, recommended)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_6-flash
-msgid "Gemini 3.6 Flash (balanced)"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_8-flash
-msgid "Gemini 3.8 Flash (best quality)"
 msgstr ""
 
 #. module: medsos
@@ -1450,6 +1419,11 @@ msgid "Load Default Prompt"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Load Models"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__log_ids
 msgid "Logs"
 msgstr ""
@@ -1609,6 +1583,12 @@ msgid "Model name exactly as written in the documentation of the provider."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Models loaded"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__my_activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__my_activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__my_activity_date_deadline
@@ -1673,6 +1653,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_insight
 msgid "No insight yet"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "No model found"
 msgstr ""
 
 #. module: medsos
@@ -1766,6 +1752,12 @@ msgid "OAuth Token URL"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Only administrators can change these settings."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid ""
 "Only connected accounts of the same platform as the generated content can be selected.\n"
@@ -1839,9 +1831,8 @@ msgid "Other"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__custom
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__custom
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__custom
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
 msgid "Other (type the model name)"
 msgstr ""
 
@@ -2255,6 +2246,12 @@ msgid "Saves / Bookmarks"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"Saves the settings, then asks the provider which models this key can use"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
@@ -2518,6 +2515,12 @@ msgstr ""
 msgid ""
 "The platform is still processing the media. Publishing will continue "
 "automatically."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "The provider returned no usable model."
 msgstr ""
 
 #. module: medsos

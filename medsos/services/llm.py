@@ -27,6 +27,11 @@ DEFAULT_MODELS = {
     'openai': 'gpt-4o-mini',
 }
 
+# Names of models that cannot write captions (images, audio, embeddings...), skipped in the model list.
+GEMINI_SKIP = ('embedding', 'image', 'tts', 'audio', 'live', 'robotics', 'computer-use', 'aqa')
+OPENAI_SKIP = ('audio', 'realtime', 'transcribe', 'tts', 'image', 'embedding', 'moderation', 'search',
+               'instruct', 'vision', 'codex', 'deep-research')
+
 RETRY_STATUS = (500, 502, 503, 504)
 RETRY_DELAYS = (2, 5, 10)
 
@@ -89,10 +94,13 @@ class LLMClient:
 
     # ── HTTP ──────────────────────────────────────────────────────────
     def _post(self, url, headers, payload):
+        return self._request('post', url, headers, json=payload)
+
+    def _request(self, method, url, headers, **kwargs):
         # Overloaded / unavailable servers (5xx) are usually back within seconds: retry a few times.
         for attempt, delay in enumerate(RETRY_DELAYS + (None,)):
             try:
-                response = requests.post(url, headers=headers, json=payload, timeout=self.timeout)
+                response = requests.request(method, url, headers=headers, timeout=self.timeout, **kwargs)
             except requests.RequestException as e:
                 raise MedsosApiError(f'Network error while calling the AI provider: {e}') from e
             if response.status_code not in RETRY_STATUS or delay is None:
@@ -110,6 +118,42 @@ class LLMClient:
                 or f'HTTP {response.status_code}: {response.text[:300]}'
             raise MedsosApiError(f'AI provider error: {message}')
         return data
+
+    # ── Model list ────────────────────────────────────────────────────
+    def list_models(self):
+        """Text models the key can use, as [(model id, label)], from the provider's own API."""
+        return getattr(self, f'_list_models_{self.provider}')()
+
+    def _list_models_anthropic(self):
+        data = self._request(
+            'get', 'https://api.anthropic.com/v1/models', {
+                'x-api-key': self.api_key, 'anthropic-version': '2023-06-01'},
+            params={'limit': 1000})
+        return [(m['id'], m.get('display_name') or m['id']) for m in data.get('data', []) if m.get('id')]
+
+    def _list_models_gemini(self):
+        data = self._request(
+            'get', 'https://generativelanguage.googleapis.com/v1beta/models',
+            {'x-goog-api-key': self.api_key}, params={'pageSize': 1000})
+        result = []
+        for m in data.get('models', []):
+            model_id = (m.get('name') or '').removeprefix('models/')
+            if (model_id.startswith('gemini-')
+                    and 'generateContent' in (m.get('supportedGenerationMethods') or [])
+                    and not any(word in model_id for word in GEMINI_SKIP)):
+                result.append((model_id, m.get('displayName') or model_id))
+        return sorted(result, reverse=True)  # newest versions first
+
+    def _list_models_openai(self):
+        data = self._request('get', 'https://api.openai.com/v1/models',
+                             {'Authorization': f'Bearer {self.api_key}'})
+        result = []
+        for m in data.get('data', []):
+            model_id = m.get('id') or ''
+            if (model_id.startswith(('gpt-', 'o1', 'o3', 'o4'))
+                    and not any(word in model_id for word in OPENAI_SKIP)):
+                result.append((model_id, model_id))
+        return sorted(result, reverse=True)
 
     # ── Providers ─────────────────────────────────────────────────────
     def _complete_anthropic(self, system, user, max_tokens):

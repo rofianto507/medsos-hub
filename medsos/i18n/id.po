@@ -2145,26 +2145,6 @@ msgid "Balanced"
 msgstr "Seimbang"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
-msgid "Bigger models write better captions but cost more and are slower."
-msgstr "Model yang lebih besar menulis caption lebih baik tetapi lebih mahal dan lebih lambat."
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-haiku-5-5
-msgid "Claude Haiku 5.5 (fastest, cheapest)"
-msgstr "Claude Haiku 5.5 (tercepat, termurah)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-opus-5-5
-msgid "Claude Opus 5.5 (best quality)"
-msgstr "Claude Opus 5.5 (kualitas terbaik)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_anthropic__claude-sonnet-5-5
-msgid "Claude Sonnet 5.5 (balanced, recommended)"
-msgstr "Claude Sonnet 5.5 (seimbang, disarankan)"
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Connection failed"
@@ -2205,21 +2185,6 @@ msgstr "Nada Bawaan"
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_default_count
 msgid "Default Variants per Platform"
 msgstr "Varian per Platform Bawaan"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4_1-mini
-msgid "GPT-4.1 mini (balanced)"
-msgstr "GPT-4.1 mini (seimbang)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o
-msgid "GPT-4o (best quality)"
-msgstr "GPT-4o (kualitas terbaik)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_openai__gpt-4o-mini
-msgid "GPT-4o mini (fast, cheap, recommended)"
-msgstr "GPT-4o mini (cepat, murah, disarankan)"
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
@@ -2362,21 +2327,6 @@ msgid "\"%(name)s\" cannot be deleted: it has scheduled or published posts. Canc
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_5-flash-lite
-msgid "Gemini 3.5 Flash-Lite (fastest, cheapest, recommended)"
-msgstr "Gemini 3.5 Flash-Lite (tercepat, termurah, disarankan)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_6-flash
-msgid "Gemini 3.6 Flash (balanced)"
-msgstr "Gemini 3.6 Flash (seimbang)"
-
-#. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_model_gemini__gemini-3_8-flash
-msgid "Gemini 3.8 Flash (best quality)"
-msgstr "Gemini 3.8 Flash (kualitas terbaik)"
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid ""
 "Review the captions below. Click a card to edit it, and switch off the ones you\n"
@@ -2388,3 +2338,54 @@ msgstr ""
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "The AI wrote only %(got)s of the %(wanted)s requested variants. Click Regenerate to try again."
 msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "%(count)s models are available for this key. Pick one in \"AI Model\"."
+msgstr "%(count)s model tersedia untuk key ini. Pilih salah satu di \"Model AI\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Bigger models write better captions but cost more and are slower. Click Load Models to refresh this list from the provider."
+msgstr "Model yang lebih besar menulis caption lebih baik tetapi lebih mahal dan lebih lambat. Klik Muat Model untuk memperbarui daftar ini dari penyedia."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Could not load the models"
+msgstr "Gagal memuat daftar model"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Load Models"
+msgstr "Muat Model"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Models loaded"
+msgstr "Model berhasil dimuat"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "No model found"
+msgstr "Model tidak ditemukan"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "Only administrators can change these settings."
+msgstr "Hanya administrator yang dapat mengubah pengaturan ini."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Saves the settings, then asks the provider which models this key can use"
+msgstr "Menyimpan pengaturan, lalu menanyakan ke penyedia model apa saja yang bisa dipakai key ini"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/res_config_settings.py:0
+msgid "The provider returned no usable model."
+msgstr "Penyedia tidak mengembalikan model yang bisa dipakai."

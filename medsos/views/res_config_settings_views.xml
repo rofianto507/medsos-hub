@@ -51,23 +51,28 @@
                                 Get a key at
                                 <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com/api-keys</a>.
                             </div>
-                            <div class="mt-2">
+                            <div class="mt-2 d-flex flex-wrap gap-2">
                                 <button name="action_medsos_test_llm" type="object"
                                         string="Test Connection" class="btn-secondary"
                                         icon="fa-plug"
                                         invisible="not medsos_llm_api_key"/>
+                                <button name="action_medsos_load_models" type="object"
+                                        string="Load Models" class="btn-secondary"
+                                        icon="fa-refresh"
+                                        title="Saves the settings, then asks the provider which models this key can use"
+                                        invisible="not medsos_llm_api_key"/>
                             </div>
                         </setting>
                         <setting string="AI Model" invisible="medsos_llm_provider != 'anthropic'"
-                                 help="Bigger models write better captions but cost more and are slower.">
+                                 help="Bigger models write better captions but cost more and are slower. Click Load Models to refresh this list from the provider.">
                             <field name="medsos_llm_model_anthropic"/>
                         </setting>
                         <setting string="AI Model" invisible="medsos_llm_provider != 'gemini'"
-                                 help="Bigger models write better captions but cost more and are slower.">
+                                 help="Bigger models write better captions but cost more and are slower. Click Load Models to refresh this list from the provider.">
                             <field name="medsos_llm_model_gemini"/>
                         </setting>
                         <setting string="AI Model" invisible="medsos_llm_provider != 'openai'"
-                                 help="Bigger models write better captions but cost more and are slower.">
+                                 help="Bigger models write better captions but cost more and are slower. Click Load Models to refresh this list from the provider.">
                             <field name="medsos_llm_model_openai"/>
                         </setting>
                         <setting string="Model Name" invisible="not medsos_llm_model_is_custom"
