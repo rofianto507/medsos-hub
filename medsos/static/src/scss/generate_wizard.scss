@@ -1,8 +1,7 @@
-// Generate Content wizard: caption cards, two per row, captions shortened to a few lines.
+// Generate Content wizard: caption cards, one per row, captions shortened to a few lines.
 .o_medsos_lines .o_kanban_renderer.o_kanban_ungrouped .o_kanban_record {
-    flex: 1 1 calc(50% - 16px);
-    max-width: calc(50% - 8px);
-    min-width: 320px;
+    flex: 1 1 100%;
+    max-width: 100%;
     cursor: pointer;
 }
 
@@ -13,4 +12,25 @@
     -webkit-line-clamp: 7;
     line-clamp: 7;
     overflow: hidden;
+}
+
+// Media of a card: thumbnails only (the name stays available in the edit form).
+.o_medsos_lines .o_medsos_thumbs {
+    .o_tag {
+        background: transparent;
+        padding: 0;
+        margin-right: 6px;
+    }
+    .o_tag_badge_text {
+        display: none;
+    }
+    .o_avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+    }
+    .o_tag .o_delete {
+        display: none;
+    }
 }

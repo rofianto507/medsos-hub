@@ -131,7 +131,7 @@ class MedsosContent(models.Model):
             'res_model': 'medsos.generate.wizard',
             'view_mode': 'form',
             'target': 'new',
-            'context': {'default_content_id': self.id, 'dialog_size': 'extra-large'},
+            'context': {'default_content_id': self.id},
         }
 
     def action_view_generated(self):
@@ -200,6 +200,15 @@ class MedsosMedia(models.Model):
         for rec in self:
             if not rec.file and not rec.external_url:
                 raise ValidationError(self.env._('Media "%s" needs a file or a public URL.', rec.name))
+
+    @api.constrains('file')
+    def _check_file_type(self):
+        for rec in self.filtered('file'):
+            mimetype = rec._get_attachment().mimetype or ''
+            if not mimetype.startswith(('image/', 'video/')):
+                raise ValidationError(self.env._(
+                    '"%(name)s" is not an image or a video (%(type)s). Only images and videos can be used.',
+                    name=rec.name, type=mimetype or '?'))
 
     @api.onchange('file_name')
     def _onchange_file_name(self):

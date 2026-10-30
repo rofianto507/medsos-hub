@@ -18,12 +18,6 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "%(count)s media not used (platform restrictions)."
-msgstr "%(count)s media tidak dipakai (batasan platform)."
-
-#. module: medsos
-#. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%(ok)s post(s) processed, %(failed)s failed."
 msgstr "%(ok)s postingan diproses, %(failed)s gagal."
@@ -2419,15 +2413,6 @@ msgid "Line X"
 msgstr "Baris X"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid ""
-"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
-"                        off the ones you do not want to keep."
-msgstr ""
-"Tinjau caption tiap platform di tab masing-masing. Klik kartu untuk mengedit, dan matikan\n"
-"                        yang tidak ingin disimpan."
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__show_limit
 msgid "Show Limit"
 msgstr "Tampilkan Batas"
@@ -2452,3 +2437,108 @@ msgstr "Postingan Multi-gambar"
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type_label model:ir.model.fields,field_description:medsos.field_medsos_generated__post_type_label model:ir.model.fields,field_description:medsos.field_medsos_post__post_type_label
 msgid "Post Type Label"
 msgstr "Label Tipe Postingan"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "\"%(name)s\" is not an image or a video (%(type)s). Only images and videos can be used."
+msgstr "\"%(name)s\" bukan gambar atau video (%(type)s). Hanya gambar dan video yang bisa dipakai."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__media_mode
+msgid "\"Different media per variant\": each variant of a platform starts with another media of the source content (platforms that publish a single media use a different one per variant; carousels get another cover)."
+msgstr "\"Media berbeda per varian\": tiap varian sebuah platform dimulai dengan media lain dari konten sumber (platform yang hanya memposting satu media memakai media berbeda per varian; carousel mendapat sampul yang berbeda)."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: %(platform)s allows at most %(max)s media."
+msgstr "%(name)s tidak dipakai: %(platform)s hanya mengizinkan maksimal %(max)s media."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: %(platform)s does not support images."
+msgstr "%(name)s tidak dipakai: %(platform)s tidak mendukung gambar."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: %(platform)s does not support video."
+msgstr "%(name)s tidak dipakai: %(platform)s tidak mendukung video."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: %(platform)s posts one media only."
+msgstr "%(name)s tidak dipakai: %(platform)s hanya memposting satu media."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: TikTok posts a single video."
+msgstr "%(name)s tidak dipakai: TikTok hanya memposting satu video."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
+msgstr "<i class=\"fa fa-refresh me-1\"/>Tulis Ulang"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"<span class=\"text-muted me-auto\">\n"
+"                            Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
+"                            off the ones you do not want to keep.\n"
+"                        </span>"
+msgstr ""
+"<span class=\"text-muted me-auto\">\n"
+"                            Tinjau caption tiap platform di tab masing-masing. Klik kartu untuk mengedit, dan matikan\n"
+"                            yang tidak ingin disimpan.\n"
+"                        </span>"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Clear All"
+msgstr "Kosongkan Semua"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__media_mode__rotate
+msgid "Different media per variant"
+msgstr "Media berbeda per varian"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__lines_count
+msgid "Lines Count"
+msgstr "Jumlah Baris"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "Rewrite only this caption with the AI"
+msgstr "Tulis ulang hanya caption ini dengan AI"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__media_mode__same
+msgid "Same media for every variant"
+msgstr "Media yang sama untuk semua varian"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Select All"
+msgstr "Pilih Semua"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__selected_count
+msgid "Selected Count"
+msgstr "Jumlah Terpilih"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "The AI returned no new caption. Please try again."
+msgstr "AI tidak mengembalikan caption baru. Silakan coba lagi."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "selected"
+msgstr "dipilih"

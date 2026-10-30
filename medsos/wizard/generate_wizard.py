@@ -29,7 +29,16 @@ class MedsosGenerateWizard(models.TransientModel):
         'Extra Instructions',
         help='Optional guidance added to the AI prompt, e.g. "mention the 20% discount" '
              'or "target small business owners".')
+    media_mode = fields.Selection([
+        ('same', 'Same media for every variant'),
+        ('rotate', 'Different media per variant'),
+    ], string='Media', default='same', required=True,
+        help='"Different media per variant": each variant of a platform starts with another media '
+             'of the source content (platforms that publish a single media use a different one per variant; '
+             'carousels get another cover).')
     step = fields.Selection([('select', 'Select'), ('preview', 'Preview')], default='select')
+    lines_count = fields.Integer(compute='_compute_selected_count')
+    selected_count = fields.Integer(compute='_compute_selected_count')
     line_ids = fields.One2many('medsos.generate.wizard.line', 'wizard_id', string='Preview')
     # One tab per platform in the preview: same lines as line_ids, filtered by platform code.
     line_facebook_ids = fields.One2many(
@@ -42,6 +51,13 @@ class MedsosGenerateWizard(models.TransientModel):
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'x')])
     line_tiktok_ids = fields.One2many(
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'tiktok')])
+
+    @api.depends('line_ids.include', 'line_facebook_ids.include', 'line_instagram_ids.include',
+                 'line_threads_ids.include', 'line_x_ids.include', 'line_tiktok_ids.include')
+    def _compute_selected_count(self):
+        for wizard in self:
+            wizard.lines_count = len(wizard.line_ids)
+            wizard.selected_count = len(wizard.line_ids.filtered('include'))
 
     # ── Defaults (Settings > Medsos) ──────────────────────────────────
     @api.model
@@ -58,18 +74,62 @@ class MedsosGenerateWizard(models.TransientModel):
     # ── Media & post type ─────────────────────────────────────────────
     @api.model
     def _select_media(self, media, platform):
-        if not platform.support_video:
-            media = media.filtered(lambda m: m.media_type != 'video')
-        if not platform.support_image:
-            media = media.filtered(lambda m: m.media_type != 'image')
-        videos = media.filtered(lambda m: m.media_type == 'video')
+        return self._media_plan(media, platform)[0]
+
+    @api.model
+    def _media_plan(self, all_media, platform, offset=0):
+        """Return (media to post on the platform, [(kind, reason) for each media left out]).
+
+        ``offset`` rotates the order of the usable media, so that variants can start with
+        another media.
+        """
+        Media = self.env['medsos.media']
+        reasons = []
+        pool = Media
+        for media in all_media:
+            if media.media_type == 'video' and not platform.support_video:
+                reasons.append(('other', self.env._('%(name)s was not used: %(platform)s does not support video.',
+                                          name=media.name, platform=platform.name)))
+            elif media.media_type == 'image' and not platform.support_image:
+                reasons.append(('other', self.env._('%(name)s was not used: %(platform)s does not support images.',
+                                          name=media.name, platform=platform.name)))
+            else:
+                pool |= media
+        videos = pool.filtered(lambda m: m.media_type == 'video')
         if platform.code == 'tiktok' and videos:
-            media = videos[:1]
-        if not platform.support_carousel:
-            media = media[:1]
-        if platform.max_media_count:
-            media = media[:platform.max_media_count]
-        return media
+            for media in pool - videos[:1]:
+                reasons.append(('other', self.env._('%(name)s was not used: TikTok posts a single video.',
+                                          name=media.name)))
+            pool = videos[:1]
+        if offset and len(pool) > 1:
+            shift = offset % len(pool)
+            pool = Media.browse(pool.ids[shift:] + pool.ids[:shift])
+        limit = 1 if not platform.support_carousel else (platform.max_media_count or len(pool))
+        for media in pool[limit:]:
+            if not platform.support_carousel:
+                reasons.append(('single', self.env._('%(name)s was not used: %(platform)s posts one media only.',
+                                          name=media.name, platform=platform.name)))
+            else:
+                reasons.append(('other', self.env._('%(name)s was not used: %(platform)s allows at most %(max)s media.',
+                                          name=media.name, platform=platform.name, max=limit)))
+        return pool[:limit], reasons
+
+    def _media_prompt_info(self, media):
+        """Short description of the media of the post, for the AI prompt."""
+        images = len(media.filtered(lambda m: m.media_type == 'image'))
+        videos = len(media) - images
+        parts = []
+        if images:
+            parts.append(f'{images} image(s)')
+        if videos:
+            parts.append(f'{videos} video(s)')
+        text = ', '.join(parts) or 'none (text only post)'
+        if len(media) > 1:
+            text += ', shown together as a carousel'
+        alts = [m.alt_text for m in media if m.alt_text]
+        if alts:
+            text += '. Descriptions: ' + '; '.join(alts)
+        return text
 
     @api.model
     def _auto_post_type(self, media, platform):
@@ -118,6 +178,15 @@ class MedsosGenerateWizard(models.TransientModel):
             '{"variants": [{"caption": "..."}]}',
         ]
 
+        media = self._media_plan(content.media_ids.sorted(lambda m: (m.sequence, m.id)), platform)[0]
+        if len(media) > 1:
+            system_lines.insert(-1, '- The post shows several media in a row: the caption may invite readers to '
+                                'swipe through them. Do not describe what the media show unless it is in '
+                                'the source content.')
+        elif media.filtered(lambda m: m.media_type == 'video'):
+            system_lines.insert(-1, '- The post is a video: the caption may invite viewers to watch it. '
+                                'Do not describe what the video shows unless it is in the source content.')
+
         body = self.env['medsos.content']._plain_text(content.body)
         hashtags = ' '.join('#' + h.name for h in content.hashtag_ids if h._is_for_platform(platform))
         user_lines = [
@@ -129,6 +198,7 @@ class MedsosGenerateWizard(models.TransientModel):
             f'Category: {content.category_id.name or "-"}',
             f'Preferred hashtags (use or adapt them): {hashtags or "-"}',
             f'Tone: {dict(TONES).get(self.tone, self.tone)}',
+            f'Media attached to the post: {self._media_prompt_info(media)}',
         ]
         if self.instruction:
             user_lines.append(f'Extra instructions: {self.instruction}')
@@ -139,18 +209,20 @@ class MedsosGenerateWizard(models.TransientModel):
         user_lines.append(f'Write {count} caption variants now.')
         return '\n'.join(system_lines), '\n'.join(user_lines)
 
-    def _generate_captions(self, llm, platform):
+    def _generate_captions(self, llm, platform, wanted=None, existing=()):
         """Captions for one platform. When the AI returns fewer variants than requested,
-        the missing ones are requested again (at most twice)."""
-        wanted = int(self.count)
+        the missing ones are requested again (at most twice). ``existing`` captions are
+        given to the AI so that it does not repeat them."""
+        wanted = wanted or int(self.count)
         captions = []
         for _attempt in range(3):
-            system, user = self._build_prompts(platform, count=wanted - len(captions), existing=captions)
+            system, user = self._build_prompts(
+                platform, count=wanted - len(captions), existing=[*existing, *captions])
             try:
                 answer = parse_variants(llm.complete(system, user))
             except MedsosApiError as e:
                 raise UserError(self.env._('%(platform)s: %(error)s', platform=platform.name, error=e)) from e
-            captions += [c for c in answer if c not in captions]
+            captions += [c for c in answer if c not in captions and c not in existing]
             if len(captions) >= wanted:
                 break
         return captions[:wanted]
@@ -158,7 +230,8 @@ class MedsosGenerateWizard(models.TransientModel):
     def _build_line_vals(self, platform, caption, variant_no, shortfall=0):
         content = self.content_id
         all_media = content.media_ids.sorted(lambda m: (m.sequence, m.id))
-        media = self._select_media(all_media, platform)
+        offset = variant_no - 1 if self.media_mode == 'rotate' else 0
+        media, unused = self._media_plan(all_media, platform, offset)
         warnings = []
         if shortfall:
             warnings.append(self.env._('The AI wrote only %(got)s of the %(wanted)s requested variants. '
@@ -167,9 +240,8 @@ class MedsosGenerateWizard(models.TransientModel):
         if platform.max_caption_length and len(caption) > platform.max_caption_length:
             warnings.append(self.env._('Caption is longer than the %s limit, please shorten it.',
                                        platform.name))
-        if len(media) < len(all_media):
-            warnings.append(self.env._('%(count)s media not used (platform restrictions).',
-                                       count=len(all_media) - len(media)))
+        rotating = self.media_mode == 'rotate' and len(all_media) > 1
+        warnings += [text for kind, text in unused if not (rotating and kind == 'single')]
         if not media and not platform.support_text_only:
             warnings.append(self.env._('%s requires at least one media.', platform.name))
         return {
@@ -189,7 +261,6 @@ class MedsosGenerateWizard(models.TransientModel):
             'view_mode': 'form',
             'target': 'new',
             'name': self.env._('Generate Content'),
-            'context': {'dialog_size': 'extra-large'},
         }
 
     # ── Buttons ───────────────────────────────────────────────────────
@@ -211,6 +282,14 @@ class MedsosGenerateWizard(models.TransientModel):
         self.line_ids.unlink()
         self.write({'line_ids': lines, 'step': 'preview'})
         self.line_ids.write({'ai_model': llm.model})
+        return self._reopen()
+
+    def action_select_all(self):
+        self.line_ids.write({'include': True})
+        return self._reopen()
+
+    def action_unselect_all(self):
+        self.line_ids.write({'include': False})
         return self._reopen()
 
     def action_back(self):
@@ -270,6 +349,22 @@ class MedsosGenerateWizardLine(models.TransientModel):
     media_ids = fields.Many2many('medsos.media', string='Media')
     ai_model = fields.Char('AI Model')
     warning = fields.Text()
+
+    def action_regenerate(self):
+        """Rewrite only this caption (the other captions of the platform are not repeated)."""
+        self.ensure_one()
+        wizard = self.wizard_id
+        try:
+            llm = get_llm(self.env)
+        except MedsosApiError as e:
+            raise UserError(str(e)) from e
+        others = wizard.line_ids.filtered(lambda l: l.platform_id == self.platform_id).mapped('caption')
+        captions = wizard._generate_captions(llm, self.platform_id, wanted=1, existing=others)
+        if not captions:
+            raise UserError(self.env._('The AI returned no new caption. Please try again.'))
+        vals = wizard._build_line_vals(self.platform_id, captions[0], self.variant_no)
+        self.write({'caption': captions[0], 'warning': vals['warning'], 'ai_model': llm.model})
+        return wizard._reopen()
 
     @api.depends('post_type', 'platform_code')
     def _compute_post_type_label(self):

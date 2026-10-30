@@ -16,6 +16,10 @@
                         <div class="d-flex align-items-center mb-2">
                             <span class="fw-bold me-2">Variant #<field name="variant_no"/></span>
                             <span class="badge rounded-pill text-bg-light me-auto"><field name="post_type_label"/></span>
+                            <button name="action_regenerate" type="object" class="btn btn-sm btn-link py-0"
+                                    title="Rewrite only this caption with the AI">
+                                <i class="fa fa-refresh me-1"/>Rewrite
+                            </button>
                             <field name="include" widget="boolean_toggle"/>
                         </div>
                         <div class="o_medsos_caption mb-2">
@@ -24,7 +28,7 @@
                         <div class="small text-primary mb-2">
                             <i class="fa fa-pencil me-1"/>Click to read the full text and edit
                         </div>
-                        <field name="media_ids" widget="many2many_tags_avatar" class="mb-2"/>
+                        <field name="media_ids" widget="many2many_tags_avatar" class="mb-2 o_medsos_thumbs"/>
                         <div class="small"
                              t-att-class="record.is_over_limit.raw_value ? 'text-danger fw-bold' : 'text-muted'">
                             <field name="char_count"/>
@@ -95,6 +99,7 @@
                         <field name="language_id" options="{'no_create': True, 'no_open': True}"
                                placeholder="Auto (same as source content)"/>
                         <field name="tone"/>
+                        <field name="media_mode"/>
                     </group>
                     <group>
                         <field name="instruction" placeholder="Optional: e.g. mention the 20% discount..."/>
@@ -107,9 +112,18 @@
                     afterwards, from the generated content.
                 </div>
                 <div invisible="step != 'preview'">
-                    <div class="text-muted mb-2">
-                        Review the captions of each platform in its tab. Click a card to edit it, and switch
-                        off the ones you do not want to keep.
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                        <span class="text-muted me-auto">
+                            Review the captions of each platform in its tab. Click a card to edit it, and switch
+                            off the ones you do not want to keep.
+                        </span>
+                        <span class="fw-bold">
+                            <field name="selected_count"/> / <field name="lines_count"/> selected
+                        </span>
+                        <button name="action_select_all" type="object" string="Select All"
+                                class="btn btn-sm btn-secondary"/>
+                        <button name="action_unselect_all" type="object" string="Clear All"
+                                class="btn btn-sm btn-secondary"/>
                     </div>
                     <notebook>
                         <page string="Facebook" name="page_facebook" invisible="not line_facebook_ids">
