@@ -42,8 +42,6 @@ class MedsosAccount(models.Model):
     active = fields.Boolean(default=True)
     company_id = fields.Many2one('res.company', required=True,
                                  default=lambda self: self.env.company)
-    user_ids = fields.Many2many('res.users', string='Managers',
-                                default=lambda self: self.env.user)
 
     # ── Credentials (restricted to managers, read with sudo by connectors) ──
     access_token = fields.Char(copy=False, groups='medsos.group_medsos_manager')
@@ -55,6 +53,12 @@ class MedsosAccount(models.Model):
         ('expiring', 'Expiring Soon'),
         ('expired', 'Expired'),
     ], compute='_compute_token_status')
+    token_note = fields.Char(compute='_compute_token_status',
+                             help='Short warning shown on the card when the token needs attention.')
+    platform_icon_class = fields.Char(related='platform_id.icon_class')
+    platform_brand_color = fields.Char(related='platform_id.brand_color')
+    platform_has_icon = fields.Boolean(compute='_compute_platform_has_icon')
+    followers_display = fields.Char(compute='_compute_followers_display')
 
     state = fields.Selection([
         ('draft', 'Not Connected'),
@@ -73,6 +77,8 @@ class MedsosAccount(models.Model):
     post_ids = fields.One2many('medsos.post', 'account_id', string='Posts')
     post_count = fields.Integer(compute='_compute_post_stats')
     published_count = fields.Integer(compute='_compute_post_stats')
+    scheduled_count = fields.Integer(compute='_compute_post_stats')
+    last_post_date = fields.Datetime(compute='_compute_post_stats')
     total_reach = fields.Integer(compute='_compute_post_stats')
     total_engagement = fields.Integer(compute='_compute_post_stats')
     avg_engagement_rate = fields.Float('Avg. Engagement Rate (%)', digits=(16, 2),
@@ -87,23 +93,48 @@ class MedsosAccount(models.Model):
         now = fields.Datetime.now()
         has_token = {rec.id: bool(rec.access_token) for rec in self.sudo()}
         for rec in self:
+            rec.token_note = False
             if not has_token.get(rec.id):
                 rec.token_status = 'none'
+                rec.token_note = self.env._('No token')
             elif not rec.token_expiry:
                 rec.token_status = 'valid'
             elif rec.token_expiry < now:
                 rec.token_status = 'expired'
+                rec.token_note = self.env._('Token expired')
             elif rec.token_expiry < now + timedelta(days=7):
                 rec.token_status = 'expiring'
+                days = max(1, (rec.token_expiry - now).days)
+                rec.token_note = self.env._('Token expires in %s day(s)', days)
             else:
                 rec.token_status = 'valid'
 
-    @api.depends('post_ids.state', 'post_ids.reach', 'post_ids.engagement')
+    @api.depends('platform_id.icon')
+    def _compute_platform_has_icon(self):
+        for rec in self:
+            rec.platform_has_icon = bool(rec.platform_id.icon)
+
+    @api.depends('followers_count')
+    def _compute_followers_display(self):
+        for rec in self:
+            count = rec.followers_count
+            if count >= 1_000_000:
+                text = f'{count / 1_000_000:.1f}M'
+            elif count >= 1000:
+                text = f'{count / 1000:.1f}K'
+            else:
+                text = str(count)
+            rec.followers_display = text.replace('.0', '')
+
+    @api.depends('post_ids.state', 'post_ids.reach', 'post_ids.engagement',
+                 'post_ids.published_date')
     def _compute_post_stats(self):
         for rec in self:
             published = rec.post_ids.filtered(lambda p: p.state == 'published')
             rec.post_count = len(rec.post_ids)
             rec.published_count = len(published)
+            rec.scheduled_count = len(rec.post_ids.filtered(lambda p: p.state == 'scheduled'))
+            rec.last_post_date = max(published.mapped('published_date') or [False]) or False
             rec.total_reach = sum(published.mapped('reach'))
             rec.total_engagement = sum(published.mapped('engagement'))
             rates = [r for r in published.mapped('engagement_rate') if r]

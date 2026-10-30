@@ -19,6 +19,17 @@ PROVIDER_BY_CODE = {
 }
 
 
+DEFAULT_ICON = 'fa-share-alt'
+DEFAULT_COLOR = '#6c757d'
+BRANDING = {
+    'facebook': ('fa-facebook', '#1877F2'),
+    'instagram': ('fa-instagram', '#E4405F'),
+    'threads': ('fa-at', '#101010'),
+    'x': ('fa-twitter', '#14171A'),
+    'tiktok': ('fa-music', '#FE2C55'),
+}
+
+
 class MedsosPlatform(models.Model):
     _name = 'medsos.platform'
     _description = 'Social Media Platform'
@@ -36,6 +47,10 @@ class MedsosPlatform(models.Model):
     active = fields.Boolean(default=True)
     color = fields.Integer('Color Index')
     icon = fields.Image(max_width=128, max_height=128)
+    icon_class = fields.Char(
+        'Icon Class', default=DEFAULT_ICON,
+        help='Font Awesome icon shown on account cards without a photo, e.g. fa-youtube-play.')
+    brand_color = fields.Char('Brand Color', default=DEFAULT_COLOR, help='Hex color of the platform, e.g. #1877F2.')
     website_url = fields.Char('Website')
 
     # ── API configuration (developer app) ─────────────────────────────
@@ -82,6 +97,22 @@ class MedsosPlatform(models.Model):
             [('platform_id', 'in', self.ids)], ['platform_id'], ['__count']))
         for rec in self:
             rec.account_count = data.get(rec, 0)
+
+    @api.model
+    def _apply_branding(self):
+        """Give the built-in platforms their icon and color (records are noupdate, so a data
+        block cannot do it); values the user already changed are kept."""
+        for code, (icon, color) in BRANDING.items():
+            platform = self.search([('code', '=', code)], limit=1)
+            if not platform:
+                continue
+            vals = {}
+            if not platform.icon_class or platform.icon_class == DEFAULT_ICON:
+                vals['icon_class'] = icon
+            if not platform.brand_color or platform.brand_color == DEFAULT_COLOR:
+                vals['brand_color'] = color
+            if vals:
+                platform.write(vals)
 
     def _get_ai_prompt(self):
         self.ensure_one()

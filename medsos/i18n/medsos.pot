@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 05:05+0000\n"
-"PO-Revision-Date: 2026-10-30 05:05+0000\n"
+"POT-Creation-Date: 2026-10-30 08:23+0000\n"
+"PO-Revision-Date: 2026-10-30 08:23+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -162,33 +162,13 @@ msgid "<i class=\"fa fa-eye me-1\" title=\"Reach\"/>"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-eye ms-3 me-1\" title=\"Reach\"/>"
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-heart ms-2 me-1\" title=\"Engagement\"/>"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-heart ms-3 me-1\" title=\"Engagement\"/>"
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "<i class=\"fa fa-lock me-1\"/>Key saved"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Posts\"/>"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Published\"/>"
 msgstr ""
 
 #. module: medsos
@@ -199,11 +179,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "<i class=\"fa fa-users me-1\" title=\"Followers\"/>"
 msgstr ""
 
 #. module: medsos
@@ -455,6 +430,11 @@ msgid "Author"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Authorize the account and copy the access and refresh tokens."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Auto (same as source content)"
 msgstr ""
@@ -502,6 +482,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__body
 msgid "Body"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_brand_color
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__brand_color
+msgid "Brand Color"
 msgstr ""
 
 #. module: medsos
@@ -631,11 +617,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__char_count
 msgid "Characters"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
-msgid "Chars"
 msgstr ""
 
 #. module: medsos
@@ -1079,6 +1060,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Followers"
 msgstr ""
 
@@ -1091,6 +1073,11 @@ msgid "Followers (Partners)"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__followers_display
+msgid "Followers Display"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__followers_count
 msgid "Followers at Snapshot"
 msgstr ""
@@ -1098,6 +1085,14 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__following_count
 msgid "Following"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_icon_class
+#: model:ir.model.fields,help:medsos.field_medsos_platform__icon_class
+msgid ""
+"Font Awesome icon shown on account cards without a photo, e.g. fa-youtube-"
+"play."
 msgstr ""
 
 #. module: medsos
@@ -1146,6 +1141,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Generate Preview"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Generate a token with the permissions this account needs."
 msgstr ""
 
 #. module: medsos
@@ -1221,6 +1221,12 @@ msgid "Hashtags"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_brand_color
+#: model:ir.model.fields,help:medsos.field_medsos_platform__brand_color
+msgid "Hex color of the platform, e.g. #1877F2."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "How many different captions are written for each platform by default."
 msgstr ""
@@ -1256,6 +1262,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_icon
 msgid "Icon"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_icon_class
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__icon_class
+msgid "Icon Class"
 msgstr ""
 
 #. module: medsos
@@ -1424,6 +1436,11 @@ msgid "Last Insight Date"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__last_post_date
+msgid "Last Post Date"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__last_sync
 msgid "Last Sync"
 msgstr ""
@@ -1460,6 +1477,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Last post:"
 msgstr ""
 
 #. module: medsos
@@ -1543,11 +1565,6 @@ msgstr ""
 #. module: medsos
 #: model:res.groups,name:medsos.group_medsos_manager
 msgid "Manager"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__user_ids
-msgid "Managers"
 msgstr ""
 
 #. module: medsos
@@ -1782,6 +1799,12 @@ msgid "No post yet"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "No token"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__draft
 msgid "Not Connected"
 msgstr ""
@@ -1922,6 +1945,21 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the Meta Graph API Explorer and select your app."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the TikTok developer portal and select your app."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the X developer portal and select your app."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__openai
 msgid "OpenAI"
 msgstr ""
@@ -1968,6 +2006,11 @@ msgid "Partially Published"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Paste it above and click \"Test Connection\"."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Paste the API key here"
 msgstr ""
@@ -1975,9 +2018,13 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid ""
-"Paste the access token generated from the platform developer\n"
-"                                portal (Meta Graph API Explorer, X / TikTok OAuth flow), then click\n"
-"                                \"Test Connection\". The token is only visible to Medsos managers."
+"Paste the access token from the platform developer portal, then click\n"
+"                                \"Test Connection\"."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Paste them above and click \"Test Connection\"."
 msgstr ""
 
 #. module: medsos
@@ -2019,6 +2066,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__followers_count
 msgid "Platform Followers"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_has_icon
+msgid "Platform Has Icon"
 msgstr ""
 
 #. module: medsos
@@ -2230,6 +2282,11 @@ msgid "Published Post Count"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Published posts"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Published posts cannot be cancelled."
@@ -2378,6 +2435,13 @@ msgid "Rewrite only this caption with the AI"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"Run the OAuth 2.0 flow with offline access and copy the access and refresh "
+"tokens."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Same as source content"
 msgstr ""
@@ -2427,10 +2491,16 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__scheduled
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__scheduled
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Scheduled"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__scheduled_count
+msgid "Scheduled Count"
 msgstr ""
 
 #. module: medsos
@@ -2442,6 +2512,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__scheduled_post_count
 msgid "Scheduled Post Count"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Scheduled posts"
 msgstr ""
 
 #. module: medsos
@@ -2506,6 +2581,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_content__summary
 msgid "Short hook given to the AI as the main message of the content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__token_note
+msgid "Short warning shown on the card when the token needs attention."
 msgstr ""
 
 #. module: medsos
@@ -2631,6 +2711,11 @@ msgid "Supported Formats"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Technical"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_generated__platform_code
@@ -2708,6 +2793,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "The token is only visible to Medsos managers."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_account_external_uniq
 msgid "This platform account is already registered."
 msgstr ""
@@ -2756,8 +2846,23 @@ msgid "Title (internal)"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+msgid "Token Expired"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+msgid "Token Expiring"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__token_expiry
 msgid "Token Expiry"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__token_note
+msgid "Token Note"
 msgstr ""
 
 #. module: medsos
@@ -2775,6 +2880,18 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__token_status
 msgid "Token Status"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Token expired"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Token expires in %s day(s)"
 msgstr ""
 
 #. module: medsos

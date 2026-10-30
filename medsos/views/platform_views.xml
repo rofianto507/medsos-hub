@@ -47,6 +47,8 @@
                         <group>
                             <field name="sequence"/>
                             <field name="color" widget="color_picker"/>
+                            <field name="icon_class"/>
+                            <field name="brand_color" widget="color"/>
                             <field name="active" invisible="1"/>
                         </group>
                     </group>

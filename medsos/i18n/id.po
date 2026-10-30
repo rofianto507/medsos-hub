@@ -69,34 +69,9 @@ msgid "<i class=\"fa fa-eye me-1\" title=\"Reach\"/>"
 msgstr "<i class=\"fa fa-eye me-1\" title=\"Jangkauan\"/>"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-eye ms-3 me-1\" title=\"Reach\"/>"
-msgstr "<i class=\"fa fa-eye ms-3 me-1\" title=\"Jangkauan\"/>"
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-heart ms-2 me-1\" title=\"Engagement\"/>"
 msgstr "<i class=\"fa fa-heart ms-2 me-1\" title=\"Engagement\"/>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-heart ms-3 me-1\" title=\"Engagement\"/>"
-msgstr "<i class=\"fa fa-heart ms-3 me-1\" title=\"Engagement\"/>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
-msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Posts\"/>"
-msgstr "<i class=\"fa fa-paper-plane me-1\" title=\"Postingan\"/>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Published\"/>"
-msgstr "<i class=\"fa fa-paper-plane me-1\" title=\"Terpublikasi\"/>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "<i class=\"fa fa-users me-1\" title=\"Followers\"/>"
-msgstr "<i class=\"fa fa-users me-1\" title=\"Pengikut\"/>"
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -436,11 +411,6 @@ msgstr "Jumlah Karakter"
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_count model:ir.model.fields,field_description:medsos.field_medsos_post__char_count
 msgid "Characters"
-msgstr "Karakter"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
-msgid "Chars"
 msgstr "Karakter"
 
 #. module: medsos
@@ -1034,11 +1004,6 @@ msgid "Manager"
 msgstr "Manajer"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__user_ids
-msgid "Managers"
-msgstr "Pengelola"
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Mark as Distributed"
 msgstr "Tandai Terdistribusi"
@@ -1341,17 +1306,6 @@ msgstr "ID Induk"
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__partial
 msgid "Partially Published"
 msgstr "Sebagian Dipublikasikan"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid ""
-"Paste the access token generated from the platform developer\n"
-"                                portal (Meta Graph API Explorer, X / TikTok OAuth flow), then click\n"
-"                                \"Test Connection\". The token is only visible to Medsos managers."
-msgstr ""
-"Tempel access token yang dibuat dari portal developer platform\n"
-"                                (Meta Graph API Explorer, alur OAuth X / TikTok), lalu klik\n"
-"                                \"Tes Koneksi\". Token hanya terlihat oleh Manajer Medsos."
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__account_type__personal
@@ -2486,19 +2440,6 @@ msgstr "<i class=\"fa fa-refresh me-1\"/>Tulis Ulang"
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid ""
-"<span class=\"text-muted me-auto\">\n"
-"                            Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
-"                            off the ones you do not want to keep.\n"
-"                        </span>"
-msgstr ""
-"<span class=\"text-muted me-auto\">\n"
-"                            Tinjau caption tiap platform di tab masing-masing. Klik kartu untuk mengedit, dan matikan\n"
-"                            yang tidak ingin disimpan.\n"
-"                        </span>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Clear All"
 msgstr "Kosongkan Semua"
 
@@ -2565,3 +2506,148 @@ msgid ""
 "Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
 "                        off the ones you do not want to keep."
 msgstr "Tinjau caption tiap platform pada tab masing-masing. Klik kartu untuk mengedit, dan matikan yang tidak ingin disimpan."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Authorize the account and copy the access and refresh tokens."
+msgstr "Otorisasi akun lalu salin access token dan refresh token."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,field_description:medsos.field_medsos_platform__brand_color
+msgid "Brand Color"
+msgstr "Warna Merek"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__followers_display
+msgid "Followers Display"
+msgstr "Tampilan Followers"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,help:medsos.field_medsos_platform__icon_class
+msgid "Font Awesome icon shown on account cards without a photo, e.g. fa-youtube-play."
+msgstr "Ikon Font Awesome yang tampil di kartu akun tanpa foto, mis. fa-youtube-play."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Generate a token with the permissions this account needs."
+msgstr "Buat token dengan izin yang dibutuhkan akun ini."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,help:medsos.field_medsos_platform__brand_color
+msgid "Hex color of the platform, e.g. #1877F2."
+msgstr "Warna hex platform, mis. #1877F2."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,field_description:medsos.field_medsos_platform__icon_class
+msgid "Icon Class"
+msgstr "Kelas Ikon"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__last_post_date
+msgid "Last Post Date"
+msgstr "Tanggal Post Terakhir"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Last post:"
+msgstr "Post terakhir:"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "No token"
+msgstr "Belum ada token"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the Meta Graph API Explorer and select your app."
+msgstr "Buka Meta Graph API Explorer dan pilih aplikasi Anda."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the TikTok developer portal and select your app."
+msgstr "Buka portal developer TikTok dan pilih aplikasi Anda."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Open the X developer portal and select your app."
+msgstr "Buka portal developer X dan pilih aplikasi Anda."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Paste it above and click \"Test Connection\"."
+msgstr "Tempel di atas lalu klik \"Test Connection\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"Paste the access token from the platform developer portal, then click\n"
+"                                \"Test Connection\"."
+msgstr "Tempel access token dari portal developer platform, lalu klik \"Test Connection\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Paste them above and click \"Test Connection\"."
+msgstr "Tempel di atas lalu klik \"Test Connection\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Published posts"
+msgstr "Post terbit"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Run the OAuth 2.0 flow with offline access and copy the access and refresh tokens."
+msgstr "Jalankan alur OAuth 2.0 dengan akses offline lalu salin access token dan refresh token."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__scheduled_count
+msgid "Scheduled Count"
+msgstr "Jumlah Terjadwal"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Scheduled posts"
+msgstr "Post terjadwal"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__token_note
+msgid "Short warning shown on the card when the token needs attention."
+msgstr "Peringatan singkat di kartu saat token perlu perhatian."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Technical"
+msgstr "Teknis"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "The token is only visible to Medsos managers."
+msgstr "Token hanya terlihat oleh manajer Medsos."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+msgid "Token Expired"
+msgstr "Token Kedaluwarsa"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+msgid "Token Expiring"
+msgstr "Token Hampir Kedaluwarsa"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__token_note
+msgid "Token Note"
+msgstr "Catatan Token"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Token expired"
+msgstr "Token kedaluwarsa"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Token expires in %s day(s)"
+msgstr "Token berakhir dalam %s hari"

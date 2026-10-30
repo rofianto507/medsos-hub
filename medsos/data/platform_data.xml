@@ -124,4 +124,8 @@
         </record>
 
     </data>
+
+
+    <!-- Branding of the account cards (only fills icons / colors still on the default) -->
+    <function model="medsos.platform" name="_apply_branding"/>
 </odoo>

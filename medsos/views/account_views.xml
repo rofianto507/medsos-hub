@@ -14,7 +14,9 @@
                 <field name="account_type" optional="hide"/>
                 <field name="followers_count"/>
                 <field name="published_count" string="Published"/>
-                <field name="avg_engagement_rate" optional="show"/>
+                <field name="scheduled_count" string="Scheduled" optional="show"/>
+                <field name="last_post_date" widget="remaining_days" optional="show"/>
+                <field name="avg_engagement_rate" optional="hide"/>
                 <field name="token_status" widget="badge"
                        decoration-success="token_status == 'valid'"
                        decoration-warning="token_status == 'expiring'"
@@ -31,26 +33,55 @@
         <field name="name">medsos.account.kanban</field>
         <field name="model">medsos.account</field>
         <field name="arch" type="xml">
-            <kanban highlight_color="color" default_group_by="platform_id" sample="1">
+            <kanban highlight_color="color" sample="1">
                 <field name="state"/>
+                <field name="platform_id"/>
+                <field name="platform_icon_class"/>
+                <field name="platform_brand_color"/>
+                <field name="platform_has_icon"/>
                 <templates>
                     <t t-name="card" class="flex-row">
                         <aside class="me-2">
-                            <field name="avatar" widget="image" options="{'size': [48, 48]}"/>
+                            <!-- profile photo (Odoo placeholder when empty) + small platform badge -->
+                            <div class="position-relative" style="width: 48px; height: 48px;">
+                                <field name="avatar" widget="image" options="{'size': [48, 48]}"/>
+                                <span class="position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center rounded-circle bg-white border overflow-hidden"
+                                      style="width: 22px; height: 22px; margin: 0 -6px -6px 0;"
+                                      t-att-title="record.platform_id.value">
+                                    <img t-if="record.platform_has_icon.raw_value"
+                                         t-att-src="'/web/image/medsos.platform/' + record.platform_id.raw_value + '/icon/64x64'"
+                                         style="width: 16px; height: 16px; object-fit: contain;"/>
+                                    <i t-else="" t-attf-class="fa #{record.platform_icon_class.raw_value || 'fa-share-alt'}"
+                                       t-attf-style="font-size: 12px; color: #{record.platform_brand_color.raw_value || '#6c757d'};"/>
+                                </span>
+                            </div>
                         </aside>
                         <main>
                             <field name="name" class="fw-bold fs-5"/>
                             <field name="username" class="text-muted"/>
                             <div class="mt-1">
-                                <i class="fa fa-users me-1" title="Followers"/>
-                                <field name="followers_count"/>
-                                <span class="ms-3"><i class="fa fa-paper-plane me-1" title="Published"/>
+                                <span title="Followers"><i class="fa fa-users me-1"/>
+                                    <field name="followers_display"/></span>
+                                <span class="ms-3" title="Published posts"><i class="fa fa-paper-plane me-1"/>
                                     <field name="published_count"/></span>
+                                <span class="ms-3" title="Scheduled posts" invisible="not scheduled_count">
+                                    <i class="fa fa-clock-o me-1"/><field name="scheduled_count"/></span>
+                            </div>
+                            <div class="small text-muted" invisible="not last_post_date">
+                                Last post: <field name="last_post_date" widget="remaining_days"/>
+                            </div>
+                            <div class="small text-danger text-truncate" invisible="state != 'error'">
+                                <field name="last_error"/>
                             </div>
                             <footer class="pt-1">
-                                <field name="state" widget="label_selection"
-                                       options="{'classes': {'connected': 'success', 'error': 'danger', 'draft': 'default', 'disabled': 'default'}}"/>
-                                <field name="user_ids" widget="many2many_avatar_user" class="ms-auto"/>
+                                <field name="state" widget="badge"
+                                       decoration-success="state == 'connected'"
+                                       decoration-danger="state == 'error'"/>
+                                <field name="token_note" widget="badge"
+                                       decoration-warning="token_status == 'expiring'"
+                                       decoration-danger="token_status in ('expired', 'none')"
+                                       invisible="token_status == 'valid'"/>
+                                <field name="token_status" invisible="1"/>
                             </footer>
                         </main>
                     </t>
@@ -106,13 +137,9 @@
                             <field name="platform_id" options="{'no_create': True}"/>
                             <field name="platform_code" invisible="1"/>
                             <field name="account_type"/>
-                            <field name="external_id"/>
-                            <field name="parent_external_id"
-                                   invisible="platform_code != 'instagram'"/>
                             <field name="profile_url" widget="url"/>
                         </group>
                         <group>
-                            <field name="user_ids" widget="many2many_avatar_user"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="color" widget="color_picker"/>
                             <field name="last_sync"/>
@@ -143,11 +170,39 @@
                                 <field name="token_expiry"/>
                                 <field name="token_status" widget="badge"/>
                             </group>
-                            <div class="text-muted">
-                                Paste the access token generated from the platform developer
-                                portal (Meta Graph API Explorer, X / TikTok OAuth flow), then click
-                                "Test Connection". The token is only visible to Medsos managers.
+                            <div class="text-muted" invisible="platform_code not in ('facebook', 'instagram', 'threads')">
+                                <ol>
+                                    <li>Open the Meta Graph API Explorer and select your app.</li>
+                                    <li>Generate a token with the permissions this account needs.</li>
+                                    <li>Paste it above and click "Test Connection".</li>
+                                </ol>
                             </div>
+                            <div class="text-muted" invisible="platform_code != 'x'">
+                                <ol>
+                                    <li>Open the X developer portal and select your app.</li>
+                                    <li>Run the OAuth 2.0 flow with offline access and copy the access and refresh tokens.</li>
+                                    <li>Paste them above and click "Test Connection".</li>
+                                </ol>
+                            </div>
+                            <div class="text-muted" invisible="platform_code != 'tiktok'">
+                                <ol>
+                                    <li>Open the TikTok developer portal and select your app.</li>
+                                    <li>Authorize the account and copy the access and refresh tokens.</li>
+                                    <li>Paste them above and click "Test Connection".</li>
+                                </ol>
+                            </div>
+                            <div class="text-muted" invisible="platform_code in ('facebook', 'instagram', 'threads', 'x', 'tiktok')">
+                                Paste the access token from the platform developer portal, then click
+                                "Test Connection".
+                            </div>
+                            <div class="text-muted">The token is only visible to Medsos managers.</div>
+                        </page>
+                        <page string="Technical" name="technical">
+                            <group>
+                                <field name="external_id"/>
+                                <field name="parent_external_id"
+                                       invisible="platform_code != 'instagram'"/>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>
@@ -166,6 +221,11 @@
                 <field name="platform_id"/>
                 <filter name="connected" string="Connected" domain="[('state', '=', 'connected')]"/>
                 <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
+                <separator/>
+                <filter name="token_expiring" string="Token Expiring"
+                        domain="[('token_expiry', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')), ('token_expiry', '&lt;', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter name="token_expired" string="Token Expired"
+                        domain="[('token_expiry', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
