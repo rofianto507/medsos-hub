@@ -2542,3 +2542,14 @@ msgstr "AI tidak mengembalikan caption baru. Silakan coba lagi."
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "selected"
 msgstr "dipilih"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Not configured (Settings > Medsos)"
+msgstr "Belum diatur (Pengaturan > Medsos)"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__ai_info
+msgid "Provider and model from Settings > Medsos that will write the captions."
+msgstr "Penyedia dan model dari Pengaturan > Medsos yang akan menulis caption."

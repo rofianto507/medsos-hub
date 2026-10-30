@@ -100,6 +100,7 @@
                                placeholder="Auto (same as source content)"/>
                         <field name="tone"/>
                         <field name="media_mode"/>
+                        <field name="ai_info" readonly="1"/>
                     </group>
                     <group>
                         <field name="instruction" placeholder="Optional: e.g. mention the 20% discount..."/>

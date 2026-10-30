@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 00:27+0000\n"
-"PO-Revision-Date: 2026-10-30 00:27+0000\n"
+"POT-Creation-Date: 2026-10-30 04:05+0000\n"
+"PO-Revision-Date: 2026-10-30 04:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -216,15 +216,6 @@ msgid ""
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid ""
-"<span class=\"text-muted me-auto\">\n"
-"                            Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
-"                            off the ones you do not want to keep.\n"
-"                        </span>"
-msgstr ""
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "A carousel needs at least 2 media."
@@ -253,6 +244,7 @@ msgid "AI Creativity"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_info
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__ai_model
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__ai_model
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_anthropic
@@ -1792,6 +1784,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Not configured (Settings > Medsos)"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Not scheduled: %s"
 msgstr ""
@@ -2163,6 +2161,12 @@ msgid "Provider"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__ai_info
+msgid ""
+"Provider and model from Settings > Medsos that will write the captions."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__external_url
 msgid "Public URL"
 msgstr ""
@@ -2348,6 +2352,13 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__retry_count
 msgid "Retry Count"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
+"                        off the ones you do not want to keep."
 msgstr ""
 
 #. module: medsos

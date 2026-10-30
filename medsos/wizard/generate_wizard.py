@@ -3,7 +3,7 @@ from odoo.exceptions import UserError
 
 from ..models.medsos_post import POST_TYPES, post_type_label
 from ..services.base import MedsosApiError
-from ..services.llm import get_llm, parse_variants
+from ..services.llm import PROVIDERS, get_llm, parse_variants
 from ..services.prompts import TONES, VARIANT_COUNTS
 
 SHOWN_LIMIT_MAX = 5000
@@ -36,6 +36,8 @@ class MedsosGenerateWizard(models.TransientModel):
         help='"Different media per variant": each variant of a platform starts with another media '
              'of the source content (platforms that publish a single media use a different one per variant; '
              'carousels get another cover).')
+    ai_info = fields.Char('AI Model', compute='_compute_ai_info',
+                          help='Provider and model from Settings > Medsos that will write the captions.')
     step = fields.Selection([('select', 'Select'), ('preview', 'Preview')], default='select')
     lines_count = fields.Integer(compute='_compute_selected_count')
     selected_count = fields.Integer(compute='_compute_selected_count')
@@ -58,6 +60,21 @@ class MedsosGenerateWizard(models.TransientModel):
         for wizard in self:
             wizard.lines_count = len(wizard.line_ids)
             wizard.selected_count = len(wizard.line_ids.filtered('include'))
+
+    def _compute_ai_info(self):
+        icp = self.env['ir.config_parameter'].sudo()
+        configured = bool(icp.get_param('medsos.llm_api_key'))
+        try:
+            llm = get_llm(self.env) if configured else None
+        except MedsosApiError:
+            llm = None
+        if llm:
+            provider = dict(PROVIDERS).get(llm.provider, llm.provider)
+            info = f'{provider} · {llm.model}'
+        else:
+            info = self.env._('Not configured (Settings > Medsos)')
+        for wizard in self:
+            wizard.ai_info = info
 
     # ── Defaults (Settings > Medsos) ──────────────────────────────────
     @api.model
