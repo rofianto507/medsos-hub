@@ -10,11 +10,13 @@
                 <field name="name"/>
                 <field name="category_id"/>
                 <field name="user_id" widget="many2one_avatar_user"/>
-                <field name="post_count" string="Posts"/>
+                <field name="media_count" string="Media"/>
+                <field name="generated_count" string="Generated"/>
+                <field name="post_count" string="Posts" optional="hide"/>
                 <field name="published_post_count" string="Published"/>
-                <field name="total_reach" optional="show"/>
-                <field name="total_engagement" optional="show"/>
-                <field name="avg_engagement_rate" optional="show"/>
+                <field name="total_reach" optional="hide"/>
+                <field name="total_engagement" optional="hide"/>
+                <field name="avg_engagement_rate" optional="hide"/>
                 <field name="create_date" optional="hide"/>
                 <field name="state" widget="badge" decoration-info="state == 'ready'"
                        decoration-success="state == 'done'"/>
