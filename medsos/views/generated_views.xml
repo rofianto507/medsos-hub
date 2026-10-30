@@ -12,9 +12,14 @@
                 <field name="content_id" optional="hide"/>
                 <field name="platform_id"/>
                 <field name="post_type_label" string="Post Type" optional="show"/>
-                <field name="char_count" string="Chars" optional="show"/>
                 <field name="post_count" string="Posts"/>
                 <field name="published_count" string="Published" optional="show"/>
+                <field name="total_views" string="Views" optional="show"/>
+                <field name="total_likes" string="Likes" optional="show"/>
+                <field name="total_comments" string="Comments" optional="show"/>
+                <field name="total_shares" string="Shares" optional="hide"/>
+                <field name="total_reach" string="Reach" optional="hide"/>
+                <field name="avg_engagement_rate" string="ER %" optional="hide"/>
                 <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state == 'published'"
                        decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
@@ -102,6 +107,23 @@
                                     <field name="state" widget="badge"/>
                                 </list>
                             </field>
+                        </page>
+                        <page string="Analytics" name="analytics">
+                            <group>
+                                <group string="Visibility">
+                                    <field name="total_impressions"/>
+                                    <field name="total_reach"/>
+                                    <field name="total_views"/>
+                                </group>
+                                <group string="Interactions">
+                                    <field name="total_likes"/>
+                                    <field name="total_comments"/>
+                                    <field name="total_shares"/>
+                                    <field name="total_saves"/>
+                                    <field name="total_engagement"/>
+                                    <field name="avg_engagement_rate"/>
+                                </group>
+                            </group>
                         </page>
                     </notebook>
                 </sheet>

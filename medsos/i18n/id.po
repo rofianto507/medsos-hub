@@ -1071,7 +1071,7 @@ msgstr "Durasi Video Maks. (detik)"
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generated__media_ids model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Media"
-msgstr ""
+msgstr "Media"
 
 #. module: medsos
 #. odoo-python
@@ -2553,3 +2553,15 @@ msgstr "Belum diatur (Pengaturan > Medsos)"
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__ai_info
 msgid "Provider and model from Settings > Medsos that will write the captions."
 msgstr "Penyedia dan model dari Pengaturan > Medsos yang akan menulis caption."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+msgid "ER %"
+msgstr "ER %"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
+"                        off the ones you do not want to keep."
+msgstr "Tinjau caption tiap platform pada tab masing-masing. Klik kartu untuk mengedit, dan matikan yang tidak ingin disimpan."

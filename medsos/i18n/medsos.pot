@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 04:05+0000\n"
-"PO-Revision-Date: 2026-10-30 04:05+0000\n"
+"POT-Creation-Date: 2026-10-30 05:05+0000\n"
+"PO-Revision-Date: 2026-10-30 05:05+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -411,7 +411,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.ui.menu,name:medsos.menu_medsos_analytics
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 msgid "Analytics"
 msgstr ""
 
@@ -478,6 +478,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__avg_engagement_rate
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__avg_engagement_rate
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__avg_engagement_rate
 msgid "Avg. Engagement Rate (%)"
 msgstr ""
 
@@ -685,6 +686,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Comments"
 msgstr ""
 
@@ -962,6 +964,11 @@ msgid "Duration (s)"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+msgid "ER %"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Endpoints"
 msgstr ""
@@ -1144,6 +1151,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__generated_id
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
 msgid "Generated"
 msgstr ""
 
@@ -1359,7 +1367,7 @@ msgid ""
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Interactions"
 msgstr ""
@@ -1462,6 +1470,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Likes"
 msgstr ""
 
@@ -1581,6 +1590,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__media_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Media"
 msgstr ""
@@ -2276,6 +2286,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__reach
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Reach"
 msgstr ""
 
@@ -2483,6 +2494,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__shares
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__shares
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Shares"
 msgstr ""
 
@@ -2778,22 +2790,26 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_comments
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_comments
 msgid "Total Comments"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__total_engagement
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_engagement
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_engagement
 msgid "Total Engagement"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_impressions
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_impressions
 msgid "Total Impressions"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_likes
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_likes
 msgid "Total Likes"
 msgstr ""
 
@@ -2805,21 +2821,25 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__total_reach
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_reach
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_reach
 msgid "Total Reach"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_saves
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_saves
 msgid "Total Saves"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_shares
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_shares
 msgid "Total Shares"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_views
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_views
 msgid "Total Views"
 msgstr ""
 
@@ -2892,11 +2912,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__views
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Views"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Visibility"
 msgstr ""

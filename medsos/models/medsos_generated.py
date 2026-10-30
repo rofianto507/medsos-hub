@@ -45,6 +45,36 @@ class MedsosGenerated(models.Model):
         ('failed', 'Failed'),
     ], compute='_compute_state', store=True, tracking=True)
 
+    # ── Aggregated analytics (published posts of this generated content) ──
+    total_impressions = fields.Integer(compute='_compute_analytics', store=True)
+    total_reach = fields.Integer(compute='_compute_analytics', store=True)
+    total_views = fields.Integer(compute='_compute_analytics', store=True)
+    total_likes = fields.Integer(compute='_compute_analytics', store=True)
+    total_comments = fields.Integer(compute='_compute_analytics', store=True)
+    total_shares = fields.Integer(compute='_compute_analytics', store=True)
+    total_saves = fields.Integer(compute='_compute_analytics', store=True)
+    total_engagement = fields.Integer(compute='_compute_analytics', store=True)
+    avg_engagement_rate = fields.Float('Avg. Engagement Rate (%)', digits=(16, 2),
+                                       compute='_compute_analytics', store=True,
+                                       aggregator='avg')
+
+    @api.depends('post_ids.state', 'post_ids.impressions', 'post_ids.reach', 'post_ids.views',
+                 'post_ids.likes', 'post_ids.comments', 'post_ids.shares', 'post_ids.saves',
+                 'post_ids.engagement', 'post_ids.engagement_rate')
+    def _compute_analytics(self):
+        for rec in self:
+            posts = rec.post_ids.filtered(lambda p: p.state == 'published')
+            rec.total_impressions = sum(posts.mapped('impressions'))
+            rec.total_reach = sum(posts.mapped('reach'))
+            rec.total_views = sum(posts.mapped('views'))
+            rec.total_likes = sum(posts.mapped('likes'))
+            rec.total_comments = sum(posts.mapped('comments'))
+            rec.total_shares = sum(posts.mapped('shares'))
+            rec.total_saves = sum(posts.mapped('saves'))
+            rec.total_engagement = sum(posts.mapped('engagement'))
+            rates = [r for r in posts.mapped('engagement_rate') if r]
+            rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
+
     @api.depends('post_type', 'platform_code')
     def _compute_post_type_label(self):
         for rec in self:

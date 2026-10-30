@@ -136,7 +136,6 @@
                                       decoration-danger="state == 'failed'">
                                     <field name="platform_id"/>
                                     <field name="post_type_label" string="Post Type"/>
-                                    <field name="char_count"/>
                                     <field name="post_count"/>
                                     <field name="published_count"/>
                                     <field name="state" widget="badge"/>
@@ -158,23 +157,6 @@
                                     <field name="state" widget="badge"/>
                                 </list>
                             </field>
-                        </page>
-                        <page string="Analytics" name="analytics">
-                            <group>
-                                <group string="Visibility">
-                                    <field name="total_impressions"/>
-                                    <field name="total_reach"/>
-                                    <field name="total_views"/>
-                                </group>
-                                <group string="Interactions">
-                                    <field name="total_likes"/>
-                                    <field name="total_comments"/>
-                                    <field name="total_shares"/>
-                                    <field name="total_saves"/>
-                                    <field name="total_engagement"/>
-                                    <field name="avg_engagement_rate"/>
-                                </group>
-                            </group>
                         </page>
                     </notebook>
                 </sheet>
