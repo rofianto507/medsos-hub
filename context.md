@@ -1,7 +1,7 @@
 # Medsos — Project Context
 
 > Ringkasan project untuk melanjutkan pengembangan (manusia maupun AI agent).
-> Terakhir diperbarui: **2026-10-27** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM).
+> Terakhir diperbarui: **2026-10-30** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM; belum ada commit untuk perubahan setelah 2026-10-27).
 
 ---
 
@@ -80,16 +80,17 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── services/                  ← lapisan API (tanpa ORM model)
     │   ├── __init__.py            ← registry CONNECTORS + get_connector(account)
     │   ├── base.py                ← BaseConnector, MedsosApiError, MedsosPublishPending
-    │   ├── llm.py                 ← LLMClient (Anthropic/Gemini/OpenAI via REST), get_llm(env), parse_variants()
-    │   ├── prompts.py             ← prompt bawaan per platform (PLATFORM_PROMPTS)
+    │   ├── llm.py                 ← LLMClient (Anthropic/Gemini/OpenAI via REST): complete(), list_models(), retry 5xx; MODEL_CHOICES, get_llm(env), parse_variants()
+    │   ├── prompts.py             ← prompt bawaan per platform (PLATFORM_PROMPTS) + TONES, VARIANT_COUNTS
     │   ├── meta.py                ← FacebookConnector, InstagramConnector, ThreadsConnector
     │   ├── x.py                   ← XConnector (API v2)
     │   └── tiktok.py              ← TikTokConnector (Content Posting API v2)
     ├── models/
     │   ├── medsos_platform.py     ← medsos.platform
-    │   ├── medsos_master.py       ← medsos.content.category, medsos.tag, medsos.hashtag
+    │   ├── medsos_master.py       ← medsos.content.category, medsos.hashtag (model Tag sudah dihapus)
     │   ├── medsos_account.py      ← medsos.account
-    │   ├── medsos_content.py      ← medsos.content, medsos.media
+    │   ├── medsos_content.py      ← medsos.content, medsos.media (thumbnail `avatar_128`, `action_open_file`)
+    │   ├── res_config_settings.py ← Settings › Medsos: penyedia/model/API key AI, Test Connection, Load Models, default wizard
     │   ├── medsos_post.py         ← medsos.post (= publikasi per akun), medsos.post.log (+ POST_TYPES, cron)
     │   ├── medsos_generated.py    ← medsos.generated (konten generate per platform)
     │   ├── medsos_insight.py      ← medsos.post.insight
@@ -102,8 +103,12 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── data/                      ← sequence, config_parameter, platform_data, ir_cron
     ├── security/                  ← security.xml (privilege + 2 grup + rule multi-company), ir.model.access.csv
     ├── i18n/                      ← medsos.pot, id.po
-    ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock)
-    └── static/description/        ← icon.png (256²), banner.png (560×280), index.html
+    ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock). Belum mencakup fitur 2026-10-28..30 (lihat bagian 9)
+    └── static/
+        ├── description/           ← icon.png (256²), banner.png (560×280), index.html
+        └── src/
+            ├── js/media_file_field.js   ← widget `medsos_media_file` (extends BinaryField): ambil 1 frame video di browser → `avatar_128`, isi `duration`
+            └── scss/generate_wizard.scss ← kartu preview wizard (2 kolom, caption scroll)  — keduanya di bundle `web.assets_backend`
 ```
 
 ---
@@ -115,11 +120,10 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
 | `medsos.platform` | Master platform (5 record default, `noupdate`) | `code` (facebook/instagram/threads/x/tiktok, unik), `provider`, `api_base_url`, `api_version`, `app_id`/`app_secret` (grup manager), batas: `max_caption_length`, `max_hashtags`, `max_media_count`, `max_video_duration`, `support_*`, `ai_prompt` (kosong = prompt bawaan `services/prompts.py`) |
 | `medsos.account` | Akun bisnis per platform (mail.thread) | `platform_id`, `external_id` (Page ID / IG Business ID / Threads ID / X ID / TikTok open_id), `access_token`/`refresh_token` (grup manager), `token_expiry`, `token_status` (compute), `state` (draft/connected/error/disabled), `followers_count`, statistik agregat |
 | `medsos.content.category` | Kategori konten (menu Configuration › Categories) | `name` unik |
-| `medsos.tag` | Label konten | `name` unik |
-| `medsos.hashtag` | Pustaka hashtag (disimpan tanpa `#`) | `platform_ids` (kosong = semua platform) |
-| `medsos.content` | Konten sumber (mail.thread), sequence `CNT/YYYY/00001` | `summary`, `body` (Html), `media_ids`, `hashtag_ids`, `generated_ids`, `state` (draft/ready/done/cancel), total analitik (stored compute) |
-| `medsos.media` | Media konten | `media_type` image/video, `file` (attachment) atau `external_url`; `_get_public_url()` → URL `/web/content/<id>?access_token=…` |
-| `medsos.generated` | **Konten generate**: 1 record per konten sumber × platform (mail.thread). Caption/media/tipe sudah final & bisa diedit; belum terikat akun | `content_id`, `platform_id`, `variant_no`, `ai_model`, `post_type`, `caption`, `link_url`, `media_ids`, `notes` (warning generator), `post_ids`, `state` (compute: draft/scheduled/partial/published/failed dari post anaknya) |
+| `medsos.hashtag` | Pustaka hashtag (disimpan tanpa `#`); dikirim ke AI sebagai "preferred hashtags" | `platform_ids` (kosong = semua platform) |
+| `medsos.content` | Konten sumber (mail.thread), sequence `CNT/YYYY/00001`. Pengelompokan hanya lewat **Kategori** (field Tag sudah dihapus) | `summary`, `body` (Html), `media_ids`, `hashtag_ids`, `generated_ids`, `state` (draft/ready/done/cancel), total analitik (stored compute) |
+| `medsos.media` | Media konten. Klik baris di tab Media → dialog detail (gambar besar, tombol *Open File*); picker file dibatasi `image/*,video/*` (hanya filter UI, belum validasi server) | `media_type` image/video, `file` (attachment) atau `external_url`, `avatar_128` (thumbnail, stored+attachment, `readonly=False`: gambar dihitung dari `file`, **video diisi browser** lewat widget `medsos_media_file`), `duration`; `_get_public_url()` → URL `/web/content/<id>?access_token=…` |
+| `medsos.generated` | **Konten generate**: 1 record per konten sumber × platform (mail.thread). Caption/media/tipe sudah final & bisa diedit; belum terikat akun. Bisa dihapus (ikon hapus di tab *Hasil Generate*), **kecuali** punya post `scheduled/publishing/published` (`@api.ondelete`) | `content_id`, `platform_id`, `variant_no`, `ai_model`, `post_type`, `caption`, `link_url`, `media_ids`, `notes` (warning generator), `post_ids`, `state` (compute: draft/scheduled/partial/published/failed dari post anaknya) |
 | `medsos.post` | **Publikasi** per akun (mail.thread): salinan caption dari konten generate + jadwal/status/ID platform/insight. `generated_id` → hanya boleh akun dengan platform yang sama (constraint `_check_account_platform`) | `caption`, `post_type` (feed/carousel/reel/story/video/text), `media_ids`, `scheduled_date`, `state` (draft/scheduled/publishing/published/failed/cancelled), `external_id`, `external_url`, `external_container_id`, metrik terakhir (stored compute dari insight) |
 | `medsos.post.log` | Log setiap panggilan API | `action`, `status`, `message`, `response` (JSON) |
 | `medsos.post.insight` | Snapshot metrik per waktu | impressions, reach, views, likes, comments, shares, saves, clicks, followers_count → `engagement`, `engagement_rate` |
@@ -130,7 +134,15 @@ Metrik di `medsos.post` = snapshot insight **terbaru**; konten & akun mengagrega
 
 **System parameter:** `medsos.public_base_url` (URL publik HTTPS untuk media; kosong = `web.base.url`),
 `medsos.insight_days` (default 30 — insight hanya diambil untuk postingan N hari terakhir).
-**Pengaturan AI** (Settings › Medsos, `res.config.settings`, disimpan di `ir.config_parameter`): `medsos.llm_provider` (anthropic/gemini/openai), `medsos.llm_model` (kosong = default provider), `medsos.llm_api_key`, `medsos.llm_temperature` (default 0.9).
+**Pengaturan AI** (Settings › Medsos, `res.config.settings`, disimpan di `ir.config_parameter`):
+`medsos.llm_provider` (anthropic/gemini/openai), `medsos.llm_model_<provider>` (id model, atau `custom`),
+`medsos.llm_model_custom` (nama model bebas), `medsos.llm_models_<provider>` (cache JSON daftar model hasil tombol **Load Models**),
+`medsos.llm_api_key`, `medsos.llm_creativity` (`precise`/`balanced`/`creative` → temperature 0.3/0.7/0.9; **disembunyikan dari UI**, default `creative`, ubah lewat system parameter).
+Bawaan wizard Generate: `medsos.default_language` (id res.lang), `medsos.default_tone`, `medsos.default_count`.
+Parameter lama `medsos.llm_model` dan `medsos.llm_temperature` masih dibaca sebagai fallback oleh `get_llm()`.
+UI Settings: kotak status (siap / belum diatur), link ambil API key per penyedia, tombol **Test Connection** (kirim request kecil dengan nilai form, tanpa perlu simpan) dan **Load Models**
+(simpan form → `list_models()` ke API penyedia, disaring hanya model teks → dropdown model memakai daftar itu → halaman reload). Model tersimpan yang tak ada di daftar tampil sebagai "Other" (lihat `default_get`).
+Daftar model bawaan di kode (`MODEL_CHOICES`) cepat usang — Gemini 2.5 (Flash/Flash-Lite/Pro) sudah **tidak tersedia untuk akun baru**; default sekarang `gemini-3.5-flash-lite`. Nama model Gemini 3.x belum diuji satu per satu.
 
 **Cron:** publish terjadwal (5 menit), ambil insight (6 jam), refresh token (harian, token < 7 hari kedaluwarsa).
 
@@ -145,13 +157,17 @@ Rule multi-company di account, content, post, insight.
 1. **Manager** isi App ID/Secret di Platform → buat Akun → tempel access token → **Test Connection**
    (`fetch_profile` → state `connected`, isi username/followers/avatar).
 2. **User** buat Konten sumber (judul, ringkasan/hook, isi, media, hashtag, link, CTA).
-3. Klik **Generate Content** di konten sumber → wizard memilih **platform** (bukan akun; awalnya kosong, tidak ada yang terpilih),
+3. Klik **Generate Content** di konten sumber → wizard (dialog extra-large) memilih **platform** (bukan akun; awalnya kosong, tidak ada yang terpilih),
    **bahasa caption** (`language_id`; kosong = ikut bahasa konten sumber), **jumlah varian per platform**
-   (1–10), nada (`tone`) dan instruksi tambahan → **Generate Preview**: untuk tiap platform dipanggil LLM sekali
-   (`_build_prompts`: system = prompt platform + aturan batas karakter/hashtag/link & format JSON; user = data konten),
-   jawaban di-parse `parse_variants()` → N baris pratinjau per platform (caption berbeda-beda, media difilter sesuai
-   kemampuan platform, `post_type` otomatis, warning bila melebihi batas karakter) → edit → **Create Generated Content**
+   (1–10), nada (`tone`) dan instruksi tambahan — bahasa/nada/jumlah terisi dari bawaan di Settings →
+   **Generate Preview**: untuk tiap platform dipanggil LLM (`_build_prompts`: system = prompt platform + aturan batas karakter/hashtag/link &
+   format JSON; user = data konten), jawaban di-parse `parse_variants()`. Bila LLM mengembalikan **kurang** dari jumlah diminta,
+   kekurangannya diminta lagi (maks 2 kali, caption yang sudah ada disertakan agar tidak diulang); bila tetap kurang, tiap kartu diberi warning.
+   Preview berupa **kartu (kanban) 2 kolom**: platform berwarna, nomor varian, tipe post, saklar *Include*, caption penuh, thumbnail media,
+   hitungan karakter (merah jika melebihi batas), warning. Klik kartu → form edit (caption, tipe, media) → **Create Generated Content**
    → satu record `medsos.generated` per baris (`variant_no`, `ai_model`).
+   Media: dipilih per platform oleh kode (`_select_media`, bukan LLM) — buang tipe yang tak didukung, TikTok+video → 1 video, platform tanpa carousel → media pertama,
+   dipotong `max_media_count`; `post_type` otomatis (>1 media = carousel). Semua varian satu platform memakai media yang sama; LLM tidak diberi tahu isi media.
 4. Di **Konten Generate** klik **Schedule / Publish** → wizard memilih akun (hanya akun `connected` dengan platform
    yang sama; akun yang sudah punya post aktif tidak diusulkan) + mode *Schedule* (tanggal + jeda antar akun) atau
    *Publish Now* → dibuat 1 `medsos.post` per akun.
@@ -165,7 +181,10 @@ Rule multi-company di account, content, post, insight.
 Prompt tiap platform ada di `medsos.platform.ai_prompt` (tombol *Load Default Prompt*; kosong = bawaan). Batas
 karakter/hashtag dikirim ke LLM, tetapi hasil **tidak dipotong otomatis** — jika melebihi batas hanya diberi warning
 (publish tetap diblok oleh `_check_publishable`). Error API/key kosong → `UserError` dengan pesan jelas. Link dikirim
-ke LLM dan diset di `link_url` hanya untuk platform `support_link`. Endpoint/model default belum diuji ke API live.
+ke LLM dan diset di `link_url` hanya untuk platform `support_link`.
+`LLMClient._request` mencoba ulang otomatis untuk HTTP 500/502/503/504 (jeda 2, 5, 10 detik); 429 (kuota) dan error key tidak diulang.
+Pernah teruji live ke **Gemini**: error 503 "high demand" (sementara, sisi Google) dan 404 "model no longer available to new users" (nama model usang).
+Endpoint Anthropic/OpenAI belum diuji live.
 
 ## 6. Connector API (`medsos/services/`)
 
@@ -216,8 +235,14 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 
 **Selesai (v19.0.1.1.0):** master data lengkap, generator konten berbasis LLM (multi-provider, prompt per platform, banyak varian), wizard preview, lapisan konten generate → publikasi per akun,
 penjadwalan + kalender, connector 5 platform, cron publish/insight/token, log API, analitik
-(pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 6 unit test.
-Sudah terinstall & lulus test di DB `medsos`.
+(pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 9 unit test.
+Sudah terinstall di DB `medsos`; 9 test lulus terakhir pada 2026-10-27.
+
+**Ditambahkan 2026-10-28..30 (belum di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
+hapus model Tag; hapus konten generate; kartu preview generate; top-up varian bila LLM kurang; retry 5xx;
+Settings AI baru (status, link key, Test Connection, Load Models, bawaan wizard; kreativitas disembunyikan); model Gemini 3.x.
+Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya **kecuali** teks baru terakhir: pesan galat hapus konten generate,
+petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote only X of Y…".
 
 **Berikutnya (usulan prioritas):**
 1. **OAuth "Connect Account"** — controller `/medsos/oauth/<platform>/start|callback` agar user tidak
@@ -230,12 +255,24 @@ Sudah terinstall & lulus test di DB `medsos`.
 7. Validasi media (ukuran, rasio, durasi, format JPEG IG) sebelum publish.
 8. Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
 9. Settings: bagian AI sudah ada; tambahkan `medsos.public_base_url` & `medsos.insight_days` ke halaman yang sama.
+10. Unit test untuk fitur baru: top-up varian & retry (`LLMClient._request`), `list_models` per penyedia, `action_medsos_test_llm`/`action_medsos_load_models`, `default_get` Settings, larangan hapus `medsos.generated` bila ada post aktif, compute `avatar_128`.
+11. Validasi server untuk `medsos.media` (hanya gambar/video; saat ini hanya filter picker di UI) dan thumbnail untuk media yang hanya punya `external_url`.
+12. Pilihan media per varian / beri LLM info jumlah & tipe media (agar caption cocok untuk carousel); selaraskan ulang `.pot`/`id.po` (lihat daftar di atas).
 
 ---
 
 ## 10. Catatan Kerja dengan AI Agent
 
-- Tabel `medsos_content_template` (model template lama) tertinggal sebagai tabel yatim di DB lokal `medsos`; tidak dipakai.
+- Tabel `medsos_content_template` (model template lama) serta `medsos_tag` dan tabel relasinya tertinggal sebagai tabel yatim di DB lokal `medsos`; tidak dipakai.
+- Jebakan Odoo 19 yang sudah kena (penting untuk perubahan UI/model berikutnya):
+  - Field **`readonly` di view tidak ikut dikirim saat simpan** (`_getChanges`) kecuali diberi `force_save="1"`. Berlaku juga untuk kolom di list x2many (mis. thumbnail `avatar_128`).
+  - Field stored **computed** ikut dihitung ulang saat *onchange* dan menimpa nilai yang diisi klien → compute `avatar_128` sengaja tidak mengubah nilai video.
+  - Kolom stored computed baru **tidak otomatis terisi untuk record lama** saat upgrade (isi manual lewat shell: `env.add_to_compute(...)` + `_recompute_field`).
+  - Nilai param `config_parameter` dimuat oleh `default_get` (bukan `get_values`). Tombol `type="object"` di Settings jalan pada record transient (nilai form belum tersimpan kecuali memanggil `set_values()`).
+  - List x2many dengan `editable=` tidak membuka dialog saat klik; hapus `editable` agar klik baris membuka form dialog.
+  - Ukuran dialog wizard diatur lewat `context={'dialog_size': 'extra-large'}` pada action.
+  - Perubahan Python/manifest/aset JS/SCSS butuh `-u medsos` **dan restart service**; perubahan view saja cukup `-u medsos`.
+- Tes UI di browser belum bisa dilakukan dari sesi agent (tool Chrome butuh sesi baru setelah ekstensi dipasang); verifikasi UI dilakukan user dan lewat shell.
 - Terjemahan lama di DB tidak ditimpa oleh `-u` biasa; setelah mengubah `id.po` jalankan sekali `-u medsos --i18n-overwrite`.
 - Menu root Medsos memakai `sequence="1"` (tampil paling awal, sebelum Discuss = 5).
 - Jika mengganti teks UI membuat `msgid` dobel di `.po/.pot`, gabungkan entrinya (polib, `wrapwidth=0`) agar tidak ada duplicate msgid.

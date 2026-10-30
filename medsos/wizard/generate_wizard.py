@@ -1,10 +1,12 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from ..models.medsos_post import POST_TYPES
+from ..models.medsos_post import POST_TYPES, post_type_label
 from ..services.base import MedsosApiError
 from ..services.llm import get_llm, parse_variants
 from ..services.prompts import TONES, VARIANT_COUNTS
+
+SHOWN_LIMIT_MAX = 5000
 
 
 class MedsosGenerateWizard(models.TransientModel):
@@ -29,6 +31,17 @@ class MedsosGenerateWizard(models.TransientModel):
              'or "target small business owners".')
     step = fields.Selection([('select', 'Select'), ('preview', 'Preview')], default='select')
     line_ids = fields.One2many('medsos.generate.wizard.line', 'wizard_id', string='Preview')
+    # One tab per platform in the preview: same lines as line_ids, filtered by platform code.
+    line_facebook_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'facebook')])
+    line_instagram_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'instagram')])
+    line_threads_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'threads')])
+    line_x_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'x')])
+    line_tiktok_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'tiktok')])
 
     # ── Defaults (Settings > Medsos) ──────────────────────────────────
     @api.model
@@ -242,19 +255,32 @@ class MedsosGenerateWizardLine(models.TransientModel):
     include = fields.Boolean(default=True)
     content_id = fields.Many2one(related='wizard_id.content_id')
     platform_id = fields.Many2one('medsos.platform', required=True)
-    platform_color = fields.Integer(related='platform_id.color')
+    platform_code = fields.Selection(related='platform_id.code')
     variant_no = fields.Integer('Variant', default=1)
     post_type = fields.Selection(POST_TYPES, required=True, default='feed')
+    post_type_label = fields.Char(compute='_compute_post_type_label')
     caption = fields.Text()
     char_count = fields.Integer(compute='_compute_char_count')
     char_limit = fields.Integer(related='platform_id.max_caption_length')
     is_over_limit = fields.Boolean(compute='_compute_char_count')
+    show_limit = fields.Boolean(
+        compute='_compute_char_count',
+        help='The limit is only shown when it is tight enough to matter (e.g. 280 for X, not 63,206).')
+    char_percent = fields.Integer(compute='_compute_char_count')
     media_ids = fields.Many2many('medsos.media', string='Media')
     ai_model = fields.Char('AI Model')
     warning = fields.Text()
+
+    @api.depends('post_type', 'platform_code')
+    def _compute_post_type_label(self):
+        for line in self:
+            line.post_type_label = post_type_label(self.env, line.platform_code, line.post_type)
 
     @api.depends('caption', 'platform_id.max_caption_length')
     def _compute_char_count(self):
         for line in self:
             line.char_count = len(line.caption or '')
-            line.is_over_limit = bool(line.char_limit and line.char_count > line.char_limit)
+            limit = line.char_limit
+            line.is_over_limit = bool(limit and line.char_count > limit)
+            line.show_limit = bool(limit and limit <= SHOWN_LIMIT_MAX)
+            line.char_percent = min(100, round(line.char_count * 100 / limit)) if limit else 0

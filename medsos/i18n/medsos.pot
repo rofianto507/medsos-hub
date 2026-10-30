@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-29 01:39+0000\n"
-"PO-Revision-Date: 2026-10-29 01:39+0000\n"
+"POT-Creation-Date: 2026-10-30 00:01+0000\n"
+"PO-Revision-Date: 2026-10-30 00:01+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -149,6 +149,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "<i class=\"fa fa-paper-plane me-1\" title=\"Published\"/>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "<i class=\"fa fa-pencil me-1\"/>Click to read the full text and edit"
 msgstr ""
 
 #. module: medsos
@@ -519,7 +524,7 @@ msgid "Caption or media is required."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Caption..."
@@ -571,6 +576,11 @@ msgid "Char Count"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_percent
+msgid "Char Percent"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__char_count
 msgid "Characters"
@@ -604,6 +614,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__code
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code
@@ -614,7 +625,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__color
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__color
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__color
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_color
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__color
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__color
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__color
@@ -942,6 +952,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook
 #: model:medsos.platform,name:medsos.platform_facebook
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Facebook"
 msgstr ""
 
@@ -1280,6 +1291,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__instagram
 #: model:medsos.platform,name:medsos.platform_instagram
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Instagram"
 msgstr ""
 
@@ -1400,6 +1412,31 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Limits"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_facebook_ids
+msgid "Line Facebook"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_instagram_ids
+msgid "Line Instagram"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_threads_ids
+msgid "Line Threads"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_tiktok_ids
+msgid "Line Tiktok"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_x_ids
+msgid "Line X"
 msgstr ""
 
 #. module: medsos
@@ -1586,6 +1623,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Models loaded"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Multi-image Post"
 msgstr ""
 
 #. module: medsos
@@ -1966,8 +2009,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_type
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__post_type
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Post Type"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type_label
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_type_label
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__post_type_label
+msgid "Post Type Label"
 msgstr ""
 
 #. module: medsos
@@ -2230,8 +2283,8 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid ""
-"Review the captions below. Click a card to edit it, and switch off the ones you\n"
-"                        do not want to keep."
+"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
+"                        off the ones you do not want to keep."
 msgstr ""
 
 #. module: medsos
@@ -2347,6 +2400,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_content__summary
 msgid "Short hook given to the AI as the main message of the content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__show_limit
+msgid "Show Limit"
 msgstr ""
 
 #. module: medsos
@@ -2468,6 +2526,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_platform__code
 #: model:ir.model.fields,help:medsos.field_medsos_post__platform_code
@@ -2510,6 +2569,13 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__show_limit
+msgid ""
+"The limit is only shown when it is tight enough to matter (e.g. 280 for X, "
+"not 63,206)."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid ""
@@ -2543,6 +2609,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__threads
 #: model:medsos.platform,name:medsos.platform_threads
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Threads"
 msgstr ""
 
@@ -2557,6 +2624,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok
 #: model:medsos.platform,name:medsos.platform_tiktok
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "TikTok"
 msgstr ""
 
@@ -2690,6 +2758,11 @@ msgid "Variant"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "Variant #"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__count
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Variants per Platform"
@@ -2766,6 +2839,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__x
 #: model:medsos.platform,name:medsos.platform_x
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "X (Twitter)"
 msgstr ""
 
@@ -2786,7 +2860,8 @@ msgid "aistudio.google.com/apikey"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "characters"

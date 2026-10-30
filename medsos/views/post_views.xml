@@ -16,7 +16,7 @@
                 <field name="name"/>
                 <field name="account_id"/>
                 <field name="platform_id" optional="show"/>
-                <field name="post_type" optional="show"/>
+                <field name="post_type_label" string="Post Type" optional="show"/>
                 <field name="scheduled_date"/>
                 <field name="published_date" optional="show"/>
                 <field name="impressions" optional="hide"/>

@@ -1,7 +1,7 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from .medsos_post import POST_TYPES
+from .medsos_post import POST_TYPES, post_type_label
 
 
 class MedsosGenerated(models.Model):
@@ -24,6 +24,7 @@ class MedsosGenerated(models.Model):
     variant_no = fields.Integer('Variant', default=1)
     ai_model = fields.Char('AI Model', readonly=True)
     post_type = fields.Selection(POST_TYPES, default='feed', required=True)
+    post_type_label = fields.Char(compute='_compute_post_type_label')
     caption = fields.Text()
     link_url = fields.Char('Link')
     media_ids = fields.Many2many('medsos.media', string='Media')
@@ -43,6 +44,11 @@ class MedsosGenerated(models.Model):
         ('published', 'Published'),
         ('failed', 'Failed'),
     ], compute='_compute_state', store=True, tracking=True)
+
+    @api.depends('post_type', 'platform_code')
+    def _compute_post_type_label(self):
+        for rec in self:
+            rec.post_type_label = post_type_label(self.env, rec.platform_code, rec.post_type)
 
     @api.depends('content_id.name', 'platform_id.name', 'variant_no')
     def _compute_name(self):

@@ -2324,20 +2324,13 @@ msgstr "Tempel API key Anda."
 #. odoo-python
 #: code:addons/medsos/models/medsos_generated.py:0
 msgid "\"%(name)s\" cannot be deleted: it has scheduled or published posts. Cancel or delete those posts first."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid ""
-"Review the captions below. Click a card to edit it, and switch off the ones you\n"
-"                        do not want to keep."
-msgstr ""
+msgstr "\"%(name)s\" tidak bisa dihapus: masih punya postingan terjadwal atau terpublikasi. Batalkan atau hapus postingan itu dulu."
 
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "The AI wrote only %(got)s of the %(wanted)s requested variants. Click Regenerate to try again."
-msgstr ""
+msgstr "AI hanya menulis %(got)s dari %(wanted)s varian yang diminta. Klik Regenerate untuk mencoba lagi."
 
 #. module: medsos
 #. odoo-python
@@ -2389,3 +2382,73 @@ msgstr "Menyimpan pengaturan, lalu menanyakan ke penyedia model apa saja yang bi
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "The provider returned no usable model."
 msgstr "Penyedia tidak mengembalikan model yang bisa dipakai."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "<i class=\"fa fa-pencil me-1\"/>Click to read the full text and edit"
+msgstr "<i class=\"fa fa-pencil me-1\"/>Klik untuk membaca teks lengkap dan mengedit"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_percent
+msgid "Char Percent"
+msgstr "Persen Karakter"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_facebook_ids
+msgid "Line Facebook"
+msgstr "Baris Facebook"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_instagram_ids
+msgid "Line Instagram"
+msgstr "Baris Instagram"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_threads_ids
+msgid "Line Threads"
+msgstr "Baris Threads"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_tiktok_ids
+msgid "Line Tiktok"
+msgstr "Baris TikTok"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_x_ids
+msgid "Line X"
+msgstr "Baris X"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
+"                        off the ones you do not want to keep."
+msgstr ""
+"Tinjau caption tiap platform di tab masing-masing. Klik kartu untuk mengedit, dan matikan\n"
+"                        yang tidak ingin disimpan."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__show_limit
+msgid "Show Limit"
+msgstr "Tampilkan Batas"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__show_limit
+msgid "The limit is only shown when it is tight enough to matter (e.g. 280 for X, not 63,206)."
+msgstr "Batas hanya ditampilkan jika cukup ketat untuk diperhatikan (mis. 280 untuk X, bukan 63.206)."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+msgid "Variant #"
+msgstr "Varian #"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Multi-image Post"
+msgstr "Postingan Multi-gambar"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__post_type_label model:ir.model.fields,field_description:medsos.field_medsos_generated__post_type_label model:ir.model.fields,field_description:medsos.field_medsos_post__post_type_label
+msgid "Post Type Label"
+msgstr "Label Tipe Postingan"

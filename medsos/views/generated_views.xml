@@ -11,7 +11,7 @@
                 <field name="name"/>
                 <field name="content_id" optional="hide"/>
                 <field name="platform_id"/>
-                <field name="post_type" optional="show"/>
+                <field name="post_type_label" string="Post Type" optional="show"/>
                 <field name="char_count" string="Chars" optional="show"/>
                 <field name="post_count" string="Posts"/>
                 <field name="published_count" string="Published" optional="show"/>

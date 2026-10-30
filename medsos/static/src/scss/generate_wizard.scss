@@ -1,12 +1,16 @@
-// Generate Content wizard: caption cards, two per row.
+// Generate Content wizard: caption cards, two per row, captions shortened to a few lines.
 .o_medsos_lines .o_kanban_renderer.o_kanban_ungrouped .o_kanban_record {
     flex: 1 1 calc(50% - 16px);
     max-width: calc(50% - 8px);
     min-width: 320px;
+    cursor: pointer;
 }
 
 .o_medsos_lines .o_medsos_caption {
     white-space: pre-wrap;
-    max-height: 280px;
-    overflow-y: auto;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 7;
+    line-clamp: 7;
+    overflow: hidden;
 }

@@ -18,6 +18,17 @@ POST_TYPES = [
     ('text', 'Text / Thread'),
 ]
 
+# Platforms where several media in one post are not called a "carousel" in their own app.
+MULTI_IMAGE_PLATFORMS = ('facebook', 'x')
+
+
+def post_type_label(env, platform_code, post_type):
+    """Name of the post type as the platform calls it (the stored value stays `carousel`)."""
+    if post_type == 'carousel' and platform_code in MULTI_IMAGE_PLATFORMS:
+        return env._('Multi-image Post')
+    labels = dict(env['medsos.post']._fields['post_type']._description_selection(env))
+    return labels.get(post_type, post_type or '')
+
 INSIGHT_FIELDS = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares', 'saves',
                   'clicks', 'engagement', 'engagement_rate')
 
@@ -43,6 +54,7 @@ class MedsosPost(models.Model):
     color = fields.Integer(related='account_id.color')
 
     post_type = fields.Selection(POST_TYPES, default='feed', required=True)
+    post_type_label = fields.Char(compute='_compute_post_type_label')
     caption = fields.Text()
     link_url = fields.Char('Link')
     media_ids = fields.Many2many('medsos.media', string='Media')
@@ -94,6 +106,11 @@ class MedsosPost(models.Model):
                 raise ValidationError(self.env._(
                     'Account "%(account)s" is not a %(platform)s account.',
                     account=rec.account_id.name, platform=rec.generated_id.platform_id.name))
+
+    @api.depends('post_type', 'platform_code')
+    def _compute_post_type_label(self):
+        for rec in self:
+            rec.post_type_label = post_type_label(self.env, rec.platform_code, rec.post_type)
 
     @api.depends('content_id.name', 'account_id.name')
     def _compute_name(self):

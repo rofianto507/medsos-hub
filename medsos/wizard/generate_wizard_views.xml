@@ -1,6 +1,85 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
+    <!-- Card shown for every caption in the preview (shared by the tab of each platform) -->
+    <record id="view_medsos_generate_line_kanban" model="ir.ui.view">
+        <field name="name">medsos.generate.wizard.line.kanban</field>
+        <field name="model">medsos.generate.wizard.line</field>
+        <field name="arch" type="xml">
+            <kanban create="0" delete="0" records_draggable="0">
+                <field name="is_over_limit"/>
+                <field name="show_limit"/>
+                <field name="char_percent"/>
+                <field name="warning"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center mb-2">
+                            <span class="fw-bold me-2">Variant #<field name="variant_no"/></span>
+                            <span class="badge rounded-pill text-bg-light me-auto"><field name="post_type_label"/></span>
+                            <field name="include" widget="boolean_toggle"/>
+                        </div>
+                        <div class="o_medsos_caption mb-2">
+                            <field name="caption"/>
+                        </div>
+                        <div class="small text-primary mb-2">
+                            <i class="fa fa-pencil me-1"/>Click to read the full text and edit
+                        </div>
+                        <field name="media_ids" widget="many2many_tags_avatar" class="mb-2"/>
+                        <div class="small"
+                             t-att-class="record.is_over_limit.raw_value ? 'text-danger fw-bold' : 'text-muted'">
+                            <field name="char_count"/>
+                            <t t-if="record.show_limit.raw_value"> / <field name="char_limit"/></t>
+                            characters
+                        </div>
+                        <div t-if="record.show_limit.raw_value" class="progress mt-1" style="height: 4px;">
+                            <div class="progress-bar"
+                                 t-attf-class="progress-bar #{record.is_over_limit.raw_value ? 'bg-danger' : (record.char_percent.raw_value >= 90 ? 'bg-warning' : 'bg-success')}"
+                                 t-attf-style="width: #{record.char_percent.raw_value}%;"/>
+                        </div>
+                        <div t-if="record.warning.raw_value"
+                             class="alert alert-warning small mt-2 mb-0 p-2">
+                            <field name="warning"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_medsos_generate_line_form" model="ir.ui.view">
+        <field name="name">medsos.generate.wizard.line.form</field>
+        <field name="model">medsos.generate.wizard.line</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <group>
+                        <field name="platform_id" readonly="1"/>
+                        <field name="variant_no" readonly="1"/>
+                        <field name="post_type"/>
+                        <field name="include"/>
+                    </group>
+                    <group>
+                        <field name="content_id" invisible="1"/>
+                        <field name="media_ids" widget="many2many_tags_avatar"
+                               domain="[('content_id', '=', content_id)]"
+                               options="{'no_create': True}"/>
+                        <field name="ai_model" readonly="1"/>
+                    </group>
+                </group>
+                <field name="caption" placeholder="Caption..."/>
+                <div class="small text-muted">
+                    <field name="char_count" class="oe_inline"/>
+                    <span invisible="not show_limit"> / <field name="char_limit" class="oe_inline"/></span>
+                    characters
+                    <field name="show_limit" invisible="1"/>
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="not warning">
+                    <field name="warning"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
     <record id="view_medsos_generate_wizard_form" model="ir.ui.view">
         <field name="name">medsos.generate.wizard.form</field>
         <field name="model">medsos.generate.wizard</field>
@@ -29,67 +108,31 @@
                 </div>
                 <div invisible="step != 'preview'">
                     <div class="text-muted mb-2">
-                        Review the captions below. Click a card to edit it, and switch off the ones you
-                        do not want to keep.
+                        Review the captions of each platform in its tab. Click a card to edit it, and switch
+                        off the ones you do not want to keep.
                     </div>
-                    <field name="line_ids" nolabel="1" class="o_medsos_lines">
-                        <kanban create="0" delete="0" records_draggable="0">
-                            <field name="platform_color"/>
-                            <field name="is_over_limit"/>
-                            <field name="warning"/>
-                            <templates>
-                                <t t-name="card">
-                                    <div class="d-flex align-items-center mb-2">
-                                        <span t-attf-class="o_tag o_tag_color_#{record.platform_color.raw_value} me-2">
-                                            <field name="platform_id"/>
-                                        </span>
-                                        <span class="text-muted me-2">#<field name="variant_no"/></span>
-                                        <field name="post_type" widget="badge" class="me-auto"/>
-                                        <field name="include" widget="boolean_toggle"/>
-                                    </div>
-                                    <div class="o_medsos_caption mb-2">
-                                        <field name="caption"/>
-                                    </div>
-                                    <field name="media_ids" widget="many2many_tags_avatar" class="mb-2"/>
-                                    <div class="small"
-                                         t-att-class="record.is_over_limit.raw_value ? 'text-danger fw-bold' : 'text-muted'">
-                                        <field name="char_count"/>
-                                        <t t-if="record.char_limit.raw_value"> / <field name="char_limit"/></t>
-                                        characters
-                                    </div>
-                                    <div t-if="record.warning.raw_value"
-                                         class="alert alert-warning small mt-2 mb-0 p-2">
-                                        <field name="warning"/>
-                                    </div>
-                                </t>
-                            </templates>
-                        </kanban>
-                        <form>
-                            <group>
-                                <group>
-                                    <field name="platform_id" readonly="1"/>
-                                    <field name="variant_no" readonly="1"/>
-                                    <field name="post_type"/>
-                                    <field name="include"/>
-                                </group>
-                                <group>
-                                    <field name="content_id" invisible="1"/>
-                                    <field name="media_ids" widget="many2many_tags_avatar"
-                                           domain="[('content_id', '=', content_id)]"
-                                           options="{'no_create': True}"/>
-                                    <field name="ai_model" readonly="1"/>
-                                </group>
-                            </group>
-                            <field name="caption" placeholder="Caption..."/>
-                            <div class="small text-muted">
-                                <field name="char_count" class="oe_inline"/> /
-                                <field name="char_limit" class="oe_inline"/> characters
-                            </div>
-                            <div class="alert alert-warning" role="alert" invisible="not warning">
-                                <field name="warning"/>
-                            </div>
-                        </form>
-                    </field>
+                    <notebook>
+                        <page string="Facebook" name="page_facebook" invisible="not line_facebook_ids">
+                            <field name="line_facebook_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
+                        <page string="Instagram" name="page_instagram" invisible="not line_instagram_ids">
+                            <field name="line_instagram_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
+                        <page string="Threads" name="page_threads" invisible="not line_threads_ids">
+                            <field name="line_threads_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
+                        <page string="X (Twitter)" name="page_x" invisible="not line_x_ids">
+                            <field name="line_x_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
+                        <page string="TikTok" name="page_tiktok" invisible="not line_tiktok_ids">
+                            <field name="line_tiktok_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
+                    </notebook>
                 </div>
                 <footer>
                     <button name="action_generate_preview" type="object" string="Generate Preview"
