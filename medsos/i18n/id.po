@@ -2651,3 +2651,9 @@ msgstr "Token berakhir dalam %s hari"
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_has_icon
 msgid "Platform Has Icon"
 msgstr "Platform Punya Ikon"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, which is not reachable from the internet. Set the system parameter \"medsos.public_base_url\" to a public HTTPS address of this Odoo, or fill in the Public URL of the media."
+msgstr "Media \"%(name)s\" tidak bisa dikirim: platform mengunduhnya dari %(url)s, yang tidak bisa dijangkau dari internet. Isi parameter sistem \"medsos.public_base_url\" dengan alamat HTTPS publik Odoo ini, atau isi Public URL pada media."

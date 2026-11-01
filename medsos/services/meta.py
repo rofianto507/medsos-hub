@@ -127,22 +127,50 @@ class FacebookConnector(_MetaGraphConnector):
             pass
         return {'external_id': post_id, 'external_url': permalink, 'raw': data}
 
+    # Everything comes from /insights (read_insights): the reactions / comments fields of a post
+    # need pages_read_user_content, and the post_impressions* metrics were removed by Meta.
+    INSIGHT_METRICS = ('post_media_view', 'post_total_media_view_unique', 'post_clicks',
+                       'post_reactions_by_type_total', 'post_activity_by_action_type')
+
+    def _post_insights(self, post_id):
+        """{metric: value} where value is a number or a {type: count} dict. Metrics Meta no
+        longer knows are skipped (asked one by one when the combined call is refused)."""
+        def parse(data):
+            return {item['name']: ((item.get('values') or [{}])[-1].get('value') or 0)
+                    for item in data.get('data', [])}
+        try:
+            return parse(self._get(f'{post_id}/insights', metric=','.join(self.INSIGHT_METRICS))), None
+        except MedsosApiError as e:
+            result, error = {}, e
+        for metric in self.INSIGHT_METRICS:
+            try:
+                result.update(parse(self._get(f'{post_id}/insights', metric=metric)))
+            except MedsosApiError as e:
+                error = e
+        return result, error
+
     def fetch_insights(self, post):
-        post_id = post.external_id
-        base = self._get(post_id, fields='reactions.summary(total_count).limit(0),'
-                                         'comments.summary(total_count).limit(0),shares')
-        metrics, error = self._try_insights(f'{post_id}/insights', [
-            'post_impressions,post_impressions_unique,post_clicks',
-            'post_impressions_unique',
-        ])
+        metrics, error = self._post_insights(post.external_id)
+        if error and not metrics:
+            raise error
+
+        def total(value):
+            return sum(v for v in value.values() if isinstance(v, (int, float))) \
+                if isinstance(value, dict) else (value or 0)
+
+        actions = metrics.get('post_activity_by_action_type') or {}
+        if not isinstance(actions, dict):
+            actions = {}
+        views = total(metrics.get('post_media_view'))
         return {
-            'likes': (base.get('reactions') or {}).get('summary', {}).get('total_count', 0),
-            'comments': (base.get('comments') or {}).get('summary', {}).get('total_count', 0),
-            'shares': (base.get('shares') or {}).get('count', 0),
-            'impressions': metrics.get('post_impressions', 0),
-            'reach': metrics.get('post_impressions_unique', 0),
-            'clicks': metrics.get('post_clicks', 0),
-            'raw': {'fields': base, 'insights': metrics, 'insight_error': str(error or '')},
+            'likes': total(metrics.get('post_reactions_by_type_total')) or actions.get('like', 0),
+            'comments': actions.get('comment', 0),
+            'shares': actions.get('share', 0),
+            'views': views,
+            'impressions': views,
+            'reach': total(metrics.get('post_total_media_view_unique')),
+            'clicks': total(metrics.get('post_clicks')),
+            'raw': {'insights': metrics, 'insight_error': str(error or '')},
         }
 
 

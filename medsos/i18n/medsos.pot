@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 02:27+0000\n"
-"PO-Revision-Date: 2026-11-01 02:27+0000\n"
+"POT-Creation-Date: 2026-11-01 15:15+0000\n"
+"PO-Revision-Date: 2026-11-01 15:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1610,6 +1610,16 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Media"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid ""
+"Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, "
+"which is not reachable from the internet. Set the system parameter "
+"\"medsos.public_base_url\" to a public HTTPS address of this Odoo, or fill "
+"in the Public URL of the media."
 msgstr ""
 
 #. module: medsos

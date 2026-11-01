@@ -1,8 +1,20 @@
-from urllib.parse import quote
+import ipaddress
+from urllib.parse import quote, urlparse
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
+
+
+def _is_public_host(host):
+    """False for localhost and private / local network addresses."""
+    if not host or host == 'localhost' or host.endswith(('.localhost', '.local')):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return True  # a domain name
+    return ip.is_global
 
 
 class MedsosContent(models.Model):
@@ -229,23 +241,33 @@ class MedsosMedia(models.Model):
             ('res_field', '=', 'file'),
         ], limit=1)
 
-    def _get_public_url(self):
-        """Public URL the platform servers can download the media from."""
+    def _get_public_url(self, check_reachable=True):
+        """Public URL the platform servers can download the media from.
+
+        ``check_reachable``: refuse a localhost / private address, which the platform cannot
+        download from (it then answers with an unclear "invalid image" error)."""
         self.ensure_one()
         if self.external_url:
             return self.external_url
         attachment = self._get_attachment()
         if not attachment:
             raise UserError(self.env._('Media "%s" has no file.', self.name))
-        token = attachment.generate_access_token()[0]
         icp = self.env['ir.config_parameter'].sudo()
         base_url = icp.get_param('medsos.public_base_url') or icp.get_param('web.base.url')
+        if check_reachable and not _is_public_host(urlparse(base_url).hostname):
+            raise UserError(self.env._(
+                'Media "%(name)s" cannot be sent: the platform downloads it from %(url)s, which is not '
+                'reachable from the internet. Set the system parameter "medsos.public_base_url" to a '
+                'public HTTPS address of this Odoo, or fill in the Public URL of the media.',
+                name=self.name, url=base_url))
+        token = attachment.generate_access_token()[0]
         filename = quote(self.file_name or attachment.name or 'media')
         return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{filename}?access_token={token}"
 
     def action_open_file(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_url', 'url': self._get_public_url(), 'target': 'new'}
+        return {'type': 'ir.actions.act_url', 'url': self._get_public_url(check_reachable=False),
+                'target': 'new'}
 
     def _get_binary(self):
         """Raw bytes + mimetype (used by APIs that require direct upload, e.g. X)."""

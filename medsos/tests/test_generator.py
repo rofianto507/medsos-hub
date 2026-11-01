@@ -165,6 +165,12 @@ class TestMedsosGenerator(TransactionCase):
             post.action_schedule()
 
     def test_media_public_url(self):
+        icp = self.env['ir.config_parameter'].sudo()
+        icp.set_param('medsos.public_base_url', 'https://medsos.example.com')
         url = self.content.media_ids[0]._get_public_url()
-        self.assertIn('/web/content/', url)
+        self.assertTrue(url.startswith('https://medsos.example.com/web/content/'))
         self.assertIn('access_token=', url)
+        # platforms cannot download from a local address
+        icp.set_param('medsos.public_base_url', 'http://localhost:8069')
+        with self.assertRaises(UserError):
+            self.content.media_ids[0]._get_public_url()
