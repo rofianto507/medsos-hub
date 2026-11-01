@@ -2657,3 +2657,31 @@ msgstr "Platform Punya Ikon"
 #: code:addons/medsos/models/medsos_content.py:0
 msgid "Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, which is not reachable from the internet. Set the system parameter \"medsos.public_base_url\" to a public HTTPS address of this Odoo, or fill in the Public URL of the media."
 msgstr "Media \"%(name)s\" tidak bisa dikirim: platform mengunduhnya dari %(url)s, yang tidak bisa dijangkau dari internet. Isi parameter sistem \"medsos.public_base_url\" dengan alamat HTTPS publik Odoo ini, atau isi Public URL pada media."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Comm."
+msgstr "Kom."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Eng."
+msgstr "Eng."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Impr."
+msgstr "Impr."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Saves"
+msgstr "Simpanan"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"The platform has not reported reach or views for this post yet. They usually\n"
+"                                appear with a delay: fetch the insights again later. The engagement rate\n"
+"                                stays at 0 until then."
+msgstr "Platform belum melaporkan jangkauan atau tayangan untuk postingan ini. Biasanya muncul dengan jeda: ambil insight lagi nanti. Engagement rate tetap 0 sampai saat itu."

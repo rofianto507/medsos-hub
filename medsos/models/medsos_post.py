@@ -256,6 +256,8 @@ class MedsosPost(models.Model):
     def _publish(self):
         self.ensure_one()
         connector = self.account_id._get_connector()
+        if self.media_ids._ensure_access_tokens():
+            self.env.cr.commit()  # the platform fetches the media from another connection
         try:
             result = connector.publish(self)
         except MedsosPublishPending as pending:
@@ -300,6 +302,13 @@ class MedsosPost(models.Model):
             'followers_count': self.account_id.followers_count,
             'raw_data': json.dumps(raw, indent=2, default=str) if raw else False,
         })
+        # Nothing changed since the last snapshot: only refresh its date (no duplicate rows).
+        latest = self.insight_ids.sorted(lambda i: (i.date, i.id), reverse=True)[:1]
+        metric_names = [k for k in vals if k in INSIGHT_FIELDS]
+        if latest and all(latest[k] == vals[k] for k in metric_names):
+            latest.write({'date': fields.Datetime.now(), 'followers_count': vals['followers_count'],
+                          'raw_data': vals['raw_data']})
+            return latest
         return self.env['medsos.post.insight'].create(vals)
 
     # ── Cron ──────────────────────────────────────────────────────────

@@ -5,7 +5,9 @@ class MedsosPostInsight(models.Model):
     """Snapshot of a post's metrics at a given time.
 
     Engagement = likes + comments + shares + saves
-    Engagement rate = engagement / reach (fallback: impressions, views, followers) * 100
+    Engagement rate = engagement / reach (fallback: impressions, views) * 100.
+    The follower count is no fallback: with a platform that has not reported reach yet it gave
+    rates above 100%. Without reach the rate stays 0 (= not available).
     """
     _name = 'medsos.post.insight'
     _description = 'Post Insight Snapshot'
@@ -34,10 +36,9 @@ class MedsosPostInsight(models.Model):
                                    compute='_compute_engagement', store=True, aggregator='avg')
     raw_data = fields.Text('Raw Response')
 
-    @api.depends('likes', 'comments', 'shares', 'saves', 'reach', 'impressions', 'views',
-                 'followers_count')
+    @api.depends('likes', 'comments', 'shares', 'saves', 'reach', 'impressions', 'views')
     def _compute_engagement(self):
         for rec in self:
             rec.engagement = rec.likes + rec.comments + rec.shares + rec.saves
-            base = rec.reach or rec.impressions or rec.views or rec.followers_count
+            base = rec.reach or rec.impressions or rec.views
             rec.engagement_rate = (rec.engagement / base * 100.0) if base else 0.0

@@ -264,6 +264,18 @@ class MedsosMedia(models.Model):
         filename = quote(self.file_name or attachment.name or 'media')
         return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{filename}?access_token={token}"
 
+    def _ensure_access_tokens(self):
+        """Create the access token of the hosted files. Returns True when one was created: the
+        platform downloads the file while this transaction is still open, so the token must be
+        committed before the platform is called (otherwise it gets a 404)."""
+        created = False
+        for rec in self.filtered(lambda m: m.file and not m.external_url):
+            attachment = rec._get_attachment()
+            if attachment and not attachment.access_token:
+                attachment.generate_access_token()
+                created = True
+        return created
+
     def action_open_file(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_url', 'url': self._get_public_url(check_reachable=False),
