@@ -2591,11 +2591,6 @@ msgid "Paste them above and click \"Test Connection\"."
 msgstr "Tempel di atas lalu klik \"Test Connection\"."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "Published posts"
-msgstr "Post terbit"
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Run the OAuth 2.0 flow with offline access and copy the access and refresh tokens."
 msgstr "Jalankan alur OAuth 2.0 dengan akses offline lalu salin access token dan refresh token."
@@ -2651,3 +2646,8 @@ msgstr "Token kedaluwarsa"
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "Token expires in %s day(s)"
 msgstr "Token berakhir dalam %s hari"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_has_icon
+msgid "Platform Has Icon"
+msgstr "Platform Punya Ikon"
