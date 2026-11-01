@@ -28,7 +28,7 @@ def _insight_values(data):
 
 class _MetaGraphConnector(BaseConnector):
     default_base_url = 'https://graph.facebook.com'
-    default_version = 'v23.0'
+    default_version = 'v26.0'
 
     def _get(self, path, **params):
         params.setdefault('access_token', self.token)
@@ -68,11 +68,19 @@ class FacebookConnector(_MetaGraphConnector):
     def fetch_profile(self):
         data = self._get(self.external_id,
                          fields='id,name,username,link,followers_count,fan_count,picture{url}')
+        # Pages expose no "following" count; the post count comes from the published_posts summary.
+        media_count = None
+        try:
+            posts = self._get(f'{self.external_id}/published_posts', summary='total_count', limit=1)
+            media_count = (posts.get('summary') or {}).get('total_count')
+        except MedsosApiError:
+            pass
         return {
             'external_id': data.get('id'),
             'username': data.get('username') or data.get('name'),
             'profile_url': data.get('link'),
             'followers_count': data.get('followers_count') or data.get('fan_count'),
+            'media_count': media_count,
             'avatar_url': (data.get('picture') or {}).get('data', {}).get('url'),
         }
 

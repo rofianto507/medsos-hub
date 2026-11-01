@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-30 08:23+0000\n"
-"PO-Revision-Date: 2026-10-30 08:23+0000\n"
+"POT-Creation-Date: 2026-11-01 02:27+0000\n"
+"PO-Revision-Date: 2026-11-01 02:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -2282,11 +2282,6 @@ msgid "Published Post Count"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "Published posts"
-msgstr ""
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Published posts cannot be cancelled."
@@ -2932,6 +2927,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__media_count
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Total Posts on Platform"
 msgstr ""
 

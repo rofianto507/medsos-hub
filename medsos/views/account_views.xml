@@ -62,8 +62,8 @@
                             <div class="mt-1">
                                 <span title="Followers"><i class="fa fa-users me-1"/>
                                     <field name="followers_display"/></span>
-                                <span class="ms-3" title="Published posts"><i class="fa fa-paper-plane me-1"/>
-                                    <field name="published_count"/></span>
+                                <span class="ms-3" title="Total Posts on Platform"><i class="fa fa-paper-plane me-1"/>
+                                    <field name="media_count"/></span>
                                 <span class="ms-3" title="Scheduled posts" invisible="not scheduled_count">
                                     <i class="fa fa-clock-o me-1"/><field name="scheduled_count"/></span>
                             </div>
@@ -151,7 +151,7 @@
                             <group>
                                 <group>
                                     <field name="followers_count"/>
-                                    <field name="following_count"/>
+                                    <field name="following_count" invisible="platform_code == 'facebook'"/>
                                     <field name="media_count"/>
                                 </group>
                                 <group>

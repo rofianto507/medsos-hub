@@ -10,9 +10,9 @@
             <field name="color">4</field>
             <field name="website_url">https://www.facebook.com</field>
             <field name="api_base_url">https://graph.facebook.com</field>
-            <field name="api_version">v23.0</field>
-            <field name="auth_url">https://www.facebook.com/v23.0/dialog/oauth</field>
-            <field name="token_url">https://graph.facebook.com/v23.0/oauth/access_token</field>
+            <field name="api_version">v26.0</field>
+            <field name="auth_url">https://www.facebook.com/v26.0/dialog/oauth</field>
+            <field name="token_url">https://graph.facebook.com/v26.0/oauth/access_token</field>
             <field name="scopes">pages_show_list,pages_read_engagement,pages_manage_posts,read_insights</field>
             <field name="max_caption_length">63206</field>
             <field name="max_hashtags">10</field>
@@ -34,9 +34,9 @@
             <field name="color">9</field>
             <field name="website_url">https://www.instagram.com</field>
             <field name="api_base_url">https://graph.facebook.com</field>
-            <field name="api_version">v23.0</field>
-            <field name="auth_url">https://www.facebook.com/v23.0/dialog/oauth</field>
-            <field name="token_url">https://graph.facebook.com/v23.0/oauth/access_token</field>
+            <field name="api_version">v26.0</field>
+            <field name="auth_url">https://www.facebook.com/v26.0/dialog/oauth</field>
+            <field name="token_url">https://graph.facebook.com/v26.0/oauth/access_token</field>
             <field name="scopes">instagram_basic,instagram_content_publish,instagram_manage_insights,pages_show_list,pages_read_engagement</field>
             <field name="max_caption_length">2200</field>
             <field name="max_hashtags">5</field>
