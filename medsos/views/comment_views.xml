@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_post_comment_list" model="ir.ui.view">
+        <field name="name">medsos.post.comment.list</field>
+        <field name="model">medsos.post.comment</field>
+        <field name="arch" type="xml">
+            <list string="Comments" create="0" decoration-muted="is_reply">
+                <field name="created_time"/>
+                <field name="post_id" optional="show"/>
+                <field name="platform_id" optional="hide"/>
+                <field name="author_name" optional="show"/>
+                <field name="message"/>
+                <field name="is_reply" column_invisible="1"/>
+                <field name="like_count" string="Likes" optional="show"/>
+                <field name="reply_count" string="Replies" optional="hide"/>
+                <field name="sentiment" widget="badge" optional="show"
+                       decoration-success="sentiment == 'positive'"
+                       decoration-danger="sentiment == 'negative'"
+                       decoration-info="sentiment == 'neutral'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_comment_form" model="ir.ui.view">
+        <field name="name">medsos.post.comment.form</field>
+        <field name="model">medsos.post.comment</field>
+        <field name="arch" type="xml">
+            <form string="Comment" create="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="post_id"/>
+                            <field name="platform_id"/>
+                            <field name="author_name"/>
+                            <field name="created_time"/>
+                            <field name="parent_id" invisible="not parent_id"/>
+                        </group>
+                        <group>
+                            <field name="sentiment"/>
+                            <field name="like_count"/>
+                            <field name="reply_count"/>
+                            <field name="permalink_url" widget="url"/>
+                        </group>
+                    </group>
+                    <field name="message"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_comment_search" model="ir.ui.view">
+        <field name="name">medsos.post.comment.search</field>
+        <field name="model">medsos.post.comment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="message"/>
+                <field name="author_name"/>
+                <field name="post_id"/>
+                <field name="content_id"/>
+                <filter name="positive" string="Positive" domain="[('sentiment', '=', 'positive')]"/>
+                <filter name="neutral" string="Neutral" domain="[('sentiment', '=', 'neutral')]"/>
+                <filter name="negative" string="Negative" domain="[('sentiment', '=', 'negative')]"/>
+                <separator/>
+                <filter name="not_analyzed" string="Not Analyzed" domain="[('sentiment', '=', False)]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="created_time"/>
+                <filter name="group_sentiment" string="Sentiment" context="{'group_by': 'sentiment'}"/>
+                <filter name="group_post" string="Post" context="{'group_by': 'post_id'}"/>
+                <filter name="group_content" string="Content" context="{'group_by': 'content_id'}"/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_medsos_post_comment_graph" model="ir.ui.view">
+        <field name="name">medsos.post.comment.graph</field>
+        <field name="model">medsos.post.comment</field>
+        <field name="arch" type="xml">
+            <graph string="Public Response" type="bar" sample="1">
+                <field name="content_id"/>
+                <field name="sentiment"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_medsos_post_comment" model="ir.actions.act_window">
+        <field name="name">Public Response</field>
+        <field name="res_model">medsos.post.comment</field>
+        <field name="view_mode">list,graph,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No comments yet</p>
+            <p>Open a published post and click "Fetch Comments". Comments are also fetched
+                automatically with the insights.</p>
+        </field>
+    </record>
+
+</odoo>

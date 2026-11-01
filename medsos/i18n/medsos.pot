@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 18:27+0000\n"
-"PO-Revision-Date: 2026-11-01 18:27+0000\n"
+"POT-Creation-Date: 2026-11-01 23:44+0000\n"
+"PO-Revision-Date: 2026-11-01 23:44+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -101,10 +101,28 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%(post)s (comments): %(error)s"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid ""
 "%(provider)s answered with the model \"%(model)s\". You can generate content"
 " now."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%(total)s comment(s) stored, %(new)s new."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%s comment(s) analyzed."
 msgstr ""
 
 #. module: medsos
@@ -179,6 +197,16 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "<span class=\"fw-bold me-auto\">Public Response Summary</span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "<span class=\"fw-bold me-auto\">Sentiment</span>"
 msgstr ""
 
 #. module: medsos
@@ -268,6 +296,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__account_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
@@ -391,6 +420,16 @@ msgid "Analytics"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Analyze Comments"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Analyzed"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__anthropic
 msgid "Anthropic (Claude)"
 msgstr ""
@@ -425,6 +464,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__author_name
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 msgid "Author"
 msgstr ""
@@ -670,10 +710,36 @@ msgid "Comm."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form
+msgid "Comment"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__created_time
+msgid "Commented On"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comment_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comments"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_analyzed_date
+msgid "Comments Analyzed On"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_fetched_date
+msgid "Comments Fetched On"
 msgstr ""
 
 #. module: medsos
@@ -681,6 +747,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id
 msgid "Company"
 msgstr ""
@@ -748,6 +815,7 @@ msgstr ""
 #: model:ir.ui.menu,name:medsos.menu_medsos_content_root
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Content"
@@ -815,6 +883,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_uid
@@ -832,6 +901,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_date
@@ -861,6 +931,8 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__date
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
 msgstr ""
@@ -923,6 +995,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name
@@ -1040,8 +1113,18 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Fetch Comments"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Fetch Insights"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__fetched_comment_count
+msgid "Fetched Comments"
 msgstr ""
 
 #. module: medsos
@@ -1259,6 +1342,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id
@@ -1428,6 +1512,11 @@ msgid "Is Over Limit"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__is_reply
+msgid "Is Reply"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__language_id
 msgid ""
 "Language of the captions. Leave empty to write in the language of the source"
@@ -1472,6 +1561,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_uid
@@ -1489,6 +1579,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
@@ -1507,8 +1598,11 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Likes"
 msgstr ""
 
@@ -1550,6 +1644,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__link_url
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__link_url
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__permalink_url
 msgid "Link"
 msgstr ""
 
@@ -1694,6 +1789,7 @@ msgid "Medsos: Refresh Access Tokens"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__message
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__message
 msgid "Message"
 msgstr ""
@@ -1775,6 +1871,24 @@ msgid "Name"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Negative"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Neutral"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_date_deadline
@@ -1804,6 +1918,11 @@ msgid "No Token"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
+msgid "No comments yet"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_generated
 msgid "No generated content yet"
 msgstr ""
@@ -1825,9 +1944,19 @@ msgid "No post yet"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "No summary yet. Fetch the comments, then click \"Analyze Comments\"."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "No token"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Not Analyzed"
 msgstr ""
 
 #. module: medsos
@@ -1839,6 +1968,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__draft
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 msgid "Not Published"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Not analyzed"
 msgstr ""
 
 #. module: medsos
@@ -1943,6 +2078,12 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+msgid "Only published posts have comments."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
 msgid "Only published posts have insights."
 msgstr ""
 
@@ -1961,6 +2102,13 @@ msgstr ""
 msgid ""
 "Open a generated content and click \"Schedule / Publish\" to create posts "
 "for your accounts."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
+msgid ""
+"Open a published post and click \"Fetch Comments\". Comments are also fetched\n"
+"                automatically with the insights."
 msgstr ""
 
 #. module: medsos
@@ -2074,11 +2222,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__platform_id
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Platform"
@@ -2087,6 +2237,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__external_id
 msgid "Platform Account ID"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__external_id
+msgid "Platform Comment ID"
 msgstr ""
 
 #. module: medsos
@@ -2124,8 +2279,19 @@ msgid "Platforms"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Positive"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__post_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__post_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__post_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Post"
 msgstr ""
@@ -2139,6 +2305,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_post_log
 msgid "Post API Log"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_post_comment
+msgid "Post Comment"
 msgstr ""
 
 #. module: medsos
@@ -2252,6 +2423,18 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__ai_info
 msgid ""
 "Provider and model from Settings > Medsos that will write the captions."
+msgstr ""
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_post_comment
+#: model:ir.ui.menu,name:medsos.menu_medsos_comment
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_graph
+msgid "Public Response"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary
+msgid "Public Response Summary"
 msgstr ""
 
 #. module: medsos
@@ -2369,6 +2552,17 @@ msgid "Reach"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Reading comments is not available yet for this platform."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Reading comments is not supported yet for %s."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__ready
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 msgid "Ready"
@@ -2411,6 +2605,17 @@ msgstr ""
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
 msgid ""
 "Register Facebook Pages, Instagram Business, Threads, X and TikTok accounts."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+msgid "Replies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__parent_id
+msgid "Reply To"
 msgstr ""
 
 #. module: medsos
@@ -2573,11 +2778,27 @@ msgid "Selected Count"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__sentiment
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Sentiment"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__sentiment_bar
+msgid "Sentiment Bar"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post_comment__sentiment
+msgid "Set by the AI when the comments are analyzed."
 msgstr ""
 
 #. module: medsos
@@ -2590,6 +2811,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Set the scheduled date of \"%s\" first."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__sentiment_bar
+msgid "Share of positive / neutral / negative comments as one bar."
 msgstr ""
 
 #. module: medsos
@@ -2643,6 +2869,7 @@ msgstr ""
 #: model:ir.model,name:medsos.model_medsos_content
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__content_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__content_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__content_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__content_id
 msgid "Source Content"
 msgstr ""
@@ -2734,6 +2961,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Supported Formats"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__supports_comments
+msgid "Supports Comments"
 msgstr ""
 
 #. module: medsos
@@ -2829,6 +3061,17 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "The token is only visible to Medsos managers."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "There are no comments to analyze. Fetch the comments first."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_post_comment_external_uniq
+msgid "This comment is already stored for the post."
 msgstr ""
 
 #. module: medsos
@@ -3110,6 +3353,11 @@ msgid "Writing style preselected in the Generate Content window."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__response_summary
+msgid "Written by the AI from the comments of the post."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__x
 #: model:medsos.platform,name:medsos.platform_x
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
@@ -3138,6 +3386,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "characters"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "comments, fetched"
 msgstr ""
 
 #. module: medsos

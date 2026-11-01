@@ -261,3 +261,39 @@ def parse_variants(text):
     if not result:
         raise MedsosApiError('The AI answer contained no caption.')
     return result
+
+
+def parse_comment_analysis(text):
+    """Read the answer of the comment analysis.
+
+    Expected: ``{"summary": "...", "comments": [{"id": 1, "sentiment": "positive|neutral|negative"},
+    ...]}``. Returns ``(summary, {id: sentiment})``.
+    """
+    text = (text or '').strip()
+    text = re.sub(r'^```(?:json)?\s*|\s*```$', '', text, flags=re.IGNORECASE)
+    data = None
+    try:
+        data = json.loads(text)
+    except ValueError:
+        match = re.search(r'\{.*\}', text, re.DOTALL)
+        if match:
+            try:
+                data = json.loads(match.group(0))
+            except ValueError:
+                data = None
+    if not isinstance(data, dict):
+        raise MedsosApiError('The AI answer could not be read (expected JSON with "comments").')
+    labels = {}
+    for item in data.get('comments') or []:
+        if not isinstance(item, dict):
+            continue
+        try:
+            number = int(item.get('id'))
+        except (TypeError, ValueError):
+            continue
+        sentiment = str(item.get('sentiment') or '').strip().lower()
+        if sentiment in ('positive', 'neutral', 'negative'):
+            labels[number] = sentiment
+    if not labels:
+        raise MedsosApiError('The AI answer contained no comment label.')
+    return str(data.get('summary') or '').strip(), labels

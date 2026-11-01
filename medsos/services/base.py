@@ -122,3 +122,9 @@ class BaseConnector:
 
     def fetch_insights(self, post):
         raise NotImplementedError
+
+    def fetch_comments(self, post, limit=500):
+        """Comments (and replies) of a published post as a list of dicts with the keys
+        ``external_id, parent_external_id, message, author_name, created_time (UTC naive datetime),
+        like_count, reply_count, permalink_url``."""
+        raise MedsosApiError('Reading comments is not supported yet for this platform.')

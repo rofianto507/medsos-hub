@@ -2,10 +2,14 @@ import json
 import logging
 from datetime import timedelta
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 from ..services.base import MedsosApiError, MedsosPublishPending
+from ..services.llm import get_llm, parse_comment_analysis
+from ..services.prompts import comment_analysis_prompts
 
 _logger = logging.getLogger(__name__)
 
@@ -17,6 +21,11 @@ POST_TYPES = [
     ('video', 'Video'),
     ('text', 'Text / Thread'),
 ]
+
+# Platforms whose connector can read the comments of a post.
+COMMENT_PLATFORMS = ('facebook',)
+# Comments sent to the AI in one analysis (the newest ones).
+ANALYZE_COMMENT_LIMIT = 120
 
 # Platforms where several media in one post are not called a "carousel" in their own app.
 MULTI_IMAGE_PLATFORMS = ('facebook', 'x')
@@ -85,6 +94,20 @@ class MedsosPost(models.Model):
     insight_ids = fields.One2many('medsos.post.insight', 'post_id', string='Insight History')
     last_insight_date = fields.Datetime(compute='_compute_latest_insight', store=True)
 
+    # ── Public response (comments read from the platform) ────────────
+    comment_ids = fields.One2many('medsos.post.comment', 'post_id', string='Comments')
+    fetched_comment_count = fields.Integer('Fetched Comments', compute='_compute_comment_stats')
+    positive_count = fields.Integer('Positive', compute='_compute_comment_stats')
+    neutral_count = fields.Integer('Neutral', compute='_compute_comment_stats')
+    negative_count = fields.Integer('Negative', compute='_compute_comment_stats')
+    sentiment_bar = fields.Html(compute='_compute_comment_stats', sanitize=False,
+                                help='Share of positive / neutral / negative comments as one bar.')
+    comments_fetched_date = fields.Datetime('Comments Fetched On', readonly=True, copy=False)
+    comments_analyzed_date = fields.Datetime('Comments Analyzed On', readonly=True, copy=False)
+    response_summary = fields.Text('Public Response Summary', readonly=True, copy=False,
+                                   help='Written by the AI from the comments of the post.')
+    supports_comments = fields.Boolean(compute='_compute_supports_comments')
+
     # ── Latest metrics (copied from the newest insight snapshot) ─────
     impressions = fields.Integer(compute='_compute_latest_insight', store=True)
     reach = fields.Integer(compute='_compute_latest_insight', store=True)
@@ -98,6 +121,52 @@ class MedsosPost(models.Model):
     engagement_rate = fields.Float('Engagement Rate (%)', digits=(16, 2),
                                    compute='_compute_latest_insight', store=True,
                                    aggregator='avg')
+
+    @api.depends('comment_ids.sentiment')
+    def _compute_comment_stats(self):
+        for rec in self:
+            comments = rec.comment_ids
+            rec.fetched_comment_count = len(comments)
+            rec.positive_count = len(comments.filtered(lambda c: c.sentiment == 'positive'))
+            rec.neutral_count = len(comments.filtered(lambda c: c.sentiment == 'neutral'))
+            rec.negative_count = len(comments.filtered(lambda c: c.sentiment == 'negative'))
+            rec.sentiment_bar = rec._sentiment_bar_html()
+
+    def _sentiment_bar_html(self):
+        """One stacked bar: positive / neutral / negative / not analyzed, with a legend."""
+        self.ensure_one()
+        total = self.fetched_comment_count
+        if not total:
+            return False
+        parts = [
+            ('bg-success', self.env._('Positive'), self.positive_count),
+            ('bg-info', self.env._('Neutral'), self.neutral_count),
+            ('bg-danger', self.env._('Negative'), self.negative_count),
+            ('bg-secondary', self.env._('Not analyzed'),
+             total - self.positive_count - self.neutral_count - self.negative_count),
+        ]
+        segments, legend = [], []
+        for css, label, count in parts:
+            if not count:
+                continue
+            percent = round(count * 100 / total)
+            segments.append(Markup(
+                '<div class="progress-bar {css}" role="progressbar" style="width: {width}%" '
+                'title="{label}: {count}"></div>').format(
+                    css=css, width=count * 100 / total, label=label, count=count))
+            legend.append(Markup(
+                '<span class="me-3 text-nowrap"><span class="badge rounded-pill {css} me-1">&nbsp;</span>'
+                '{label} <b>{count}</b> <span class="text-muted">({percent}%)</span></span>').format(
+                    css=css, label=label, count=count, percent=percent))
+        return Markup(
+            '<div class="progress mb-2" style="height: 18px;">{segments}</div>'
+            '<div class="d-flex flex-wrap">{legend}</div>').format(
+                segments=Markup('').join(segments), legend=Markup('').join(legend))
+
+    @api.depends('platform_code')
+    def _compute_supports_comments(self):
+        for rec in self:
+            rec.supports_comments = rec.platform_code in COMMENT_PLATFORMS
 
     @api.constrains('generated_id', 'account_id')
     def _check_account_platform(self):
@@ -225,6 +294,12 @@ class MedsosPost(models.Model):
                 post._fetch_insights()
             except MedsosApiError as e:
                 errors.append(f'{post.display_name}: {e}')
+            if post.supports_comments:
+                try:
+                    post._fetch_comments()
+                except MedsosApiError as e:
+                    errors.append(self.env._('%(post)s (comments): %(error)s',
+                                             post=post.display_name, error=e))
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
@@ -232,6 +307,56 @@ class MedsosPost(models.Model):
                 'title': self.env._('Insights'),
                 'message': '\n'.join(errors) if errors else self.env._('Insights updated.'),
                 'type': 'warning' if errors else 'success',
+                'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
+            },
+        }
+
+    def action_fetch_comments(self):
+        self.ensure_one()
+        if self.state != 'published' or not self.external_id:
+            raise UserError(self.env._('Only published posts have comments.'))
+        if not self.supports_comments:
+            raise UserError(self.env._('Reading comments is not supported yet for %s.',
+                                       self.platform_id.name))
+        try:
+            created = self._fetch_comments()
+        except MedsosApiError as e:
+            raise UserError(str(e)) from e
+        return self._notify(self.env._('Comments'), self.env._(
+            '%(total)s comment(s) stored, %(new)s new.', total=len(self.comment_ids), new=created))
+
+    def action_analyze_comments(self):
+        """Let the AI label the sentiment of the comments and summarize the public response."""
+        self.ensure_one()
+        comments = self.comment_ids.filtered('message').sorted(
+            lambda c: (c.created_time or c.create_date, c.id))
+        if not comments:
+            raise UserError(self.env._('There are no comments to analyze. Fetch the comments first.'))
+        comments = comments[-ANALYZE_COMMENT_LIMIT:]
+        try:
+            llm = get_llm(self.env)
+            numbered = list(enumerate(comments, 1))
+            system, user = comment_analysis_prompts(
+                self.caption, [(n, c.message, c.is_reply) for n, c in numbered])
+            summary, labels = parse_comment_analysis(llm.complete(system, user, max_tokens=6000))
+        except MedsosApiError as e:
+            raise UserError(str(e)) from e
+        for number, comment in numbered:
+            if number in labels:
+                comment.write({'sentiment': labels[number]})
+        self.write({'response_summary': summary or False,
+                    'comments_analyzed_date': fields.Datetime.now()})
+        return self._notify(self.env._('Comments'), self.env._(
+            '%s comment(s) analyzed.', len(labels)))
+
+    def _notify(self, title, message, notif_type='success'):
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': title,
+                'message': message,
+                'type': notif_type,
                 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
             },
         }
@@ -311,6 +436,39 @@ class MedsosPost(models.Model):
             return latest
         return self.env['medsos.post.insight'].create(vals)
 
+    def _fetch_comments(self):
+        """Store the comments of the post (new ones are added, known ones are refreshed).
+        Returns the number of new comments."""
+        self.ensure_one()
+        connector = self.account_id._get_connector()
+        try:
+            items = connector.fetch_comments(self)
+        except MedsosApiError as e:
+            self._log('comment', 'error', str(e))
+            raise
+        Comment = self.env['medsos.post.comment']
+        known = {c.external_id: c for c in self.comment_ids}
+        created = 0
+        for item in items:
+            vals = {key: item[key] for key in ('message', 'author_name', 'created_time',
+                                                'like_count', 'reply_count', 'permalink_url')}
+            comment = known.get(item['external_id'])
+            if comment:
+                changed = {k: v for k, v in vals.items() if comment[k] != v}
+                if changed:
+                    comment.write(changed)
+            else:
+                known[item['external_id']] = Comment.create(
+                    dict(vals, post_id=self.id, external_id=item['external_id']))
+                created += 1
+        for item in items:  # link the replies to their comment
+            parent = known.get(item.get('parent_external_id'))
+            comment = known[item['external_id']]
+            if parent and comment.parent_id != parent:
+                comment.parent_id = parent
+        self.comments_fetched_date = fields.Datetime.now()
+        return created
+
     # ── Cron ──────────────────────────────────────────────────────────
     @api.model
     def _cron_publish_scheduled(self, batch_size=50):
@@ -351,6 +509,13 @@ class MedsosPost(models.Model):
                 self.env.cr.rollback()
                 _logger.warning('Medsos: insight fetch failed for post %s: %s', post.id, e)
             self.env.cr.commit()
+            if post.supports_comments:
+                try:
+                    post._fetch_comments()
+                except Exception as e:  # noqa: BLE001
+                    self.env.cr.rollback()
+                    _logger.warning('Medsos: comment fetch failed for post %s: %s', post.id, e)
+                self.env.cr.commit()
 
 
 class MedsosPostLog(models.Model):
@@ -363,6 +528,7 @@ class MedsosPostLog(models.Model):
     action = fields.Selection([
         ('publish', 'Publish'),
         ('insight', 'Insight'),
+        ('comment', 'Comment'),
         ('other', 'Other'),
     ], required=True, default='other')
     status = fields.Selection([

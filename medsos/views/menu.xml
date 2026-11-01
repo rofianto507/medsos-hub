@@ -22,6 +22,8 @@
               action="action_medsos_post_performance" sequence="10"/>
     <menuitem id="menu_medsos_insight" name="Insight History" parent="menu_medsos_analytics"
               action="action_medsos_post_insight" sequence="20"/>
+    <menuitem id="menu_medsos_comment" name="Public Response" parent="menu_medsos_analytics"
+              action="action_medsos_post_comment" sequence="30"/>
 
     <!-- Accounts -->
     <menuitem id="menu_medsos_account" name="Accounts" parent="menu_medsos_root"

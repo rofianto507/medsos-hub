@@ -93,6 +93,10 @@
                             invisible="state not in ('draft', 'failed')"/>
                     <button name="action_fetch_insights" type="object" string="Fetch Insights"
                             class="btn-primary" invisible="state != 'published'"/>
+                    <button name="action_fetch_comments" type="object" string="Fetch Comments"
+                            invisible="state != 'published' or not supports_comments"/>
+                    <button name="action_analyze_comments" type="object" string="Analyze Comments"
+                            invisible="state != 'published' or not fetched_comment_count"/>
                     <button name="action_open_external" type="object" string="Open Post"
                             icon="fa-external-link" invisible="not external_url"/>
                     <button name="action_reset_draft" type="object" string="Reset to Draft"
@@ -195,6 +199,50 @@
                                     <field name="engagement_rate" string="ER %"/>
                                 </list>
                             </field>
+                        </page>
+                        <page string="Comments" name="comments" invisible="state != 'published'">
+                            <field name="supports_comments" invisible="1"/>
+                            <div class="alert alert-info" role="status" invisible="supports_comments">
+                                Reading comments is not available yet for this platform.
+                            </div>
+                            <div invisible="not supports_comments">
+                                <div class="o_medsos_summary rounded border-start border-4 border-primary bg-light p-3 mb-3"
+                                     invisible="not response_summary">
+                                    <div class="d-flex align-items-center mb-1">
+                                        <span class="fw-bold me-auto">Public Response Summary</span>
+                                        <span class="small text-muted" invisible="not comments_analyzed_date">
+                                            Analyzed <field name="comments_analyzed_date" widget="datetime"/>
+                                        </span>
+                                    </div>
+                                    <field name="response_summary" nolabel="1"/>
+                                </div>
+                                <div class="alert alert-light border" role="status" invisible="response_summary">
+                                    No summary yet. Fetch the comments, then click "Analyze Comments".
+                                </div>
+                                <div class="mb-3" invisible="not fetched_comment_count">
+                                    <div class="d-flex align-items-center mb-1">
+                                        <span class="fw-bold me-auto">Sentiment</span>
+                                        <span class="small text-muted" invisible="not comments_fetched_date">
+                                            <field name="fetched_comment_count"/> comments, fetched
+                                            <field name="comments_fetched_date" widget="datetime"/>
+                                        </span>
+                                    </div>
+                                    <field name="sentiment_bar" nolabel="1"/>
+                                </div>
+                                <field name="comment_ids" readonly="1">
+                                    <list decoration-muted="is_reply">
+                                        <field name="sentiment" widget="badge"
+                                               decoration-success="sentiment == 'positive'"
+                                               decoration-danger="sentiment == 'negative'"
+                                               decoration-info="sentiment == 'neutral'"/>
+                                        <field name="author_name"/>
+                                        <field name="message" class="text-wrap"/>
+                                        <field name="is_reply" column_invisible="1"/>
+                                        <field name="like_count" string="Likes"/>
+                                        <field name="created_time" string="Date"/>
+                                    </list>
+                                </field>
+                            </div>
                         </page>
                         <page string="API Log" name="logs">
                             <field name="log_ids" readonly="1">

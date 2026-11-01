@@ -6,6 +6,7 @@ API references (verify the API version regularly, Meta deprecates versions ~ever
 * Threads API       : https://developers.facebook.com/docs/threads
 """
 import json
+from datetime import datetime, timezone
 
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
 
@@ -149,6 +150,31 @@ class FacebookConnector(_MetaGraphConnector):
                 error = e
         return result, error
 
+    def fetch_comments(self, post, limit=500):
+        """Comments and replies of the post (needs pages_read_user_content)."""
+        params = {'filter': 'stream', 'order': 'chronological', 'limit': 100,
+                  'fields': 'id,message,from,created_time,like_count,comment_count,parent,permalink_url'}
+        result = []
+        while len(result) < limit:
+            data = self._get(f'{post.external_id}/comments', **params)
+            for item in data.get('data', []):
+                result.append({
+                    'external_id': item['id'],
+                    'parent_external_id': (item.get('parent') or {}).get('id'),
+                    'message': item.get('message') or '',
+                    'author_name': (item.get('from') or {}).get('name'),
+                    'created_time': _graph_time(item.get('created_time')),
+                    'like_count': item.get('like_count') or 0,
+                    'reply_count': item.get('comment_count') or 0,
+                    'permalink_url': item.get('permalink_url'),
+                })
+            paging = data.get('paging') or {}
+            after = (paging.get('cursors') or {}).get('after')
+            if not (paging.get('next') and after):
+                break
+            params['after'] = after
+        return result[:limit]
+
     def fetch_insights(self, post):
         metrics, error = self._post_insights(post.external_id)
         if error and not metrics:
@@ -172,6 +198,17 @@ class FacebookConnector(_MetaGraphConnector):
             'clicks': total(metrics.get('post_clicks')),
             'raw': {'insights': metrics, 'insight_error': str(error or '')},
         }
+
+
+def _graph_time(value):
+    """'2026-11-01T18:22:02+0000' -> naive UTC datetime (what Odoo stores)."""
+    if not value:
+        return None
+    try:
+        parsed = datetime.strptime(value, '%Y-%m-%dT%H:%M:%S%z')
+    except ValueError:
+        return None
+    return parsed.astimezone(timezone.utc).replace(tzinfo=None)
 
 
 class _ContainerMixin:

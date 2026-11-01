@@ -39,6 +39,7 @@ Medsos - Social Media Content Hub
         'views/generated_views.xml',
         'views/post_views.xml',
         'views/insight_views.xml',
+        'views/comment_views.xml',
         'views/res_config_settings_views.xml',
         'views/menu.xml',
     ],
@@ -46,6 +47,7 @@ Medsos - Social Media Content Hub
         'web.assets_backend': [
             'medsos/static/src/js/media_file_field.js',
             'medsos/static/src/scss/generate_wizard.scss',
+            'medsos/static/src/scss/post_form.scss',
         ],
     },
     'images': ['static/description/banner.png'],

@@ -61,3 +61,29 @@ DEFAULT_PROMPT = (
 
 def default_prompt(code):
     return PLATFORM_PROMPTS.get(code, DEFAULT_PROMPT)
+
+
+COMMENT_ANALYSIS_SYSTEM = (
+    'You analyze the public response to a social media post. You receive the caption of the post and '
+    'a numbered list of comments (replies are marked with "reply"). Respond with JSON only, no text '
+    'around it, in exactly this shape:\n'
+    '{"summary": "...", "comments": [{"id": 1, "sentiment": "positive"}]}\n'
+    'Rules:\n'
+    '- "sentiment" is one of "positive", "neutral", "negative": how the writer feels about the post, '
+    'the brand or the offer. Praise, interest and thanks are positive; plain statements, tags and '
+    'emoji-only comments are neutral; complaints, doubts, anger and sarcasm are negative.\n'
+    '- Give every comment exactly one entry, using the number it was given.\n'
+    '- "summary" is 2 to 4 short sentences about the public response: the general mood, the topics '
+    'that come up most, questions that remain unanswered and complaints worth acting on. Write it in the same '
+    'language as most comments. Do not invent comments and do not quote names.'
+)
+
+
+def comment_analysis_prompts(caption, comments):
+    """``comments``: list of (number, text, is_reply). Returns (system, user)."""
+    lines = []
+    for number, text, is_reply in comments:
+        text = ' '.join((text or '').split())[:500]
+        lines.append(f'{number}. {"(reply) " if is_reply else ""}{text}')
+    user = f'Post caption:\n{(caption or "").strip()[:1500]}\n\nComments:\n' + '\n'.join(lines)
+    return COMMENT_ANALYSIS_SYSTEM, user

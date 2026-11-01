@@ -18,3 +18,5 @@ access_medsos_post_insight_manager,medsos.post.insight manager,model_medsos_post
 access_medsos_generate_wizard_user,medsos.generate.wizard user,model_medsos_generate_wizard,group_medsos_user,1,1,1,1
 access_medsos_generate_wizard_line_user,medsos.generate.wizard.line user,model_medsos_generate_wizard_line,group_medsos_user,1,1,1,1
 access_medsos_publish_wizard_user,medsos.publish.wizard user,model_medsos_publish_wizard,group_medsos_user,1,1,1,1
+access_medsos_post_comment_user,medsos.post.comment user,model_medsos_post_comment,group_medsos_user,1,1,1,0
+access_medsos_post_comment_manager,medsos.post.comment manager,model_medsos_post_comment,group_medsos_manager,1,1,1,1

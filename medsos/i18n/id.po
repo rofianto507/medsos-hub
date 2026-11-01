@@ -2685,3 +2685,212 @@ msgid ""
 "                                appear with a delay: fetch the insights again later. The engagement rate\n"
 "                                stays at 0 until then."
 msgstr "Platform belum melaporkan jangkauan atau tayangan untuk postingan ini. Biasanya muncul dengan jeda: ambil insight lagi nanti. Engagement rate tetap 0 sampai saat itu."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%(post)s (comments): %(error)s"
+msgstr "%(post)s (komentar): %(error)s"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%(total)s comment(s) stored, %(new)s new."
+msgstr "%(total)s komentar tersimpan, %(new)s baru."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%s comment(s) analyzed."
+msgstr "%s komentar dianalisis."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Analyze Comments"
+msgstr "Analisis Komentar"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form
+msgid "Comment"
+msgstr "Komentar"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__created_time
+msgid "Commented On"
+msgstr "Dikomentari Pada"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_analyzed_date
+msgid "Comments Analyzed On"
+msgstr "Komentar Dianalisis Pada"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_fetched_date
+msgid "Comments Fetched On"
+msgstr "Komentar Diambil Pada"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Fetch Comments"
+msgstr "Ambil Komentar"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__fetched_comment_count
+msgid "Fetched Comments"
+msgstr "Komentar Terambil"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__is_reply
+msgid "Is Reply"
+msgstr "Adalah Balasan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Negative"
+msgstr "Negatif"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Neutral"
+msgstr "Netral"
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
+msgid "No comments yet"
+msgstr "Belum ada komentar"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Not Analyzed"
+msgstr "Belum Dianalisis"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Only published posts have comments."
+msgstr "Hanya postingan yang sudah terbit yang punya komentar."
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
+msgid ""
+"Open a published post and click \"Fetch Comments\". Comments are also fetched\n"
+"                automatically with the insights."
+msgstr "Buka postingan yang sudah terbit lalu klik \"Ambil Komentar\". Komentar juga diambil otomatis bersama insight."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__external_id
+msgid "Platform Comment ID"
+msgstr "ID Komentar di Platform"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+msgid "Positive"
+msgstr "Positif"
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_post_comment
+msgid "Post Comment"
+msgstr "Komentar Postingan"
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_post_comment model:ir.ui.menu,name:medsos.menu_medsos_comment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_graph
+msgid "Public Response"
+msgstr "Respon Publik"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Public Response Summary"
+msgstr "Ringkasan Respon Publik"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Reading comments is not available yet for this platform."
+msgstr "Membaca komentar belum tersedia untuk platform ini."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Reading comments is not supported yet for %s."
+msgstr "Membaca komentar belum didukung untuk %s."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+msgid "Replies"
+msgstr "Balasan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__parent_id
+msgid "Reply To"
+msgstr "Membalas"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__sentiment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Sentiment"
+msgstr "Sentimen"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post_comment__sentiment
+msgid "Set by the AI when the comments are analyzed."
+msgstr "Diisi oleh AI saat komentar dianalisis."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__supports_comments
+msgid "Supports Comments"
+msgstr "Mendukung Komentar"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "There are no comments to analyze. Fetch the comments first."
+msgstr "Belum ada komentar untuk dianalisis. Ambil komentar terlebih dahulu."
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_post_comment_external_uniq
+msgid "This comment is already stored for the post."
+msgstr "Komentar ini sudah tersimpan untuk postingan tersebut."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__response_summary
+msgid "Written by the AI from the comments of the post."
+msgstr "Ditulis oleh AI dari komentar postingan."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "<span class=\"fw-bold me-auto\">Public Response Summary</span>"
+msgstr "<span class=\"fw-bold me-auto\">Ringkasan Respon Publik</span>"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Analyzed"
+msgstr "Dianalisis"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "No summary yet. Fetch the comments, then click \"Analyze Comments\"."
+msgstr "Belum ada ringkasan. Ambil komentar, lalu klik \"Analisis Komentar\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "<span class=\"fw-bold me-auto\">Sentiment</span>"
+msgstr "<span class=\"fw-bold me-auto\">Sentimen</span>"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Not analyzed"
+msgstr "Belum dianalisis"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__sentiment_bar
+msgid "Sentiment Bar"
+msgstr "Bar Sentimen"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__sentiment_bar
+msgid "Share of positive / neutral / negative comments as one bar."
+msgstr "Proporsi komentar positif / netral / negatif dalam satu bar."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "comments, fetched"
+msgstr "komentar, diambil"
