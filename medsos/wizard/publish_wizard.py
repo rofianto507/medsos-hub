@@ -10,10 +10,12 @@ class MedsosPublishWizard(models.TransientModel):
 
     generated_id = fields.Many2one('medsos.generated', required=True, ondelete='cascade')
     platform_id = fields.Many2one(related='generated_id.platform_id')
+    company_id = fields.Many2one(related='generated_id.company_id')
     account_ids = fields.Many2many(
         'medsos.account', string='Accounts',
         compute='_compute_account_ids', store=True, readonly=False,
-        domain="[('platform_id', '=', platform_id), ('state', '=', 'connected')]")
+        domain="[('platform_id', '=', platform_id), ('state', '=', 'connected'), "
+               "('company_id', '=', company_id)]")
     mode = fields.Selection([
         ('schedule', 'Schedule'),
         ('now', 'Publish Now'),
@@ -31,6 +33,7 @@ class MedsosPublishWizard(models.TransientModel):
             wiz.account_ids = self.env['medsos.account'].search([
                 ('platform_id', '=', wiz.generated_id.platform_id.id),
                 ('state', '=', 'connected'),
+                ('company_id', '=', wiz.generated_id.company_id.id),
                 ('id', 'not in', used.ids),
             ])
 

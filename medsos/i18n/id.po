@@ -2985,3 +2985,239 @@ msgstr "Menguji koneksi..."
 #: code:addons/medsos/static/src/js/slow_actions.js:0
 msgid "Writing the captions with AI. This can take up to a minute..."
 msgstr "AI sedang menulis caption. Ini bisa memakan waktu hingga satu menit..."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "%(ok)s account(s) connected, %(failed)s with an error: %(names)s."
+msgstr "%(ok)s akun terhubung, %(failed)s mengalami error: %(names)s."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "%s account(s) connected."
+msgstr "%s akun berhasil terhubung."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__selected
+msgid "Add"
+msgstr "Tambahkan"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid "Add Selected Pages"
+msgstr "Tambahkan Page Terpilih"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__account_id
+msgid "Already Connected As"
+msgstr "Sudah Terhubung Sebagai"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__oauth_callback_url
+msgid "Callback URL"
+msgstr "URL Callback"
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_connect_wizard model:ir.ui.menu,name:medsos.menu_medsos_connect model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid "Connect Account"
+msgstr "Hubungkan Akun"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect Accounts"
+msgstr "Hubungkan Akun"
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_connect_wizard
+msgid "Connect Social Media Accounts"
+msgstr "Hubungkan Akun Media Sosial"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid "Continue with Facebook"
+msgstr "Lanjutkan dengan Facebook"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__oauth_config_id
+msgid "Facebook Login for Business: ID of the configuration (token type, permissions) created in the Meta app. When empty, the OAuth Scopes are requested instead."
+msgstr "Facebook Login for Business: ID konfigurasi (jenis token, izin) yang dibuat di aplikasi Meta. Jika kosong, OAuth Scopes yang diminta."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid ""
+"Facebook gave access to these Pages. Switch off the ones you do not want to manage\n"
+"                            here, then click \"Add Selected Pages\". Pages already connected are updated with a\n"
+"                            new token."
+msgstr "Facebook memberi akses ke Page berikut. Matikan yang tidak ingin dikelola di sini, lalu klik \"Tambahkan Page Terpilih\". Page yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__redirect_uri
+msgid "Leave empty to use the callback URL of this Odoo (shown below)."
+msgstr "Kosongkan untuk memakai URL callback Odoo ini (tampil di bawah)."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid "Log In Again"
+msgstr "Login Ulang"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__oauth_config_id
+msgid "Login Configuration ID"
+msgstr "ID Konfigurasi Login"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_state
+msgid "Oauth State"
+msgstr "State OAuth"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__name
+msgid "Page"
+msgstr "Page"
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_connect_wizard_line
+msgid "Page Found While Connecting"
+msgstr "Page yang Ditemukan Saat Menghubungkan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__external_id
+msgid "Page ID"
+msgstr "ID Page"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_form
+msgid "Page(s) selected"
+msgstr "Page dipilih"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__line_ids
+msgid "Pages"
+msgstr "Page"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__picture_url
+msgid "Picture Url"
+msgstr "URL Gambar"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__oauth_callback_url
+msgid "Register this URL as a valid OAuth redirect URI in the developer app."
+msgstr "Daftarkan URL ini sebagai OAuth redirect URI yang valid di aplikasi developer."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Select at least one Page."
+msgstr "Pilih minimal satu Page."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__start
+msgid "Start"
+msgstr "Mulai"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/controllers/main.py:0
+msgid "The platform did not return an authorization code."
+msgstr "Platform tidak mengembalikan kode otorisasi."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__tasks
+msgid "Your Access"
+msgstr "Akses Anda"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect %s Pages"
+msgstr "Hubungkan Page %s"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Add Manually"
+msgstr "Tambah Manual"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Facebook account that manages the Pages. Facebook asks which\n"
+"                        Pages this app may use and which permissions it gets. You then choose here the\n"
+"                        Pages to add. Their access tokens are created for you and do not expire."
+msgstr "Login dengan akun Facebook yang mengelola Page. Facebook akan menanyakan Page mana yang boleh dipakai aplikasi ini dan izin apa yang diberikan. Setelah itu Anda memilih Page yang ingin ditambahkan di sini. Token aksesnya dibuat otomatis dan tidak kedaluwarsa."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Logging in is not available yet for %s: add the account manually."
+msgstr "Login belum tersedia untuk %s: tambahkan akun secara manual."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Logging in is not available yet for this platform. Add the account manually: you\n"
+"                        enter the account ID and paste the access token created in the developer portal of\n"
+"                        the platform, then test the connection."
+msgstr "Login belum tersedia untuk platform ini. Tambahkan akun secara manual: isi ID akun dan tempel access token yang dibuat di portal developer platform, lalu uji koneksinya."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "New Account"
+msgstr "Akun Baru"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_supported
+msgid "Oauth Supported"
+msgstr "Mendukung OAuth"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/controllers/main.py:0
+msgid "This connection request has expired or is not yours. Start again from Medsos > Accounts > \"Connect Account\" button."
+msgstr "Permintaan koneksi ini sudah kedaluwarsa atau bukan milik Anda. Mulai lagi dari Medsos > Akun > tombol \"Hubungkan Akun\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the Meta app is in development mode, only people who have a role in the app\n"
+"                        can log in."
+msgstr "Selama aplikasi Meta masih dalam mode pengembangan, hanya orang yang punya peran di aplikasi yang bisa login."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
+msgid "All companies"
+msgstr "Semua company"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__company_id
+msgid "Company (Partner)"
+msgstr "Company (Mitra)"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_content_category__company_id
+msgid "Leave empty to share the category with every company (partner)."
+msgstr "Kosongkan agar kategori dipakai bersama semua company (mitra)."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_hashtag__company_id
+msgid "Leave empty to share the hashtag with every company (partner)."
+msgstr "Kosongkan agar hashtag dipakai bersama semua company (mitra)."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comment_ids
+msgid "Public Comments"
+msgstr "Komentar Publik"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_connect_wizard__company_id
+msgid "The new accounts belong to this company: only its users see them."
+msgstr "Akun baru menjadi milik company ini: hanya penggunanya yang dapat melihat."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "These Pages are already connected in another company: %(pages)s. Switch them off, or archive the existing account first."
+msgstr "Page berikut sudah terhubung di company lain: %(pages)s. Matikan pilihannya, atau arsipkan akun yang sudah ada terlebih dahulu."

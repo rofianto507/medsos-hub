@@ -202,6 +202,7 @@
                 <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
                 <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
                 <filter name="group_user" string="Author" context="{'group_by': 'user_id'}"/>
+<filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
             </search>
         </field>
     </record>

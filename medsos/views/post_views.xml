@@ -294,6 +294,7 @@
                 <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
                 <filter name="group_type" string="Post Type" context="{'group_by': 'post_type'}"/>
                 <filter name="group_content" string="Content" context="{'group_by': 'content_id'}"/>
+<filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
             </search>
         </field>
     </record>

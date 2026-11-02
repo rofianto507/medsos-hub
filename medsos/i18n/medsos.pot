@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 01:35+0000\n"
-"PO-Revision-Date: 2026-11-02 01:35+0000\n"
+"POT-Creation-Date: 2026-11-02 03:20+0000\n"
+"PO-Revision-Date: 2026-11-02 03:20+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -83,6 +83,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "%(ok)s account(s) connected, %(failed)s with an error: %(names)s."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "%(ok)s of %(total)s post(s) scheduled, the others need attention."
 msgstr ""
@@ -131,6 +137,12 @@ msgstr ""
 msgid ""
 "%(provider)s answered with the model \"%(model)s\". You can generate content"
 " now."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "%s account(s) connected."
 msgstr ""
 
 #. module: medsos
@@ -330,10 +342,12 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__access_token
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__access_token
 msgid "Access Token"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id
@@ -377,6 +391,8 @@ msgid "Account name"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
 #: model:ir.actions.act_window,name:medsos.action_medsos_account
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__account_ids
@@ -439,6 +455,32 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_type_icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_icon
 msgid "Activity Type Icon"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__selected
+msgid "Add"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Add Manually"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid "Add Selected Pages"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
+msgid "All companies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__connected_info
+msgid "Already Connected As"
 msgstr ""
 
 #. module: medsos
@@ -591,6 +633,13 @@ msgid "Call to Action"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__oauth_callback_url
+msgid "Callback URL"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -680,6 +729,7 @@ msgid "Categories"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__category
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__category_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__category_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__category_id
@@ -738,6 +788,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__code
@@ -774,7 +825,6 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__comment_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
@@ -796,11 +846,27 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content_category__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_log__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__company_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Company"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__company_id
+msgid "Company (Partner)"
 msgstr ""
 
 #. module: medsos
@@ -816,6 +882,33 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Confirm"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect %s Pages"
+msgstr ""
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_connect_wizard
+#: model:ir.actions.act_window,name:medsos.action_medsos_connect_wizard_select
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Connect Account"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect Accounts"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_connect_wizard
+msgid "Connect Social Media Accounts"
 msgstr ""
 
 #. module: medsos
@@ -893,6 +986,11 @@ msgid "Content title"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with Facebook"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Could not load the models"
@@ -925,6 +1023,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid
@@ -943,6 +1043,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date
@@ -1037,6 +1139,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name
@@ -1109,6 +1213,7 @@ msgid "Error"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__error_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__error_message
 msgid "Error Message"
 msgstr ""
@@ -1136,6 +1241,14 @@ msgid "Facebook"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__oauth_config_id
+msgid ""
+"Facebook Login for Business: ID of the configuration (token type, "
+"permissions) created in the Meta app. When empty, the OAuth Scopes are "
+"requested instead."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__account_type__page
 msgid "Facebook Page"
 msgstr ""
@@ -1145,6 +1258,14 @@ msgstr ""
 msgid ""
 "Facebook Page ID, Instagram Business Account ID, Threads User ID, X User ID "
 "or TikTok Open ID."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Facebook gave access to these Pages. Switch off the ones you do not want to manage\n"
+"                            here, then click \"Add Selected Pages\". Pages already connected are updated with a\n"
+"                            new token."
 msgstr ""
 
 #. module: medsos
@@ -1385,6 +1506,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id
@@ -1610,6 +1733,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid
@@ -1628,6 +1753,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date
@@ -1647,6 +1774,21 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Last post:"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_content_category__company_id
+msgid "Leave empty to share the category with every company (partner)."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_hashtag__company_id
+msgid "Leave empty to share the hashtag with every company (partner)."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__redirect_uri
+msgid "Leave empty to use the callback URL of this Odoo (shown below)."
 msgstr ""
 
 #. module: medsos
@@ -1725,6 +1867,38 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/slow_actions.js:0
 msgid "Loading the AI models..."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid "Log In Again"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Facebook account that manages the Pages. Facebook asks which\n"
+"                        Pages this app may use and which permissions it gets. You then choose here the\n"
+"                        Pages to add. Their access tokens are created for you and do not expire."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Logging in is not available yet for %s: add the account manually."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Logging in is not available yet for this platform. Add the account manually: you\n"
+"                        enter the account ID and paste the access token created in the developer portal of\n"
+"                        the platform, then test the connection."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__oauth_config_id
+msgid "Login Configuration ID"
 msgstr ""
 
 #. module: medsos
@@ -1953,6 +2127,12 @@ msgid "Neutral"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "New Account"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_date_deadline
@@ -2121,6 +2301,16 @@ msgid "OAuth Token URL"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_state
+msgid "Oauth State"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_supported
+msgid "Oauth Supported"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Only administrators can change these settings."
@@ -2228,6 +2418,31 @@ msgid "Other (type the model name)"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__name
+msgid "Page"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_connect_wizard_line
+msgid "Page Found While Connecting"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__external_id
+msgid "Page ID"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid "Page(s) selected"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__line_ids
+msgid "Pages"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__parent_external_id
 msgid "Parent ID"
 msgstr ""
@@ -2276,7 +2491,13 @@ msgid "Persuasive"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__picture_url
+msgid "Picture Url"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_id
@@ -2484,6 +2705,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comment_ids
+msgid "Public Comments"
+msgstr ""
+
+#. module: medsos
 #: model:ir.actions.act_window,name:medsos.action_medsos_post_comment
 #: model:ir.ui.menu,name:medsos.menu_medsos_comment
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_graph
@@ -2672,6 +2898,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_platform__oauth_callback_url
+msgid "Register this URL as a valid OAuth redirect URI in the developer app."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
 msgid "Replies"
@@ -2828,6 +3059,7 @@ msgid "Scheduled posts"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__select
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__select
 msgid "Select"
 msgstr ""
@@ -2835,6 +3067,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Select All"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Select at least one Page."
 msgstr ""
 
 #. module: medsos
@@ -2850,6 +3088,7 @@ msgid "Select at least one platform."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__selected_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__selected_count
 msgid "Selected Count"
 msgstr ""
@@ -2973,6 +3212,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__start
+msgid "Start"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__state
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__state
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__state
@@ -3007,6 +3251,7 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__step
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__step
 msgid "Step"
 msgstr ""
@@ -3052,6 +3297,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_connect_wizard__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_platform__code
@@ -3120,6 +3366,17 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_connect_wizard__company_id
+msgid "The new accounts belong to this company: only its users see them."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/controllers/main.py:0
+msgid "The platform did not return an authorization code."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "The platform has not reported reach or views for this post yet. They usually\n"
@@ -3159,8 +3416,24 @@ msgid "There are no comments to analyze. Click \"Fetch Insights\" first."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid ""
+"These Pages are already connected in another company: %(pages)s. Switch them"
+" off, or archive the existing account first."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_post_comment_external_uniq
 msgid "This comment is already stored for the post."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/controllers/main.py:0
+msgid ""
+"This connection request has expired or is not yours. Start again from Medsos"
+" > Accounts > \"Connect Account\" button."
 msgstr ""
 
 #. module: medsos
@@ -3422,11 +3695,19 @@ msgid "Website"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the Meta app is in development mode, only people who have a role in the app\n"
+"                        can log in."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_hashtag__name
 msgid "Without the # sign."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__wizard_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__wizard_id
 msgid "Wizard"
 msgstr ""
@@ -3462,6 +3743,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__x
 msgid "X API v2"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__tasks
+msgid "Your Access"
 msgstr ""
 
 #. module: medsos
@@ -3525,7 +3811,6 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
-#: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "id"
 msgstr ""
 

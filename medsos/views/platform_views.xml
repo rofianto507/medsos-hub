@@ -95,7 +95,9 @@
                                 <group string="Developer App">
                                     <field name="app_id"/>
                                     <field name="app_secret" password="True"/>
+                                    <field name="oauth_config_id" invisible="provider != 'meta'"/>
                                     <field name="redirect_uri"/>
+                                    <field name="oauth_callback_url" widget="CopyClipboardChar"/>
                                 </group>
                             </group>
                         </page>

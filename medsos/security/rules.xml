@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Rules added after the first release: not "noupdate", so an upgrade creates them -->
+    <record id="rule_medsos_comment_company" model="ir.rule">
+        <field name="name">Medsos Comment: multi-company</field>
+        <field name="model_id" ref="model_medsos_post_comment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_medsos_media_company" model="ir.rule">
+        <field name="name">Medsos Media: multi-company</field>
+        <field name="model_id" ref="model_medsos_media"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_medsos_post_log_company" model="ir.rule">
+        <field name="name">Medsos Post Log: multi-company</field>
+        <field name="model_id" ref="model_medsos_post_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_medsos_category_company" model="ir.rule">
+        <field name="name">Medsos Category: shared or own company</field>
+        <field name="model_id" ref="model_medsos_content_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_medsos_hashtag_company" model="ir.rule">
+        <field name="name">Medsos Hashtag: shared or own company</field>
+        <field name="model_id" ref="model_medsos_hashtag"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

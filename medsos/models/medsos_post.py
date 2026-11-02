@@ -47,12 +47,13 @@ class MedsosPost(models.Model):
     _description = 'Social Media Post'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'scheduled_date desc, id desc'
+    _check_company_auto = True
 
     name = fields.Char(compute='_compute_name', store=True, readonly=False)
     content_id = fields.Many2one('medsos.content', string='Source Content', index=True,
-                                 ondelete='set null', tracking=True)
+                                 ondelete='set null', tracking=True, check_company=True)
     generated_id = fields.Many2one('medsos.generated', string='Generated Content', index=True,
-                                   ondelete='set null', tracking=True)
+                                   ondelete='set null', tracking=True, check_company=True)
     account_id = fields.Many2one('medsos.account', required=True, ondelete='restrict',
                                  index=True, tracking=True)
     platform_id = fields.Many2one(related='account_id.platform_id', store=True)
@@ -95,7 +96,7 @@ class MedsosPost(models.Model):
     last_insight_date = fields.Datetime(compute='_compute_latest_insight', store=True)
 
     # ── Public response (comments read from the platform) ────────────
-    comment_ids = fields.One2many('medsos.post.comment', 'post_id', string='Comments')
+    comment_ids = fields.One2many('medsos.post.comment', 'post_id', string='Public Comments')
     fetched_comment_count = fields.Integer('Fetched Comments', compute='_compute_comment_stats')
     positive_count = fields.Integer('Positive', compute='_compute_comment_stats')
     neutral_count = fields.Integer('Neutral', compute='_compute_comment_stats')
@@ -515,6 +516,7 @@ class MedsosPostLog(models.Model):
     _order = 'date desc, id desc'
 
     post_id = fields.Many2one('medsos.post', required=True, ondelete='cascade', index=True)
+    company_id = fields.Many2one(related='post_id.company_id', store=True)
     date = fields.Datetime(default=fields.Datetime.now, required=True)
     action = fields.Selection([
         ('publish', 'Publish'),

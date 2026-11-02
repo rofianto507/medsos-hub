@@ -11,6 +11,8 @@
                 <field name="name"/>
                 <field name="description"/>
                 <field name="color" widget="color_picker"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"
+                       placeholder="All companies"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
         </field>
@@ -33,6 +35,8 @@
                 <field name="name"/>
                 <field name="category_id"/>
                 <field name="platform_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"
+                       placeholder="All companies"/>
                 <field name="active" widget="boolean_toggle"/>
             </list>
         </field>

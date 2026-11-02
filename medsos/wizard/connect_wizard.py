@@ -1,0 +1,198 @@
+import secrets
+
+from odoo import api, fields, models
+from odoo.exceptions import UserError
+
+from ..services.base import MedsosApiError
+from ..services.meta import FacebookOAuth
+
+# Platforms that can be connected with the login flow (others: paste a token on the account).
+OAUTH_PLATFORMS = ('facebook',)
+
+
+class MedsosConnectWizard(models.TransientModel):
+    """Connect business accounts by logging in to the platform (OAuth).
+
+    1. "Continue with Facebook" opens the Facebook login dialog.
+    2. Facebook calls back /medsos/oauth/<platform>/callback (controllers/main.py), which reads
+       the Pages of the user and comes back to this wizard.
+    3. The user ticks the Pages to add: an account is created (or updated) for each of them.
+    """
+    _name = 'medsos.connect.wizard'
+    _description = 'Connect Social Media Accounts'
+
+    platform_id = fields.Many2one(
+        'medsos.platform', required=True, default=lambda self: self._default_platform())
+    platform_code = fields.Selection(related='platform_id.code')
+    company_id = fields.Many2one(
+        'res.company', string='Company (Partner)', required=True,
+        default=lambda self: self.env.company,
+        help='The new accounts belong to this company: only its users see them.')
+    oauth_supported = fields.Boolean(compute='_compute_oauth_supported')
+    step = fields.Selection([('start', 'Start'), ('select', 'Select')], default='start')
+    oauth_state = fields.Char(copy=False, groups='medsos.group_medsos_manager')
+    error_message = fields.Text(readonly=True)
+    line_ids = fields.One2many('medsos.connect.wizard.line', 'wizard_id', string='Pages')
+    selected_count = fields.Integer(compute='_compute_selected_count')
+
+    @api.model
+    def _default_platform(self):
+        return self.env['medsos.platform'].search([('code', 'in', OAUTH_PLATFORMS)], limit=1)
+
+    @api.depends('platform_code')
+    def _compute_oauth_supported(self):
+        for wizard in self:
+            wizard.oauth_supported = wizard.platform_code in OAUTH_PLATFORMS
+
+    @api.depends('platform_id')
+    def _compute_display_name(self):
+        for wizard in self:
+            wizard.display_name = self.env._('Connect %s Pages', wizard.platform_id.name or '')
+
+    @api.depends('line_ids.selected')
+    def _compute_selected_count(self):
+        for wizard in self:
+            wizard.selected_count = len(wizard.line_ids.filtered('selected'))
+
+    def _oauth(self):
+        self.ensure_one()
+        return FacebookOAuth(self.platform_id)
+
+    def action_add_manually(self):
+        """Platforms without a login flow yet: open a new account to paste the token in."""
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('New Account'),
+            'res_model': 'medsos.account',
+            'view_mode': 'form',
+            'views': [(False, 'form')],
+            'target': 'current',
+            'context': {'default_platform_id': self.platform_id.id,
+                        'default_company_id': self.company_id.id},
+        }
+
+    def action_start(self):
+        """Open the login dialog of the platform in the same tab."""
+        self.ensure_one()
+        if not self.oauth_supported:
+            raise UserError(self.env._('Logging in is not available yet for %s: add the account manually.',
+                                       self.platform_id.name))
+        state = secrets.token_urlsafe(32)
+        self.sudo().write({'oauth_state': state, 'error_message': False})
+        try:
+            url = self._oauth().authorize_url(state, self.platform_id._oauth_redirect_uri())
+        except MedsosApiError as e:
+            raise UserError(str(e)) from e
+        return {'type': 'ir.actions.act_url', 'url': url, 'target': 'self'}
+
+    def _oauth_finish(self, code):
+        """Called by the callback controller with the code given by the platform."""
+        self.ensure_one()
+        oauth = self._oauth()
+        user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
+        pages = oauth.pages(user_token)
+        if not pages:
+            raise MedsosApiError(
+                'No Page was found. In the login dialog, select at least one Page and allow every '
+                'permission, then try again.')
+        # sudo: a Page may already be connected in another company (partner)
+        Account = self.env['medsos.account'].sudo().with_context(active_test=False)
+        lines = []
+        for page in pages:
+            account = Account.search([('platform_id', '=', self.platform_id.id),
+                                      ('external_id', '=', page['external_id'])], limit=1)
+            connected = (f'{account.name} ({account.company_id.name})' if account.company_id != self.company_id
+                         else account.name) if account else False
+            lines.append(fields.Command.create(dict(
+                page, account_id=account.id, connected_info=connected, selected=True)))
+        self.line_ids.unlink()
+        self.write({'line_ids': lines, 'step': 'select', 'error_message': False})
+
+    def action_add(self):
+        self.ensure_one()
+        lines = self.line_ids.filtered('selected')
+        if not lines:
+            raise UserError(self.env._('Select at least one Page.'))
+        elsewhere = lines.sudo().filtered(
+            lambda l: l.account_id and l.account_id.company_id != self.company_id)
+        if elsewhere:
+            raise UserError(self.env._(
+                'These Pages are already connected in another company: %(pages)s. Switch them off, '
+                'or archive the existing account first.',
+                pages=', '.join(f'{l.name} ({l.account_id.company_id.name})' for l in elsewhere)))
+        Account = self.env['medsos.account'].with_context(active_test=False)
+        accounts = Account
+        for line in lines.sudo():
+            vals = {'access_token': line.access_token, 'token_expiry': False, 'active': True,
+                    'state': 'draft', 'last_error': False}
+            account = line.account_id
+            if account:
+                account.write(vals)
+            else:
+                account = Account.create(dict(
+                    vals, name=line.name, platform_id=self.platform_id.id, account_type='page',
+                    external_id=line.external_id, company_id=self.company_id.id))
+            accounts |= account
+        failed = []
+        for account in accounts:
+            try:
+                account._apply_profile(account._get_connector().fetch_profile())
+            except MedsosApiError as e:
+                account.write({'state': 'error', 'last_error': str(e)})
+                failed.append(account.name)
+        self.line_ids.unlink()  # the Page tokens are now stored on the accounts only
+        if failed:
+            message = self.env._('%(ok)s account(s) connected, %(failed)s with an error: %(names)s.',
+                                 ok=len(accounts) - len(failed), failed=len(failed),
+                                 names=', '.join(failed))
+        else:
+            message = self.env._('%s account(s) connected.', len(accounts))
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': self.env._('Connect Accounts'),
+                'message': message,
+                'type': 'warning' if failed else 'success',
+                'next': self._accounts_action(),
+            },
+        }
+
+    def _accounts_action(self):
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Accounts'),
+            'res_model': 'medsos.account',
+            'view_mode': 'kanban,list,form',
+            'views': [(False, 'kanban'), (False, 'list'), (False, 'form')],
+            'target': 'main',
+        }
+
+    def action_back_to_accounts(self):
+        self.line_ids.unlink()
+        return self._accounts_action()
+
+    def action_restart(self):
+        self.ensure_one()
+        self.line_ids.unlink()
+        self.write({'step': 'start', 'error_message': False})
+        return self.action_start()
+
+
+class MedsosConnectWizardLine(models.TransientModel):
+    _name = 'medsos.connect.wizard.line'
+    _description = 'Page Found While Connecting'
+    _order = 'name'
+
+    wizard_id = fields.Many2one('medsos.connect.wizard', required=True, ondelete='cascade')
+    selected = fields.Boolean('Add', default=True)
+    external_id = fields.Char('Page ID', readonly=True)
+    name = fields.Char('Page', readonly=True)
+    category = fields.Char(readonly=True)
+    tasks = fields.Char('Your Access', readonly=True)
+    picture_url = fields.Char(readonly=True)
+    access_token = fields.Char(readonly=True, groups='medsos.group_medsos_manager')
+    account_id = fields.Many2one('medsos.account', readonly=True)
+    # shown instead of account_id: the account may belong to a company the user cannot read
+    connected_info = fields.Char('Already Connected As', readonly=True)

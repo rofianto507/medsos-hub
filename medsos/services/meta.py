@@ -7,6 +7,7 @@ API references (verify the API version regularly, Meta deprecates versions ~ever
 """
 import json
 from datetime import datetime, timezone
+from urllib.parse import urlencode
 
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
 
@@ -25,6 +26,74 @@ def _insight_values(data):
             value = sum(v for v in value.values() if isinstance(v, (int, float)))
         result[name] = value or 0
     return result
+
+
+class FacebookOAuth(BaseConnector):
+    """"Connect Facebook" login flow: dialog -> code -> long-lived user token -> Page tokens.
+
+    Uses a Facebook Login for Business configuration (``config_id``) when one is set on the
+    platform, otherwise the classic ``scope`` list. Page tokens obtained from a long-lived user
+    token do not expire.
+    """
+    default_base_url = 'https://graph.facebook.com'
+    default_version = 'v26.0'
+
+    def __init__(self, platform):  # pylint: disable=super-init-not-called
+        self.platform = platform.sudo()
+        self.env = platform.env
+
+    @property
+    def version(self):
+        return self.platform.api_version or self.default_version
+
+    def _app(self):
+        if not (self.platform.app_id and self.platform.app_secret):
+            raise MedsosApiError('Fill in the App ID and App Secret of the platform first '
+                                 '(Configuration > Platforms > Facebook).')
+        return self.platform.app_id, self.platform.app_secret
+
+    def authorize_url(self, state, redirect_uri):
+        app_id, _secret = self._app()
+        params = {'client_id': app_id, 'redirect_uri': redirect_uri, 'state': state,
+                  'response_type': 'code'}
+        if self.platform.oauth_config_id:
+            params['config_id'] = self.platform.oauth_config_id
+        else:
+            params['scope'] = self.platform.scopes or ''
+        return f'https://www.facebook.com/{self.version}/dialog/oauth?{urlencode(params)}'
+
+    def user_token(self, code, redirect_uri):
+        """Exchange the dialog code for a long-lived user token."""
+        app_id, secret = self._app()
+        url = f'{self.base_url}/oauth/access_token'
+        short = self._request('GET', url, params={
+            'client_id': app_id, 'client_secret': secret, 'redirect_uri': redirect_uri, 'code': code,
+        })['access_token']
+        data = self._request('GET', url, params={
+            'grant_type': 'fb_exchange_token', 'client_id': app_id, 'client_secret': secret,
+            'fb_exchange_token': short,
+        })
+        return data.get('access_token') or short
+
+    def pages(self, user_token):
+        """Pages the user manages, each with its own (non-expiring) Page token."""
+        params = {'access_token': user_token, 'limit': 100,
+                  'fields': 'id,name,category,access_token,picture{url},tasks'}
+        result, url = [], f'{self.base_url}/me/accounts'
+        while url and len(result) < 500:
+            data = self._request('GET', url, params=params)
+            for page in data.get('data', []):
+                result.append({
+                    'external_id': page['id'],
+                    'name': page.get('name') or page['id'],
+                    'category': page.get('category'),
+                    'access_token': page.get('access_token'),
+                    'picture_url': ((page.get('picture') or {}).get('data') or {}).get('url'),
+                    'tasks': ', '.join(page.get('tasks') or []),
+                })
+            url = (data.get('paging') or {}).get('next')
+            params = None  # the "next" URL already carries every parameter
+        return result
 
 
 class _MetaGraphConnector(BaseConnector):

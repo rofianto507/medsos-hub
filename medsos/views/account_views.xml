@@ -5,8 +5,13 @@
         <field name="name">medsos.account.list</field>
         <field name="model">medsos.account</field>
         <field name="arch" type="xml">
-            <list string="Accounts" decoration-success="state == 'connected'"
+            <list string="Accounts" create="0" decoration-success="state == 'connected'"
                   decoration-danger="state == 'error'" decoration-muted="state == 'disabled'">
+                <header>
+                    <button name="%(medsos.action_medsos_connect_wizard)d" type="action"
+                            string="Connect Account" class="btn-primary" display="always"
+                            groups="medsos.group_medsos_manager"/>
+                </header>
                 <field name="avatar" widget="image" options="{'size': [32, 32]}"/>
                 <field name="name"/>
                 <field name="platform_id"/>
@@ -33,7 +38,12 @@
         <field name="name">medsos.account.kanban</field>
         <field name="model">medsos.account</field>
         <field name="arch" type="xml">
-            <kanban highlight_color="color" sample="1">
+            <kanban highlight_color="color" sample="1" create="0">
+                <header>
+                    <button name="%(medsos.action_medsos_connect_wizard)d" type="action"
+                            string="Connect Account" class="btn-primary" display="always"
+                            groups="medsos.group_medsos_manager"/>
+                </header>
                 <field name="state"/>
                 <field name="platform_id"/>
                 <field name="platform_icon_class"/>
@@ -230,6 +240,7 @@
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
                 <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+<filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
             </search>
         </field>
     </record>

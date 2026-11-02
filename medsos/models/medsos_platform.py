@@ -63,7 +63,15 @@ class MedsosPlatform(models.Model):
     scopes = fields.Char('OAuth Scopes')
     app_id = fields.Char('App ID / Client Key', groups='medsos.group_medsos_manager')
     app_secret = fields.Char('App Secret / Client Secret', groups='medsos.group_medsos_manager')
-    redirect_uri = fields.Char('Redirect URI')
+    redirect_uri = fields.Char(
+        'Redirect URI', help='Leave empty to use the callback URL of this Odoo (shown below).')
+    oauth_config_id = fields.Char(
+        'Login Configuration ID',
+        help='Facebook Login for Business: ID of the configuration (token type, permissions) '
+             'created in the Meta app. When empty, the OAuth Scopes are requested instead.')
+    oauth_callback_url = fields.Char(
+        'Callback URL', compute='_compute_oauth_callback_url',
+        help='Register this URL as a valid OAuth redirect URI in the developer app.')
 
     # ── Content specification ─────────────────────────────────────────
     max_caption_length = fields.Integer('Max Caption Length', default=2200)
@@ -91,6 +99,18 @@ class MedsosPlatform(models.Model):
     def _compute_provider(self):
         for rec in self:
             rec.provider = PROVIDER_BY_CODE.get(rec.code)
+
+    @api.depends('redirect_uri', 'code')
+    def _compute_oauth_callback_url(self):
+        for rec in self:
+            rec.oauth_callback_url = rec._oauth_redirect_uri()
+
+    def _oauth_redirect_uri(self):
+        self.ensure_one()
+        if self.redirect_uri:
+            return self.redirect_uri
+        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url') or ''
+        return f"{base_url.rstrip('/')}/medsos/oauth/{self.code}/callback" if self.code else False
 
     def _compute_account_count(self):
         data = dict(self.env['medsos.account']._read_group(

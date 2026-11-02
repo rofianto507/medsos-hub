@@ -22,12 +22,13 @@ class MedsosContent(models.Model):
     _description = 'Source Content'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'create_date desc, id desc'
+    _check_company_auto = True
 
     code = fields.Char('Reference', readonly=True, copy=False, default='/')
     name = fields.Char('Title', required=True, tracking=True)
     category_id = fields.Many2one('medsos.content.category', string='Category',
-                                  tracking=True)
-    hashtag_ids = fields.Many2many('medsos.hashtag', string='Hashtags')
+                                  tracking=True, check_company=True)
+    hashtag_ids = fields.Many2many('medsos.hashtag', string='Hashtags', check_company=True)
     summary = fields.Text('Summary / Hook',
                           help='Short hook given to the AI as the main message of the content.')
     body = fields.Html('Body')
@@ -175,6 +176,7 @@ class MedsosMedia(models.Model):
     _order = 'sequence, id'
 
     content_id = fields.Many2one('medsos.content', required=True, ondelete='cascade', index=True)
+    company_id = fields.Many2one(related='content_id.company_id', store=True)
     name = fields.Char(required=True, default='Media')
     sequence = fields.Integer(default=10)
     media_type = fields.Selection([
