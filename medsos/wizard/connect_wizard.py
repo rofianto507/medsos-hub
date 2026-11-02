@@ -27,6 +27,7 @@ class MedsosConnectWizard(models.TransientModel):
     company_id = fields.Many2one(
         'res.company', string='Company (Partner)', required=True,
         default=lambda self: self.env.company,
+        domain=lambda self: [('id', 'in', self.env.user.company_ids.ids)],
         help='The new accounts belong to this company: only its users see them.')
     oauth_supported = fields.Boolean(compute='_compute_oauth_supported')
     step = fields.Selection([('start', 'Start'), ('select', 'Select')], default='start')
@@ -58,9 +59,18 @@ class MedsosConnectWizard(models.TransientModel):
         self.ensure_one()
         return FacebookOAuth(self.platform_id)
 
+    def _check_company_allowed(self):
+        """Medsos users (partners) may connect their own Pages, but only into a company of theirs:
+        accounts are written with sudo below."""
+        self.ensure_one()
+        if self.company_id not in self.env.user.company_ids:
+            raise UserError(self.env._('You cannot add accounts to the company %s.', self.company_id.name))
+
     def action_add_manually(self):
         """Platforms without a login flow yet: open a new account to paste the token in."""
         self.ensure_one()
+        if not self.env.user.has_group('medsos.group_medsos_manager'):
+            raise UserError(self.env._('Only a Medsos manager can add an account manually.'))
         return {
             'type': 'ir.actions.act_window',
             'name': self.env._('New Account'),
@@ -78,6 +88,7 @@ class MedsosConnectWizard(models.TransientModel):
         if not self.oauth_supported:
             raise UserError(self.env._('Logging in is not available yet for %s: add the account manually.',
                                        self.platform_id.name))
+        self._check_company_allowed()
         state = secrets.token_urlsafe(32)
         self.sudo().write({'oauth_state': state, 'error_message': False})
         try:
@@ -102,26 +113,32 @@ class MedsosConnectWizard(models.TransientModel):
         for page in pages:
             account = Account.search([('platform_id', '=', self.platform_id.id),
                                       ('external_id', '=', page['external_id'])], limit=1)
-            connected = (f'{account.name} ({account.company_id.name})' if account.company_id != self.company_id
-                         else account.name) if account else False
+            if not account:
+                connected = False
+            elif account.company_id == self.company_id:
+                connected = account.name
+            else:  # no company name: the user may not be allowed to know the other partner
+                connected = self.env._('Connected in another company')
             lines.append(fields.Command.create(dict(
                 page, account_id=account.id, connected_info=connected, selected=True)))
-        self.line_ids.unlink()
-        self.write({'line_ids': lines, 'step': 'select', 'error_message': False})
+        # sudo: the Page tokens are stored on the lines, a field reserved to managers
+        self.sudo().line_ids.unlink()
+        self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False})
 
     def action_add(self):
         self.ensure_one()
         lines = self.line_ids.filtered('selected')
         if not lines:
             raise UserError(self.env._('Select at least one Page.'))
+        self._check_company_allowed()
         elsewhere = lines.sudo().filtered(
             lambda l: l.account_id and l.account_id.company_id != self.company_id)
         if elsewhere:
             raise UserError(self.env._(
                 'These Pages are already connected in another company: %(pages)s. Switch them off, '
-                'or archive the existing account first.',
-                pages=', '.join(f'{l.name} ({l.account_id.company_id.name})' for l in elsewhere)))
-        Account = self.env['medsos.account'].with_context(active_test=False)
+                'or ask your Medsos manager.', pages=', '.join(elsewhere.mapped('name'))))
+        # sudo: Medsos users (partners) only read accounts; the company was checked above
+        Account = self.env['medsos.account'].sudo().with_context(active_test=False)
         accounts = Account
         for line in lines.sudo():
             vals = {'access_token': line.access_token, 'token_expiry': False, 'active': True,

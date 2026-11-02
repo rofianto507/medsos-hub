@@ -28,9 +28,9 @@
                 </div>
                 <div invisible="oauth_supported">
                     <p>
-                        Logging in is not available yet for this platform. Add the account manually: you
-                        enter the account ID and paste the access token created in the developer portal of
-                        the platform, then test the connection.
+                        Logging in is not available yet for this platform. A Medsos manager adds the account
+                        manually: the account ID and the access token created in the developer portal of the
+                        platform, then a connection test.
                     </p>
                 </div>
                 <footer>
@@ -38,7 +38,8 @@
                             class="btn-primary" icon="fa-facebook" data-hotkey="q"
                             invisible="platform_code != 'facebook'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
-                            class="btn-primary" data-hotkey="q" invisible="oauth_supported"/>
+                            class="btn-primary" data-hotkey="q" invisible="oauth_supported"
+                            groups="medsos.group_medsos_manager"/>
                     <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
                 </footer>
             </form>
