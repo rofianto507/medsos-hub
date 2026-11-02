@@ -3241,3 +3241,24 @@ msgstr "Page berikut sudah terhubung di company lain: %(pages)s. Matikan pilihan
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "You cannot add accounts to the company %s."
 msgstr "Anda tidak dapat menambahkan akun ke company %s."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "<i class=\"fa fa-building-o me-1\" title=\"Company (Partner)\"/>"
+msgstr "<i class=\"fa fa-building-o me-1\" title=\"Company (Mitra)\"/>"
+
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Open Page"
+msgstr "Buka Page"
+
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "View Posts"
+msgstr "Lihat Post"
+
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid ""
+"<i class=\"fa fa-clock-o mt-1\" title=\"Last post sent from Odoo\"/>\n"
+"                                <span>Last post:</span>"
+msgstr ""
+"<i class=\"fa fa-clock-o mt-1\" title=\"Post terakhir yang dikirim dari Odoo\"/>\n"
+"                                <span>Post terakhir:</span>"

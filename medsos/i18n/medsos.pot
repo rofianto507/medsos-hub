@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 03:47+0000\n"
-"PO-Revision-Date: 2026-11-02 03:47+0000\n"
+"POT-Creation-Date: 2026-11-02 13:08+0000\n"
+"PO-Revision-Date: 2026-11-02 13:08+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -209,6 +209,11 @@ msgid "10"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "<i class=\"fa fa-building-o me-1\" title=\"Company (Partner)\"/>"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid ""
 "<i class=\"fa fa-check-circle me-1\"/><b>AI is ready.</b>\n"
@@ -218,6 +223,13 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-clock-o me-1\" title=\"Scheduled\"/>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid ""
+"<i class=\"fa fa-clock-o mt-1\" title=\"Last post sent from Odoo\"/>\n"
+"                                <span>Last post:</span>"
 msgstr ""
 
 #. module: medsos
@@ -873,6 +885,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__company_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
 msgid "Company (Partner)"
 msgstr ""
 
@@ -1785,11 +1798,6 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "Last post:"
-msgstr ""
-
-#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_content_category__company_id
 msgid "Leave empty to share the category with every company (partner)."
 msgstr ""
@@ -2360,6 +2368,11 @@ msgid "Open File"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "Open Page"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Open Post"
 msgstr ""
@@ -2682,6 +2695,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__post_ids
 #: model:ir.ui.menu,name:medsos.menu_medsos_post
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
@@ -3043,6 +3057,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__scheduled
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__scheduled
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
@@ -3064,11 +3079,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__scheduled_post_count
 msgid "Scheduled Post Count"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
-msgid "Scheduled posts"
 msgstr ""
 
 #. module: medsos
@@ -3321,6 +3331,7 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Test Connection"
 msgstr ""
 
@@ -3584,7 +3595,6 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__media_count
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Total Posts on Platform"
 msgstr ""
 
@@ -3677,6 +3687,11 @@ msgstr ""
 msgid ""
 "Video files cannot be previewed here. Use \"Open File\" to play it in a new "
 "tab."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+msgid "View Posts"
 msgstr ""
 
 #. module: medsos

@@ -14,7 +14,9 @@
                 <field name="avatar" widget="image" options="{'size': [32, 32]}"/>
                 <field name="name"/>
                 <field name="platform_id"/>
-                <field name="username"/>
+                <field name="company_id" string="Company (Partner)" groups="base.group_multi_company"
+                       optional="show"/>
+                <field name="username" optional="hide"/>
                 <field name="account_type" optional="hide"/>
                 <field name="followers_count"/>
                 <field name="published_count" string="Published"/>
@@ -28,7 +30,6 @@
                 <field name="state" widget="badge"
                        decoration-success="state == 'connected'"
                        decoration-danger="state == 'error'"/>
-                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
     </record>
@@ -47,12 +48,24 @@
                 <field name="platform_icon_class"/>
                 <field name="platform_brand_color"/>
                 <field name="platform_has_icon"/>
+                <field name="profile_url"/>
                 <templates>
+                    <t t-name="menu">
+                        <a t-if="record.profile_url.raw_value" role="menuitem" class="dropdown-item"
+                           t-att-href="record.profile_url.raw_value" target="_blank">Open Page</a>
+                        <a role="menuitem" class="dropdown-item" name="action_view_posts" type="object">View Posts</a>
+                        <a role="menuitem" class="dropdown-item" name="action_test_connection" type="object"
+                           groups="medsos.group_medsos_manager">Test Connection</a>
+                        <div role="separator" class="dropdown-divider"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
                     <t t-name="card" class="flex-row">
                         <aside class="me-2">
                             <!-- profile photo (Odoo placeholder when empty) + small platform badge -->
                             <div class="position-relative" style="width: 48px; height: 48px;">
-                                <field name="avatar" widget="image" options="{'size': [48, 48]}"/>
+                                <div class="rounded overflow-hidden bg-light border" style="width: 48px; height: 48px;">
+                                    <field name="avatar" widget="image" options="{'size': [48, 48]}"/>
+                                </div>
                                 <span class="position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center rounded-circle bg-white border overflow-hidden"
                                       style="width: 22px; height: 22px; margin: 0 -6px -6px 0;"
                                       t-att-title="record.platform_id.value">
@@ -66,25 +79,31 @@
                         </aside>
                         <main>
                             <field name="name" class="fw-bold fs-5"/>
-                            <field name="username" class="text-muted"/>
-                            <div class="mt-1">
-                                <span title="Followers"><i class="fa fa-users me-1"/>
-                                    <field name="followers_display"/></span>
-                                <span class="ms-3" title="Total Posts on Platform"><i class="fa fa-paper-plane me-1"/>
-                                    <field name="media_count"/></span>
-                                <span class="ms-3" title="Scheduled posts" invisible="not scheduled_count">
-                                    <i class="fa fa-clock-o me-1"/><field name="scheduled_count"/></span>
+                            <!-- Facebook Pages often have no username: then it repeats the name -->
+                            <field name="username" class="text-muted" invisible="not username or username == name"/>
+                            <div class="small text-muted text-truncate" groups="base.group_multi_company">
+                                <i class="fa fa-building-o me-1" title="Company (Partner)"/><field name="company_id"/>
                             </div>
-                            <div class="small text-muted" invisible="not last_post_date">
-                                Last post: <field name="last_post_date" widget="remaining_days"/>
+                            <div class="mt-2 d-flex flex-wrap column-gap-3">
+                                <span><field name="followers_display" class="fw-bold"/> Followers</span>
+                                <span><field name="media_count" class="fw-bold"/> Posts</span>
+                                <span invisible="not scheduled_count">
+                                    <field name="scheduled_count" class="fw-bold"/> Scheduled</span>
+                            </div>
+                            <div class="small text-muted d-flex gap-1" invisible="not last_post_date">
+                                <i class="fa fa-clock-o mt-1" title="Last post sent from Odoo"/>
+                                <span>Last post:</span>
+                                <field name="last_post_date" widget="remaining_days"/>
                             </div>
                             <div class="small text-danger text-truncate" invisible="state != 'error'">
                                 <field name="last_error"/>
                             </div>
                             <footer class="pt-1">
+                                <!-- only what needs attention: a healthy account shows no badge -->
                                 <field name="state" widget="badge"
                                        decoration-success="state == 'connected'"
-                                       decoration-danger="state == 'error'"/>
+                                       decoration-danger="state == 'error'"
+                                       invisible="state == 'connected'"/>
                                 <field name="token_note" widget="badge"
                                        decoration-warning="token_status == 'expiring'"
                                        decoration-danger="token_status in ('expired', 'none')"
@@ -135,7 +154,7 @@
                     <field name="avatar" widget="image" class="oe_avatar"/>
                     <div class="oe_title">
                         <h1><field name="name" placeholder="Account name"/></h1>
-                        <field name="username" placeholder="username"/>
+                        <field name="username" placeholder="username" invisible="id and username == name"/>
                     </div>
                     <div class="alert alert-danger" role="alert" invisible="not last_error">
                         <field name="last_error"/>
