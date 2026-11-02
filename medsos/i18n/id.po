@@ -2695,12 +2695,6 @@ msgstr "%(post)s (komentar): %(error)s"
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "%(total)s comment(s) stored, %(new)s new."
-msgstr "%(total)s komentar tersimpan, %(new)s baru."
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
 msgid "%s comment(s) analyzed."
 msgstr "%s komentar dianalisis."
 
@@ -2728,11 +2722,6 @@ msgstr "Komentar Dianalisis Pada"
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_fetched_date
 msgid "Comments Fetched On"
 msgstr "Komentar Diambil Pada"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "Fetch Comments"
-msgstr "Ambil Komentar"
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__fetched_comment_count
@@ -2765,19 +2754,6 @@ msgid "Not Analyzed"
 msgstr "Belum Dianalisis"
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Only published posts have comments."
-msgstr "Hanya postingan yang sudah terbit yang punya komentar."
-
-#. module: medsos
-#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
-msgid ""
-"Open a published post and click \"Fetch Comments\". Comments are also fetched\n"
-"                automatically with the insights."
-msgstr "Buka postingan yang sudah terbit lalu klik \"Ambil Komentar\". Komentar juga diambil otomatis bersama insight."
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__external_id
 msgid "Platform Comment ID"
 msgstr "ID Komentar di Platform"
@@ -2808,12 +2784,6 @@ msgid "Reading comments is not available yet for this platform."
 msgstr "Membaca komentar belum tersedia untuk platform ini."
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Reading comments is not supported yet for %s."
-msgstr "Membaca komentar belum didukung untuk %s."
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
 msgid "Replies"
 msgstr "Balasan"
@@ -2839,12 +2809,6 @@ msgid "Supports Comments"
 msgstr "Mendukung Komentar"
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "There are no comments to analyze. Fetch the comments first."
-msgstr "Belum ada komentar untuk dianalisis. Ambil komentar terlebih dahulu."
-
-#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_post_comment_external_uniq
 msgid "This comment is already stored for the post."
 msgstr "Komentar ini sudah tersimpan untuk postingan tersebut."
@@ -2863,11 +2827,6 @@ msgstr "<span class=\"fw-bold me-auto\">Ringkasan Respon Publik</span>"
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Analyzed"
 msgstr "Dianalisis"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "No summary yet. Fetch the comments, then click \"Analyze Comments\"."
-msgstr "Belum ada ringkasan. Ambil komentar, lalu klik \"Analisis Komentar\"."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -2894,3 +2853,135 @@ msgstr "Proporsi komentar positif / netral / negatif dalam satu bar."
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "comments, fetched"
 msgstr "komentar, diambil"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Insights and comments updated. New comments: %s."
+msgstr "Insight dan komentar diperbarui. Komentar baru: %s."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "No summary yet. Click \"Fetch Insights\", then \"Analyze Comments\"."
+msgstr "Belum ada ringkasan. Klik \"Ambil Insight\", lalu \"Analisis Komentar\"."
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
+msgid ""
+"Open a published post and click \"Fetch Insights\". Comments are also fetched\n"
+"                automatically every few hours."
+msgstr "Buka postingan yang sudah terbit lalu klik \"Ambil Insight\". Komentar juga diambil otomatis setiap beberapa jam."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "There are no comments to analyze. Click \"Fetch Insights\" first."
+msgstr "Belum ada komentar untuk dianalisis. Klik \"Ambil Insight\" terlebih dahulu."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(count)s caption(s) generated for %(platforms)s platform(s)."
+msgstr "%(count)s caption dibuat untuk %(platforms)s platform."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%(ok)s of %(total)s post(s) scheduled, the others need attention."
+msgstr "%(ok)s dari %(total)s postingan terjadwal, sisanya perlu diperiksa."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%(ok)s post(s) published, %(failed)s failed. Open the failed post to see why."
+msgstr "%(ok)s postingan terbit, %(failed)s gagal. Buka postingan yang gagal untuk melihat penyebabnya."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%s of them have a warning, please check."
+msgstr "%s di antaranya punya peringatan, mohon diperiksa."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%s post(s) published, the rest is still being processed by the platform."
+msgstr "%s postingan terbit, sisanya masih diproses oleh platform."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%s post(s) published."
+msgstr "%s postingan berhasil terbit."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%s post(s) scheduled."
+msgstr "%s postingan berhasil dijadwalkan."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Analyzing the comments with AI..."
+msgstr "Menganalisis komentar dengan AI..."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Caption #%s rewritten."
+msgstr "Caption #%s selesai ditulis ulang."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Fetching insights and comments from the platform..."
+msgstr "Mengambil insight dan komentar dari platform..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Loading the AI models..."
+msgstr "Memuat daftar model AI..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Publishing to the platform..."
+msgstr "Menerbitkan ke platform..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Refreshing the access token..."
+msgstr "Memperbarui token akses..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Rewriting the caption with AI..."
+msgstr "Menulis ulang caption dengan AI..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Saving the posts. Publishing to the platform can take a moment..."
+msgstr "Menyimpan postingan. Penerbitan ke platform bisa memakan waktu sebentar..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Testing the AI connection..."
+msgstr "Menguji koneksi AI..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Testing the connection..."
+msgstr "Menguji koneksi..."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Writing the captions with AI. This can take up to a minute..."
+msgstr "AI sedang menulis caption. Ini bisa memakan waktu hingga satu menit..."

@@ -74,10 +74,40 @@ class MedsosPublishWizard(models.TransientModel):
                         post.action_schedule()
                 except UserError as e:
                     post.message_post(body=self.env._('Not scheduled: %s', e))
+        message, notif_type = self._result_message(posts)
         return {
-            'type': 'ir.actions.act_window',
-            'name': self.env._('Posts'),
-            'res_model': 'medsos.post',
-            'view_mode': 'list,kanban,calendar,form',
-            'domain': [('id', 'in', posts.ids)],
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': self.env._('Schedule / Publish'),
+                'message': message,
+                'type': notif_type,
+                'sticky': notif_type != 'success',
+                'next': {
+                    'type': 'ir.actions.act_window',
+                    'name': self.env._('Posts'),
+                    'res_model': 'medsos.post',
+                    'view_mode': 'list,kanban,calendar,form',
+                    'views': [(False, 'list'), (False, 'kanban'), (False, 'calendar'), (False, 'form')],
+                    'domain': [('id', 'in', posts.ids)],
+                },
+            },
         }
+
+    def _result_message(self, posts):
+        """Toast text and type that tell what really happened to the posts."""
+        if self.mode == 'schedule':
+            scheduled = len(posts.filtered(lambda p: p.state == 'scheduled'))
+            if scheduled == len(posts):
+                return self.env._('%s post(s) scheduled.', scheduled), 'success'
+            return self.env._('%(ok)s of %(total)s post(s) scheduled, the others need attention.',
+                              ok=scheduled, total=len(posts)), 'warning'
+        published = len(posts.filtered(lambda p: p.state == 'published'))
+        failed = len(posts.filtered(lambda p: p.state == 'failed'))
+        if published == len(posts):
+            return self.env._('%s post(s) published.', published), 'success'
+        if failed:
+            return self.env._('%(ok)s post(s) published, %(failed)s failed. Open the failed post to see why.',
+                              ok=published, failed=failed), 'danger'
+        return self.env._('%s post(s) published, the rest is still being processed by the platform.',
+                          published), 'info'

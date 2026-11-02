@@ -46,6 +46,7 @@ Medsos - Social Media Content Hub
     'assets': {
         'web.assets_backend': [
             'medsos/static/src/js/media_file_field.js',
+            'medsos/static/src/js/slow_actions.js',
             'medsos/static/src/scss/generate_wizard.scss',
             'medsos/static/src/scss/post_form.scss',
         ],

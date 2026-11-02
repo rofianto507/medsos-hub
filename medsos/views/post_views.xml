@@ -93,8 +93,6 @@
                             invisible="state not in ('draft', 'failed')"/>
                     <button name="action_fetch_insights" type="object" string="Fetch Insights"
                             class="btn-primary" invisible="state != 'published'"/>
-                    <button name="action_fetch_comments" type="object" string="Fetch Comments"
-                            invisible="state != 'published' or not supports_comments"/>
                     <button name="action_analyze_comments" type="object" string="Analyze Comments"
                             invisible="state != 'published' or not fetched_comment_count"/>
                     <button name="action_open_external" type="object" string="Open Post"
@@ -217,7 +215,7 @@
                                     <field name="response_summary" nolabel="1"/>
                                 </div>
                                 <div class="alert alert-light border" role="status" invisible="response_summary">
-                                    No summary yet. Fetch the comments, then click "Analyze Comments".
+                                    No summary yet. Click "Fetch Insights", then "Analyze Comments".
                                 </div>
                                 <div class="mb-3" invisible="not fetched_comment_count">
                                     <div class="d-flex align-items-center mb-1">

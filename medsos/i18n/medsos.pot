@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 23:44+0000\n"
-"PO-Revision-Date: 2026-11-01 23:44+0000\n"
+"POT-Creation-Date: 2026-11-02 01:35+0000\n"
+"PO-Revision-Date: 2026-11-02 01:35+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -37,6 +37,12 @@ msgid ""
 "\"Different media per variant\": each variant of a platform starts with "
 "another media of the source content (platforms that publish a single media "
 "use a different one per variant; carousels get another cover)."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(count)s caption(s) generated for %(platforms)s platform(s)."
 msgstr ""
 
 #. module: medsos
@@ -77,8 +83,22 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%(ok)s of %(total)s post(s) scheduled, the others need attention."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%(ok)s post(s) processed, %(failed)s failed."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid ""
+"%(ok)s post(s) published, %(failed)s failed. Open the failed post to see "
+"why."
 msgstr ""
 
 #. module: medsos
@@ -116,12 +136,6 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "%(total)s comment(s) stored, %(new)s new."
-msgstr ""
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
 msgid "%s comment(s) analyzed."
 msgstr ""
 
@@ -129,6 +143,31 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%s does not support video."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%s of them have a warning, please check."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid ""
+"%s post(s) published, the rest is still being processed by the platform."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%s post(s) published."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "%s post(s) scheduled."
 msgstr ""
 
 #. module: medsos
@@ -430,6 +469,12 @@ msgid "Analyzed"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Analyzing the comments with AI..."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_provider__anthropic
 msgid "Anthropic (Claude)"
 msgstr ""
@@ -564,6 +609,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__caption
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__caption
 msgid "Caption"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "Caption #%s rewritten."
 msgstr ""
 
 #. module: medsos
@@ -1113,11 +1164,6 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "Fetch Comments"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Fetch Insights"
 msgstr ""
@@ -1125,6 +1171,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__fetched_comment_count
 msgid "Fetched Comments"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Fetching insights and comments from the platform..."
 msgstr ""
 
 #. module: medsos
@@ -1454,6 +1506,12 @@ msgid "Insights"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Insights and comments updated. New comments: %s."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_insight
 msgid "Insights are fetched automatically every 6 hours for published posts."
 msgstr ""
@@ -1661,6 +1719,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Load Models"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Loading the AI models..."
 msgstr ""
 
 #. module: medsos
@@ -1945,7 +2009,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "No summary yet. Fetch the comments, then click \"Analyze Comments\"."
+msgid "No summary yet. Click \"Fetch Insights\", then \"Analyze Comments\"."
 msgstr ""
 
 #. module: medsos
@@ -2078,12 +2142,6 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "Only published posts have comments."
-msgstr ""
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
 msgid "Only published posts have insights."
 msgstr ""
 
@@ -2107,8 +2165,8 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
 msgid ""
-"Open a published post and click \"Fetch Comments\". Comments are also fetched\n"
-"                automatically with the insights."
+"Open a published post and click \"Fetch Insights\". Comments are also fetched\n"
+"                automatically every few hours."
 msgstr ""
 
 #. module: medsos
@@ -2533,6 +2591,12 @@ msgid "Publishing failed: %s"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Publishing to the platform..."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_form
 msgid "Raw API Response"
 msgstr ""
@@ -2554,12 +2618,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Reading comments is not available yet for this platform."
-msgstr ""
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Reading comments is not supported yet for %s."
 msgstr ""
 
 #. module: medsos
@@ -2594,6 +2652,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Refresh Token"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Refreshing the access token..."
 msgstr ""
 
 #. module: medsos
@@ -2661,6 +2725,12 @@ msgid "Rewrite only this caption with the AI"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Rewriting the caption with AI..."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid ""
 "Run the OAuth 2.0 flow with offline access and copy the access and refresh "
@@ -2695,6 +2765,12 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Saving the posts. Publishing to the platform can take a moment..."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
@@ -2704,6 +2780,7 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_generated.py:0
+#: code:addons/medsos/wizard/publish_wizard.py:0
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Schedule / Publish"
@@ -2989,6 +3066,18 @@ msgid "Test Connection"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Testing the AI connection..."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Testing the connection..."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__text
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__text
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__text
@@ -3066,7 +3155,7 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "There are no comments to analyze. Fetch the comments first."
+msgid "There are no comments to analyze. Click \"Fetch Insights\" first."
 msgstr ""
 
 #. module: medsos
@@ -3350,6 +3439,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Writing style preselected in the Generate Content window."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/slow_actions.js:0
+msgid "Writing the captions with AI. This can take up to a minute..."
 msgstr ""
 
 #. module: medsos

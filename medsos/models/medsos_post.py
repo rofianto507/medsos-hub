@@ -288,42 +288,33 @@ class MedsosPost(models.Model):
         posts = self.filtered(lambda p: p.state == 'published' and p.external_id)
         if not posts:
             raise UserError(self.env._('Only published posts have insights.'))
-        errors = []
+        errors, new_comments, reads_comments = [], 0, False
         for post in posts:
             try:
                 post._fetch_insights()
             except MedsosApiError as e:
                 errors.append(f'{post.display_name}: {e}')
             if post.supports_comments:
+                reads_comments = True
                 try:
-                    post._fetch_comments()
+                    new_comments += post._fetch_comments()
                 except MedsosApiError as e:
                     errors.append(self.env._('%(post)s (comments): %(error)s',
                                              post=post.display_name, error=e))
+        if reads_comments:
+            done = self.env._('Insights and comments updated. New comments: %s.', new_comments)
+        else:
+            done = self.env._('Insights updated.')
         return {
             'type': 'ir.actions.client',
             'tag': 'display_notification',
             'params': {
                 'title': self.env._('Insights'),
-                'message': '\n'.join(errors) if errors else self.env._('Insights updated.'),
+                'message': '\n'.join(errors) if errors else done,
                 'type': 'warning' if errors else 'success',
                 'next': {'type': 'ir.actions.client', 'tag': 'soft_reload'},
             },
         }
-
-    def action_fetch_comments(self):
-        self.ensure_one()
-        if self.state != 'published' or not self.external_id:
-            raise UserError(self.env._('Only published posts have comments.'))
-        if not self.supports_comments:
-            raise UserError(self.env._('Reading comments is not supported yet for %s.',
-                                       self.platform_id.name))
-        try:
-            created = self._fetch_comments()
-        except MedsosApiError as e:
-            raise UserError(str(e)) from e
-        return self._notify(self.env._('Comments'), self.env._(
-            '%(total)s comment(s) stored, %(new)s new.', total=len(self.comment_ids), new=created))
 
     def action_analyze_comments(self):
         """Let the AI label the sentiment of the comments and summarize the public response."""
@@ -331,7 +322,7 @@ class MedsosPost(models.Model):
         comments = self.comment_ids.filtered('message').sorted(
             lambda c: (c.created_time or c.create_date, c.id))
         if not comments:
-            raise UserError(self.env._('There are no comments to analyze. Fetch the comments first.'))
+            raise UserError(self.env._('There are no comments to analyze. Click "Fetch Insights" first.'))
         comments = comments[-ANALYZE_COMMENT_LIMIT:]
         try:
             llm = get_llm(self.env)

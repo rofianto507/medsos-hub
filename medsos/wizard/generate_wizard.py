@@ -276,8 +276,25 @@ class MedsosGenerateWizard(models.TransientModel):
             'res_model': self._name,
             'res_id': self.id,
             'view_mode': 'form',
+            # `views` is needed when this action is nested in a notification ("next"): the
+            # server only completes it for actions returned directly by a button.
+            'views': [(False, 'form')],
             'target': 'new',
             'name': self.env._('Generate Content'),
+        }
+
+    def _reopen_with_message(self, message, notif_type='success'):
+        """Show a toast, then reopen the wizard (a button that returns the wizard directly
+        gives no feedback once the slow AI call is over)."""
+        return {
+            'type': 'ir.actions.client',
+            'tag': 'display_notification',
+            'params': {
+                'title': self.env._('Generate Content'),
+                'message': message,
+                'type': notif_type,
+                'next': self._reopen(),
+            },
         }
 
     # ── Buttons ───────────────────────────────────────────────────────
@@ -299,7 +316,13 @@ class MedsosGenerateWizard(models.TransientModel):
         self.line_ids.unlink()
         self.write({'line_ids': lines, 'step': 'preview'})
         self.line_ids.write({'ai_model': llm.model})
-        return self._reopen()
+        warned = len(self.line_ids.filtered('warning'))
+        message = self.env._('%(count)s caption(s) generated for %(platforms)s platform(s).',
+                             count=len(self.line_ids), platforms=len(self.platform_ids))
+        if warned:
+            return self._reopen_with_message(
+                message + ' ' + self.env._('%s of them have a warning, please check.', warned), 'warning')
+        return self._reopen_with_message(message)
 
     def action_select_all(self):
         self.line_ids.write({'include': True})
@@ -381,7 +404,7 @@ class MedsosGenerateWizardLine(models.TransientModel):
             raise UserError(self.env._('The AI returned no new caption. Please try again.'))
         vals = wizard._build_line_vals(self.platform_id, captions[0], self.variant_no)
         self.write({'caption': captions[0], 'warning': vals['warning'], 'ai_model': llm.model})
-        return wizard._reopen()
+        return wizard._reopen_with_message(self.env._('Caption #%s rewritten.', self.variant_no))
 
     @api.depends('post_type', 'platform_code')
     def _compute_post_type_label(self):
