@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-02 23:30+0000\n"
-"PO-Revision-Date: 2026-11-02 23:30+0000\n"
+"POT-Creation-Date: 2026-11-03 01:28+0000\n"
+"PO-Revision-Date: 2026-11-03 01:28+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -413,6 +413,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
 msgid "Accounts"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__account_count
+msgid "Accounts Disconnected"
 msgstr ""
 
 #. module: medsos
@@ -905,6 +910,11 @@ msgid "Confirm"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__code
+msgid "Confirmation Code"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "Connect %s Pages"
@@ -1053,6 +1063,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__create_uid
@@ -1073,6 +1084,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__create_date
@@ -1105,6 +1117,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_custom
 msgid "Custom Model Name"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_deletion_request
+msgid "Data Deletion Request"
 msgstr ""
 
 #. module: medsos
@@ -1169,6 +1186,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__display_name
@@ -1300,6 +1318,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Failed"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__fb_user_id
+msgid "Fb User"
 msgstr ""
 
 #. module: medsos
@@ -1536,6 +1559,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__id
@@ -1549,6 +1573,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__id
 msgid "ID"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__fb_user_id
+msgid ""
+"ID of the person who connected this account (used for data deletion "
+"requests)."
 msgstr ""
 
 #. module: medsos
@@ -1768,6 +1799,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__write_uid
@@ -1788,6 +1820,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__write_date
@@ -2576,6 +2609,12 @@ msgid "Platform Post ID"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__fb_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__platform_user_id
+msgid "Platform User ID"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_platform_code_uniq
 msgid "Platform code must be unique."
 msgstr ""
@@ -2943,6 +2982,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__parent_id
 msgid "Reply To"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__request_date
+msgid "Request Date"
 msgstr ""
 
 #. module: medsos
@@ -3385,6 +3429,11 @@ msgstr ""
 msgid ""
 "The AI wrote only %(got)s of the %(wanted)s requested variants. Click "
 "Regenerate to try again."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
+msgid "The confirmation code must be unique."
 msgstr ""
 
 #. module: medsos

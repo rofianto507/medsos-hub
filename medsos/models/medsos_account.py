@@ -73,6 +73,8 @@ class MedsosAccount(models.Model):
     followers_count = fields.Integer('Platform Followers', copy=False)
     following_count = fields.Integer('Following', copy=False)
     media_count = fields.Integer('Total Posts on Platform', copy=False)
+    fb_user_id = fields.Char('Platform User ID', copy=False, groups='medsos.group_medsos_manager',
+                             help='ID of the person who connected this account (used for data deletion requests).')
     platform_last_post_date = fields.Datetime('Last Post on Platform', copy=False)
 
     post_ids = fields.One2many('medsos.post', 'account_id', string='Posts')

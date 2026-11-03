@@ -33,6 +33,7 @@ class MedsosConnectWizard(models.TransientModel):
     step = fields.Selection([('start', 'Start'), ('select', 'Select')], default='start')
     oauth_state = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     error_message = fields.Text(readonly=True)
+    fb_user_id = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     line_ids = fields.One2many('medsos.connect.wizard.line', 'wizard_id', string='Pages')
     selected_count = fields.Integer(compute='_compute_selected_count')
 
@@ -103,6 +104,10 @@ class MedsosConnectWizard(models.TransientModel):
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
         pages = oauth.pages(user_token)
+        try:
+            fb_user_id = oauth.user_id(user_token)
+        except MedsosApiError:
+            fb_user_id = False
         if not pages:
             raise MedsosApiError(
                 'No Page was found. In the login dialog, select at least one Page and allow every '
@@ -123,7 +128,8 @@ class MedsosConnectWizard(models.TransientModel):
                 page, account_id=account.id, connected_info=connected, selected=True)))
         # sudo: the Page tokens are stored on the lines, a field reserved to managers
         self.sudo().line_ids.unlink()
-        self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False})
+        self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False,
+                           'fb_user_id': fb_user_id})
 
     def action_add(self):
         self.ensure_one()
@@ -142,7 +148,8 @@ class MedsosConnectWizard(models.TransientModel):
         accounts = Account
         for line in lines.sudo():
             vals = {'access_token': line.access_token, 'token_expiry': False, 'active': True,
-                    'state': 'draft', 'last_error': False}
+                    'state': 'draft', 'last_error': False,
+                    'fb_user_id': self.sudo().fb_user_id}
             account = line.account_id
             if account:
                 account.write(vals)

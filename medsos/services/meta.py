@@ -75,6 +75,11 @@ class FacebookOAuth(BaseConnector):
         })
         return data.get('access_token') or short
 
+    def user_id(self, user_token):
+        """App-scoped ID of the user: Meta sends it back in data deletion requests."""
+        return self._request('GET', f'{self.base_url}/me',
+                             params={'access_token': user_token, 'fields': 'id'}).get('id')
+
     def pages(self, user_token):
         """Pages the user manages, each with its own (non-expiring) Page token."""
         params = {'access_token': user_token, 'limit': 100,

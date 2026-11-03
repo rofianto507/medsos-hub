@@ -1,3 +1,7 @@
+import base64
+import hashlib
+import hmac
+import json
 import logging
 
 from markupsafe import escape
@@ -138,8 +142,8 @@ limit access without notice.</p>
 access that breaks these terms or the rules of a connected platform.</p>
 """, path="/medsos/terms")
 
-    @http.route('/medsos/data-deletion', type='http', auth='public', methods=['GET'],
-                sitemap=False)
+    @http.route(['/medsos/data-deletion', '/medsos/datadeletion', '/medsos/deletion'],
+                type='http', auth='public', methods=['GET'], sitemap=False)
     def data_deletion(self, **kwargs):
         return self._page('Data Deletion Instructions', """
 <p>You can remove the data Medsos Hub holds about your Facebook Pages in either way:</p>
@@ -160,3 +164,58 @@ is revoked immediately.</li>
 <h2>3. Ask us</h2>
 <p>Email us from the address linked to your account and we delete your data within 30 days.</p>
 """, path="/medsos/data-deletion")
+
+    # ── Data deletion callback (Meta calls it when a user removes the app) ──
+    @staticmethod
+    def _b64decode(value):
+        return base64.urlsafe_b64decode(value + '=' * (-len(value) % 4))
+
+    def _parse_signed_request(self, signed_request, secret):
+        """Return the payload of a Meta signed_request, or None when the signature is wrong."""
+        try:
+            sig_b64, payload_b64 = signed_request.split('.', 1)
+            expected = hmac.new(secret.encode(), payload_b64.encode(), hashlib.sha256).digest()
+            if not hmac.compare_digest(self._b64decode(sig_b64), expected):
+                return None
+            return json.loads(self._b64decode(payload_b64))
+        except (ValueError, TypeError, AttributeError):
+            return None
+
+    @http.route('/medsos/deletion/callback', type='http', auth='public', methods=['POST'],
+                csrf=False, sitemap=False)
+    def deletion_callback(self, signed_request=None, **kwargs):
+        env = request.env(su=True)
+        platform = env['medsos.platform'].search([('code', '=', 'facebook')], limit=1)
+        payload = (self._parse_signed_request(signed_request, platform.app_secret)
+                   if signed_request and platform.app_secret else None)
+        if not payload or not payload.get('user_id'):
+            return request.make_json_response({'error': 'invalid signed_request'}, status=400)
+        user_id = str(payload['user_id'])
+        accounts = env['medsos.account'].with_context(active_test=False).search([
+            ('platform_id', '=', platform.id), ('fb_user_id', '=', user_id)])
+        # the Page tokens are the personal data we hold: remove them and stop using the accounts
+        accounts.write({'access_token': False, 'refresh_token': False, 'token_expiry': False,
+                        'state': 'disabled', 'active': False})
+        deletion = env['medsos.deletion.request'].create({
+            'platform_user_id': user_id, 'account_count': len(accounts)})
+        _logger.info('Medsos: data deletion request %s, %s account(s) disconnected',
+                     deletion.code, len(accounts))
+        base_url = env['ir.config_parameter'].get_param('web.base.url', '').rstrip('/')
+        return request.make_json_response({
+            'url': f'{base_url}/medsos/deletion/status?code={deletion.code}',
+            'confirmation_code': deletion.code})
+
+    @http.route('/medsos/deletion/status', type='http', auth='public', methods=['GET'],
+                sitemap=False)
+    def deletion_status(self, code=None, **kwargs):
+        deletion = request.env['medsos.deletion.request'].sudo().search(
+            [('code', '=', code or '')], limit=1)
+        if not deletion:
+            body = '<p>No data deletion request was found for this code.</p>'
+        else:
+            body = (f'<p>Your request <strong>{escape(deletion.code)}</strong> was received on '
+                    f'{escape(str(deletion.request_date))} (UTC).</p>'
+                    f'<p>{deletion.account_count} connected account(s) were disconnected and their '
+                    'access tokens deleted. Statistics and comments already stored can be removed on '
+                    'request, see <a href="/medsos/data-deletion">Data Deletion</a>.</p>')
+        return self._page('Data Deletion Status', body)

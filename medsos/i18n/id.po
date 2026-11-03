@@ -3266,3 +3266,35 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_last_post_date
 msgid "Last Post on Platform"
 msgstr "Post Terakhir di Platform"
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__account_count
+msgid "Accounts Disconnected"
+msgstr "Akun Diputus"
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__code
+msgid "Confirmation Code"
+msgstr "Kode Konfirmasi"
+
+#: model:ir.model,name:medsos.model_medsos_deletion_request
+msgid "Data Deletion Request"
+msgstr "Permintaan Penghapusan Data"
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__fb_user_id
+msgid "Fb User"
+msgstr "Pengguna Facebook"
+
+#: model:ir.model.fields,help:medsos.field_medsos_account__fb_user_id
+msgid "ID of the person who connected this account (used for data deletion requests)."
+msgstr "ID orang yang menghubungkan akun ini (dipakai untuk permintaan penghapusan data)."
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__fb_user_id model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__platform_user_id
+msgid "Platform User ID"
+msgstr "ID Pengguna Platform"
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__request_date
+msgid "Request Date"
+msgstr "Tanggal Permintaan"
+
+#: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
+msgid "The confirmation code must be unique."
+msgstr "Kode konfirmasi harus unik."

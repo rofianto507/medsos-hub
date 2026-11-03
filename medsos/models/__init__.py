@@ -6,4 +6,5 @@ from . import medsos_post
 from . import medsos_generated
 from . import medsos_insight
 from . import medsos_comment
+from . import medsos_deletion
 from . import res_config_settings
