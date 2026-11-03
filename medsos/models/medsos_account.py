@@ -73,6 +73,7 @@ class MedsosAccount(models.Model):
     followers_count = fields.Integer('Platform Followers', copy=False)
     following_count = fields.Integer('Following', copy=False)
     media_count = fields.Integer('Total Posts on Platform', copy=False)
+    platform_last_post_date = fields.Datetime('Last Post on Platform', copy=False)
 
     post_ids = fields.One2many('medsos.post', 'account_id', string='Posts')
     post_count = fields.Integer(compute='_compute_post_stats')
@@ -127,14 +128,17 @@ class MedsosAccount(models.Model):
             rec.followers_display = text.replace('.0', '')
 
     @api.depends('post_ids.state', 'post_ids.reach', 'post_ids.engagement',
-                 'post_ids.published_date')
+                 'post_ids.published_date', 'platform_last_post_date')
     def _compute_post_stats(self):
         for rec in self:
             published = rec.post_ids.filtered(lambda p: p.state == 'published')
             rec.post_count = len(rec.post_ids)
             rec.published_count = len(published)
             rec.scheduled_count = len(rec.post_ids.filtered(lambda p: p.state == 'scheduled'))
-            rec.last_post_date = max(published.mapped('published_date') or [False]) or False
+            # the platform date also covers posts made outside Odoo
+            dates = published.mapped('published_date') + ([rec.platform_last_post_date]
+                                                          if rec.platform_last_post_date else [])
+            rec.last_post_date = max(dates) if dates else False
             rec.total_reach = sum(published.mapped('reach'))
             rec.total_engagement = sum(published.mapped('engagement'))
             rates = [r for r in published.mapped('engagement_rate') if r]
@@ -165,9 +169,10 @@ class MedsosAccount(models.Model):
             'last_sync': fields.Datetime.now(),
         }
         for key in ('username', 'profile_url', 'followers_count', 'following_count',
-                    'media_count', 'external_id'):
-            if profile.get(key) not in (None, ''):
-                vals[key] = profile[key]
+                    'media_count', 'external_id', 'platform_last_post_date'):
+            src = 'last_post_date' if key == 'platform_last_post_date' else key
+            if profile.get(src) not in (None, ''):
+                vals[key] = profile[src]
         if profile.get('avatar_url'):
             try:
                 resp = requests.get(profile['avatar_url'], timeout=15)

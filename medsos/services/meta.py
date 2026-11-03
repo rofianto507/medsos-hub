@@ -140,9 +140,13 @@ class FacebookConnector(_MetaGraphConnector):
                          fields='id,name,username,link,followers_count,fan_count,picture{url}')
         # Pages expose no "following" count; the post count comes from the published_posts summary.
         media_count = None
+        last_post_date = None
         try:
-            posts = self._get(f'{self.external_id}/published_posts', summary='total_count', limit=1)
+            posts = self._get(f'{self.external_id}/published_posts', summary='total_count',
+                              fields='created_time', limit=1)
             media_count = (posts.get('summary') or {}).get('total_count')
+            if posts.get('data'):
+                last_post_date = _graph_time(posts['data'][0].get('created_time'))
         except MedsosApiError:
             pass
         return {
@@ -151,6 +155,7 @@ class FacebookConnector(_MetaGraphConnector):
             'profile_url': data.get('link'),
             'followers_count': data.get('followers_count') or data.get('fan_count'),
             'media_count': media_count,
+            'last_post_date': last_post_date,
             'avatar_url': (data.get('picture') or {}).get('data', {}).get('url'),
         }
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Persiapan Meta App Review - Medsos Hub</title>
+<style>
+:root{--brand:#5b4a8a;--bg:#f5f4f8;--text:#262432;--muted:#6b687a;--line:#e3e0ec;--ok:#1e7a46;--warn:#9a6700}
+@media(prefers-color-scheme:dark){:root{--bg:#17161d;--text:#e8e6f0;--muted:#a19eb2;--line:#35323f;--brand:#a794e0}.card{background:#211f2a!important}code,th{background:#2a2833!important}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{color:var(--brand);margin:0 0 .25rem;font-size:1.9rem}
+.sub{color:var(--muted);margin:0 0 1.5rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.5rem;margin:1rem 0}
+h2{margin:0 0 .6rem;font-size:1.2rem}
+h2 .n{display:inline-block;width:1.7rem;height:1.7rem;line-height:1.7rem;text-align:center;border-radius:50%;background:var(--brand);color:#fff;font-size:.95rem;margin-right:.5rem}
+table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.95rem}
+th,td{text-align:left;padding:.5rem .65rem;border:1px solid var(--line);vertical-align:top}
+th{background:#f0eef6;width:34%}
+code{background:#f0eef6;padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+.perm{margin:.6rem 0}
+.perm b{color:var(--brand)}
+.perm p{margin:.15rem 0 0;color:var(--text)}
+.note{border-left:4px solid var(--warn);padding:.4rem .9rem;margin:.8rem 0;color:var(--muted)}
+.ok{border-left-color:var(--ok)}
+li{margin:.3rem 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Persiapan Meta App Review</h1>
+<p class="sub">Medsos Hub &middot; tujuan: mitra yang tidak punya peran di aplikasi Meta bisa konek sendiri (mode Live).</p>
+
+<div class="card">
+<h2><span class="n">1</span>Halaman publik (sudah ada di modul)</h2>
+<p>Ganti <code>BASE</code> dengan domain server, misalnya <code>https://erp.selstudio.id</code>.</p>
+<table>
+<tr><th>Isian di Meta (App settings &gt; Basic)</th><th>Nilai</th></tr>
+<tr><td>Privacy Policy URL</td><td><code>BASE/medsos/privacy</code></td></tr>
+<tr><td>Terms of Service URL</td><td><code>BASE/medsos/terms</code></td></tr>
+<tr><td>User data deletion (Data deletion instructions URL)</td><td><code>BASE/medsos/data-deletion</code></td></tr>
+<tr><td>App icon</td><td>1024 x 1024 (logo Sel Studio)</td></tr>
+<tr><td>Category</td><td>Business and pages</td></tr>
+<tr><td>Contact email</td><td>Alamat email yang bisa dihubungi Meta</td></tr>
+</table>
+<p>Email kontak di halaman bisa diganti lewat parameter sistem <code>medsos.contact_email</code> (default <code>support@selstudio.id</code>).</p>
+</div>
+
+<div class="card">
+<h2><span class="n">2</span>Business Verification</h2>
+<p>App Review untuk izin Page membutuhkan bisnis yang sudah terverifikasi: Meta Business Settings &gt; Security Center &gt; Business verification. Siapkan dokumen legal CV Sel Studio, alamat, dan nomor telepon.</p>
+<div class="note">Mulai dari sini. Prosesnya paling lama (beberapa hari).</div>
+</div>
+
+<div class="card">
+<h2><span class="n">3</span>Izin yang diajukan dan alasannya</h2>
+<p>Tempel teks bahasa Inggris di bawah ke form pengajuan tiap izin.</p>
+<div class="perm"><b>pages_show_list</b><p>Lists the Pages the user manages so they can choose which ones to connect.</p></div>
+<div class="perm"><b>pages_read_engagement</b><p>Reads the Page profile (name, picture, followers) and the posts made through the app to show statistics.</p></div>
+<div class="perm"><b>pages_manage_posts</b><p>Publishes and schedules the posts the user creates in the app on the user's own Page.</p></div>
+<div class="perm"><b>read_insights</b><p>Reads reach, views and clicks of the Page posts to show analytics.</p></div>
+<div class="perm"><b>pages_read_user_content</b><p>Reads public comments on the Page posts to show them and summarise sentiment for the Page owner.</p></div>
+</div>
+
+<div class="card">
+<h2><span class="n">4</span>Video demo (2-3 menit per izin)</h2>
+<p>Rekam layar dengan akun penguji. Teks overlay dalam bahasa Inggris.</p>
+<ol>
+<li>Login ke Odoo &gt; Medsos &gt; Accounts &gt; <b>Connect Account</b> &gt; <b>Continue with Facebook</b>.</li>
+<li>Di dialog Facebook, perlihatkan pilihan Page dan izin yang disetujui.</li>
+<li>Kembali ke Odoo, pilih Page lalu <b>Add Selected Pages</b> (pages_show_list).</li>
+<li>Buat konten, Generate, lalu Publish ke Page. Buka postingnya di Facebook (pages_manage_posts).</li>
+<li>Buka post &gt; <b>Fetch Insights</b>: tab Insights terisi (read_insights, pages_read_engagement).</li>
+<li>Tab <b>Comments</b>: komentar publik dan ringkasan sentimen (pages_read_user_content).</li>
+</ol>
+</div>
+
+<div class="card">
+<h2><span class="n">5</span>Akun uji untuk reviewer</h2>
+<p>Siapkan satu user Odoo khusus reviewer (grup Medsos User) dan satu Page uji. Isi URL login dan kredensialnya di kolom "Notes for reviewer". Pastikan Page uji sudah punya beberapa post dan komentar.</p>
+</div>
+
+<div class="card">
+<h2><span class="n">6</span>Setelah lolos</h2>
+<ul>
+<li>Ubah aplikasi ke mode <b>Live</b>.</li>
+<li>Facebook Login for Business: pastikan konfigurasi (<code>config_id</code>) memuat izin di atas.</li>
+<li>Uji dengan akun yang tidak punya peran di aplikasi.</li>
+</ul>
+</div>
+
+<div class="note ok">Izin Instagram dan Threads butuh review terpisah saat konektornya dikerjakan. Jangan ubah daftar izin setelah submit, karena itu mengulang antrean review.</div>
+</div>
+</body>
+</html>

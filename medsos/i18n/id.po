@@ -3262,3 +3262,7 @@ msgid ""
 msgstr ""
 "<i class=\"fa fa-clock-o mt-1\" title=\"Post terakhir yang dikirim dari Odoo\"/>\n"
 "                                <span>Post terakhir:</span>"
+
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_last_post_date
+msgid "Last Post on Platform"
+msgstr "Post Terakhir di Platform"
