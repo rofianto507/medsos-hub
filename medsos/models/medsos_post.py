@@ -224,6 +224,13 @@ class MedsosPost(models.Model):
             if platform.max_media_count and len(rec.media_ids) > platform.max_media_count:
                 errors.append(self.env._('%(platform)s allows at most %(count)s media.',
                                          platform=platform.name, count=platform.max_media_count))
+            if platform.code == 'instagram':
+                for media in rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file):
+                    mimetype = media._get_attachment().mimetype
+                    if mimetype and mimetype != 'image/jpeg':
+                        errors.append(self.env._(
+                            'Instagram accepts JPEG images only, "%(name)s" is %(type)s.',
+                            name=media.name, type=mimetype))
             if rec.post_type == 'carousel' and len(rec.media_ids) < 2:
                 errors.append(self.env._('A carousel needs at least 2 media.'))
             if rec.post_type in ('reel', 'video') and not videos:

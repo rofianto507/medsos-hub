@@ -114,10 +114,19 @@ class MedsosConnectWizard(models.TransientModel):
                 'permission, then try again.')
         # sudo: a Page may already be connected in another company (partner)
         Account = self.env['medsos.account'].sudo().with_context(active_test=False)
-        lines = []
+        instagram = self.env['medsos.platform'].sudo().search([('code', '=', 'instagram')], limit=1)
+        entries = []  # (platform, values): a Page, then the Instagram account linked to it
         for page in pages:
-            account = Account.search([('platform_id', '=', self.platform_id.id),
-                                      ('external_id', '=', page['external_id'])], limit=1)
+            linked = page.pop('instagram', None)
+            entries.append((self.platform_id, page))
+            if linked and instagram:
+                entries.append((instagram, dict(
+                    linked, category=self.env._('Instagram account'), access_token=page['access_token'],
+                    tasks=page['tasks'], parent_external_id=page['external_id'])))
+        lines = []
+        for platform, values in entries:
+            account = Account.search([('platform_id', '=', platform.id),
+                                      ('external_id', '=', values['external_id'])], limit=1)
             if not account:
                 connected = False
             elif account.company_id == self.company_id:
@@ -125,7 +134,8 @@ class MedsosConnectWizard(models.TransientModel):
             else:  # no company name: the user may not be allowed to know the other partner
                 connected = self.env._('Connected in another company')
             lines.append(fields.Command.create(dict(
-                page, account_id=account.id, connected_info=connected, selected=True)))
+                values, platform_id=platform.id, account_id=account.id, connected_info=connected,
+                selected=True)))
         # sudo: the Page tokens are stored on the lines, a field reserved to managers
         self.sudo().line_ids.unlink()
         self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False,
@@ -155,8 +165,10 @@ class MedsosConnectWizard(models.TransientModel):
                 account.write(vals)
             else:
                 account = Account.create(dict(
-                    vals, name=line.name, platform_id=self.platform_id.id, account_type='page',
-                    external_id=line.external_id, company_id=self.company_id.id))
+                    vals, name=line.name, platform_id=line.platform_id.id,
+                    account_type='page' if line.platform_code == 'facebook' else 'business',
+                    external_id=line.external_id, parent_external_id=line.parent_external_id,
+                    company_id=self.company_id.id))
             accounts |= account
         failed = []
         for account in accounts:
@@ -211,8 +223,12 @@ class MedsosConnectWizardLine(models.TransientModel):
 
     wizard_id = fields.Many2one('medsos.connect.wizard', required=True, ondelete='cascade')
     selected = fields.Boolean('Add', default=True)
-    external_id = fields.Char('Page ID', readonly=True)
-    name = fields.Char('Page', readonly=True)
+    platform_id = fields.Many2one('medsos.platform', required=True, readonly=True)
+    platform_code = fields.Selection(related='platform_id.code')
+    external_id = fields.Char('Account ID', readonly=True)
+    parent_external_id = fields.Char('Page ID', readonly=True,
+                                     help='The Facebook Page linked to an Instagram account.')
+    name = fields.Char('Name', readonly=True)
     category = fields.Char(readonly=True)
     tasks = fields.Char('Your Access', readonly=True)
     picture_url = fields.Char(readonly=True)

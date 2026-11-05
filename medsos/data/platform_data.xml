@@ -13,7 +13,7 @@
             <field name="api_version">v26.0</field>
             <field name="auth_url">https://www.facebook.com/v26.0/dialog/oauth</field>
             <field name="token_url">https://graph.facebook.com/v26.0/oauth/access_token</field>
-            <field name="scopes">pages_show_list,pages_read_engagement,pages_read_user_content,pages_manage_posts,read_insights</field>
+            <field name="scopes">pages_show_list,pages_read_engagement,pages_read_user_content,pages_manage_posts,read_insights,instagram_basic,instagram_content_publish,instagram_manage_insights,instagram_manage_comments</field>
             <field name="max_caption_length">63206</field>
             <field name="max_hashtags">10</field>
             <field name="max_media_count">10</field>
@@ -37,7 +37,7 @@
             <field name="api_version">v26.0</field>
             <field name="auth_url">https://www.facebook.com/v26.0/dialog/oauth</field>
             <field name="token_url">https://graph.facebook.com/v26.0/oauth/access_token</field>
-            <field name="scopes">instagram_basic,instagram_content_publish,instagram_manage_insights,pages_show_list,pages_read_engagement</field>
+            <field name="scopes">instagram_basic,instagram_content_publish,instagram_manage_insights,instagram_manage_comments,pages_show_list,pages_read_engagement</field>
             <field name="max_caption_length">2200</field>
             <field name="max_hashtags">5</field>
             <field name="max_media_count">10</field>
@@ -48,7 +48,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="False"/>
             <field name="recommended_ratio">4:5, 1:1 (feed), 9:16 (reels/story)</field>
-            <field name="note">Business/Creator account linked to a Facebook Page. Account ID = Instagram Business Account ID. Media must be reachable through a public HTTPS URL. Images: JPEG only.</field>
+            <field name="note">Business/Creator account linked to a Facebook Page. Connect it with "Continue with Facebook": the account appears next to its Page. Account ID = Instagram Business Account ID. Media must be reachable through a public HTTPS URL. Images: JPEG only.</field>
         </record>
 
         <record id="platform_threads" model="medsos.platform">

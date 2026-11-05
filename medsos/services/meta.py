@@ -80,14 +80,28 @@ class FacebookOAuth(BaseConnector):
         return self._request('GET', f'{self.base_url}/me',
                              params={'access_token': user_token, 'fields': 'id'}).get('id')
 
+    PAGE_FIELDS = 'id,name,category,access_token,picture{url},tasks'
+    INSTAGRAM_FIELD = 'instagram_business_account{id,username,name,profile_picture_url}'
+
     def pages(self, user_token):
-        """Pages the user manages, each with its own (non-expiring) Page token."""
-        params = {'access_token': user_token, 'limit': 100,
-                  'fields': 'id,name,category,access_token,picture{url},tasks'}
+        """Pages the user manages, each with its own (non-expiring) Page token.
+
+        A Page linked to an Instagram professional account also carries it under ``instagram``
+        (the Page token publishes to that account). Meta refuses the Instagram field when the
+        login did not grant the Instagram permissions: the Pages are then listed without it, so
+        connecting Facebook keeps working."""
+        try:
+            return self._list_pages(user_token, f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}')
+        except MedsosApiError:
+            return self._list_pages(user_token, self.PAGE_FIELDS)
+
+    def _list_pages(self, user_token, fields):
+        params = {'access_token': user_token, 'limit': 100, 'fields': fields}
         result, url = [], f'{self.base_url}/me/accounts'
         while url and len(result) < 500:
             data = self._request('GET', url, params=params)
             for page in data.get('data', []):
+                instagram = page.get('instagram_business_account') or {}
                 result.append({
                     'external_id': page['id'],
                     'name': page.get('name') or page['id'],
@@ -95,6 +109,11 @@ class FacebookOAuth(BaseConnector):
                     'access_token': page.get('access_token'),
                     'picture_url': ((page.get('picture') or {}).get('data') or {}).get('url'),
                     'tasks': ', '.join(page.get('tasks') or []),
+                    'instagram': {
+                        'external_id': instagram['id'],
+                        'name': instagram.get('username') or instagram.get('name') or instagram['id'],
+                        'picture_url': instagram.get('profile_picture_url'),
+                    } if instagram.get('id') else None,
                 })
             url = (data.get('paging') or {}).get('next')
             params = None  # the "next" URL already carries every parameter
@@ -389,6 +408,38 @@ class InstagramConnector(_ContainerMixin, _MetaGraphConnector):
         if not data.get('id'):
             raise MedsosApiError(f'Unexpected response: {data}')
         return data['id']
+
+    def fetch_comments(self, post, limit=500):
+        """Comments of the media with their replies (needs instagram_manage_comments).
+        Instagram gives the username and the text only, no display name."""
+        reply_fields = 'id,text,username,timestamp,like_count'
+        params = {'limit': 50, 'fields': f'{reply_fields},replies{{{reply_fields}}}'}
+        result = []
+
+        def item_values(item, parent_id=None, reply_count=0):
+            return {
+                'external_id': item['id'],
+                'parent_external_id': parent_id,
+                'message': item.get('text') or '',
+                'author_name': item.get('username'),
+                'created_time': _graph_time(item.get('timestamp')),
+                'like_count': item.get('like_count') or 0,
+                'reply_count': reply_count,
+                'permalink_url': None,
+            }
+
+        while len(result) < limit:
+            data = self._get(f'{post.external_id}/comments', **params)
+            for item in data.get('data', []):
+                replies = (item.get('replies') or {}).get('data', [])
+                result.append(item_values(item, reply_count=len(replies)))
+                result.extend(item_values(reply, parent_id=item['id']) for reply in replies)
+            paging = data.get('paging') or {}
+            after = (paging.get('cursors') or {}).get('after')
+            if not (paging.get('next') and after):
+                break
+            params['after'] = after
+        return result[:limit]
 
     def fetch_insights(self, post):
         media_id = post.external_id

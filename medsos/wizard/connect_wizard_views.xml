@@ -19,7 +19,8 @@
                     <p>
                         Log in with the Facebook account that manages the Pages. Facebook asks which
                         Pages this app may use and which permissions it gets. You then choose here the
-                        Pages to add. Their access tokens are created for you and do not expire.
+                        Pages to add, and the Instagram accounts linked to them. Their access tokens are
+                        created for you and do not expire.
                     </p>
                     <p class="text-muted mb-0">
                         While the Meta app is in development mode, only people who have a role in the app
@@ -71,18 +72,20 @@
                     </div>
                     <div invisible="step != 'select'">
                         <p class="text-muted">
-                            Facebook gave access to these Pages. Switch off the ones you do not want to manage
-                            here, then click "Add Selected Pages". Pages already connected are updated with a
-                            new token.
+                            Facebook gave access to these Pages and to the Instagram accounts linked to them.
+                            Switch off the ones you do not want to manage here, then click "Add Selected
+                            Pages". Accounts already connected are updated with a new token.
                         </p>
                         <field name="line_ids" nolabel="1">
                             <list editable="bottom" create="0" delete="0">
                                 <field name="selected" widget="boolean_toggle" nolabel="1"/>
                                 <field name="picture_url" widget="image_url" options="{'size': [32, 32]}"
                                        nolabel="1"/>
+                                <field name="platform_id" options="{'no_open': True}"/>
                                 <field name="name"/>
                                 <field name="category"/>
                                 <field name="external_id" optional="hide"/>
+                                <field name="parent_external_id" optional="hide"/>
                                 <field name="tasks" optional="hide"/>
                                 <field name="connected_info"/>
                             </list>
