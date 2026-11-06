@@ -6,11 +6,13 @@ API references (verify the API version regularly, Meta deprecates versions ~ever
 * Threads API       : https://developers.facebook.com/docs/threads
 """
 import json
+import logging
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
 
+_logger = logging.getLogger(__name__)
 
 def _insight_values(data):
     """Convert a Graph ``/insights`` response to {metric_name: value}."""
@@ -90,31 +92,70 @@ class FacebookOAuth(BaseConnector):
         (the Page token publishes to that account). Meta refuses the Instagram field when the
         login did not grant the Instagram permissions: the Pages are then listed without it, so
         connecting Facebook keeps working."""
+        fields = f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}'
         try:
-            return self._list_pages(user_token, f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}')
+            pages = self._list_pages(user_token, fields)
         except MedsosApiError:
-            return self._list_pages(user_token, self.PAGE_FIELDS)
+            fields = self.PAGE_FIELDS
+            pages = self._list_pages(user_token, fields)
+        # Pages owned by a business portfolio (e.g. a Page linked to Instagram) are left out of
+        # me/accounts unless business_management is granted: read them one by one.
+        known = {page['external_id'] for page in pages}
+        for page_id in self._granted_page_ids(user_token):
+            if page_id in known or len(pages) >= 500:
+                continue
+            # "tasks" only exists on me/accounts (the role of the user on the Page)
+            page = None
+            for page_fields in dict.fromkeys(f.replace(',tasks', '') for f in (fields, self.PAGE_FIELDS)):
+                try:
+                    page = self._request('GET', f'{self.base_url}/{page_id}',
+                                         params={'access_token': user_token, 'fields': page_fields})
+                    break
+                except MedsosApiError as e:
+                    _logger.info('Facebook Page %s could not be read: %s', page_id, e)
+            if page and page.get('access_token'):
+                pages.append(self._page_values(page))
+                known.add(page_id)
+        return pages
+
+    def _granted_page_ids(self, user_token):
+        """IDs of the Pages the user ticked in the login dialog (granular permissions)."""
+        app_id, secret = self._app()
+        try:
+            data = self._request('GET', f'{self.base_url}/debug_token', params={
+                'input_token': user_token, 'access_token': f'{app_id}|{secret}'}).get('data') or {}
+        except MedsosApiError as e:
+            _logger.info('Facebook token could not be inspected: %s', e)
+            return []
+        ids = []
+        for scope in data.get('granular_scopes') or []:
+            if scope.get('scope', '').startswith('pages_'):
+                ids += [i for i in scope.get('target_ids') or [] if i not in ids]
+        return ids
+
+    @staticmethod
+    def _page_values(page):
+        instagram = page.get('instagram_business_account') or {}
+        return {
+            'external_id': page['id'],
+            'name': page.get('name') or page['id'],
+            'category': page.get('category'),
+            'access_token': page.get('access_token'),
+            'picture_url': ((page.get('picture') or {}).get('data') or {}).get('url'),
+            'tasks': ', '.join(page.get('tasks') or []),
+            'instagram': {
+                'external_id': instagram['id'],
+                'name': instagram.get('username') or instagram.get('name') or instagram['id'],
+                'picture_url': instagram.get('profile_picture_url'),
+            } if instagram.get('id') else None,
+        }
 
     def _list_pages(self, user_token, fields):
         params = {'access_token': user_token, 'limit': 100, 'fields': fields}
         result, url = [], f'{self.base_url}/me/accounts'
         while url and len(result) < 500:
             data = self._request('GET', url, params=params)
-            for page in data.get('data', []):
-                instagram = page.get('instagram_business_account') or {}
-                result.append({
-                    'external_id': page['id'],
-                    'name': page.get('name') or page['id'],
-                    'category': page.get('category'),
-                    'access_token': page.get('access_token'),
-                    'picture_url': ((page.get('picture') or {}).get('data') or {}).get('url'),
-                    'tasks': ', '.join(page.get('tasks') or []),
-                    'instagram': {
-                        'external_id': instagram['id'],
-                        'name': instagram.get('username') or instagram.get('name') or instagram['id'],
-                        'picture_url': instagram.get('profile_picture_url'),
-                    } if instagram.get('id') else None,
-                })
+            result += [self._page_values(page) for page in data.get('data', [])]
             url = (data.get('paging') or {}).get('next')
             params = None  # the "next" URL already carries every parameter
         return result

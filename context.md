@@ -199,6 +199,31 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 | X | `api.x.com/2`, OAuth2 user token. Upload gambar `POST /2/media/upload` (multipart) → `POST /2/tweets`. **Video belum didukung** (perlu chunked upload). Insight: `public_metrics` (+`non_public_metrics` bila tersedia). Refresh: `/2/oauth2/token`. |
 | TikTok | `open.tiktokapis.com/v2`. `creator_info/query` (privacy) → `post/publish/video/init` atau `content/init` (PHOTO) dengan `PULL_FROM_URL` → `status/fetch`. Insight: `video/query` (view, like, comment, share). Domain URL media wajib diverifikasi; app belum audit hanya bisa `SELF_ONLY`. |
 
+### Connect Facebook / Instagram (wizard `medsos.connect.wizard`, `FacebookOAuth` di `meta.py`)
+
+- Login → long-lived user token → `pages()`:
+  1. `me/accounts` (field Page + `instagram_business_account{...}`; bila field IG ditolak → ulang tanpa field IG).
+  2. **Page milik Business Portfolio** (umumnya Page yang ditautkan ke Instagram) **tidak muncul di
+     `me/accounts` tanpa izin `business_management`** (terbukti 2026-11-06, business_management
+     `declined`). Solusi tanpa izin baru: `debug_token` (app token `app_id|secret`) → `granular_scopes[].target_ids`
+     = ID Page yang dicentang di dialog → `GET /{page_id}?fields=...` dengan user token (token Page tetap keluar).
+  3. Saat Page dipanggil langsung, **jangan minta field `tasks`** (hanya ada di `me/accounts`, membuat request gagal).
+- ⚠️ `target_ids` hanya diisi bila user memilih **"Hanya setujui Halaman saat ini"** dan mencentang Page.
+  Pilihan "Setujui semua Halaman saat ini dan di masa mendatang" → tanpa `target_ids` → Page bisnis tidak
+  ditemukan. Solusi permanen: izin `business_management` (perlu App Review terpisah). Petunjuk di teks
+  bantuan wizard belum ditambahkan.
+- Page yang tertaut IG ikut membuat baris akun **Instagram** (account_type `business`, `parent_external_id` = Page ID,
+  token = Page token). Butuh izin `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`,
+  `instagram_manage_comments`; aplikasi Meta "Medsos Hub" **belum punya use case Instagram** (izin IG tidak bisa
+  dipilih di Graph API Explorer) → tambah use case + App Review IG setelah review Facebook selesai.
+- Instagram: komentar via `{media}/comments` (+replies), gambar wajib JPEG (validasi di `_check_publishable`).
+- Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
+  `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
+  Setelah ubah `meta.py`, restart service `odoo-server-19.0`.
+- Status 2026-11-06: perubahan di atas sudah diuji di lokal, **belum di-upload ke live** (erp.selstudio.id).
+  File: `services/meta.py`, `wizard/connect_wizard.py`, `wizard/connect_wizard_views.xml`, `models/medsos_post.py`,
+  `i18n/id.po`, `i18n/medsos.pot`, `data/platform_data.xml` → upgrade `--i18n-overwrite` + `docker restart odoo19`.
+
 ⚠️ Semua endpoint & nama metrik ditulis berdasarkan dokumentasi publik dan **belum diuji ke API
 live** (belum ada token/app). Wajib diverifikasi saat integrasi nyata — Meta sering mengubah
 versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_version`).
