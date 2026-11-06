@@ -21,6 +21,18 @@ AUTHORIZE_URL = 'https://www.tiktok.com/v2/auth/authorize/'
 PROFILE_FIELDS = ('open_id,avatar_url,display_name,username,follower_count,following_count,'
                   'video_count,profile_deep_link')
 BASIC_PROFILE_FIELDS = 'open_id,avatar_url,display_name'
+# Readable explanation of the TikTok error codes users meet most.
+TIKTOK_ERROR_HINTS = {
+    'unaudited_client_can_only_post_to_private_accounts':
+        'The TikTok app is not audited yet: set the TikTok account to private in the TikTok app '
+        '(Settings > Privacy > Private account) and choose "Only me".',
+    'privacy_level_option_mismatch': 'This "Who Can View" choice is not allowed for this TikTok account.',
+    'spam_risk_too_many_posts': 'The TikTok account reached its daily posting limit. Try again later.',
+    'spam_risk_user_banned_from_posting': 'This TikTok account is not allowed to post at the moment.',
+    'url_ownership_unverified': 'The domain of the media URL is not verified in the TikTok developer portal.',
+    'access_token_invalid': 'The TikTok access token is invalid or expired. Connect the account again.',
+    'scope_not_authorized': 'The TikTok account did not grant the permission needed. Connect the account again.',
+}
 
 
 def _token_values(data):
@@ -115,6 +127,15 @@ class TikTokConnector(BaseConnector):
             'Authorization': f'Bearer {self.token}',
             'Content-Type': 'application/json; charset=UTF-8',
         }
+
+    def _extract_error(self, data, response):
+        """TikTok puts the useful part in the error code, the message is often generic."""
+        error = data.get('error') if isinstance(data, dict) else None
+        if isinstance(error, dict) and error.get('code'):
+            code = error['code']
+            hint = TIKTOK_ERROR_HINTS.get(code)
+            return f'{hint} ({code})' if hint else f"{code}: {error.get('message') or ''}".strip(': ')
+        return super()._extract_error(data, response)
 
     def _call(self, method, path, **kwargs):
         data = self._request(method, f'{self.base_url}/{path}', headers=self._headers(), **kwargs)
