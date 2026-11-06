@@ -85,17 +85,19 @@ class FacebookOAuth(BaseConnector):
     PAGE_FIELDS = 'id,name,category,access_token,picture{url},tasks'
     INSTAGRAM_FIELD = 'instagram_business_account{id,username,name,profile_picture_url}'
 
-    def pages(self, user_token):
+    def pages(self, user_token, instagram=True):
         """Pages the user manages, each with its own (non-expiring) Page token.
 
-        A Page linked to an Instagram professional account also carries it under ``instagram``
-        (the Page token publishes to that account). Meta refuses the Instagram field when the
-        login did not grant the Instagram permissions: the Pages are then listed without it, so
-        connecting Facebook keeps working."""
-        fields = f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}'
+        With ``instagram``, a Page linked to an Instagram professional account also carries it
+        under ``instagram`` (the Page token publishes to that account). Meta refuses the Instagram
+        field when the login did not grant the Instagram permissions: the Pages are then listed
+        without it, so connecting Facebook keeps working."""
+        fields = f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}' if instagram else self.PAGE_FIELDS
         try:
             pages = self._list_pages(user_token, fields)
         except MedsosApiError:
+            if fields == self.PAGE_FIELDS:
+                raise
             fields = self.PAGE_FIELDS
             pages = self._list_pages(user_token, fields)
         # Pages owned by a business portfolio (e.g. a Page linked to Instagram) are left out of

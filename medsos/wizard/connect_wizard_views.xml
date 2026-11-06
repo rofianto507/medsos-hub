@@ -10,13 +10,19 @@
             <form string="Connect Account">
                 <field name="platform_code" invisible="1"/>
                 <field name="oauth_supported" invisible="1"/>
+                <field name="instagram_enabled" invisible="1"/>
                 <group>
                     <field name="platform_id" options="{'no_create': True, 'no_open': True}"/>
                     <field name="company_id" options="{'no_create': True, 'no_open': True}"
                            groups="base.group_multi_company"/>
                 </group>
                 <div invisible="platform_code != 'facebook'">
-                    <p>
+                    <p invisible="instagram_enabled">
+                        Log in with the Facebook account that manages the Pages. Facebook asks which
+                        Pages this app may use and which permissions it gets. You then choose here the
+                        Pages to add. Their access tokens are created for you and do not expire.
+                    </p>
+                    <p invisible="not instagram_enabled">
                         Log in with the Facebook account that manages the Pages. Facebook asks which
                         Pages this app may use and which permissions it gets. You then choose here the
                         Pages to add, and the Instagram accounts linked to them. Their access tokens are
@@ -82,6 +88,7 @@
                 </header>
                 <sheet>
                     <field name="step" invisible="1"/>
+                    <field name="instagram_enabled" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="display_name" readonly="1"/></h1>
                     </div>
@@ -93,7 +100,12 @@
                             TikTok gave access to this account. Click "Add Account" to manage it here. An account
                             already connected is updated with a new token.
                         </p>
-                        <p class="text-muted" invisible="platform_code == 'tiktok'">
+                        <p class="text-muted" invisible="platform_code != 'facebook' or instagram_enabled">
+                            Facebook gave access to these Pages. Switch off the ones you do not want to manage
+                            here, then click "Add Selected Pages". Pages already connected are updated with a
+                            new token.
+                        </p>
+                        <p class="text-muted" invisible="platform_code != 'facebook' or not instagram_enabled">
                             Facebook gave access to these Pages and to the Instagram accounts linked to them.
                             Switch off the ones you do not want to manage here, then click "Add Selected
                             Pages". Accounts already connected are updated with a new token.
@@ -103,11 +115,13 @@
                                 <field name="selected" widget="boolean_toggle" nolabel="1"/>
                                 <field name="picture_url" widget="image_url" options="{'size': [32, 32]}"
                                        nolabel="1"/>
-                                <field name="platform_id" options="{'no_open': True}"/>
+                                <field name="platform_id" options="{'no_open': True}"
+                                       column_invisible="not parent.instagram_enabled"/>
                                 <field name="name"/>
                                 <field name="category"/>
                                 <field name="external_id" optional="hide"/>
-                                <field name="parent_external_id" optional="hide"/>
+                                <field name="parent_external_id" optional="hide"
+                                       column_invisible="not parent.instagram_enabled"/>
                                 <field name="tasks" optional="hide"/>
                                 <field name="connected_info"/>
                             </list>

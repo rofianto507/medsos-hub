@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 02:13+0000\n"
-"PO-Revision-Date: 2026-11-06 02:13+0000\n"
+"POT-Creation-Date: 2026-11-06 08:32+0000\n"
+"PO-Revision-Date: 2026-11-06 08:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1335,6 +1335,14 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Facebook gave access to these Pages. Switch off the ones you do not want to manage\n"
+"                            here, then click \"Add Selected Pages\". Pages already connected are updated with a\n"
+"                            new token."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__failed
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__failed
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
@@ -1732,6 +1740,11 @@ msgid "Instagram"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__instagram_enabled
+msgid "Instagram Enabled"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Instagram accepts JPEG images only, \"%(name)s\" is %(type)s."
@@ -1974,6 +1987,14 @@ msgid ""
 "                        Pages this app may use and which permissions it gets. You then choose here the\n"
 "                        Pages to add, and the Instagram accounts linked to them. Their access tokens are\n"
 "                        created for you and do not expire."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Facebook account that manages the Pages. Facebook asks which\n"
+"                        Pages this app may use and which permissions it gets. You then choose here the\n"
+"                        Pages to add. Their access tokens are created for you and do not expire."
 msgstr ""
 
 #. module: medsos

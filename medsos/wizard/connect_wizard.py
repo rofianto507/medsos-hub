@@ -2,6 +2,7 @@ import secrets
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import str2bool
 
 from ..services.base import MedsosApiError
 from ..services.meta import FacebookOAuth
@@ -32,6 +33,7 @@ class MedsosConnectWizard(models.TransientModel):
         domain=lambda self: [('id', 'in', self.env.user.company_ids.ids)],
         help='The new accounts belong to this company: only its users see them.')
     oauth_supported = fields.Boolean(compute='_compute_oauth_supported')
+    instagram_enabled = fields.Boolean(compute='_compute_instagram_enabled')
     step = fields.Selection([('start', 'Start'), ('select', 'Select')], default='start')
     oauth_state = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     error_message = fields.Text(readonly=True)
@@ -47,6 +49,14 @@ class MedsosConnectWizard(models.TransientModel):
     def _compute_oauth_supported(self):
         for wizard in self:
             wizard.oauth_supported = wizard.platform_code in OAUTH_PLATFORMS
+
+    def _compute_instagram_enabled(self):
+        """Instagram accounts are found next to their Page only when the system parameter
+        medsos.instagram_connect is set: it needs Instagram permissions approved by Meta."""
+        enabled = str2bool(self.env['ir.config_parameter'].sudo().get_param(
+            'medsos.instagram_connect', 'False'), default=False)
+        for wizard in self:
+            wizard.instagram_enabled = enabled
 
     @api.depends('platform_id')
     def _compute_display_name(self):
@@ -110,7 +120,7 @@ class MedsosConnectWizard(models.TransientModel):
             return self._oauth_finish_tiktok(code)
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
-        pages = oauth.pages(user_token)
+        pages = oauth.pages(user_token, instagram=self.instagram_enabled)
         try:
             fb_user_id = oauth.user_id(user_token)
         except MedsosApiError:
@@ -119,7 +129,8 @@ class MedsosConnectWizard(models.TransientModel):
             raise MedsosApiError(
                 'No Page was found. In the login dialog, select at least one Page and allow every '
                 'permission, then try again.')
-        instagram = self.env['medsos.platform'].sudo().search([('code', '=', 'instagram')], limit=1)
+        instagram = self.instagram_enabled and self.env['medsos.platform'].sudo().search(
+            [('code', '=', 'instagram')], limit=1)
         entries = []  # (platform, values): a Page, then the Instagram account linked to it
         for page in pages:
             linked = page.pop('instagram', None)

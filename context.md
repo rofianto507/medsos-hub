@@ -216,7 +216,17 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   token = Page token). Butuh izin `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`,
   `instagram_manage_comments`; aplikasi Meta "Medsos Hub" **belum punya use case Instagram** (izin IG tidak bisa
   dipilih di Graph API Explorer) → tambah use case + App Review IG setelah review Facebook selesai.
+- **Saklar `medsos.instagram_connect`** (System Parameter, bawaan mati): saat mati, wizard Facebook tampil
+  seperti versi yang direview Meta (teks lama, tanpa kolom Platform, field Instagram tidak diminta, tanpa
+  baris Instagram). Nyalakan (`True`) setelah izin Instagram disetujui Meta. DB lokal `medsos`: sudah `True`.
 - Instagram: komentar via `{media}/comments` (+replies), gambar wajib JPEG (validasi di `_check_publishable`).
+- **TikTok** (Login Kit): tombol "Continue with TikTok" di wizard yang sama (`TikTokOAuth` di `tiktok.py`).
+  Redirect URI wajib HTTPS (localhost tidak bisa) → uji di live `https://erp.selstudio.id/medsos/oauth/tiktok/callback`.
+  Access token 2 jam, di-refresh otomatis oleh `TikTokConnector.token` sebelum dipakai; refresh token 365 hari
+  dan berganti tiap refresh (`refresh_token_expiry` di akun, dipakai untuk status token). Scope butuh
+  `user.info.profile` (username). Belum: UX wajib Direct Post (privasi dipilih manual tanpa default, toggle
+  Comment/Duet/Stitch, nama akun, kalimat Music Usage Confirmation, label konten bermerek), bagian TikTok di
+  halaman Privacy Policy, verifikasi domain media (PULL_FROM_URL).
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.
