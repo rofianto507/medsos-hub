@@ -49,7 +49,7 @@ class MedsosAccount(models.Model):
     token_expiry = fields.Datetime('Token Expiry', copy=False)
     refresh_token_expiry = fields.Datetime(
         'Refresh Token Expiry', copy=False,
-        help='Short-lived access tokens (TikTok: 2 hours) are renewed automatically until this date.')
+        help='Short-lived access tokens (TikTok: 24 hours) are renewed automatically until this date.')
     token_status = fields.Selection([
         ('none', 'No Token'),
         ('valid', 'Valid'),

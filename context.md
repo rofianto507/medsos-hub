@@ -222,11 +222,22 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 - Instagram: komentar via `{media}/comments` (+replies), gambar wajib JPEG (validasi di `_check_publishable`).
 - **TikTok** (Login Kit): tombol "Continue with TikTok" di wizard yang sama (`TikTokOAuth` di `tiktok.py`).
   Redirect URI wajib HTTPS (localhost tidak bisa) → uji di live `https://erp.selstudio.id/medsos/oauth/tiktok/callback`.
-  Access token 2 jam, di-refresh otomatis oleh `TikTokConnector.token` sebelum dipakai; refresh token 365 hari
-  dan berganti tiap refresh (`refresh_token_expiry` di akun, dipakai untuk status token). Scope butuh
-  `user.info.profile` (username). Belum: UX wajib Direct Post (privasi dipilih manual tanpa default, toggle
-  Comment/Duet/Stitch, nama akun, kalimat Music Usage Confirmation, label konten bermerek), bagian TikTok di
-  halaman Privacy Policy, verifikasi domain media (PULL_FROM_URL).
+  Access token **24 jam** (bukan 2 jam seperti dugaan awal), di-refresh otomatis oleh `TikTokConnector.token`
+  sebelum dipakai; refresh token 365 hari dan berganti tiap refresh (`refresh_token_expiry` di akun, dipakai
+  untuk status token). Scope butuh `user.info.profile` (username). Key/secret di-`strip()`.
+  Status 2026-11-06: **connect berhasil di live** (akun sandbox "Bus Manis", app "Medsos Hub" mode Sandbox,
+  client key `sbaw…`). Portal TikTok: domain `selstudio.id` diverifikasi via DNS TXT di Rumahweb — Production
+  dan Sandbox punya kode TXT **masing-masing** (dua record, jangan dihapus); verifikasi domain ini juga
+  dipakai Content Posting (pull_by_url). Perubahan Sandbox harus di-**Save** dulu (kalau tidak: error
+  `client_key` di halaman authorize). `video.upload` ikut otomatis; jangan tambah `video.manage`.
+- **TikTok Direct Post UX (Fase 2)**: tab **TikTok** di form Post (field `tiktok_*` di `medsos.post`):
+  "Who Can View" tanpa default (`copy=False`), toggle Comment/Duet/Stitch default mati (Duet/Stitch hanya
+  video; readonly bila dimatikan creator), "Disclose Post Content" → Your Brand ("Promotional content") /
+  Branded Content ("Paid partnership", tidak boleh SELF_ONLY), kalimat Music Usage Confirmation / Branded
+  Content Policy, nama kreator. Info kreator (`creator_info/query`) dibaca lewat tombol "Load TikTok
+  Settings" dan **selalu dibaca ulang** di `_check_publishable` (`_tiktok_errors`) sebelum Schedule/Publish;
+  connector `_post_info()` mengirim pilihan user (tidak lagi memilih PUBLIC otomatis). Belum: bagian TikTok
+  di halaman Privacy Policy, video demo + submit review TikTok.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.

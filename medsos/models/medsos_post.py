@@ -38,6 +38,13 @@ def post_type_label(env, platform_code, post_type):
     labels = dict(env['medsos.post']._fields['post_type']._description_selection(env))
     return labels.get(post_type, post_type or '')
 
+TIKTOK_PRIVACY = [
+    ('PUBLIC_TO_EVERYONE', 'Everyone'),
+    ('MUTUAL_FOLLOW_FRIENDS', 'Friends'),
+    ('FOLLOWER_OF_CREATOR', 'Followers'),
+    ('SELF_ONLY', 'Only me'),
+]
+
 INSIGHT_FIELDS = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares', 'saves',
                   'clicks', 'engagement', 'engagement_rate')
 
@@ -90,6 +97,33 @@ class MedsosPost(models.Model):
              'TikTok publish_id).')
     error_message = fields.Text(readonly=True, copy=False)
     retry_count = fields.Integer(readonly=True, copy=False)
+
+    # ── TikTok Direct Post settings (chosen by the user, nothing preselected) ──
+    tiktok_privacy_level = fields.Selection(
+        TIKTOK_PRIVACY, 'Who Can View', copy=False,
+        help='Required by TikTok: choose it yourself for every post.')
+    tiktok_allow_comment = fields.Boolean('Allow Comments', copy=False)
+    tiktok_allow_duet = fields.Boolean('Allow Duet', copy=False)
+    tiktok_allow_stitch = fields.Boolean('Allow Stitch', copy=False)
+    tiktok_disclose_content = fields.Boolean(
+        'Disclose Post Content', copy=False,
+        help='Turn on if this post promotes yourself, a third party, or both.')
+    tiktok_brand_organic = fields.Boolean(
+        'Your Brand', copy=False, help='You are promoting yourself or your own business. '
+                           'The post is labeled "Promotional content".')
+    tiktok_brand_content = fields.Boolean(
+        'Branded Content', copy=False, help='You are promoting another brand or a third party. '
+                                'The post is labeled "Paid partnership".')
+    # What the creator may post, read from TikTok (creator_info) before posting.
+    tiktok_creator_nickname = fields.Char('TikTok Creator', readonly=True, copy=False)
+    tiktok_privacy_options = fields.Char(readonly=True, copy=False)
+    tiktok_comment_disabled = fields.Boolean(readonly=True, copy=False)
+    tiktok_duet_disabled = fields.Boolean(readonly=True, copy=False)
+    tiktok_stitch_disabled = fields.Boolean(readonly=True, copy=False)
+    tiktok_max_duration = fields.Integer('Max. Video Duration (s)', readonly=True, copy=False)
+    tiktok_info_date = fields.Datetime('TikTok Info Read On', readonly=True, copy=False)
+    tiktok_privacy_hint = fields.Char('Allowed Viewers', compute='_compute_tiktok_hints')
+    tiktok_is_video = fields.Boolean(compute='_compute_tiktok_hints')
 
     log_ids = fields.One2many('medsos.post.log', 'post_id', string='Logs')
     insight_ids = fields.One2many('medsos.post.insight', 'post_id', string='Insight History')
@@ -164,6 +198,71 @@ class MedsosPost(models.Model):
             '<div class="d-flex flex-wrap">{legend}</div>').format(
                 segments=Markup('').join(segments), legend=Markup('').join(legend))
 
+    @api.depends('tiktok_privacy_options', 'media_ids.media_type')
+    def _compute_tiktok_hints(self):
+        labels = dict(self._fields['tiktok_privacy_level']._description_selection(self.env))
+        for rec in self:
+            options = [o for o in (rec.tiktok_privacy_options or '').split(',') if o]
+            rec.tiktok_privacy_hint = ', '.join(labels.get(o, o) for o in options)
+            rec.tiktok_is_video = any(m.media_type == 'video' for m in rec.media_ids)
+
+    @api.onchange('tiktok_disclose_content')
+    def _onchange_tiktok_disclose_content(self):
+        if not self.tiktok_disclose_content:
+            self.tiktok_brand_organic = self.tiktok_brand_content = False
+
+    def action_tiktok_refresh_info(self):
+        """Read from TikTok what the creator may post (nickname, viewers, interactions)."""
+        for rec in self.filtered(lambda p: p.platform_code == 'tiktok'):
+            rec._tiktok_refresh_info()
+        return True
+
+    def _tiktok_refresh_info(self):
+        self.ensure_one()
+        try:
+            info = self.account_id._get_connector().creator_info()
+        except MedsosApiError as e:
+            raise UserError(self.env._('TikTok: %s', e)) from e
+        self.write({
+            'tiktok_creator_nickname': info['nickname'],
+            'tiktok_privacy_options': ','.join(info['privacy_options']),
+            'tiktok_comment_disabled': info['comment_disabled'],
+            'tiktok_duet_disabled': info['duet_disabled'],
+            'tiktok_stitch_disabled': info['stitch_disabled'],
+            'tiktok_max_duration': info['max_duration'],
+            'tiktok_info_date': fields.Datetime.now(),
+        })
+        return info
+
+    def _tiktok_errors(self):
+        """Direct Post rules checked right before scheduling or posting."""
+        self.ensure_one()
+        errors = []
+        self._tiktok_refresh_info()
+        options = (self.tiktok_privacy_options or '').split(',')
+        if not self.tiktok_privacy_level:
+            errors.append(self.env._('Choose who can view the post on TikTok.'))
+        elif self.tiktok_privacy_level not in options:
+            errors.append(self.env._('TikTok does not allow "%(level)s" for this account. Allowed: %(allowed)s.',
+                                     level=dict(self._fields['tiktok_privacy_level']._description_selection(
+                                         self.env))[self.tiktok_privacy_level],
+                                     allowed=self.tiktok_privacy_hint))
+        if self.tiktok_disclose_content and not (self.tiktok_brand_organic or self.tiktok_brand_content):
+            errors.append(self.env._('You turned on "Disclose Post Content": select "Your Brand", '
+                                     '"Branded Content" or both.'))
+        if self.tiktok_brand_content and self.tiktok_privacy_level == 'SELF_ONLY':
+            errors.append(self.env._('Branded content cannot be private ("Only me") on TikTok.'))
+        videos = self.media_ids.filtered(lambda m: m.media_type == 'video')
+        if len(videos) > 1 or (videos and len(self.media_ids) > 1):
+            errors.append(self.env._('A TikTok post has either one video or photos only.'))
+        too_long = videos.filtered(lambda m: self.tiktok_max_duration and m.duration
+                                   and m.duration > self.tiktok_max_duration)
+        if too_long:
+            errors.append(self.env._('TikTok accepts videos up to %(max)s seconds for this account, '
+                                     '"%(name)s" is %(duration)s seconds.', max=self.tiktok_max_duration,
+                                     name=too_long[0].name, duration=too_long[0].duration))
+        return errors
+
     @api.depends('platform_code')
     def _compute_supports_comments(self):
         for rec in self:
@@ -235,6 +334,9 @@ class MedsosPost(models.Model):
                 errors.append(self.env._('A carousel needs at least 2 media.'))
             if rec.post_type in ('reel', 'video') and not videos:
                 errors.append(self.env._('Post type "%s" needs a video.', rec.post_type))
+            # A publication already started on TikTok is only being followed up.
+            if platform.code == 'tiktok' and not errors and not rec.external_container_id:
+                errors += rec._tiktok_errors()
             if errors:
                 raise UserError('%s:\n- %s' % (rec.display_name, '\n- '.join(errors)))
 

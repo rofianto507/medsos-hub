@@ -158,6 +158,88 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="TikTok" name="tiktok" invisible="platform_code != 'tiktok'">
+                            <field name="platform_code" invisible="1"/>
+                            <field name="tiktok_info_date" invisible="1"/>
+                            <field name="tiktok_comment_disabled" invisible="1"/>
+                            <field name="tiktok_duet_disabled" invisible="1"/>
+                            <field name="tiktok_stitch_disabled" invisible="1"/>
+                            <field name="tiktok_is_video" invisible="1"/>
+                            <div class="alert alert-info d-flex align-items-center" role="status"
+                                 invisible="tiktok_info_date or state == 'published'">
+                                <span class="me-3">
+                                    Load from TikTok what this account may post: its creator name, who can
+                                    view the post and which interactions are allowed.
+                                </span>
+                                <button name="action_tiktok_refresh_info" type="object" string="Load TikTok Settings"
+                                        class="btn-primary ms-auto"/>
+                            </div>
+                            <group>
+                                <group string="Post Settings">
+                                    <field name="tiktok_creator_nickname" invisible="not tiktok_creator_nickname"/>
+                                    <field name="tiktok_privacy_level" placeholder="Select who can view..."
+                                           readonly="state == 'published'"/>
+                                    <field name="tiktok_privacy_hint" invisible="not tiktok_privacy_hint"/>
+                                    <field name="tiktok_max_duration" invisible="not tiktok_max_duration"/>
+                                    <button name="action_tiktok_refresh_info" type="object" string="Reload from TikTok"
+                                            class="btn-link p-0" icon="fa-refresh" colspan="2"
+                                            invisible="not tiktok_info_date or state == 'published'"/>
+                                </group>
+                                <group string="Allow Users To">
+                                    <field name="tiktok_allow_comment" string="Comment"
+                                           readonly="state == 'published' or tiktok_comment_disabled"/>
+                                    <field name="tiktok_allow_duet" string="Duet" invisible="not tiktok_is_video"
+                                           readonly="state == 'published' or tiktok_duet_disabled"/>
+                                    <field name="tiktok_allow_stitch" string="Stitch" invisible="not tiktok_is_video"
+                                           readonly="state == 'published' or tiktok_stitch_disabled"/>
+                                    <div class="text-muted small" colspan="2"
+                                         invisible="not (tiktok_comment_disabled or tiktok_duet_disabled or tiktok_stitch_disabled)">
+                                        Interactions turned off in the TikTok settings of the account cannot be
+                                        turned on here.
+                                    </div>
+                                </group>
+                            </group>
+                            <group string="Commercial Content">
+                                <field name="tiktok_disclose_content" widget="boolean_toggle"
+                                       readonly="state == 'published'"/>
+                                <field name="tiktok_brand_organic" invisible="not tiktok_disclose_content"
+                                       readonly="state == 'published'"/>
+                                <field name="tiktok_brand_content" invisible="not tiktok_disclose_content"
+                                       readonly="state == 'published'"/>
+                            </group>
+                            <div class="alert alert-warning" role="alert"
+                                 invisible="not tiktok_disclose_content or tiktok_brand_organic or tiktok_brand_content">
+                                You need to indicate if your content promotes yourself, a third party, or both.
+                            </div>
+                            <div class="alert alert-info" role="status"
+                                 invisible="not tiktok_brand_organic or tiktok_brand_content">
+                                Your post will be labeled "Promotional content".
+                            </div>
+                            <div class="alert alert-info" role="status" invisible="not tiktok_brand_content">
+                                Your post will be labeled "Paid partnership".
+                            </div>
+                            <div class="alert alert-danger" role="alert"
+                                 invisible="not tiktok_brand_content or tiktok_privacy_level != 'SELF_ONLY'">
+                                Branded content visibility cannot be set to private ("Only me").
+                            </div>
+                            <p invisible="tiktok_brand_content">
+                                By posting, you agree to TikTok's
+                                <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
+                                   target="_blank">Music Usage Confirmation</a>.
+                            </p>
+                            <p invisible="not tiktok_brand_content">
+                                By posting, you agree to TikTok's
+                                <a href="https://www.tiktok.com/legal/page/global/bc-policy/en"
+                                   target="_blank">Branded Content Policy</a> and
+                                <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
+                                   target="_blank">Music Usage Confirmation</a>.
+                            </p>
+                            <p class="text-muted small mb-0">
+                                After posting, TikTok can take a few minutes to process the content before it
+                                appears on the profile. While the TikTok app is not audited, posts can only be
+                                private ("Only me") and the account must be private.
+                            </p>
+                        </page>
                         <page string="Insights" name="insights" invisible="state != 'published'">
                             <div class="alert alert-info" role="status"
                                  invisible="reach or views or impressions or not last_insight_date">

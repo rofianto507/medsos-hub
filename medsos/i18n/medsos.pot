@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 08:32+0000\n"
-"PO-Revision-Date: 2026-11-06 08:32+0000\n"
+"POT-Creation-Date: 2026-11-06 14:17+0000\n"
+"PO-Revision-Date: 2026-11-06 14:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -273,12 +273,27 @@ msgid "<span class=\"fw-bold me-auto\">Sentiment</span>"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"<span class=\"me-3\">\n"
+"                                    Load from TikTok what this account may post: its creator name, who can\n"
+"                                    view the post and which interactions are allowed.\n"
+"                                </span>"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "<span class=\"text-danger ms-2\" invisible=\"not is_over_limit\">\n"
 "                                    Caption exceeds the platform limit!\n"
 "                                </span>"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "A TikTok post has either one video or photos only."
 msgstr ""
 
 #. module: medsos
@@ -500,9 +515,42 @@ msgid "Add Selected Pages"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"After posting, TikTok can take a few minutes to process the content before it\n"
+"                                appears on the profile. While the TikTok app is not audited, posts can only be\n"
+"                                private (\"Only me\") and the account must be private."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
 msgid "All companies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_comment
+msgid "Allow Comments"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_duet
+msgid "Allow Duet"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_stitch
+msgid "Allow Stitch"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Allow Users To"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_hint
+msgid "Allowed Viewers"
 msgstr ""
 
 #. module: medsos
@@ -584,11 +632,6 @@ msgid "Author"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Authorize the account and copy the access and refresh tokens."
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Auto (same as source content)"
 msgstr ""
@@ -645,6 +688,27 @@ msgid "Brand Color"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_content
+msgid "Branded Content"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Branded Content Policy"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Branded content cannot be private (\"Only me\") on TikTok."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Branded content visibility cannot be set to private (\"Only me\")."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Built-in prompt is used when empty..."
 msgstr ""
@@ -652,6 +716,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__account_type__business
 msgid "Business Account"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "By posting, you agree to TikTok's"
 msgstr ""
 
 #. module: medsos
@@ -793,6 +862,12 @@ msgid "Choose an AI provider."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Choose who can view the post on TikTok."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Clear All"
 msgstr ""
@@ -849,6 +924,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comment"
 msgstr ""
 
@@ -876,6 +952,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_fetched_date
 msgid "Comments Fetched On"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Commercial Content"
 msgstr ""
 
 #. module: medsos
@@ -1203,6 +1284,11 @@ msgid "Disabled"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_disclose_content
+msgid "Disclose Post Content"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name
@@ -1236,6 +1322,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Draft"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Duet"
 msgstr ""
 
 #. module: medsos
@@ -1282,6 +1373,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__error_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__error_message
 msgid "Error Message"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__public_to_everyone
+msgid "Everyone"
 msgstr ""
 
 #. module: medsos
@@ -1406,6 +1502,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__follower_of_creator
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Followers"
 msgstr ""
@@ -1453,6 +1550,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__formal
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__formal
 msgid "Formal"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__mutual_follow_friends
+msgid "Friends"
 msgstr ""
 
 #. module: medsos
@@ -1770,6 +1872,13 @@ msgid "Interactions"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"Interactions turned off in the TikTok settings of the account cannot be\n"
+"                                        turned on here."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__external_container_id
 msgid ""
 "Intermediate ID for asynchronous publishing (Instagram/Threads container, "
@@ -1970,6 +2079,11 @@ msgid "Load Models"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Load TikTok Settings"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/slow_actions.js:0
 msgid "Loading the AI models..."
@@ -2069,6 +2183,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__max_video_duration
 msgid "Max Video Duration (s)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_max_duration
+msgid "Max. Video Duration (s)"
 msgstr ""
 
 #. module: medsos
@@ -2200,6 +2319,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Multi-image Post"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Music Usage Confirmation"
 msgstr ""
 
 #. module: medsos
@@ -2459,6 +2583,11 @@ msgid "Only draft or failed posts can be scheduled."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__self_only
+msgid "Only me"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Only published posts have insights."
@@ -2503,11 +2632,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Open the Meta Graph API Explorer and select your app."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Open the TikTok developer portal and select your app."
 msgstr ""
 
 #. module: medsos
@@ -2745,6 +2869,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_graph
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_pivot
 msgid "Post Performance"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Post Settings"
 msgstr ""
 
 #. module: medsos
@@ -3041,6 +3170,11 @@ msgid "Register this URL as a valid OAuth redirect URI in the developer app."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Reload from TikTok"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
 msgid "Replies"
@@ -3054,6 +3188,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__request_date
 msgid "Request Date"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_privacy_level
+msgid "Required by TikTok: choose it yourself for every post."
 msgstr ""
 
 #. module: medsos
@@ -3227,6 +3366,11 @@ msgid "Select at least one platform."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Select who can view..."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__selected_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__selected_count
 msgid "Selected Count"
@@ -3298,8 +3442,8 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__refresh_token_expiry
 msgid ""
-"Short-lived access tokens (TikTok: 2 hours) are renewed automatically until "
-"this date."
+"Short-lived access tokens (TikTok: 24 hours) are renewed automatically until"
+" this date."
 msgstr ""
 
 #. module: medsos
@@ -3400,6 +3544,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__step
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__step
 msgid "Step"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Stitch"
 msgstr ""
 
 #. module: medsos
@@ -3568,6 +3717,14 @@ msgid "The token is only visible to Medsos managers."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The tokens are stored when the account is added with \"Connect Account\" and the\n"
+"                                access token is renewed automatically. When the refresh token expires, connect the\n"
+"                                account again."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "There are no comments to analyze. Click \"Fetch Insights\" first."
@@ -3624,6 +3781,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok
 #: model:medsos.platform,name:medsos.platform_tiktok
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "TikTok"
 msgstr ""
 
@@ -3633,10 +3791,66 @@ msgid "TikTok API"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_creator_nickname
+msgid "TikTok Creator"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_info_date
+msgid "TikTok Info Read On"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"TikTok accepts videos up to %(max)s seconds for this account, \"%(name)s\" "
+"is %(duration)s seconds."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"TikTok does not allow \"%(level)s\" for this account. Allowed: %(allowed)s."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
 msgid ""
 "TikTok gave access to this account. Click \"Add Account\" to manage it here. An account\n"
 "                            already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "TikTok: %s"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_comment_disabled
+msgid "Tiktok Comment Disabled"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_duet_disabled
+msgid "Tiktok Duet Disabled"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_is_video
+msgid "Tiktok Is Video"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_options
+msgid "Tiktok Privacy Options"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_stitch_disabled
+msgid "Tiktok Stitch Disabled"
 msgstr ""
 
 #. module: medsos
@@ -3766,6 +3980,11 @@ msgid "Total Views"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_disclose_content
+msgid "Turn on if this post promotes yourself, a third party, or both."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__activity_exception_decoration
 #: model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_decoration
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_decoration
@@ -3879,6 +4098,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_level
+msgid "Who Can View"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_hashtag__name
 msgid "Without the # sign."
 msgstr ""
@@ -3923,14 +4147,58 @@ msgid "X API v2"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_content
+msgid ""
+"You are promoting another brand or a third party. The post is labeled \"Paid"
+" partnership\"."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_organic
+msgid ""
+"You are promoting yourself or your own business. The post is labeled "
+"\"Promotional content\"."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "You cannot add accounts to the company %s."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"You need to indicate if your content promotes yourself, a third party, or "
+"both."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"You turned on \"Disclose Post Content\": select \"Your Brand\", \"Branded "
+"Content\" or both."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__tasks
 msgid "Your Access"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_organic
+msgid "Your Brand"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Your post will be labeled \"Paid partnership\"."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "Your post will be labeled \"Promotional content\"."
 msgstr ""
 
 #. module: medsos
@@ -3942,6 +4210,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "aistudio.google.com/apikey"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid "and"
 msgstr ""
 
 #. module: medsos

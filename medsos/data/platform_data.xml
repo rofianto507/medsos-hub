@@ -120,7 +120,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="False"/>
             <field name="recommended_ratio">9:16</field>
-            <field name="note">Connect it with "Continue with TikTok" (Login Kit). Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY) on private accounts. Access tokens last 2 hours and are renewed automatically.</field>
+            <field name="note">Connect it with "Continue with TikTok" (Login Kit). Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY) on private accounts. Access tokens last 24 hours and are renewed automatically. Who can view the post, the allowed interactions and the commercial content disclosure are chosen on each post (TikTok tab).</field>
         </record>
 
     </data>

@@ -1,7 +1,9 @@
 """TikTok Login Kit + Content Posting API + Display API connector.
 
 Scopes: ``user.info.basic,user.info.profile,user.info.stats,video.publish,video.list``.
-Access tokens last 2 hours, refresh tokens 365 days and change on every refresh.
+Access tokens last 24 hours, refresh tokens 365 days and change on every refresh.
+Direct Post guidelines: the user picks the privacy level and the interactions (nothing
+preselected) and discloses commercial content on the post itself (``tiktok_*`` fields).
 Media is pulled by TikTok from a public URL, so the URL prefix/domain must be verified
 in the TikTok developer portal. Unaudited apps can only post with SELF_ONLY privacy, to
 private accounts.
@@ -100,7 +102,7 @@ class TikTokConnector(BaseConnector):
 
     @property
     def token(self):
-        """The access token lasts 2 hours: refresh it first when it is (almost) expired."""
+        """The access token is short-lived (24 hours): refresh it first when it is (almost) expired."""
         account = self.account
         expiry = account.token_expiry
         if (account.refresh_token and expiry
@@ -143,29 +145,52 @@ class TikTokConnector(BaseConnector):
         })
         return _token_values(data)
 
-    def _privacy_level(self):
+    def creator_info(self):
+        """What the creator may post right now (Direct Post guidelines: query it before posting).
+        Raises when the creator cannot post at the moment (e.g. daily limit reached)."""
         info = self._call('POST', 'post/publish/creator_info/query/')
-        options = info.get('privacy_level_options') or ['SELF_ONLY']
-        return 'PUBLIC_TO_EVERYONE' if 'PUBLIC_TO_EVERYONE' in options else options[0]
+        return {
+            'nickname': info.get('creator_nickname') or info.get('creator_username') or '',
+            'privacy_options': info.get('privacy_level_options') or [],
+            'comment_disabled': bool(info.get('comment_disabled')),
+            'duet_disabled': bool(info.get('duet_disabled')),
+            'stitch_disabled': bool(info.get('stitch_disabled')),
+            'max_duration': int(info.get('max_video_post_duration_sec') or 0),
+        }
+
+    @staticmethod
+    def _post_info(post, is_video):
+        """Settings chosen by the user on the post: nothing is picked for them."""
+        if not post.tiktok_privacy_level:
+            raise MedsosApiError('Choose who can view the post on TikTok first.')
+        info = {
+            'privacy_level': post.tiktok_privacy_level,
+            'disable_comment': not post.tiktok_allow_comment or post.tiktok_comment_disabled,
+            'brand_organic_toggle': bool(post.tiktok_disclose_content and post.tiktok_brand_organic),
+            'brand_content_toggle': bool(post.tiktok_disclose_content and post.tiktok_brand_content),
+        }
+        if is_video:
+            info['disable_duet'] = not post.tiktok_allow_duet or post.tiktok_duet_disabled
+            info['disable_stitch'] = not post.tiktok_allow_stitch or post.tiktok_stitch_disabled
+        return info
 
     def _init_publish(self, post):
         media = self._media(post)
         if not media:
             raise MedsosApiError('TikTok requires a video or at least one photo.')
         caption = self._caption(post)
-        privacy = self._privacy_level()
         videos = media.filtered(lambda m: m.media_type == 'video')
         if videos:
             data = self._call('POST', 'post/publish/video/init/', json={
-                'post_info': {'title': caption[:2200], 'privacy_level': privacy},
+                'post_info': dict(self._post_info(post, True), title=caption[:2200]),
                 'source_info': {'source': 'PULL_FROM_URL', 'video_url': videos[0]._get_public_url()},
             })
         else:
             data = self._call('POST', 'post/publish/content/init/', json={
                 'media_type': 'PHOTO',
                 'post_mode': 'DIRECT_POST',
-                'post_info': {'title': (post.name or '')[:90], 'description': caption[:4000],
-                              'privacy_level': privacy},
+                'post_info': dict(self._post_info(post, False), title=(post.name or '')[:90],
+                                  description=caption[:4000]),
                 'source_info': {
                     'source': 'PULL_FROM_URL',
                     'photo_cover_index': 0,
