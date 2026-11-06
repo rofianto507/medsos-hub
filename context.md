@@ -244,8 +244,9 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   ffmpeg/ffprobe tidak ada di server live). Rekaman layar sering ~4 FPS → `frame_rate_check_failed`.
   Post "Only me" tidak punya ID video publik → `external_id` kosong, insight tidak tersedia.
   Kode error TikTok diterjemahkan ke pesan jelas (`TIKTOK_ERROR_HINTS`), mis.
-  `unaudited_client_can_only_post_to_private_accounts` = akun TikTok harus Private. Belum: bagian TikTok
-  di halaman Privacy Policy, video demo + submit review TikTok.
+  `unaudited_client_can_only_post_to_private_accounts` = akun TikTok harus Private. Halaman
+  `/medsos/privacy` dan `/medsos/data-deletion` sudah punya bagian TikTok (teks Facebook tidak diubah,
+  demi review Meta). Belum: video demo + submit review TikTok.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.

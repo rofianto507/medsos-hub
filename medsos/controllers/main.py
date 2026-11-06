@@ -106,6 +106,22 @@ content and read how it performs. This page explains which data the app uses.</p
 (author name, text and date), used to show analytics and a sentiment summary.</li>
 </ul>
 <p>We do not receive your Facebook password, your personal timeline, friends list or private messages.</p>
+<h2>Data we receive from TikTok</h2>
+<p>When you connect a TikTok account with "Continue with TikTok" (TikTok Login Kit), you choose which
+permissions Medsos Hub gets. With them the app receives:</p>
+<ul>
+<li>Basic profile (<code>user.info.basic</code>, <code>user.info.profile</code>): open ID, display name,
+username, avatar and profile link, used to show which account is connected.</li>
+<li>Account statistics (<code>user.info.stats</code>): follower, following, like and video counts,
+used in the analytics of the account.</li>
+<li>Videos (<code>video.list</code>): for videos published through the app, their ID, title, link and
+view, like, comment and share counts, used to show how the posts perform.</li>
+<li>Posting (<code>video.publish</code>): the right to publish the videos and photos you prepare in the
+app to your TikTok account, with the privacy level, interaction settings and content disclosure you
+choose for each post. Nothing is posted without your action.</li>
+<li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
+</ul>
+<p>We do not receive your TikTok password, your private messages, or videos of other users.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -163,6 +179,15 @@ is revoked immediately.</li>
 </ol>
 <h2>3. Ask us</h2>
 <p>Email us from the address linked to your account and we delete your data within 30 days.</p>
+<h2>TikTok accounts</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the TikTok account and delete (or
+archive) it. Its access and refresh tokens are removed.</li>
+<li>In the TikTok app, go to <strong>Settings and privacy &gt; Security &amp; permissions &gt; Apps and
+services permissions</strong>, select <strong>Medsos Hub</strong> and remove access. The tokens stop
+working immediately.</li>
+<li>Or email us as described above and we delete your TikTok data within 30 days.</li>
+</ol>
 """, path="/medsos/data-deletion")
 
     # ── Data deletion callback (Meta calls it when a user removes the app) ──
