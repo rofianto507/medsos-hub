@@ -92,7 +92,7 @@
                     <button name="action_schedule" type="object" string="Schedule"
                             invisible="state not in ('draft', 'failed')"/>
                     <button name="action_fetch_insights" type="object" string="Fetch Insights"
-                            class="btn-primary" invisible="state != 'published'"/>
+                            class="btn-primary" invisible="state != 'published' or not external_id"/>
                     <button name="action_analyze_comments" type="object" string="Analyze Comments"
                             invisible="state != 'published' or not fetched_comment_count"/>
                     <button name="action_open_external" type="object" string="Open Post"
@@ -146,6 +146,7 @@
                             </group>
                             <field name="media_ids" readonly="state == 'published'"
                                    domain="[('content_id', '=', content_id)]"
+                                   context="{'default_content_id': content_id}"
                                    options="{'no_create': True}">
                                 <list>
                                     <field name="sequence" widget="handle"/>

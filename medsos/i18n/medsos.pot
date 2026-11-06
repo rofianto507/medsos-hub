@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 14:46+0000\n"
-"PO-Revision-Date: 2026-11-06 14:46+0000\n"
+"POT-Creation-Date: 2026-11-06 22:16+0000\n"
+"PO-Revision-Date: 2026-11-06 22:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -3707,6 +3707,14 @@ msgid "The platform did not return an authorization code."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"The platform gave no public ID for this post (for example a private \"Only "
+"me\" TikTok post), so its insights are not available."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "The platform has not reported reach or views for this post yet. They usually\n"
@@ -3823,6 +3831,14 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_info_date
 msgid "TikTok Info Read On"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"TikTok accepts videos of %(min)s to %(max)s frames per second, \"%(name)s\" "
+"has %(fps)s. Export the video again at 30 FPS (for example with CapCut)."
 msgstr ""
 
 #. module: medsos

@@ -30,6 +30,10 @@ TIKTOK_ERROR_HINTS = {
     'spam_risk_too_many_posts': 'The TikTok account reached its daily posting limit. Try again later.',
     'spam_risk_user_banned_from_posting': 'This TikTok account is not allowed to post at the moment.',
     'url_ownership_unverified': 'The domain of the media URL is not verified in the TikTok developer portal.',
+    'frame_rate_check_failed': 'The video frame rate is not accepted: export it again at 30 FPS.',
+    'duration_check_failed': 'The video is too long or too short for this TikTok account.',
+    'picture_size_check_failed': 'The photo size is not accepted by TikTok.',
+    'file_format_check_failed': 'TikTok does not accept this file format (use MP4/H.264 or JPEG/WEBP).',
     'access_token_invalid': 'The TikTok access token is invalid or expired. Connect the account again.',
     'scope_not_authorized': 'The TikTok account did not grant the permission needed. Connect the account again.',
 }
@@ -229,7 +233,10 @@ class TikTokConnector(BaseConnector):
         def check():
             status = self._call('POST', 'post/publish/status/fetch/', json={'publish_id': publish_id})
             if status.get('status') == 'FAILED':
-                raise MedsosApiError(f"TikTok publish failed: {status.get('fail_reason')}")
+                reason = status.get('fail_reason') or ''
+                hint = TIKTOK_ERROR_HINTS.get(reason)
+                raise MedsosApiError(f'TikTok publish failed: {hint} ({reason})' if hint
+                                     else f'TikTok publish failed: {reason}')
             return status if status.get('status') == 'PUBLISH_COMPLETE' else None
 
         status = self._wait(check, attempts=10, delay=3)
@@ -237,12 +244,16 @@ class TikTokConnector(BaseConnector):
             raise MedsosPublishPending('TikTok is still processing the media.',
                                        container_id=publish_id)
         post_ids = status.get('publicaly_available_post_id') or status.get('publicly_available_post_id') or []
-        video_id = str(post_ids[0]) if post_ids else publish_id
+        # Private ("Only me") posts get no public video ID: nothing to link to or read insights from.
+        video_id = str(post_ids[0]) if post_ids else False
         username = self.account.username
-        url = f'https://www.tiktok.com/@{username}/video/{video_id}' if (username and post_ids) else False
+        url = f'https://www.tiktok.com/@{username}/video/{video_id}' if (username and video_id) else False
         return {'external_id': video_id, 'external_url': url, 'raw': status}
 
     def fetch_insights(self, post):
+        if not str(post.external_id or '').isdigit():
+            raise MedsosApiError('TikTok gives no public video ID for private ("Only me") posts, '
+                                 'so their insights are not available.')
         data = self._call('POST', 'video/query/', params={
             'fields': 'id,title,view_count,like_count,comment_count,share_count,share_url',
         }, json={'filters': {'video_ids': [post.external_id]}})

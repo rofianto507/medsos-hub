@@ -1,9 +1,12 @@
+import io
 import ipaddress
 from urllib.parse import quote, urlparse
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
+
+from ..services.video import video_info
 
 
 def _is_public_host(host):
@@ -242,6 +245,20 @@ class MedsosMedia(models.Model):
             ('res_id', '=', self.id),
             ('res_field', '=', 'file'),
         ], limit=1)
+
+    def _video_info(self):
+        """Frame rate, size and duration of the uploaded video file (None when unknown)."""
+        self.ensure_one()
+        attachment = self._get_attachment()
+        if self.media_type != 'video' or not attachment:
+            return None
+        if attachment.store_fname:
+            try:
+                with open(attachment._full_path(attachment.store_fname), 'rb') as stream:
+                    return video_info(stream)
+            except OSError:
+                return None
+        return video_info(io.BytesIO(attachment.raw or b''))
 
     def _get_public_url(self, check_reachable=True):
         """Public URL the platform servers can download the media from.

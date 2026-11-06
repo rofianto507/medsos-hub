@@ -239,7 +239,12 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   connector `_post_info()` mengirim pilihan user (tidak lagi memilih PUBLIC otomatis). Wizard
   **Schedule / Publish** (`publish_wizard.py`) punya bagian TikTok yang sama: info kreator dibaca otomatis
   saat akun dipilih (compute store di `account_ids`, beberapa akun → irisan opsi privasi), pilihan disalin
-  ke setiap post (`TIKTOK_CHOICES`). Belum: bagian TikTok
+  ke setiap post (`TIKTOK_CHOICES`). Video dicek sebelum dikirim: FPS 23–60 dan durasi maks. kreator,
+  dibaca dari box `moov` MP4 oleh `services/video.py` (`medsos.media._video_info()`, tanpa ffmpeg —
+  ffmpeg/ffprobe tidak ada di server live). Rekaman layar sering ~4 FPS → `frame_rate_check_failed`.
+  Post "Only me" tidak punya ID video publik → `external_id` kosong, insight tidak tersedia.
+  Kode error TikTok diterjemahkan ke pesan jelas (`TIKTOK_ERROR_HINTS`), mis.
+  `unaudited_client_can_only_post_to_private_accounts` = akun TikTok harus Private. Belum: bagian TikTok
   di halaman Privacy Policy, video demo + submit review TikTok.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.

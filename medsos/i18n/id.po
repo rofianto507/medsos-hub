@@ -3668,3 +3668,15 @@ msgstr "dan"
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_info_error
 msgid "Tiktok Info Error"
 msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "The platform gave no public ID for this post (for example a private \"Only me\" TikTok post), so its insights are not available."
+msgstr "Platform tidak memberi ID publik untuk post ini (misalnya post TikTok privat \"Hanya saya\"), jadi insight-nya tidak tersedia."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "TikTok accepts videos of %(min)s to %(max)s frames per second, \"%(name)s\" has %(fps)s. Export the video again at 30 FPS (for example with CapCut)."
+msgstr "TikTok menerima video %(min)s sampai %(max)s frame per detik, \"%(name)s\" hanya %(fps)s. Ekspor ulang video dengan 30 FPS (misalnya dengan CapCut)."

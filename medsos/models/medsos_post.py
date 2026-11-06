@@ -45,6 +45,10 @@ TIKTOK_PRIVACY = [
     ('SELF_ONLY', 'Only me'),
 ]
 
+# Frame rates TikTok accepts (it answers "frame_rate_check_failed" otherwise).
+TIKTOK_MIN_FPS = 23
+TIKTOK_MAX_FPS = 60
+
 INSIGHT_FIELDS = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares', 'saves',
                   'clicks', 'engagement', 'engagement_rate')
 
@@ -255,12 +259,18 @@ class MedsosPost(models.Model):
         videos = self.media_ids.filtered(lambda m: m.media_type == 'video')
         if len(videos) > 1 or (videos and len(self.media_ids) > 1):
             errors.append(self.env._('A TikTok post has either one video or photos only.'))
-        too_long = videos.filtered(lambda m: self.tiktok_max_duration and m.duration
-                                   and m.duration > self.tiktok_max_duration)
-        if too_long:
-            errors.append(self.env._('TikTok accepts videos up to %(max)s seconds for this account, '
-                                     '"%(name)s" is %(duration)s seconds.', max=self.tiktok_max_duration,
-                                     name=too_long[0].name, duration=too_long[0].duration))
+        for video in videos:
+            info = video._video_info() or {}
+            duration = round(info.get('duration') or 0) or video.duration
+            if info.get('fps') and not TIKTOK_MIN_FPS <= info['fps'] <= TIKTOK_MAX_FPS:
+                errors.append(self.env._(
+                    'TikTok accepts videos of %(min)s to %(max)s frames per second, "%(name)s" has '
+                    '%(fps)s. Export the video again at 30 FPS (for example with CapCut).',
+                    min=TIKTOK_MIN_FPS, max=TIKTOK_MAX_FPS, name=video.name, fps=round(info['fps'], 1)))
+            if self.tiktok_max_duration and duration and duration > self.tiktok_max_duration:
+                errors.append(self.env._('TikTok accepts videos up to %(max)s seconds for this account, '
+                                         '"%(name)s" is %(duration)s seconds.', max=self.tiktok_max_duration,
+                                         name=video.name, duration=duration))
         return errors
 
     @api.depends('platform_code')
@@ -397,6 +407,10 @@ class MedsosPost(models.Model):
     def action_fetch_insights(self):
         posts = self.filtered(lambda p: p.state == 'published' and p.external_id)
         if not posts:
+            if self.filtered(lambda p: p.state == 'published'):
+                raise UserError(self.env._(
+                    'The platform gave no public ID for this post (for example a private "Only me" '
+                    'TikTok post), so its insights are not available.'))
             raise UserError(self.env._('Only published posts have insights.'))
         errors, new_comments, reads_comments = [], 0, False
         for post in posts:

@@ -82,6 +82,7 @@
                                 </span>
                             </div>
                             <field name="media_ids" domain="[('content_id', '=', content_id)]"
+                                   context="{'default_content_id': content_id}"
                                    options="{'no_create': True}">
                                 <list>
                                     <field name="sequence" widget="handle"/>
