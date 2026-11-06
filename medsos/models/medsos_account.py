@@ -47,6 +47,9 @@ class MedsosAccount(models.Model):
     access_token = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     refresh_token = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     token_expiry = fields.Datetime('Token Expiry', copy=False)
+    refresh_token_expiry = fields.Datetime(
+        'Refresh Token Expiry', copy=False,
+        help='Short-lived access tokens (TikTok: 2 hours) are renewed automatically until this date.')
     token_status = fields.Selection([
         ('none', 'No Token'),
         ('valid', 'Valid'),
@@ -91,23 +94,25 @@ class MedsosAccount(models.Model):
         'UNIQUE(platform_id, external_id)',
         'This platform account is already registered.')
 
-    @api.depends('token_expiry')
+    @api.depends('token_expiry', 'refresh_token_expiry')
     def _compute_token_status(self):
         now = fields.Datetime.now()
         has_token = {rec.id: bool(rec.access_token) for rec in self.sudo()}
         for rec in self:
             rec.token_note = False
+            # a short-lived token is renewed automatically: the refresh token decides
+            expiry = rec.refresh_token_expiry or rec.token_expiry
             if not has_token.get(rec.id):
                 rec.token_status = 'none'
                 rec.token_note = self.env._('No token')
-            elif not rec.token_expiry:
+            elif not expiry:
                 rec.token_status = 'valid'
-            elif rec.token_expiry < now:
+            elif expiry < now:
                 rec.token_status = 'expired'
                 rec.token_note = self.env._('Token expired')
-            elif rec.token_expiry < now + timedelta(days=7):
+            elif expiry < now + timedelta(days=7):
                 rec.token_status = 'expiring'
-                days = max(1, (rec.token_expiry - now).days)
+                days = max(1, (expiry - now).days)
                 rec.token_note = self.env._('Token expires in %s day(s)', days)
             else:
                 rec.token_status = 'valid'
@@ -209,8 +214,9 @@ class MedsosAccount(models.Model):
         self.ensure_one()
         result = self._get_connector().refresh_token()
         vals = {'access_token': result['access_token']}
-        if result.get('refresh_token'):
-            vals['refresh_token'] = result['refresh_token']
+        for key in ('refresh_token', 'token_expiry', 'refresh_token_expiry'):
+            if result.get(key):
+                vals[key] = result[key]
         if result.get('expires_in'):
             vals['token_expiry'] = fields.Datetime.now() + timedelta(seconds=int(result['expires_in']))
         self.sudo().write(vals)

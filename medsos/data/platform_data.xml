@@ -109,7 +109,7 @@
             <field name="api_version">v2</field>
             <field name="auth_url">https://www.tiktok.com/v2/auth/authorize/</field>
             <field name="token_url">https://open.tiktokapis.com/v2/oauth/token/</field>
-            <field name="scopes">user.info.basic,user.info.stats,video.publish,video.list</field>
+            <field name="scopes">user.info.basic,user.info.profile,user.info.stats,video.publish,video.list</field>
             <field name="max_caption_length">2200</field>
             <field name="max_hashtags">5</field>
             <field name="max_media_count">35</field>
@@ -120,7 +120,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="False"/>
             <field name="recommended_ratio">9:16</field>
-            <field name="note">Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY).</field>
+            <field name="note">Connect it with "Continue with TikTok" (Login Kit). Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY) on private accounts. Access tokens last 2 hours and are renewed automatically.</field>
         </record>
 
     </data>

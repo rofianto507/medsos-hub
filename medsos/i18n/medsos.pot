@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 12:10+0000\n"
-"PO-Revision-Date: 2026-11-05 12:10+0000\n"
+"POT-Creation-Date: 2026-11-06 02:13+0000\n"
+"PO-Revision-Date: 2026-11-06 02:13+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -360,7 +360,6 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__account_id
-#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__account_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id
@@ -483,6 +482,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__selected
 msgid "Add"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid "Add Account"
 msgstr ""
 
 #. module: medsos
@@ -796,8 +800,8 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
 msgid ""
-"Click \"Connect Account\" and log in with the Facebook account that manages your Pages.\n"
-"                Instagram, Threads, X and TikTok accounts are added by a Medsos manager."
+"Click \"Connect Account\" and log in with the Facebook account that manages your Pages,\n"
+"                or with your TikTok account. Threads and X accounts are added by a Medsos manager."
 msgstr ""
 
 #. module: medsos
@@ -924,6 +928,12 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect %s Account"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "Connect %s Pages"
 msgstr ""
 
@@ -1031,6 +1041,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid "Continue with Facebook"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with TikTok"
 msgstr ""
 
 #. module: medsos
@@ -1962,6 +1977,13 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the TikTok account to connect. TikTok asks which permissions this app\n"
+"                        gets. The access token is created for you and renewed automatically."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "Logging in is not available yet for %s: add the account manually."
@@ -2179,6 +2201,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__name
@@ -2969,8 +2992,15 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__refresh_token
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Refresh Token"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token_expiry
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__refresh_token_expiry
+msgid "Refresh Token Expiry"
 msgstr ""
 
 #. module: medsos
@@ -3242,6 +3272,13 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__token_note
 msgid "Short warning shown on the card when the token needs attention."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__refresh_token_expiry
+msgid ""
+"Short-lived access tokens (TikTok: 2 hours) are renewed automatically until "
+"this date."
 msgstr ""
 
 #. module: medsos
@@ -3575,6 +3612,13 @@ msgid "TikTok API"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"TikTok gave access to this account. Click \"Add Account\" to manage it here. An account\n"
+"                            already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__name
 msgid "Title"
 msgstr ""
@@ -3596,6 +3640,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__token_expiry
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__token_expiry
 msgid "Token Expiry"
 msgstr ""
 
@@ -3803,6 +3848,13 @@ msgstr ""
 msgid ""
 "While the Meta app is in development mode, only people who have a role in the app\n"
 "                        can log in."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the TikTok app is not audited, only the test accounts of its sandbox can log in,\n"
+"                        and posts can only be published as private (\"Only me\") on private accounts."
 msgstr ""
 
 #. module: medsos

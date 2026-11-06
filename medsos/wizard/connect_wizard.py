@@ -5,9 +5,11 @@ from odoo.exceptions import UserError
 
 from ..services.base import MedsosApiError
 from ..services.meta import FacebookOAuth
+from ..services.tiktok import TikTokOAuth
 
 # Platforms that can be connected with the login flow (others: paste a token on the account).
-OAUTH_PLATFORMS = ('facebook',)
+OAUTH_CLASSES = {'facebook': FacebookOAuth, 'tiktok': TikTokOAuth}
+OAUTH_PLATFORMS = tuple(OAUTH_CLASSES)
 
 
 class MedsosConnectWizard(models.TransientModel):
@@ -49,7 +51,10 @@ class MedsosConnectWizard(models.TransientModel):
     @api.depends('platform_id')
     def _compute_display_name(self):
         for wizard in self:
-            wizard.display_name = self.env._('Connect %s Pages', wizard.platform_id.name or '')
+            if wizard.platform_code == 'facebook':
+                wizard.display_name = self.env._('Connect %s Pages', wizard.platform_id.name)
+            else:
+                wizard.display_name = self.env._('Connect %s Account', wizard.platform_id.name or '')
 
     @api.depends('line_ids.selected')
     def _compute_selected_count(self):
@@ -58,7 +63,7 @@ class MedsosConnectWizard(models.TransientModel):
 
     def _oauth(self):
         self.ensure_one()
-        return FacebookOAuth(self.platform_id)
+        return OAUTH_CLASSES[self.platform_code](self.platform_id)
 
     def _check_company_allowed(self):
         """Medsos users (partners) may connect their own Pages, but only into a company of theirs:
@@ -101,6 +106,8 @@ class MedsosConnectWizard(models.TransientModel):
     def _oauth_finish(self, code):
         """Called by the callback controller with the code given by the platform."""
         self.ensure_one()
+        if self.platform_code == 'tiktok':
+            return self._oauth_finish_tiktok(code)
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
         pages = oauth.pages(user_token)
@@ -112,8 +119,6 @@ class MedsosConnectWizard(models.TransientModel):
             raise MedsosApiError(
                 'No Page was found. In the login dialog, select at least one Page and allow every '
                 'permission, then try again.')
-        # sudo: a Page may already be connected in another company (partner)
-        Account = self.env['medsos.account'].sudo().with_context(active_test=False)
         instagram = self.env['medsos.platform'].sudo().search([('code', '=', 'instagram')], limit=1)
         entries = []  # (platform, values): a Page, then the Instagram account linked to it
         for page in pages:
@@ -123,6 +128,24 @@ class MedsosConnectWizard(models.TransientModel):
                 entries.append((instagram, dict(
                     linked, category=self.env._('Instagram account'), access_token=page['access_token'],
                     tasks=page['tasks'], parent_external_id=page['external_id'])))
+        self._set_lines(entries)
+        self.sudo().fb_user_id = fb_user_id
+
+    def _oauth_finish_tiktok(self, code):
+        """TikTok gives access to one account: the one the user logged in with."""
+        oauth = self._oauth()
+        redirect_uri = self.platform_id._oauth_redirect_uri()
+        tokens = oauth.user_token(code, redirect_uri)
+        profile = oauth.profile(tokens['access_token'])
+        self._set_lines([(self.platform_id, dict(
+            tokens, external_id=profile['external_id'],
+            name=profile['display_name'] or profile['external_id'],
+            category=profile['username'] and f"@{profile['username']}",
+            picture_url=profile['avatar_url']))])
+
+    def _set_lines(self, entries):
+        """Store the accounts found, as (platform, values) pairs, for the user to pick."""
+        Account = self.env['medsos.account'].sudo().with_context(active_test=False)
         lines = []
         for platform, values in entries:
             account = Account.search([('platform_id', '=', platform.id),
@@ -136,10 +159,9 @@ class MedsosConnectWizard(models.TransientModel):
             lines.append(fields.Command.create(dict(
                 values, platform_id=platform.id, account_id=account.id, connected_info=connected,
                 selected=True)))
-        # sudo: the Page tokens are stored on the lines, a field reserved to managers
+        # sudo: the tokens are stored on the lines, fields reserved to managers
         self.sudo().line_ids.unlink()
-        self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False,
-                           'fb_user_id': fb_user_id})
+        self.sudo().write({'line_ids': lines, 'step': 'select', 'error_message': False})
 
     def action_add(self):
         self.ensure_one()
@@ -157,9 +179,11 @@ class MedsosConnectWizard(models.TransientModel):
         Account = self.env['medsos.account'].sudo().with_context(active_test=False)
         accounts = Account
         for line in lines.sudo():
-            vals = {'access_token': line.access_token, 'token_expiry': False, 'active': True,
-                    'state': 'draft', 'last_error': False,
-                    'fb_user_id': self.sudo().fb_user_id}
+            vals = {'access_token': line.access_token, 'refresh_token': line.refresh_token,
+                    'token_expiry': line.token_expiry, 'refresh_token_expiry': line.refresh_token_expiry,
+                    'active': True, 'state': 'draft', 'last_error': False}
+            if self.platform_code == 'facebook':
+                vals['fb_user_id'] = self.sudo().fb_user_id
             account = line.account_id
             if account:
                 account.write(vals)
@@ -233,6 +257,9 @@ class MedsosConnectWizardLine(models.TransientModel):
     tasks = fields.Char('Your Access', readonly=True)
     picture_url = fields.Char(readonly=True)
     access_token = fields.Char(readonly=True, groups='medsos.group_medsos_manager')
+    refresh_token = fields.Char(readonly=True, groups='medsos.group_medsos_manager')
+    token_expiry = fields.Datetime(readonly=True)
+    refresh_token_expiry = fields.Datetime(readonly=True)
     account_id = fields.Many2one('medsos.account', readonly=True)
     # shown instead of account_id: the account may belong to a company the user cannot read
     connected_info = fields.Char('Already Connected As', readonly=True)

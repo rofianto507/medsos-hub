@@ -27,6 +27,16 @@
                         can log in.
                     </p>
                 </div>
+                <div invisible="platform_code != 'tiktok'">
+                    <p>
+                        Log in with the TikTok account to connect. TikTok asks which permissions this app
+                        gets. The access token is created for you and renewed automatically.
+                    </p>
+                    <p class="text-muted mb-0">
+                        While the TikTok app is not audited, only the test accounts of its sandbox can log in,
+                        and posts can only be published as private ("Only me") on private accounts.
+                    </p>
+                </div>
                 <div invisible="oauth_supported">
                     <p>
                         Logging in is not available yet for this platform. A Medsos manager adds the account
@@ -38,6 +48,9 @@
                     <button name="action_start" type="object" string="Continue with Facebook"
                             class="btn-primary" icon="fa-facebook" data-hotkey="q"
                             invisible="platform_code != 'facebook'"/>
+                    <button name="action_start" type="object" string="Continue with TikTok"
+                            class="btn-primary" icon="fa-music" data-hotkey="q"
+                            invisible="platform_code != 'tiktok'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
                             class="btn-primary" data-hotkey="q" invisible="oauth_supported"
                             groups="medsos.group_medsos_manager"/>
@@ -55,8 +68,13 @@
         <field name="arch" type="xml">
             <form string="Connect Account" create="0" delete="0" duplicate="0">
                 <header>
+                    <field name="platform_code" invisible="1"/>
                     <button name="action_add" type="object" string="Add Selected Pages"
-                            class="btn-primary" invisible="step != 'select' or not selected_count"/>
+                            class="btn-primary"
+                            invisible="step != 'select' or not selected_count or platform_code != 'facebook'"/>
+                    <button name="action_add" type="object" string="Add Account"
+                            class="btn-primary"
+                            invisible="step != 'select' or not selected_count or platform_code == 'facebook'"/>
                     <button name="action_restart" type="object" string="Log In Again"
                             class="btn-secondary"/>
                     <button name="action_back_to_accounts" type="object" string="Cancel"
@@ -71,7 +89,11 @@
                         <field name="error_message"/>
                     </div>
                     <div invisible="step != 'select'">
-                        <p class="text-muted">
+                        <p class="text-muted" invisible="platform_code != 'tiktok'">
+                            TikTok gave access to this account. Click "Add Account" to manage it here. An account
+                            already connected is updated with a new token.
+                        </p>
+                        <p class="text-muted" invisible="platform_code == 'tiktok'">
                             Facebook gave access to these Pages and to the Instagram accounts linked to them.
                             Switch off the ones you do not want to manage here, then click "Add Selected
                             Pages". Accounts already connected are updated with a new token.
@@ -90,7 +112,7 @@
                                 <field name="connected_info"/>
                             </list>
                         </field>
-                        <div class="text-muted small">
+                        <div class="text-muted small" invisible="platform_code != 'facebook'">
                             <field name="selected_count" class="oe_inline"/> Page(s) selected
                         </div>
                     </div>

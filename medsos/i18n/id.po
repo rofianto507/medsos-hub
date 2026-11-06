@@ -3184,13 +3184,6 @@ msgstr "Akun baru menjadi milik company ini: hanya penggunanya yang dapat meliha
 
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
-msgid ""
-"Click \"Connect Account\" and log in with the Facebook account that manages your Pages.\n"
-"                Instagram, Threads, X and TikTok accounts are added by a Medsos manager."
-msgstr "Klik \"Hubungkan Akun\" lalu login dengan akun Facebook yang mengelola Page Anda. Akun Instagram, Threads, X, dan TikTok ditambahkan oleh manajer Medsos."
-
-#. module: medsos
-#: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
 msgid "Connect your first business account"
 msgstr "Hubungkan akun bisnis pertama Anda"
 
@@ -3321,3 +3314,57 @@ msgstr "Instagram hanya menerima gambar JPEG, \"%(name)s\" bertipe %(type)s."
 #: model:ir.model.fields,help:medsos.field_medsos_connect_wizard_line__parent_external_id
 msgid "The Facebook Page linked to an Instagram account."
 msgstr "Page Facebook yang terhubung dengan akun Instagram."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid "Add Account"
+msgstr "Tambahkan Akun"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Connect %s Account"
+msgstr "Hubungkan Akun %s"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with TikTok"
+msgstr "Lanjutkan dengan TikTok"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__refresh_token_expiry model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__refresh_token_expiry
+msgid "Refresh Token Expiry"
+msgstr "Kedaluwarsa Refresh Token"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_account__refresh_token_expiry
+msgid "Short-lived access tokens (TikTok: 2 hours) are renewed automatically until this date."
+msgstr "Token akses berumur pendek (TikTok: 2 jam) diperbarui otomatis sampai tanggal ini."
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_account
+msgid ""
+"Click \"Connect Account\" and log in with the Facebook account that manages your Pages,\n"
+"                or with your TikTok account. Threads and X accounts are added by a Medsos manager."
+msgstr "Klik \"Hubungkan Akun\" lalu login dengan akun Facebook yang mengelola Page Anda, atau dengan akun TikTok Anda. Akun Threads dan X ditambahkan oleh manajer Medsos."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the TikTok account to connect. TikTok asks which permissions this app\n"
+"                        gets. The access token is created for you and renewed automatically."
+msgstr "Login dengan akun TikTok yang ingin dihubungkan. TikTok akan menanyakan izin apa yang diberikan ke aplikasi ini. Token aksesnya dibuat otomatis dan diperbarui otomatis."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"TikTok gave access to this account. Click \"Add Account\" to manage it here. An account\n"
+"                            already connected is updated with a new token."
+msgstr "TikTok memberi akses ke akun ini. Klik \"Tambahkan Akun\" untuk mengelolanya di sini. Akun yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the TikTok app is not audited, only the test accounts of its sandbox can log in,\n"
+"                        and posts can only be published as private (\"Only me\") on private accounts."
+msgstr "Selama aplikasi TikTok belum diaudit, hanya akun uji di sandbox yang bisa login, dan postingan hanya bisa dipublikasikan sebagai privat (\"Hanya saya\") di akun privat."

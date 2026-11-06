@@ -1,16 +1,112 @@
-"""TikTok Content Posting API + Display API connector.
+"""TikTok Login Kit + Content Posting API + Display API connector.
 
-Scopes: ``user.info.basic user.info.stats video.publish video.list``.
+Scopes: ``user.info.basic,user.info.profile,user.info.stats,video.publish,video.list``.
+Access tokens last 2 hours, refresh tokens 365 days and change on every refresh.
 Media is pulled by TikTok from a public URL, so the URL prefix/domain must be verified
-in the TikTok developer portal. Unaudited apps can only post with SELF_ONLY privacy.
+in the TikTok developer portal. Unaudited apps can only post with SELF_ONLY privacy, to
+private accounts.
 Reference: https://developers.tiktok.com/doc/content-posting-api-get-started
 """
+from datetime import timedelta
+from urllib.parse import urlencode
+
+from odoo import fields
+
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
+
+TOKEN_URL = 'https://open.tiktokapis.com/v2/oauth/token/'
+AUTHORIZE_URL = 'https://www.tiktok.com/v2/auth/authorize/'
+PROFILE_FIELDS = ('open_id,avatar_url,display_name,username,follower_count,following_count,'
+                  'video_count,profile_deep_link')
+BASIC_PROFILE_FIELDS = 'open_id,avatar_url,display_name'
+
+
+def _token_values(data):
+    """Account values from a TikTok token response (code exchange or refresh)."""
+    if 'access_token' not in data:
+        raise MedsosApiError(str(data.get('error_description') or data.get('error') or data))
+    now = fields.Datetime.now()
+    values = {'access_token': data['access_token'], 'refresh_token': data.get('refresh_token')}
+    if data.get('expires_in'):
+        values['token_expiry'] = now + timedelta(seconds=int(data['expires_in']))
+    if data.get('refresh_expires_in'):
+        values['refresh_token_expiry'] = now + timedelta(seconds=int(data['refresh_expires_in']))
+    return values
+
+
+def _profile_values(user):
+    return {
+        'external_id': user.get('open_id'),
+        'username': user.get('username') or user.get('display_name'),
+        'display_name': user.get('display_name') or user.get('username'),
+        'profile_url': user.get('profile_deep_link'),
+        'followers_count': user.get('follower_count'),
+        'following_count': user.get('following_count'),
+        'media_count': user.get('video_count'),
+        'avatar_url': user.get('avatar_url'),
+    }
+
+
+class TikTokOAuth(BaseConnector):
+    """"Connect TikTok" login flow (Login Kit for Web): dialog -> code -> tokens -> profile."""
+    default_base_url = 'https://open.tiktokapis.com'
+    default_version = 'v2'
+
+    def __init__(self, platform):  # pylint: disable=super-init-not-called
+        self.platform = platform.sudo()
+        self.env = platform.env
+
+    def _app(self):
+        if not (self.platform.app_id and self.platform.app_secret):
+            raise MedsosApiError('Fill in the Client Key and Client Secret of the platform first '
+                                 '(Configuration > Platforms > TikTok).')
+        return self.platform.app_id, self.platform.app_secret
+
+    def authorize_url(self, state, redirect_uri):
+        client_key, _secret = self._app()
+        params = {'client_key': client_key, 'scope': self.platform.scopes or '',
+                  'response_type': 'code', 'redirect_uri': redirect_uri, 'state': state}
+        return f'{AUTHORIZE_URL}?{urlencode(params)}'
+
+    def user_token(self, code, redirect_uri):
+        """Exchange the dialog code: returns account values (tokens and their expiry dates)."""
+        client_key, secret = self._app()
+        data = self._request('POST', TOKEN_URL, headers={
+            'Content-Type': 'application/x-www-form-urlencoded'}, data={
+            'client_key': client_key, 'client_secret': secret, 'code': code,
+            'grant_type': 'authorization_code', 'redirect_uri': redirect_uri,
+        })
+        return _token_values(data)
+
+    def profile(self, access_token):
+        headers = {'Authorization': f'Bearer {access_token}'}
+        user = {}
+        for profile_fields in (PROFILE_FIELDS, BASIC_PROFILE_FIELDS):  # stats/profile scopes refused
+            try:
+                data = self._request('GET', f'{self.base_url}/user/info/', headers=headers,
+                                     params={'fields': profile_fields})
+            except MedsosApiError:
+                continue
+            user = (data.get('data') or {}).get('user') or {}
+            break
+        if not user.get('open_id'):
+            raise MedsosApiError('TikTok did not return the account profile.')
+        return _profile_values(user)
 
 
 class TikTokConnector(BaseConnector):
     default_base_url = 'https://open.tiktokapis.com'
     default_version = 'v2'
+
+    @property
+    def token(self):
+        """The access token lasts 2 hours: refresh it first when it is (almost) expired."""
+        account = self.account
+        expiry = account.token_expiry
+        if (account.refresh_token and expiry
+                and expiry < fields.Datetime.now() + timedelta(minutes=5)):
+            account._refresh_token()
+        return super().token
 
     def _headers(self):
         return {
@@ -26,38 +122,25 @@ class TikTokConnector(BaseConnector):
         return data.get('data') or {}
 
     def fetch_profile(self):
-        user = self._call('GET', 'user/info/', params={
-            'fields': 'open_id,avatar_url,display_name,username,follower_count,'
-                      'following_count,video_count,profile_deep_link',
-        }).get('user', {})
-        return {
-            'external_id': user.get('open_id'),
-            'username': user.get('username') or user.get('display_name'),
-            'profile_url': user.get('profile_deep_link'),
-            'followers_count': user.get('follower_count'),
-            'following_count': user.get('following_count'),
-            'media_count': user.get('video_count'),
-            'avatar_url': user.get('avatar_url'),
-        }
+        try:
+            user = self._call('GET', 'user/info/', params={'fields': PROFILE_FIELDS}).get('user', {})
+        except MedsosApiError:  # user.info.profile / user.info.stats not granted
+            user = self._call('GET', 'user/info/', params={'fields': BASIC_PROFILE_FIELDS}).get('user', {})
+        return _profile_values(user)
 
     def refresh_token(self):
+        """Returns account values; the refresh token itself changes on every refresh."""
         client_key, client_secret = self.platform.app_id, self.platform.app_secret
         if not (client_key and client_secret and self.account.refresh_token):
             raise MedsosApiError('Client key, client secret and refresh token are required.')
-        data = self._request('POST', f'{self.default_base_url}/v2/oauth/token/', headers={
+        data = self._request('POST', TOKEN_URL, headers={
             'Content-Type': 'application/x-www-form-urlencoded'}, data={
             'client_key': client_key,
             'client_secret': client_secret,
             'grant_type': 'refresh_token',
             'refresh_token': self.account.refresh_token,
         })
-        if 'access_token' not in data:
-            raise MedsosApiError(str(data.get('error_description') or data))
-        return {
-            'access_token': data['access_token'],
-            'refresh_token': data.get('refresh_token'),
-            'expires_in': data.get('expires_in'),
-        }
+        return _token_values(data)
 
     def _privacy_level(self):
         info = self._call('POST', 'post/publish/creator_info/query/')

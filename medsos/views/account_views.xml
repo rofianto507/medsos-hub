@@ -195,6 +195,7 @@
                                 <field name="access_token" password="True"/>
                                 <field name="refresh_token" password="True"/>
                                 <field name="token_expiry"/>
+                                <field name="refresh_token_expiry" invisible="not refresh_token_expiry"/>
                                 <field name="token_status" widget="badge"/>
                             </group>
                             <div class="text-muted" invisible="platform_code not in ('facebook', 'instagram', 'threads')">
@@ -250,9 +251,9 @@
                 <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
                 <separator/>
                 <filter name="token_expiring" string="Token Expiring"
-                        domain="[('token_expiry', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')), ('token_expiry', '&lt;', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                        domain="[('refresh_token_expiry', '=', False), ('token_expiry', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')), ('token_expiry', '&lt;', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter name="token_expired" string="Token Expired"
-                        domain="[('token_expiry', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                        domain="[('refresh_token_expiry', '=', False), ('token_expiry', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>
@@ -268,8 +269,8 @@
         <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Connect your first business account</p>
-            <p>Click "Connect Account" and log in with the Facebook account that manages your Pages.
-                Instagram, Threads, X and TikTok accounts are added by a Medsos manager.</p>
+            <p>Click "Connect Account" and log in with the Facebook account that manages your Pages,
+                or with your TikTok account. Threads and X accounts are added by a Medsos manager.</p>
         </field>
     </record>
 
