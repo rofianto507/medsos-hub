@@ -24,6 +24,65 @@
                     Only connected accounts of the same platform as the generated content can be selected.
                     One post is created per account.
                 </div>
+                <div invisible="platform_code != 'tiktok' or not account_ids">
+                    <field name="platform_code" invisible="1"/>
+                    <field name="tiktok_privacy_options" invisible="1"/>
+                    <field name="tiktok_comment_disabled" invisible="1"/>
+                    <field name="tiktok_duet_disabled" invisible="1"/>
+                    <field name="tiktok_stitch_disabled" invisible="1"/>
+                    <field name="tiktok_is_video" invisible="1"/>
+                    <div class="alert alert-danger mt-3" role="alert" invisible="not tiktok_info_error">
+                        <field name="tiktok_info_error"/>
+                    </div>
+                    <group>
+                        <group string="TikTok">
+                            <field name="tiktok_creator_nickname" invisible="not tiktok_creator_nickname"/>
+                            <field name="tiktok_privacy_level" placeholder="Select who can view..."
+                                   required="platform_code == 'tiktok'"/>
+                            <field name="tiktok_privacy_hint" invisible="not tiktok_privacy_hint"/>
+                        </group>
+                        <group string="Allow Users To">
+                            <field name="tiktok_allow_comment" string="Comment"
+                                   readonly="tiktok_comment_disabled"/>
+                            <field name="tiktok_allow_duet" string="Duet" invisible="not tiktok_is_video"
+                                   readonly="tiktok_duet_disabled"/>
+                            <field name="tiktok_allow_stitch" string="Stitch" invisible="not tiktok_is_video"
+                                   readonly="tiktok_stitch_disabled"/>
+                        </group>
+                    </group>
+                    <group string="Commercial Content">
+                        <field name="tiktok_disclose_content" widget="boolean_toggle"/>
+                        <field name="tiktok_brand_organic" invisible="not tiktok_disclose_content"/>
+                        <field name="tiktok_brand_content" invisible="not tiktok_disclose_content"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not tiktok_disclose_content or tiktok_brand_organic or tiktok_brand_content">
+                        You need to indicate if your content promotes yourself, a third party, or both.
+                    </div>
+                    <div class="alert alert-info" role="status"
+                         invisible="not tiktok_brand_organic or tiktok_brand_content">
+                        Your post will be labeled "Promotional content".
+                    </div>
+                    <div class="alert alert-info" role="status" invisible="not tiktok_brand_content">
+                        Your post will be labeled "Paid partnership".
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not tiktok_brand_content or tiktok_privacy_level != 'SELF_ONLY'">
+                        Branded content visibility cannot be set to private ("Only me").
+                    </div>
+                    <p invisible="tiktok_brand_content">
+                        By posting, you agree to TikTok's
+                        <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
+                           target="_blank">Music Usage Confirmation</a>.
+                    </p>
+                    <p invisible="not tiktok_brand_content">
+                        By posting, you agree to TikTok's
+                        <a href="https://www.tiktok.com/legal/page/global/bc-policy/en"
+                           target="_blank">Branded Content Policy</a> and
+                        <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en"
+                           target="_blank">Music Usage Confirmation</a>.
+                    </p>
+                </div>
                 <footer>
                     <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
                     <button special="cancel" string="Cancel"/>

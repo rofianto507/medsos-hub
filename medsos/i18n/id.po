@@ -425,7 +425,7 @@ msgid "Clicks"
 msgstr "Klik"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__platform_code model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__platform_code model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_code model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code model:ir.model.fields,field_description:medsos.field_medsos_platform__code model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_code model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__platform_code model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__platform_code model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_code model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code model:ir.model.fields,field_description:medsos.field_medsos_platform__code model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__platform_code
 msgid "Code"
 msgstr "Kode"
 
@@ -692,7 +692,7 @@ msgid "Fill in the summary, body or media before generating content."
 msgstr "Isi ringkasan, isi, atau media sebelum generate konten."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__follower_of_creator model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__follower_of_creator model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__follower_of_creator model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Followers"
 msgstr "Pengikut"
 
@@ -1773,7 +1773,7 @@ msgid "Supported Formats"
 msgstr "Format yang Didukung"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__platform_code model:ir.model.fields,help:medsos.field_medsos_connect_wizard__platform_code model:ir.model.fields,help:medsos.field_medsos_connect_wizard_line__platform_code model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__platform_code model:ir.model.fields,help:medsos.field_medsos_generated__platform_code model:ir.model.fields,help:medsos.field_medsos_platform__code model:ir.model.fields,help:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_code model:ir.model.fields,help:medsos.field_medsos_connect_wizard__platform_code model:ir.model.fields,help:medsos.field_medsos_connect_wizard_line__platform_code model:ir.model.fields,help:medsos.field_medsos_generate_wizard_line__platform_code model:ir.model.fields,help:medsos.field_medsos_generated__platform_code model:ir.model.fields,help:medsos.field_medsos_platform__code model:ir.model.fields,help:medsos.field_medsos_post__platform_code model:ir.model.fields,help:medsos.field_medsos_publish_wizard__platform_code
 msgid "Technical code used to select the API connector."
 msgstr "Kode teknis untuk memilih konektor API."
 
@@ -1824,7 +1824,7 @@ msgid "Threads"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok model:medsos.platform,name:medsos.platform_tiktok model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok model:medsos.platform,name:medsos.platform_tiktok model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "TikTok"
 msgstr ""
 
@@ -2677,7 +2677,7 @@ msgid "Analyze Comments"
 msgstr "Analisis Komentar"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Comment"
 msgstr "Komentar"
 
@@ -3404,37 +3404,37 @@ msgstr ""
 "                                privat (\"Hanya saya\") dan akunnya harus privat."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_comment
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_comment model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_comment
 msgid "Allow Comments"
 msgstr "Izinkan Komentar"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_duet
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_duet model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_duet
 msgid "Allow Duet"
 msgstr "Izinkan Duet"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_stitch
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_stitch model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_stitch
 msgid "Allow Stitch"
 msgstr "Izinkan Stitch"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Allow Users To"
 msgstr "Izinkan Pengguna Untuk"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_hint
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_hint model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_hint
 msgid "Allowed Viewers"
 msgstr "Penonton yang Diizinkan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_content
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_content model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_brand_content
 msgid "Branded Content"
 msgstr "Konten Bermerek"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Branded Content Policy"
 msgstr "Kebijakan Konten Bermerek"
 
@@ -3445,43 +3445,43 @@ msgid "Branded content cannot be private (\"Only me\") on TikTok."
 msgstr "Konten bermerek tidak boleh privat (\"Hanya saya\") di TikTok."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Branded content visibility cannot be set to private (\"Only me\")."
 msgstr "Visibilitas konten bermerek tidak bisa diatur privat (\"Hanya saya\")."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "By posting, you agree to TikTok's"
 msgstr "Dengan memposting, Anda menyetujui"
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Choose who can view the post on TikTok."
 msgstr "Pilih siapa yang dapat melihat post di TikTok."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Commercial Content"
 msgstr "Konten Komersial"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_disclose_content
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_disclose_content model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_disclose_content
 msgid "Disclose Post Content"
 msgstr "Ungkapkan Konten Post"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Duet"
 msgstr "Duet"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__public_to_everyone
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__public_to_everyone model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__public_to_everyone
 msgid "Everyone"
 msgstr "Semua orang"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__mutual_follow_friends
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__mutual_follow_friends model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__mutual_follow_friends
 msgid "Friends"
 msgstr "Teman"
 
@@ -3510,12 +3510,12 @@ msgid "Max. Video Duration (s)"
 msgstr "Durasi Video Maks. (detik)"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Music Usage Confirmation"
 msgstr "Konfirmasi Penggunaan Musik TikTok"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__self_only
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__self_only model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__self_only
 msgid "Only me"
 msgstr "Hanya saya"
 
@@ -3535,7 +3535,7 @@ msgid "Required by TikTok: choose it yourself for every post."
 msgstr "Diwajibkan TikTok: pilih sendiri untuk setiap post."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Select who can view..."
 msgstr "Pilih siapa yang dapat melihat..."
 
@@ -3545,7 +3545,7 @@ msgid "Short-lived access tokens (TikTok: 24 hours) are renewed automatically un
 msgstr "Token akses berumur pendek (TikTok: 24 jam) diperbarui otomatis sampai tanggal ini."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Stitch"
 msgstr "Stitch"
 
@@ -3561,7 +3561,7 @@ msgstr ""
 "                                akun lagi."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_creator_nickname
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_creator_nickname model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_creator_nickname
 msgid "TikTok Creator"
 msgstr "Kreator TikTok"
 
@@ -3589,52 +3589,52 @@ msgid "TikTok: %s"
 msgstr "TikTok: %s"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_comment_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_comment_disabled model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_comment_disabled
 msgid "Tiktok Comment Disabled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_duet_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_duet_disabled model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_duet_disabled
 msgid "Tiktok Duet Disabled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_is_video
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_is_video model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_is_video
 msgid "Tiktok Is Video"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_options
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_options model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_options
 msgid "Tiktok Privacy Options"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_stitch_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_stitch_disabled model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_stitch_disabled
 msgid "Tiktok Stitch Disabled"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_disclose_content
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_disclose_content model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_disclose_content
 msgid "Turn on if this post promotes yourself, a third party, or both."
 msgstr "Aktifkan jika post ini mempromosikan diri Anda, pihak ketiga, atau keduanya."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_level
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_level model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_level
 msgid "Who Can View"
 msgstr "Siapa yang Dapat Melihat"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_content
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_content model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_brand_content
 msgid "You are promoting another brand or a third party. The post is labeled \"Paid partnership\"."
 msgstr "Anda mempromosikan merek lain atau pihak ketiga. Post diberi label \"Kemitraan berbayar\"."
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_organic
+#: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_organic model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_brand_organic
 msgid "You are promoting yourself or your own business. The post is labeled \"Promotional content\"."
 msgstr "Anda mempromosikan diri sendiri atau bisnis Anda. Post diberi label \"Konten promosi\"."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "You need to indicate if your content promotes yourself, a third party, or both."
 msgstr "Anda perlu menyatakan apakah konten Anda mempromosikan diri sendiri, pihak ketiga, atau keduanya."
 
@@ -3645,21 +3645,26 @@ msgid "You turned on \"Disclose Post Content\": select \"Your Brand\", \"Branded
 msgstr "Anda mengaktifkan \"Ungkapkan Konten Post\": pilih \"Merek Anda\", \"Konten Bermerek\", atau keduanya."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_organic
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_organic model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_brand_organic
 msgid "Your Brand"
 msgstr "Merek Anda"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Paid partnership\"."
 msgstr "Post Anda akan diberi label \"Kemitraan berbayar\"."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Promotional content\"."
 msgstr "Post Anda akan diberi label \"Konten promosi\"."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "and"
 msgstr "dan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_info_error
+msgid "Tiktok Info Error"
+msgstr ""

@@ -3,6 +3,14 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from ..models.medsos_post import TIKTOK_PRIVACY
+from ..services.base import MedsosApiError
+
+# Choices the user makes for TikTok (copied to every post created by the wizard).
+TIKTOK_CHOICES = ('tiktok_privacy_level', 'tiktok_allow_comment', 'tiktok_allow_duet',
+                  'tiktok_allow_stitch', 'tiktok_disclose_content', 'tiktok_brand_organic',
+                  'tiktok_brand_content')
+
 
 class MedsosPublishWizard(models.TransientModel):
     _name = 'medsos.publish.wizard'
@@ -24,6 +32,69 @@ class MedsosPublishWizard(models.TransientModel):
     interval_minutes = fields.Integer(
         'Interval Between Accounts (min)', default=0,
         help='Spread the posts: each next account is scheduled N minutes after the previous one.')
+
+    # ── TikTok Direct Post settings (same meaning as on medsos.post) ──
+    platform_code = fields.Selection(related='generated_id.platform_id.code')
+    tiktok_privacy_level = fields.Selection(TIKTOK_PRIVACY, 'Who Can View')
+    tiktok_allow_comment = fields.Boolean('Allow Comments')
+    tiktok_allow_duet = fields.Boolean('Allow Duet')
+    tiktok_allow_stitch = fields.Boolean('Allow Stitch')
+    tiktok_disclose_content = fields.Boolean(
+        'Disclose Post Content', help='Turn on if this post promotes yourself, a third party, or both.')
+    tiktok_brand_organic = fields.Boolean(
+        'Your Brand', help='You are promoting yourself or your own business. '
+                           'The post is labeled "Promotional content".')
+    tiktok_brand_content = fields.Boolean(
+        'Branded Content', help='You are promoting another brand or a third party. '
+                                'The post is labeled "Paid partnership".')
+    tiktok_creator_nickname = fields.Char('TikTok Creator', compute='_compute_tiktok_info', store=True)
+    tiktok_privacy_options = fields.Char(compute='_compute_tiktok_info', store=True)
+    tiktok_comment_disabled = fields.Boolean(compute='_compute_tiktok_info', store=True)
+    tiktok_duet_disabled = fields.Boolean(compute='_compute_tiktok_info', store=True)
+    tiktok_stitch_disabled = fields.Boolean(compute='_compute_tiktok_info', store=True)
+    tiktok_info_error = fields.Char(compute='_compute_tiktok_info', store=True)
+    tiktok_privacy_hint = fields.Char('Allowed Viewers', compute='_compute_tiktok_hints')
+    tiktok_is_video = fields.Boolean(compute='_compute_tiktok_hints')
+
+    @api.depends('account_ids', 'platform_code')
+    def _compute_tiktok_info(self):
+        """Ask TikTok what each selected creator may post (Direct Post guidelines).
+        Several accounts: only the viewer options allowed for all of them are offered."""
+        order = [code for code, _label in TIKTOK_PRIVACY]
+        for wiz in self:
+            nicknames, errors, options = [], [], None
+            disabled = {'comment': False, 'duet': False, 'stitch': False}
+            accounts = wiz.account_ids._origin if wiz.platform_code == 'tiktok' else []
+            for account in accounts:
+                try:
+                    info = account._get_connector().creator_info()
+                except MedsosApiError as e:
+                    errors.append(f'{account.name}: {e}')
+                    continue
+                nicknames.append(info['nickname'] or account.name)
+                allowed = set(info['privacy_options'])
+                options = allowed if options is None else options & allowed
+                for key in disabled:
+                    disabled[key] = disabled[key] or info[f'{key}_disabled']
+            wiz.tiktok_creator_nickname = ', '.join(nicknames)
+            wiz.tiktok_privacy_options = ','.join(o for o in order if o in (options or ()))
+            wiz.tiktok_comment_disabled = disabled['comment']
+            wiz.tiktok_duet_disabled = disabled['duet']
+            wiz.tiktok_stitch_disabled = disabled['stitch']
+            wiz.tiktok_info_error = '\n'.join(errors)
+
+    @api.depends('tiktok_privacy_options', 'generated_id.media_ids.media_type')
+    def _compute_tiktok_hints(self):
+        labels = dict(self._fields['tiktok_privacy_level']._description_selection(self.env))
+        for wiz in self:
+            options = [o for o in (wiz.tiktok_privacy_options or '').split(',') if o]
+            wiz.tiktok_privacy_hint = ', '.join(labels.get(o, o) for o in options)
+            wiz.tiktok_is_video = any(m.media_type == 'video' for m in wiz.generated_id.media_ids)
+
+    @api.onchange('tiktok_disclose_content')
+    def _onchange_tiktok_disclose_content(self):
+        if not self.tiktok_disclose_content:
+            self.tiktok_brand_organic = self.tiktok_brand_content = False
 
     @api.depends('generated_id')
     def _compute_account_ids(self):
@@ -53,10 +124,14 @@ class MedsosPublishWizard(models.TransientModel):
                                        ', '.join(used.mapped('name'))))
         if self.mode == 'schedule' and not self.scheduled_date:
             raise UserError(self.env._('Set the schedule date first.'))
+        if self.platform_code == 'tiktok' and not self.tiktok_privacy_level:
+            raise UserError(self.env._('Choose who can view the post on TikTok.'))
+        tiktok_vals = {f: self[f] for f in TIKTOK_CHOICES} if self.platform_code == 'tiktok' else {}
 
         posts = self.env['medsos.post']
         for index, account in enumerate(self.account_ids.sorted('name')):
             posts |= self.env['medsos.post'].create({
+                **tiktok_vals,
                 'generated_id': generated.id,
                 'content_id': generated.content_id.id,
                 'account_id': account.id,

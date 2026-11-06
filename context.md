@@ -236,7 +236,10 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   Branded Content ("Paid partnership", tidak boleh SELF_ONLY), kalimat Music Usage Confirmation / Branded
   Content Policy, nama kreator. Info kreator (`creator_info/query`) dibaca lewat tombol "Load TikTok
   Settings" dan **selalu dibaca ulang** di `_check_publishable` (`_tiktok_errors`) sebelum Schedule/Publish;
-  connector `_post_info()` mengirim pilihan user (tidak lagi memilih PUBLIC otomatis). Belum: bagian TikTok
+  connector `_post_info()` mengirim pilihan user (tidak lagi memilih PUBLIC otomatis). Wizard
+  **Schedule / Publish** (`publish_wizard.py`) punya bagian TikTok yang sama: info kreator dibaca otomatis
+  saat akun dipilih (compute store di `account_ids`, beberapa akun → irisan opsi privasi), pilihan disalin
+  ke setiap post (`TIKTOK_CHOICES`). Belum: bagian TikTok
   di halaman Privacy Policy, video demo + submit review TikTok.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.

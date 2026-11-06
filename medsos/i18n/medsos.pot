@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 14:17+0000\n"
-"PO-Revision-Date: 2026-11-06 14:17+0000\n"
+"POT-Creation-Date: 2026-11-06 14:46+0000\n"
+"PO-Revision-Date: 2026-11-06 14:46+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -530,26 +530,31 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_comment
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_comment
 msgid "Allow Comments"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_duet
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_duet
 msgid "Allow Duet"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_allow_stitch
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_allow_stitch
 msgid "Allow Stitch"
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Allow Users To"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_hint
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_hint
 msgid "Allowed Viewers"
 msgstr ""
 
@@ -689,11 +694,13 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_content
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_brand_content
 msgid "Branded Content"
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Branded Content Policy"
 msgstr ""
 
@@ -705,6 +712,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Branded content visibility cannot be set to private (\"Only me\")."
 msgstr ""
 
@@ -720,6 +728,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "By posting, you agree to TikTok's"
 msgstr ""
 
@@ -864,6 +873,7 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Choose who can view the post on TikTok."
 msgstr ""
 
@@ -903,6 +913,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__code
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__platform_code
 msgid "Code"
 msgstr ""
 
@@ -925,6 +936,7 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__action__comment
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Comment"
 msgstr ""
 
@@ -956,6 +968,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Commercial Content"
 msgstr ""
 
@@ -1285,6 +1298,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_disclose_content
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_disclose_content
 msgid "Disclose Post Content"
 msgstr ""
 
@@ -1326,6 +1340,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Duet"
 msgstr ""
 
@@ -1377,6 +1392,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__public_to_everyone
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__public_to_everyone
 msgid "Everyone"
 msgstr ""
 
@@ -1503,6 +1519,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__follower_of_creator
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__follower_of_creator
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "Followers"
 msgstr ""
@@ -1554,6 +1571,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__mutual_follow_friends
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__mutual_follow_friends
 msgid "Friends"
 msgstr ""
 
@@ -2323,6 +2341,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Music Usage Confirmation"
 msgstr ""
 
@@ -2584,6 +2603,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__self_only
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__self_only
 msgid "Only me"
 msgstr ""
 
@@ -3367,6 +3387,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Select who can view..."
 msgstr ""
 
@@ -3548,6 +3569,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Stitch"
 msgstr ""
 
@@ -3598,6 +3620,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_generated__platform_code
 #: model:ir.model.fields,help:medsos.field_medsos_platform__code
 #: model:ir.model.fields,help:medsos.field_medsos_post__platform_code
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__platform_code
 msgid "Technical code used to select the API connector."
 msgstr ""
 
@@ -3782,6 +3805,7 @@ msgstr ""
 #: model:medsos.platform,name:medsos.platform_tiktok
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "TikTok"
 msgstr ""
 
@@ -3792,6 +3816,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_creator_nickname
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_creator_nickname
 msgid "TikTok Creator"
 msgstr ""
 
@@ -3830,26 +3855,36 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_comment_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_comment_disabled
 msgid "Tiktok Comment Disabled"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_duet_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_duet_disabled
 msgid "Tiktok Duet Disabled"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_info_error
+msgid "Tiktok Info Error"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_is_video
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_is_video
 msgid "Tiktok Is Video"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_options
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_options
 msgid "Tiktok Privacy Options"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_stitch_disabled
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_stitch_disabled
 msgid "Tiktok Stitch Disabled"
 msgstr ""
 
@@ -3981,6 +4016,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_disclose_content
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_disclose_content
 msgid "Turn on if this post promotes yourself, a third party, or both."
 msgstr ""
 
@@ -4099,6 +4135,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_level
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_level
 msgid "Who Can View"
 msgstr ""
 
@@ -4148,6 +4185,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_content
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_brand_content
 msgid ""
 "You are promoting another brand or a third party. The post is labeled \"Paid"
 " partnership\"."
@@ -4155,6 +4193,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_brand_organic
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_brand_organic
 msgid ""
 "You are promoting yourself or your own business. The post is labeled "
 "\"Promotional content\"."
@@ -4168,6 +4207,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid ""
 "You need to indicate if your content promotes yourself, a third party, or "
 "both."
@@ -4188,16 +4228,19 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_brand_organic
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_brand_organic
 msgid "Your Brand"
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Paid partnership\"."
 msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Promotional content\"."
 msgstr ""
 
@@ -4214,6 +4257,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "and"
 msgstr ""
 
