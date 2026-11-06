@@ -60,7 +60,7 @@ class TikTokOAuth(BaseConnector):
         if not (self.platform.app_id and self.platform.app_secret):
             raise MedsosApiError('Fill in the Client Key and Client Secret of the platform first '
                                  '(Configuration > Platforms > TikTok).')
-        return self.platform.app_id, self.platform.app_secret
+        return self.platform.app_id.strip(), self.platform.app_secret.strip()
 
     def authorize_url(self, state, redirect_uri):
         client_key, _secret = self._app()
@@ -130,7 +130,8 @@ class TikTokConnector(BaseConnector):
 
     def refresh_token(self):
         """Returns account values; the refresh token itself changes on every refresh."""
-        client_key, client_secret = self.platform.app_id, self.platform.app_secret
+        client_key = (self.platform.app_id or '').strip()
+        client_secret = (self.platform.app_secret or '').strip()
         if not (client_key and client_secret and self.account.refresh_token):
             raise MedsosApiError('Client key, client secret and refresh token are required.')
         data = self._request('POST', TOKEN_URL, headers={
