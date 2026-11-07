@@ -56,12 +56,12 @@
             <field name="code">threads</field>
             <field name="sequence">30</field>
             <field name="color">0</field>
-            <field name="website_url">https://www.threads.net</field>
-            <field name="api_base_url">https://graph.threads.net</field>
+            <field name="website_url">https://www.threads.com</field>
+            <field name="api_base_url">https://graph.threads.com</field>
             <field name="api_version">v1.0</field>
-            <field name="auth_url">https://threads.net/oauth/authorize</field>
-            <field name="token_url">https://graph.threads.net/oauth/access_token</field>
-            <field name="scopes">threads_basic,threads_content_publish,threads_manage_insights</field>
+            <field name="auth_url">https://threads.com/oauth/authorize</field>
+            <field name="token_url">https://graph.threads.com/oauth/access_token</field>
+            <field name="scopes">threads_basic,threads_content_publish,threads_manage_insights,threads_read_replies</field>
             <field name="max_caption_length">500</field>
             <field name="max_hashtags">1</field>
             <field name="max_media_count">20</field>
@@ -72,7 +72,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="True"/>
             <field name="recommended_ratio">4:5, 1:1, 9:16</field>
-            <field name="note">Threads allows one topic tag per post. Long-lived tokens last 60 days and are refreshed automatically.</field>
+            <field name="note">Connect it with "Continue with Threads". Uses the Threads App ID and secret of the Meta app (not the Facebook ones). Threads allows one topic tag per post, 500 characters, 2-20 carousel items and 250 posts per 24 hours. Media must be reachable through a public HTTPS URL. Long-lived tokens last 60 days and are refreshed automatically.</field>
         </record>
 
         <record id="platform_x" model="medsos.platform">

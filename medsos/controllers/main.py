@@ -120,6 +120,22 @@ choose for each post. Nothing is posted without your action.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your TikTok password, your private messages, or videos of other users.</p>
+<h2>Data we receive from Threads</h2>
+<p>When you connect a Threads profile with "Continue with Threads", you choose which permissions
+Medsos Hub gets. With them the app receives:</p>
+<ul>
+<li>Basic profile (<code>threads_basic</code>): Threads user ID, username, name and profile picture,
+used to show which profile is connected.</li>
+<li>Posting (<code>threads_content_publish</code>): the right to publish the posts you prepare in the
+app to your Threads profile. Nothing is posted without your action.</li>
+<li>Insights (<code>threads_manage_insights</code>): views, likes, replies, reposts, quotes and shares of
+the posts published through the app, and your follower count, used in the analytics.</li>
+<li>Replies (<code>threads_read_replies</code>): the public replies to those posts (username, text and
+date), used to show a summary of the public response.</li>
+<li>An access token, used only for the actions above and renewed automatically.</li>
+</ul>
+<p>We do not receive your Threads or Instagram password, your private messages, or posts of other
+profiles beyond the replies to your own posts.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -186,6 +202,15 @@ services permissions</strong>, select <strong>Medsos Hub</strong> and remove acc
 working immediately.</li>
 <li>Or email us as described above and we delete your TikTok data within 30 days.</li>
 </ol>
+<h2>Threads profiles</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the Threads profile and delete (or
+archive) it. Its access token is removed.</li>
+<li>In Threads, go to <strong>Settings &gt; Account &gt; Website permissions</strong>, select
+<strong>Medsos Hub</strong> and remove it. The access is revoked immediately and Medsos Hub removes
+the token it holds.</li>
+<li>Or email us as described above and we delete your Threads data within 30 days.</li>
+</ol>
 """, path="/medsos/data-deletion")
 
     # ── Data deletion callback (Meta calls it when a user removes the app) ──
@@ -222,6 +247,48 @@ working immediately.</li>
         deletion = env['medsos.deletion.request'].create({
             'platform_user_id': user_id, 'account_count': len(accounts)})
         _logger.info('Medsos: data deletion request %s, %s account(s) disconnected',
+                     deletion.code, len(accounts))
+        base_url = env['ir.config_parameter'].get_param('web.base.url', '').rstrip('/')
+        return request.make_json_response({
+            'url': f'{base_url}/medsos/deletion/status?code={deletion.code}',
+            'confirmation_code': deletion.code})
+
+    # ── Threads: uninstall and data deletion callbacks (Threads use case settings) ──
+    def _threads_disconnect(self, signed_request):
+        """Check the signed_request with the Threads App secret, then remove the tokens of the
+        Threads profile it names. Returns (env, user_id, accounts), or None when it is invalid."""
+        env = request.env(su=True)
+        platform = env['medsos.platform'].search([('code', '=', 'threads')], limit=1)
+        secret = (platform.app_secret or '').strip()
+        payload = self._parse_signed_request(signed_request, secret) if signed_request and secret else None
+        if not payload or not payload.get('user_id'):
+            return None
+        user_id = str(payload['user_id'])
+        accounts = env['medsos.account'].with_context(active_test=False).search([
+            ('platform_id', '=', platform.id), ('external_id', '=', user_id)])
+        accounts.write({'access_token': False, 'refresh_token': False, 'token_expiry': False,
+                        'state': 'disabled', 'active': False})
+        return env, user_id, accounts
+
+    @http.route('/medsos/threads/uninstall', type='http', auth='public', methods=['POST'],
+                csrf=False, sitemap=False)
+    def threads_uninstall(self, signed_request=None, **kwargs):
+        result = self._threads_disconnect(signed_request)
+        if not result:
+            return request.make_json_response({'error': 'invalid signed_request'}, status=400)
+        _logger.info('Medsos: Threads app removed by a user, %s account(s) disconnected', len(result[2]))
+        return request.make_json_response({'success': True})
+
+    @http.route('/medsos/threads/deletion', type='http', auth='public', methods=['POST'],
+                csrf=False, sitemap=False)
+    def threads_deletion(self, signed_request=None, **kwargs):
+        result = self._threads_disconnect(signed_request)
+        if not result:
+            return request.make_json_response({'error': 'invalid signed_request'}, status=400)
+        env, user_id, accounts = result
+        deletion = env['medsos.deletion.request'].create({
+            'platform_user_id': user_id, 'account_count': len(accounts)})
+        _logger.info('Medsos: Threads data deletion request %s, %s account(s) disconnected',
                      deletion.code, len(accounts))
         base_url = env['ir.config_parameter'].get_param('web.base.url', '').rstrip('/')
         return request.make_json_response({

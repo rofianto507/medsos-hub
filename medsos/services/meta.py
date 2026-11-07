@@ -7,12 +7,17 @@ API references (verify the API version regularly, Meta deprecates versions ~ever
 """
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
+
+from odoo import fields
 
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
 
 _logger = logging.getLogger(__name__)
+
+THREADS_AUTHORIZE_URL = 'https://threads.com/oauth/authorize'
+THREADS_GRAPH = 'https://graph.threads.com'
 
 def _insight_values(data):
     """Convert a Graph ``/insights`` response to {metric_name: value}."""
@@ -161,6 +166,62 @@ class FacebookOAuth(BaseConnector):
             url = (data.get('paging') or {}).get('next')
             params = None  # the "next" URL already carries every parameter
         return result
+
+
+class ThreadsOAuth(BaseConnector):
+    """"Connect Threads" login flow: dialog -> code -> short-lived token (1 hour) -> long-lived
+    token (60 days, refreshed by the cron) -> profile of the user who logged in.
+
+    Uses the *Threads* App ID and secret (App settings > Basic of the Meta app), not the
+    Facebook ones.
+    """
+    default_base_url = THREADS_GRAPH
+    default_version = 'v1.0'
+
+    def __init__(self, platform):  # pylint: disable=super-init-not-called
+        self.platform = platform.sudo()
+        self.env = platform.env
+
+    def _app(self):
+        if not (self.platform.app_id and self.platform.app_secret):
+            raise MedsosApiError('Fill in the Threads App ID and Threads App Secret of the platform '
+                                 'first (Configuration > Platforms > Threads).')
+        return self.platform.app_id.strip(), self.platform.app_secret.strip()
+
+    def authorize_url(self, state, redirect_uri):
+        app_id, _secret = self._app()
+        params = {'client_id': app_id, 'redirect_uri': redirect_uri, 'response_type': 'code',
+                  'scope': self.platform.scopes or 'threads_basic', 'state': state}
+        return f'{THREADS_AUTHORIZE_URL}?{urlencode(params)}'
+
+    def user_token(self, code, redirect_uri):
+        """Exchange the dialog code: returns account values (long-lived token and its expiry)."""
+        app_id, secret = self._app()
+        short = self._request('POST', f'{THREADS_GRAPH}/oauth/access_token', data={
+            'client_id': app_id, 'client_secret': secret, 'code': code,
+            'grant_type': 'authorization_code', 'redirect_uri': redirect_uri,
+        })
+        token, expires_in = short['access_token'], 3600
+        try:
+            data = self._request('GET', f'{THREADS_GRAPH}/access_token', params={
+                'grant_type': 'th_exchange_token', 'client_secret': secret, 'access_token': token,
+            })
+            token, expires_in = data['access_token'], data.get('expires_in') or expires_in
+        except MedsosApiError as e:  # keep the 1-hour token rather than failing the login
+            _logger.info('Threads: long-lived token exchange failed: %s', e)
+        return {
+            'access_token': token,
+            'token_expiry': fields.Datetime.now() + timedelta(seconds=int(expires_in)),
+            'external_id': str(short.get('user_id') or ''),
+        }
+
+    def profile(self, access_token):
+        data = self._request('GET', f'{self.base_url}/me', params={
+            'access_token': access_token,
+            'fields': 'id,username,name,threads_profile_picture_url'})
+        if not data.get('id'):
+            raise MedsosApiError('Threads did not return the account profile.')
+        return data
 
 
 class _MetaGraphConnector(BaseConnector):
@@ -506,34 +567,70 @@ class InstagramConnector(_ContainerMixin, _MetaGraphConnector):
 
 
 class ThreadsConnector(_ContainerMixin, _MetaGraphConnector):
-    """Threads API. ``account.external_id`` = Threads user ID (or ``me``)."""
+    """Threads API. ``account.external_id`` = Threads user ID (or ``me``).
 
-    default_base_url = 'https://graph.threads.net'
+    Long-lived tokens last 60 days; they can be refreshed once they are 24 hours old (the cron
+    refreshes the ones expiring within 7 days). Text: 500 characters, carousel: 2-20 items,
+    250 posts per 24 hours.
+    """
+
+    default_base_url = THREADS_GRAPH
     default_version = 'v1.0'
     publish_endpoint = 'threads_publish'
 
     def fetch_profile(self):
         data = self._get('me', fields='id,username,name,threads_profile_picture_url')
-        followers = 0
-        try:
+        followers = None
+        try:  # needs threads_manage_insights
             insights = self._get(f"{data['id']}/threads_insights", metric='followers_count')
-            followers = _insight_values(insights).get('followers_count', 0)
-        except MedsosApiError:
-            pass
+            followers = _insight_values(insights).get('followers_count')
+        except MedsosApiError as e:
+            _logger.info('Threads: followers count not available: %s', e)
         return {
             'external_id': data.get('id'),
             'username': data.get('username'),
-            'profile_url': f"https://www.threads.net/@{data.get('username')}" if data.get('username') else None,
+            'profile_url': f"https://www.threads.com/@{data.get('username')}" if data.get('username') else None,
             'followers_count': followers,
             'avatar_url': data.get('threads_profile_picture_url'),
         }
 
     def refresh_token(self):
-        data = self._request('GET', 'https://graph.threads.net/refresh_access_token', params={
+        data = self._request('GET', f'{THREADS_GRAPH}/refresh_access_token', params={
             'grant_type': 'th_refresh_token',
             'access_token': self.token,
         })
         return {'access_token': data['access_token'], 'expires_in': data.get('expires_in')}
+
+    def fetch_comments(self, post, limit=500):
+        """Replies of the post at every depth (``conversation``, needs threads_read_replies)."""
+        params = {'fields': 'id,text,username,timestamp,permalink,replied_to,has_replies,is_reply',
+                  'reverse': 'false', 'limit': 50}
+        result = []
+        while len(result) < limit:
+            data = self._get(f'{post.external_id}/conversation', **params)
+            items = data.get('data', [])
+            reply_counts = {}
+            for item in items:
+                parent = (item.get('replied_to') or {}).get('id')
+                if parent:
+                    reply_counts[parent] = reply_counts.get(parent, 0) + 1
+            for item in items:
+                parent = (item.get('replied_to') or {}).get('id')
+                result.append({
+                    'external_id': item['id'],
+                    'parent_external_id': parent if parent and parent != post.external_id else None,
+                    'message': item.get('text') or '',
+                    'author_name': item.get('username'),
+                    'created_time': _graph_time(item.get('timestamp')),
+                    'like_count': 0,
+                    'reply_count': reply_counts.get(item['id'], 0),
+                    'permalink_url': item.get('permalink'),
+                })
+            after = ((data.get('paging') or {}).get('cursors') or {}).get('after')
+            if not ((data.get('paging') or {}).get('next') and after):
+                break
+            params['after'] = after
+        return result[:limit]
 
     def _container_status(self, container_id):
         return self._get(container_id, fields='status,error_message').get('status')

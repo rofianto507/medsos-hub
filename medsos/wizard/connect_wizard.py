@@ -5,11 +5,11 @@ from odoo.exceptions import UserError
 from odoo.tools import str2bool
 
 from ..services.base import MedsosApiError
-from ..services.meta import FacebookOAuth
+from ..services.meta import FacebookOAuth, ThreadsOAuth
 from ..services.tiktok import TikTokOAuth
 
 # Platforms that can be connected with the login flow (others: paste a token on the account).
-OAUTH_CLASSES = {'facebook': FacebookOAuth, 'tiktok': TikTokOAuth}
+OAUTH_CLASSES = {'facebook': FacebookOAuth, 'threads': ThreadsOAuth, 'tiktok': TikTokOAuth}
 OAUTH_PLATFORMS = tuple(OAUTH_CLASSES)
 
 
@@ -118,6 +118,8 @@ class MedsosConnectWizard(models.TransientModel):
         self.ensure_one()
         if self.platform_code == 'tiktok':
             return self._oauth_finish_tiktok(code)
+        if self.platform_code == 'threads':
+            return self._oauth_finish_threads(code)
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
         pages = oauth.pages(user_token, instagram=self.instagram_enabled)
@@ -153,6 +155,18 @@ class MedsosConnectWizard(models.TransientModel):
             name=profile['display_name'] or profile['external_id'],
             category=profile['username'] and f"@{profile['username']}",
             picture_url=profile['avatar_url']))])
+
+    def _oauth_finish_threads(self, code):
+        """Threads gives access to one profile: the one the user logged in with."""
+        oauth = self._oauth()
+        tokens = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
+        profile = oauth.profile(tokens['access_token'])
+        username = profile.get('username')
+        self._set_lines([(self.platform_id, dict(
+            tokens, external_id=profile['id'],
+            name=profile.get('name') or username or profile['id'],
+            category=username and f'@{username}',
+            picture_url=profile.get('threads_profile_picture_url')))])
 
     def _set_lines(self, entries):
         """Store the accounts found, as (platform, values) pairs, for the user to pick."""

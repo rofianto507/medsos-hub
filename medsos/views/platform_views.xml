@@ -95,7 +95,13 @@
                                 <group string="Developer App">
                                     <field name="app_id"/>
                                     <field name="app_secret" password="True"/>
-                                    <field name="oauth_config_id" invisible="provider != 'meta'"/>
+                                    <field name="oauth_config_id" invisible="code != 'facebook'"/>
+                                    <div class="text-muted small" colspan="2" invisible="code != 'threads'">
+                                        Threads uses its own credentials: copy the "Threads App ID" and
+                                        "Threads App secret" (Meta app > App settings > Basic), not the Facebook
+                                        App ID. Add the callback URL below to "Redirect Callback URLs" of the
+                                        Threads use case.
+                                    </div>
                                     <field name="redirect_uri"/>
                                     <field name="oauth_callback_url" widget="CopyClipboardChar"/>
                                 </group>

@@ -43,6 +43,18 @@
                         and posts can only be published as private ("Only me") on private accounts.
                     </p>
                 </div>
+                <div invisible="platform_code != 'threads'">
+                    <p>
+                        Log in with the Threads profile to connect (through its Instagram login). Threads asks
+                        which permissions this app gets. The access token is created for you, lasts 60 days and
+                        is renewed automatically.
+                    </p>
+                    <p class="text-muted mb-0">
+                        While the Threads permissions are not approved by Meta, only profiles added to the app
+                        as "Threads Tester" (and accepted in Threads under Settings > Account > Website
+                        permissions) can log in.
+                    </p>
+                </div>
                 <div invisible="oauth_supported">
                     <p>
                         Logging in is not available yet for this platform. A Medsos manager adds the account
@@ -57,6 +69,9 @@
                     <button name="action_start" type="object" string="Continue with TikTok"
                             class="btn-primary" icon="fa-music" data-hotkey="q"
                             invisible="platform_code != 'tiktok'"/>
+                    <button name="action_start" type="object" string="Continue with Threads"
+                            class="btn-primary" icon="fa-at" data-hotkey="q"
+                            invisible="platform_code != 'threads'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
                             class="btn-primary" data-hotkey="q" invisible="oauth_supported"
                             groups="medsos.group_medsos_manager"/>
@@ -96,6 +111,10 @@
                         <field name="error_message"/>
                     </div>
                     <div invisible="step != 'select'">
+                        <p class="text-muted" invisible="platform_code != 'threads'">
+                            Threads gave access to this profile. Click "Add Account" to manage it here. A profile
+                            already connected is updated with a new token.
+                        </p>
                         <p class="text-muted" invisible="platform_code != 'tiktok'">
                             TikTok gave access to this account. Click "Add Account" to manage it here. An account
                             already connected is updated with a new token.

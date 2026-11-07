@@ -23,7 +23,7 @@ POST_TYPES = [
 ]
 
 # Platforms whose connector can read the comments of a post.
-COMMENT_PLATFORMS = ('facebook',)
+COMMENT_PLATFORMS = ('facebook', 'threads')
 # Comments sent to the AI in one analysis (the newest ones).
 ANALYZE_COMMENT_LIMIT = 120
 

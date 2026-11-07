@@ -198,7 +198,12 @@
                                 <field name="refresh_token_expiry" invisible="not refresh_token_expiry"/>
                                 <field name="token_status" widget="badge"/>
                             </group>
-                            <div class="text-muted" invisible="platform_code not in ('facebook', 'instagram', 'threads')">
+                            <div class="text-muted" invisible="platform_code != 'threads'">
+                                The token is stored when the profile is added with "Connect Account". It lasts 60
+                                days and is renewed automatically before it expires. If it expired anyway, connect
+                                the profile again.
+                            </div>
+                            <div class="text-muted" invisible="platform_code not in ('facebook', 'instagram')">
                                 <ol>
                                     <li>Open the Meta Graph API Explorer and select your app.</li>
                                     <li>Generate a token with the permissions this account needs.</li>

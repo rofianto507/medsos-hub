@@ -257,6 +257,18 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   jadi insight tidak bisa didemokan. Scope default platform = `user.info.basic,user.info.profile,
   user.info.stats,video.publish` (dan baris video.list di Privacy Policy dihapus). Tahap 2 (setelah lolos
   audit, post publik): tambah `video.list` di portal, scope platform, Privacy Policy, lalu demo insight.
+- **Threads** (2026-11-07): "Continue with Threads" (`ThreadsOAuth` di `meta.py`): `threads.com/oauth/authorize`
+  → `POST graph.threads.com/oauth/access_token` (token 1 jam + `user_id`) → `GET /access_token`
+  `grant_type=th_exchange_token` (60 hari) → `/me`. Refresh `GET /refresh_access_token` `th_refresh_token`
+  (token ≥24 jam, belum kedaluwarsa; cron 7 hari sebelum habis). Pakai **Threads App ID/secret** (App settings >
+  Basic), bukan App ID Facebook. Domain resmi sekarang `threads.com` (`.net` masih jalan). Scope
+  `threads_basic,threads_content_publish,threads_manage_insights,threads_read_replies`. Balasan dibaca lewat
+  `{media}/conversation` (semua tingkat) → tab Public Response (`COMMENT_PLATFORMS` termasuk threads).
+  Callback Meta untuk use case Threads: `/medsos/threads/uninstall` dan `/medsos/threads/deletion`
+  (signed_request dicek dengan Threads App secret, akun dicocokkan via `external_id` = Threads user ID).
+  Halaman privacy & data-deletion punya bagian Threads. Sebelum App Review, hanya **Threads Tester** yang bisa
+  login. Disarankan **app Meta terpisah** untuk Threads agar review Facebook "Medsos Hub" tidak terganggu.
+  Diuji dengan mock (login, akun, refresh, publish teks, balasan) + callback via HTTP; belum ke API asli.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.
@@ -310,7 +322,7 @@ Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya **kecuali** teks bar
 petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote only X of Y…".
 
 **Berikutnya (usulan prioritas):**
-1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram dan TikTok. Belum: Threads dan X (PKCE).
+1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram, TikTok dan Threads. Belum: X (PKCE).
 2. **Uji API live** per platform: Facebook dan TikTok sudah; Instagram menunggu App Review Meta; Threads & X belum.
 3. ~~AI caption generator~~ — selesai (v19.0.1.1.0). Lanjutan: uji ke API live, retry otomatis jika caption melebihi batas, antrian async untuk generate banyak platform.
 4. Upload video ke X (chunked INIT/APPEND/FINALIZE) & Facebook Reels API.

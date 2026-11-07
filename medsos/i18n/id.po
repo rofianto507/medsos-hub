@@ -3992,3 +3992,63 @@ msgstr "post. Semakin banyak post, semakin akurat gambarannya."
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "vs previous period"
 msgstr "vs periode sebelumnya"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with Threads"
+msgstr "Lanjutkan dengan Threads"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Threads profile to connect (through its Instagram login). Threads asks\n"
+"                        which permissions this app gets. The access token is created for you, lasts 60 days and\n"
+"                        is renewed automatically."
+msgstr ""
+"Masuk dengan profil Threads yang akan dihubungkan (melalui login Instagram-nya). Threads\n"
+"                        menanyakan izin apa saja yang diberikan ke aplikasi ini. Token akses dibuat untuk Anda, berlaku\n"
+"                        60 hari dan diperbarui otomatis."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The token is stored when the profile is added with \"Connect Account\". It lasts 60\n"
+"                                days and is renewed automatically before it expires. If it expired anyway, connect\n"
+"                                the profile again."
+msgstr ""
+"Token disimpan saat profil ditambahkan lewat \"Connect Account\". Token berlaku 60\n"
+"                                hari dan diperbarui otomatis sebelum kedaluwarsa. Jika tetap kedaluwarsa, hubungkan\n"
+"                                profil lagi."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Threads gave access to this profile. Click \"Add Account\" to manage it here. A profile\n"
+"                            already connected is updated with a new token."
+msgstr ""
+"Threads memberi akses ke profil ini. Klik \"Add Account\" untuk mengelolanya di sini. Profil\n"
+"                            yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"Threads uses its own credentials: copy the \"Threads App ID\" and\n"
+"                                        \"Threads App secret\" (Meta app &gt; App settings &gt; Basic), not the Facebook\n"
+"                                        App ID. Add the callback URL below to \"Redirect Callback URLs\" of the\n"
+"                                        Threads use case."
+msgstr ""
+"Threads memakai kredensial sendiri: salin \"Threads App ID\" dan\n"
+"                                        \"Threads App secret\" (aplikasi Meta &gt; App settings &gt; Basic), bukan App ID\n"
+"                                        Facebook. Tambahkan URL callback di bawah ke \"Redirect Callback URLs\" pada\n"
+"                                        use case Threads."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the Threads permissions are not approved by Meta, only profiles added to the app\n"
+"                        as \"Threads Tester\" (and accepted in Threads under Settings &gt; Account &gt; Website\n"
+"                        permissions) can log in."
+msgstr ""
+"Selama izin Threads belum disetujui Meta, hanya profil yang ditambahkan ke aplikasi\n"
+"                        sebagai \"Threads Tester\" (dan diterima di Threads lewat Settings &gt; Account &gt; Website\n"
+"                        permissions) yang dapat masuk."

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 03:39+0000\n"
-"PO-Revision-Date: 2026-11-07 03:39+0000\n"
+"POT-Creation-Date: 2026-11-07 04:59+0000\n"
+"PO-Revision-Date: 2026-11-07 04:59+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1213,6 +1213,11 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with Threads"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid "Continue with TikTok"
 msgstr ""
 
@@ -2285,6 +2290,14 @@ msgid ""
 "Log in with the Facebook account that manages the Pages. Facebook asks which\n"
 "                        Pages this app may use and which permissions it gets. You then choose here the\n"
 "                        Pages to add. Their access tokens are created for you and do not expire."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Threads profile to connect (through its Instagram login). Threads asks\n"
+"                        which permissions this app gets. The access token is created for you, lasts 60 days and\n"
+"                        is renewed automatically."
 msgstr ""
 
 #. module: medsos
@@ -4035,6 +4048,14 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid ""
+"The token is stored when the profile is added with \"Connect Account\". It lasts 60\n"
+"                                days and is renewed automatically before it expires. If it expired anyway, connect\n"
+"                                the profile again."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
 "The tokens are stored when the account is added with \"Connect Account\" and the\n"
 "                                access token is renewed automatically. When the refresh token expires, connect the\n"
 "                                account again."
@@ -4083,6 +4104,22 @@ msgstr ""
 #: model:medsos.platform,name:medsos.platform_threads
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Threads"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Threads gave access to this profile. Click \"Add Account\" to manage it here. A profile\n"
+"                            already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"Threads uses its own credentials: copy the \"Threads App ID\" and\n"
+"                                        \"Threads App secret\" (Meta app &gt; App settings &gt; Basic), not the Facebook\n"
+"                                        App ID. Add the callback URL below to \"Redirect Callback URLs\" of the\n"
+"                                        Threads use case."
 msgstr ""
 
 #. module: medsos
@@ -4443,6 +4480,14 @@ msgstr ""
 msgid ""
 "While the Meta app is in development mode, only people who have a role in the app\n"
 "                        can log in."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"While the Threads permissions are not approved by Meta, only profiles added to the app\n"
+"                        as \"Threads Tester\" (and accepted in Threads under Settings &gt; Account &gt; Website\n"
+"                        permissions) can log in."
 msgstr ""
 
 #. module: medsos
