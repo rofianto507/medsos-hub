@@ -65,7 +65,10 @@ class BaseConnector:
         if isinstance(data, dict):
             err = data.get('error')
             if isinstance(err, dict):
-                return err.get('message') or err.get('error_user_msg') or str(err)
+                # Meta often answers a generic "Invalid parameter": add the detailed user message.
+                parts = [err.get('message'), err.get('error_user_title'), err.get('error_user_msg')]
+                text = ' - '.join(dict.fromkeys(p for p in parts if p))
+                return text or str(err)
             if err:
                 return f"{err}: {data.get('error_description', '')}".strip(': ')
             if data.get('detail'):

@@ -200,7 +200,7 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 |---|---|
 | Facebook | Graph `v23.0`. Text/link `/{page}/feed`, 1 foto `/{page}/photos`, multi foto (upload `published=false` → `attached_media`), video `graph-video…/{page}/videos`. Insight: reactions/comments/shares + `/insights` (`post_impressions`, `post_impressions_unique`, `post_clicks`) dengan fallback. Token: Page token; refresh = `fb_exchange_token`. |
 | Instagram | Graph `v23.0`. Container `/{ig}/media` (image_url / REELS video_url / STORIES / CAROUSEL children) → cek `status_code` → `/{ig}/media_publish`. Insight: `reach,saved,shares,views,total_interactions` (fallback). `impressions` IG sudah diganti `views`. Gambar harus JPEG & URL publik. |
-| Threads | `graph.threads.net/v1.0`. Container `/{user}/threads` (TEXT/IMAGE/VIDEO/CAROUSEL) → `/threads_publish`. Insight: `views,likes,replies,reposts,quotes,shares`. Refresh: `refresh_access_token?grant_type=th_refresh_token`. |
+| Threads | `graph.threads.com/v1.0`. Container `/{user}/threads` (TEXT/IMAGE/VIDEO/CAROUSEL) → `/threads_publish`. Carousel: tunggu tiap item `FINISHED` dulu, kalau tidak Threads menjawab "Invalid parameter". Insight: `views,likes,replies,reposts,quotes,shares`. Refresh: `refresh_access_token?grant_type=th_refresh_token`. |
 | X | `api.x.com/2`, OAuth2 user token. Upload gambar `POST /2/media/upload` (multipart) → `POST /2/tweets`. **Video belum didukung** (perlu chunked upload). Insight: `public_metrics` (+`non_public_metrics` bila tersedia). Refresh: `/2/oauth2/token`. |
 | TikTok | `open.tiktokapis.com/v2`. `creator_info/query` (privacy) → `post/publish/video/init` atau `content/init` (PHOTO) dengan `PULL_FROM_URL` → `status/fetch`. Insight: `video/query` (view, like, comment, share). Domain URL media wajib diverifikasi; app belum audit hanya bisa `SELF_ONLY`. |
 
@@ -269,6 +269,13 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   Halaman privacy & data-deletion punya bagian Threads. Sebelum App Review, hanya **Threads Tester** yang bisa
   login. Disarankan **app Meta terpisah** untuk Threads agar review Facebook "Medsos Hub" tidak terganggu.
   Diuji dengan mock (login, akun, refresh, publish teks, balasan) + callback via HTTP; belum ke API asli.
+  **Live (2026-11-07):** di-deploy oleh agent atas permintaan user (backup file lama di
+  `/opt/odoo19/backup_medsos_<timestamp>/before_threads.tgz`), upgrade `erp` tanpa error, record platform
+  Threads di live diperbarui (endpoint `graph.threads.com`, scope + `threads_read_replies`).
+  Uji live: login berhasil setelah (1) App ID diganti ke **Threads App ID** (Meta App ID memberi error
+  4476002 "No app ID was sent") dan (2) undangan Threads Tester diterima (error 1349245). Publish carousel
+  pertama gagal "Invalid parameter" karena carousel dibuat sebelum item `FINISHED` → diperbaiki di
+  `ThreadsConnector._create_container`; `_extract_error` kini ikut menampilkan `error_user_title/msg` Meta.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.

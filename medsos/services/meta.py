@@ -649,6 +649,10 @@ class ThreadsConnector(_ContainerMixin, _MetaGraphConnector):
                 self._post(f'{user_id}/threads', **self._item_payload(m, is_carousel_item='true'))['id']
                 for m in media
             ]
+            # Threads refuses the carousel ("Invalid parameter") while an item is still processing.
+            for child in children:
+                if not self._wait_container(child, attempts=20):
+                    raise MedsosApiError('A carousel item is still processing, try again later.')
             payload = {'media_type': 'CAROUSEL', 'children': ','.join(children), 'text': text}
         elif media:
             payload = self._item_payload(media, text=text)
