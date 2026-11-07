@@ -109,7 +109,7 @@
             <field name="api_version">v2</field>
             <field name="auth_url">https://www.tiktok.com/v2/auth/authorize/</field>
             <field name="token_url">https://open.tiktokapis.com/v2/oauth/token/</field>
-            <field name="scopes">user.info.basic,user.info.profile,user.info.stats,video.publish,video.list</field>
+            <field name="scopes">user.info.basic,user.info.profile,user.info.stats,video.publish</field>
             <field name="max_caption_length">2200</field>
             <field name="max_hashtags">5</field>
             <field name="max_media_count">35</field>

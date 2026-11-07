@@ -1,6 +1,7 @@
 """TikTok Login Kit + Content Posting API + Display API connector.
 
-Scopes: ``user.info.basic,user.info.profile,user.info.stats,video.publish,video.list``.
+Scopes: ``user.info.basic,user.info.profile,user.info.stats,video.publish``. Post insights
+(``video/query``) also need ``video.list``: add it to the platform scopes once TikTok approved it.
 Access tokens last 24 hours, refresh tokens 365 days and change on every refresh.
 Direct Post guidelines: the user picks the privacy level and the interactions (nothing
 preselected) and discloses commercial content on the post itself (``tiktok_*`` fields).

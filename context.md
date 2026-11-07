@@ -247,6 +247,10 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   `unaudited_client_can_only_post_to_private_accounts` = akun TikTok harus Private. Halaman
   `/medsos/privacy` dan `/medsos/data-deletion` sudah punya bagian TikTok (teks Facebook tidak diubah,
   demi review Meta). Belum: video demo + submit review TikTok.
+  **Review TikTok tahap 1 tanpa `video.list`** (keputusan user 2026-11-07): post sandbox selalu "Only me",
+  jadi insight tidak bisa didemokan. Scope default platform = `user.info.basic,user.info.profile,
+  user.info.stats,video.publish` (dan baris video.list di Privacy Policy dihapus). Tahap 2 (setelah lolos
+  audit, post publik): tambah `video.list` di portal, scope platform, Privacy Policy, lalu demo insight.
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.

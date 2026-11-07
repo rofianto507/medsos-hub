@@ -114,8 +114,6 @@ permissions Medsos Hub gets. With them the app receives:</p>
 username, avatar and profile link, used to show which account is connected.</li>
 <li>Account statistics (<code>user.info.stats</code>): follower, following, like and video counts,
 used in the analytics of the account.</li>
-<li>Videos (<code>video.list</code>): for videos published through the app, their ID, title, link and
-view, like, comment and share counts, used to show how the posts perform.</li>
 <li>Posting (<code>video.publish</code>): the right to publish the videos and photos you prepare in the
 app to your TikTok account, with the privacy level, interaction settings and content disclosure you
 choose for each post. Nothing is posted without your action.</li>
