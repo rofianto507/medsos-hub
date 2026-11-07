@@ -13,6 +13,9 @@ Medsos - Social Media Content Hub
   then schedule / publish them to the accounts of that platform.
 * Scheduling & automatic publishing (cron) to Facebook Pages, Instagram
   Business, Threads, X (Twitter) and TikTok through their official APIs.
+* KPI dashboard: reach, engagement and engagement rate with the change
+  against the previous period, trend, best time to post, top platforms,
+  categories and posts, comment sentiment and the publishing queue.
 * Analytics: impressions, reach, views, likes, comments, shares, saves /
   bookmarks, engagement and engagement rate per post, account and content.
 """,
@@ -43,6 +46,7 @@ Medsos - Social Media Content Hub
         'views/insight_views.xml',
         'views/comment_views.xml',
         'views/res_config_settings_views.xml',
+        'views/dashboard_views.xml',
         'views/menu.xml',
     ],
     'assets': {
@@ -51,6 +55,10 @@ Medsos - Social Media Content Hub
             'medsos/static/src/js/slow_actions.js',
             'medsos/static/src/scss/generate_wizard.scss',
             'medsos/static/src/scss/post_form.scss',
+            # ECharts / flatpickr (static/lib) are loaded by the dashboard itself, on demand.
+            'medsos/static/src/dashboard/dashboard.js',
+            'medsos/static/src/dashboard/dashboard.xml',
+            'medsos/static/src/dashboard/dashboard.scss',
         ],
     },
     'images': ['static/description/banner.png'],

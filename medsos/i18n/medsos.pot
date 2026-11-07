@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-06 22:16+0000\n"
-"PO-Revision-Date: 2026-11-06 22:16+0000\n"
+"POT-Creation-Date: 2026-11-07 03:39+0000\n"
+"PO-Revision-Date: 2026-11-07 03:39+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -37,6 +37,12 @@ msgid ""
 "\"Different media per variant\": each variant of a platform starts with "
 "another media of the source content (platforms that publish a single media "
 "use a different one per variant; carousels get another cover)."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "%(count)s accounts"
 msgstr ""
 
 #. module: medsos
@@ -203,9 +209,39 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "1 account"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "1 year"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__count__10
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_count__10
 msgid "10"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "30 days"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "7 days"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "90 days"
 msgstr ""
 
 #. module: medsos
@@ -423,7 +459,9 @@ msgid "Account name"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: code:addons/medsos/wizard/connect_wizard.py:0
 #: model:ir.actions.act_window,name:medsos.action_medsos_account
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids
@@ -523,9 +561,21 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "All accounts"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_category_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_list
 msgid "All companies"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "All platforms"
 msgstr ""
 
 #. module: medsos
@@ -652,6 +702,12 @@ msgid "Average"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Average engagement per post by publishing day and hour, based on"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Avg. ER %"
@@ -665,6 +721,12 @@ msgid "Avg. Engagement Rate (%)"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Avg. engagement per post"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Back"
 msgstr ""
@@ -672,6 +734,18 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_llm_creativity__balanced
 msgid "Balanced"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Best Time to Post"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Best:"
 msgstr ""
 
 #. module: medsos
@@ -1236,6 +1310,12 @@ msgid "Custom Model Name"
 msgstr ""
 
 #. module: medsos
+#: model:ir.actions.client,name:medsos.action_medsos_dashboard
+#: model:ir.ui.menu,name:medsos.menu_medsos_dashboard
+msgid "Dashboard"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model,name:medsos.model_medsos_deletion_request
 msgid "Data Deletion Request"
 msgstr ""
@@ -1308,6 +1388,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_dashboard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name
@@ -1331,11 +1412,19 @@ msgid "Distributed"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__draft
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__draft
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Draft"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Draft Posts"
 msgstr ""
 
 #. module: medsos
@@ -1366,15 +1455,43 @@ msgid "Eng."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement
 msgid "Engagement"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Engagement & Reach Trend"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Engagement Rate"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__engagement_rate
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement_rate
 msgid "Engagement Rate (%)"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Engagement by Platform"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Engagement divided by reach (posts without reach are left out)"
 msgstr ""
 
 #. module: medsos
@@ -1455,11 +1572,19 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__failed
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__failed
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Failed"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Failed Posts"
 msgstr ""
 
 #. module: medsos
@@ -1514,6 +1639,8 @@ msgid "Fill in the summary, body or media before generating content."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
@@ -1709,6 +1836,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_dashboard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id
@@ -1786,6 +1914,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__impressions
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__impressions
 msgid "Impressions"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Impressions / Views"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Impressions, or views when the platform gives no impressions"
 msgstr ""
 
 #. module: medsos
@@ -2010,6 +2150,12 @@ msgid "Last Updated on"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Latest metrics of the posts published in the period"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_content_category__company_id
 msgid "Leave empty to share the category with every company (partner)."
 msgstr ""
@@ -2037,6 +2183,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Likes"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Likes + comments + shares + saves"
 msgstr ""
 
 #. module: medsos
@@ -2099,6 +2251,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Load TikTok Settings"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Loading dashboard..."
 msgstr ""
 
 #. module: medsos
@@ -2266,6 +2424,11 @@ msgid "Medsos"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model,name:medsos.model_medsos_dashboard
+msgid "Medsos Dashboard"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_is_custom
 msgid "Medsos Llm Model Is Custom"
 msgstr ""
@@ -2375,8 +2538,10 @@ msgid "Name"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
@@ -2384,8 +2549,10 @@ msgid "Negative"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
@@ -2423,13 +2590,37 @@ msgid "Next Activity Type"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Next scheduled"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__token_status__none
 msgid "No Token"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "No analyzed comments yet. Use \"Analyze Comments\" on a post."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_dashboard.py:0
+msgid "No category"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
 msgid "No comments yet"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "No data for this period."
 msgstr ""
 
 #. module: medsos
@@ -2451,6 +2642,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post
 msgid "No post yet"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "No posts were published in this period."
 msgstr ""
 
 #. module: medsos
@@ -2506,6 +2703,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Notes..."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Nothing scheduled."
 msgstr ""
 
 #. module: medsos
@@ -2574,6 +2777,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_supported
 msgid "Oauth Supported"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_dashboard.py:0
+msgid "Only Medsos users can open the dashboard."
 msgstr ""
 
 #. module: medsos
@@ -2657,6 +2866,18 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Open the X developer portal and select your app."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Open the accounts"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Open the posts published in this period"
 msgstr ""
 
 #. module: medsos
@@ -2764,6 +2985,12 @@ msgid "Persuasive"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Pick a period"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__picture_url
 msgid "Picture Url"
 msgstr ""
@@ -2838,8 +3065,10 @@ msgid "Platforms"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
@@ -2847,6 +3076,8 @@ msgid "Positive"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__post_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__post_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__post_id
@@ -2937,10 +3168,12 @@ msgid "Post type \"%s\" needs a video."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 #: code:addons/medsos/models/medsos_content.py:0
 #: code:addons/medsos/models/medsos_generated.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: code:addons/medsos/wizard/publish_wizard.py:0
 #: model:ir.actions.act_window,name:medsos.action_medsos_post
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__post_ids
@@ -2996,6 +3229,8 @@ msgid "Public Comments"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.actions.act_window,name:medsos.action_medsos_post_comment
 #: model:ir.ui.menu,name:medsos.menu_medsos_comment
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_graph
@@ -3024,6 +3259,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Publish Now"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Publish posts at different times to find your best moment."
 msgstr ""
 
 #. module: medsos
@@ -3061,6 +3302,13 @@ msgid "Published Post Count"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Published Posts"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Published posts cannot be cancelled."
@@ -3085,6 +3333,8 @@ msgid "Published."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__publishing
 msgid "Publishing"
 msgstr ""
@@ -3094,6 +3344,18 @@ msgstr ""
 #: model:ir.ui.menu,name:medsos.menu_medsos_calendar
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_calendar
 msgid "Publishing Calendar"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Publishing Posts"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Publishing Queue"
 msgstr ""
 
 #. module: medsos
@@ -3109,6 +3371,12 @@ msgid "Publishing to the platform..."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Rate"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_form
 msgid "Raw API Response"
 msgstr ""
@@ -3120,6 +3388,9 @@ msgid "Raw Response"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__reach
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
@@ -3330,6 +3601,8 @@ msgid "Schedule From"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__scheduled
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__scheduled
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
@@ -3354,6 +3627,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__scheduled_post_count
 msgid "Scheduled Post Count"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Scheduled Posts"
 msgstr ""
 
 #. module: medsos
@@ -3480,6 +3759,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_account
 msgid "Social Media Business Account"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Social Media Dashboard"
 msgstr ""
 
 #. module: medsos
@@ -3971,6 +4256,18 @@ msgid "Tone"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Top Categories"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Top Posts"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_list
 msgid "Total"
 msgstr ""
@@ -4047,6 +4344,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Type the model name exactly as in the documentation of the provider."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Unique people who saw the posts"
 msgstr ""
 
 #. module: medsos
@@ -4278,11 +4581,23 @@ msgid "and"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "by engagement"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "comment sentiment"
 msgstr ""
 
 #. module: medsos
@@ -4331,8 +4646,20 @@ msgid "id"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "no previous data"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "platform.openai.com/api-keys"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "post(s). More posts give a more reliable picture."
 msgstr ""
 
 #. module: medsos
@@ -4343,4 +4670,10 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "username"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "vs previous period"
 msgstr ""

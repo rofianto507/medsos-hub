@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.KpiCard">
+        <div class="o_medsos_kpi_card" t-on-click="() => this.onClickKpi(kpiKey)" t-att-title="title">
+            <div class="o_medsos_kpi_icon" t-attf-style="background: #{bg};">
+                <i t-attf-class="fa #{icon}" t-attf-style="color: #{color};"/>
+            </div>
+            <div class="o_medsos_kpi_body">
+                <div class="o_medsos_kpi_label" t-esc="label"/>
+                <div class="o_medsos_kpi_value" t-esc="value"/>
+                <div class="o_medsos_kpi_sub">
+                    <t t-if="delta !== false">
+                        <span t-att-class="deltaClass(delta)" t-esc="deltaLabel(delta)"/>
+                        <span class="ms-1">vs previous period</span>
+                    </t>
+                    <t t-else="" t-esc="sub"/>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="medsos.Dashboard">
+        <div class="o_medsos_dashboard" t-ref="root">
+
+            <!-- Header + filters -->
+            <div class="o_medsos_dash_header">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fa fa-tachometer text-primary fs-4"/>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Social Media Dashboard</h4>
+                        <div class="text-muted small">Latest metrics of the posts published in the period</div>
+                    </div>
+                </div>
+                <div class="o_medsos_filters">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <t t-foreach="presets" t-as="preset" t-key="preset.key">
+                            <button type="button" class="btn"
+                                    t-att-class="state.preset === preset.key ? 'btn-primary' : 'btn-outline-secondary'"
+                                    t-on-click="() => this.onPreset(preset)" t-esc="preset.label"/>
+                        </t>
+                    </div>
+                    <div class="o_medsos_filter_box">
+                        <i class="fa fa-calendar text-muted"/>
+                        <input t-ref="dateRange" type="text" class="o_medsos_date_input"
+                               placeholder="Pick a period" readonly="readonly"/>
+                    </div>
+                    <t t-if="state.data">
+                        <div class="o_medsos_filter_box">
+                            <i class="fa fa-share-alt text-muted"/>
+                            <select class="o_medsos_select" t-on-change="onChangePlatform">
+                                <option value="" t-att-selected="!state.platformId">All platforms</option>
+                                <t t-foreach="state.data.platforms" t-as="p" t-key="p.id">
+                                    <option t-att-value="p.id" t-att-selected="state.platformId === p.id" t-esc="p.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="o_medsos_filter_box">
+                            <i class="fa fa-user-circle text-muted"/>
+                            <select class="o_medsos_select" t-on-change="onChangeAccount">
+                                <option value="" t-att-selected="!state.accountId">All accounts</option>
+                                <t t-foreach="accountOptions" t-as="a" t-key="a.id">
+                                    <option t-att-value="a.id" t-att-selected="state.accountId === a.id" t-esc="a.name"/>
+                                </t>
+                            </select>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <div t-if="state.loading" class="o_medsos_dash_loading">
+                <i class="fa fa-spinner fa-spin fa-2x text-primary"/>
+                <span class="ms-3 text-muted">Loading dashboard...</span>
+            </div>
+
+            <t t-elif="state.data">
+                <t t-set="kpi" t-value="state.data.kpi"/>
+
+                <!-- KPI cards -->
+                <div class="o_medsos_kpi_grid">
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'posts'"/>
+                        <t t-set="title">Open the posts published in this period</t>
+                        <t t-set="icon" t-value="'fa-paper-plane'"/>
+                        <t t-set="color" t-value="'#71639e'"/>
+                        <t t-set="bg" t-value="'#f0eff5'"/>
+                        <t t-set="label">Published Posts</t>
+                        <t t-set="value" t-value="fmt(state.data.kpi.posts)"/>
+                        <t t-set="delta" t-value="state.data.kpi.delta.posts"/>
+                    </t>
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'reach'"/>
+                        <t t-set="title">Unique people who saw the posts</t>
+                        <t t-set="icon" t-value="'fa-users'"/>
+                        <t t-set="color" t-value="'#059669'"/>
+                        <t t-set="bg" t-value="'#e8f8f0'"/>
+                        <t t-set="label">Reach</t>
+                        <t t-set="value" t-value="fmt(state.data.kpi.reach)"/>
+                        <t t-set="delta" t-value="state.data.kpi.delta.reach"/>
+                    </t>
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'views'"/>
+                        <t t-set="title">Impressions, or views when the platform gives no impressions</t>
+                        <t t-set="icon" t-value="'fa-eye'"/>
+                        <t t-set="color" t-value="'#2563eb'"/>
+                        <t t-set="bg" t-value="'#e8effd'"/>
+                        <t t-set="label">Impressions / Views</t>
+                        <t t-set="value" t-value="fmt(state.data.kpi.views)"/>
+                        <t t-set="delta" t-value="state.data.kpi.delta.views"/>
+                    </t>
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'engagement'"/>
+                        <t t-set="title">Likes + comments + shares + saves</t>
+                        <t t-set="icon" t-value="'fa-heart'"/>
+                        <t t-set="color" t-value="'#e11d48'"/>
+                        <t t-set="bg" t-value="'#fdeaee'"/>
+                        <t t-set="label">Engagement</t>
+                        <t t-set="value" t-value="fmt(state.data.kpi.engagement)"/>
+                        <t t-set="delta" t-value="state.data.kpi.delta.engagement"/>
+                    </t>
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'engagement_rate'"/>
+                        <t t-set="title">Engagement divided by reach (posts without reach are left out)</t>
+                        <t t-set="icon" t-value="'fa-line-chart'"/>
+                        <t t-set="color" t-value="'#d97706'"/>
+                        <t t-set="bg" t-value="'#fdf3e3'"/>
+                        <t t-set="label">Engagement Rate</t>
+                        <t t-set="value" t-value="fmtPct(state.data.kpi.engagement_rate)"/>
+                        <t t-set="delta" t-value="state.data.kpi.delta.engagement_rate"/>
+                    </t>
+                    <t t-call="medsos.KpiCard">
+                        <t t-set="kpiKey" t-value="'followers'"/>
+                        <t t-set="title">Open the accounts</t>
+                        <t t-set="icon" t-value="'fa-user-plus'"/>
+                        <t t-set="color" t-value="'#0891b2'"/>
+                        <t t-set="bg" t-value="'#e3f5f8'"/>
+                        <t t-set="label">Followers</t>
+                        <t t-set="value" t-value="fmt(state.data.kpi.followers)"/>
+                        <t t-set="delta" t-value="false"/>
+                        <t t-set="sub" t-value="accountsLabel"/>
+                    </t>
+                </div>
+
+                <!-- Charts -->
+                <div class="o_medsos_charts_grid">
+                    <div class="o_medsos_card o_medsos_card_wide">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-bar-chart me-2 text-primary"/>
+                            <span class="fw-semibold">Engagement &amp; Reach Trend</span>
+                            <span class="text-muted ms-2 small" t-esc="'(' + periodLabel + ')'"/>
+                        </div>
+                        <div t-if="kpi.posts" t-ref="chartTrend" class="o_medsos_chart"/>
+                        <div t-else="" class="o_medsos_empty">
+                            <i class="fa fa-bar-chart fa-2x mb-2"/>
+                            <div>No posts were published in this period.</div>
+                        </div>
+                    </div>
+
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-pie-chart me-2 text-primary"/>
+                            <span class="fw-semibold">Engagement by Platform</span>
+                        </div>
+                        <div t-if="state.data.by_platform.length" t-ref="chartPlatform" class="o_medsos_chart"/>
+                        <div t-else="" class="o_medsos_empty">
+                            <i class="fa fa-pie-chart fa-2x mb-2"/>
+                            <div>No data for this period.</div>
+                        </div>
+                    </div>
+
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-clock-o me-2 text-primary"/>
+                            <span class="fw-semibold">Best Time to Post</span>
+                            <span t-if="bestTimeLabel" class="badge rounded-pill o_medsos_badge ms-auto">
+                                Best: <t t-esc="bestTimeLabel"/>
+                            </span>
+                        </div>
+                        <t t-if="state.data.best_time.cells.length">
+                            <div t-ref="chartBestTime" class="o_medsos_chart"/>
+                            <div class="text-muted small mt-1">
+                                Average engagement per post by publishing day and hour, based on
+                                <t t-esc="state.data.best_time.posts"/> post(s). More posts give a more reliable picture.
+                            </div>
+                        </t>
+                        <div t-else="" class="o_medsos_empty">
+                            <i class="fa fa-clock-o fa-2x mb-2"/>
+                            <div>Publish posts at different times to find your best moment.</div>
+                        </div>
+                    </div>
+
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-tags me-2 text-primary"/>
+                            <span class="fw-semibold">Top Categories</span>
+                            <span class="text-muted ms-1 small">by engagement</span>
+                        </div>
+                        <div t-if="state.data.by_category.length" t-ref="chartCategory" class="o_medsos_chart"/>
+                        <div t-else="" class="o_medsos_empty">
+                            <i class="fa fa-tags fa-2x mb-2"/>
+                            <div>No data for this period.</div>
+                        </div>
+                    </div>
+
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-comments me-2 text-primary"/>
+                            <span class="fw-semibold">Public Response</span>
+                            <span class="text-muted ms-1 small">comment sentiment</span>
+                        </div>
+                        <div t-if="sentimentTotal" t-ref="chartSentiment" class="o_medsos_chart"/>
+                        <div t-else="" class="o_medsos_empty">
+                            <i class="fa fa-comments fa-2x mb-2"/>
+                            <div>No analyzed comments yet. Use "Analyze Comments" on a post.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom: top posts + publishing queue -->
+                <div class="o_medsos_bottom_grid">
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-trophy me-2 text-primary"/>
+                            <span class="fw-semibold">Top Posts</span>
+                            <span class="text-muted ms-1 small">by engagement</span>
+                        </div>
+                        <div t-if="!state.data.top_posts.length" class="o_medsos_empty">
+                            <i class="fa fa-trophy fa-2x mb-2"/>
+                            <div>No posts were published in this period.</div>
+                        </div>
+                        <div t-else="" class="o_medsos_table_wrap">
+                            <table class="o_medsos_table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Post</th>
+                                        <th class="text-end">Reach</th>
+                                        <th class="text-end">Engagement</th>
+                                        <th class="text-end">Rate</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="state.data.top_posts" t-as="post" t-key="post.id">
+                                        <tr t-on-click="() => this.openPost(post.id)">
+                                            <td>
+                                                <span class="o_medsos_rank"
+                                                      t-att-class="post_index === 0 ? 'rank-gold' : post_index === 1 ? 'rank-silver' : post_index === 2 ? 'rank-bronze' : 'rank-default'"
+                                                      t-esc="post_index + 1"/>
+                                            </td>
+                                            <td class="o_medsos_post_cell">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="o_medsos_platform_dot" t-attf-style="background: #{post.color};">
+                                                        <i t-attf-class="fa #{post.icon}"/>
+                                                    </span>
+                                                    <div class="text-truncate">
+                                                        <div class="fw-semibold text-truncate" t-esc="post.caption or post.name"/>
+                                                        <div class="text-muted small">
+                                                            <t t-esc="post.account"/> · <t t-esc="post.date"/>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="text-end" t-esc="fmt(post.reach)"/>
+                                            <td class="text-end fw-semibold text-primary" t-esc="fmt(post.engagement)"/>
+                                            <td class="text-end text-muted" t-esc="fmtPct(post.engagement_rate)"/>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="o_medsos_card">
+                        <div class="o_medsos_card_header">
+                            <i class="fa fa-calendar-check-o me-2 text-primary"/>
+                            <span class="fw-semibold">Publishing Queue</span>
+                        </div>
+                        <t t-set="queue" t-value="state.data.queue"/>
+                        <div class="o_medsos_queue_stats">
+                            <div class="o_medsos_queue_stat" t-on-click="() => this.onClickQueue('scheduled')">
+                                <div class="o_medsos_queue_value text-primary" t-esc="queue.scheduled"/>
+                                <div class="o_medsos_queue_label">Scheduled</div>
+                            </div>
+                            <div class="o_medsos_queue_stat" t-on-click="() => this.onClickQueue('publishing')">
+                                <div class="o_medsos_queue_value text-info" t-esc="queue.publishing"/>
+                                <div class="o_medsos_queue_label">Publishing</div>
+                            </div>
+                            <div class="o_medsos_queue_stat" t-on-click="() => this.onClickQueue('failed')">
+                                <div class="o_medsos_queue_value" t-att-class="queue.failed ? 'text-danger' : 'text-muted'" t-esc="queue.failed"/>
+                                <div class="o_medsos_queue_label">Failed</div>
+                            </div>
+                            <div class="o_medsos_queue_stat" t-on-click="() => this.onClickQueue('draft')">
+                                <div class="o_medsos_queue_value text-muted" t-esc="queue.draft"/>
+                                <div class="o_medsos_queue_label">Draft</div>
+                            </div>
+                        </div>
+                        <div t-if="!queue.upcoming.length" class="o_medsos_empty py-3">
+                            <i class="fa fa-calendar-o fa-2x mb-2"/>
+                            <div>Nothing scheduled.</div>
+                        </div>
+                        <div t-else="" class="o_medsos_upcoming">
+                            <div class="text-muted small fw-semibold mb-2">Next scheduled</div>
+                            <t t-foreach="queue.upcoming" t-as="post" t-key="post.id">
+                                <div class="o_medsos_upcoming_row" t-on-click="() => this.openPost(post.id)">
+                                    <span class="o_medsos_platform_dot" t-attf-style="background: #{post.color};">
+                                        <i t-attf-class="fa #{post.icon}"/>
+                                    </span>
+                                    <div class="flex-grow-1 text-truncate">
+                                        <div class="fw-semibold text-truncate small" t-esc="post.name"/>
+                                        <div class="text-muted small" t-esc="post.account"/>
+                                    </div>
+                                    <div class="text-muted small text-nowrap" t-esc="post.date"/>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+</templates>

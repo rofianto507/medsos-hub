@@ -5,6 +5,10 @@
               web_icon="medsos,static/description/icon.png"
               groups="medsos.group_medsos_user"/>
 
+    <!-- Dashboard (first item: the app opens on it) -->
+    <menuitem id="menu_medsos_dashboard" name="Dashboard" parent="menu_medsos_root"
+              action="action_medsos_dashboard" sequence="5"/>
+
     <!-- Content -->
     <menuitem id="menu_medsos_content_root" name="Content" parent="menu_medsos_root" sequence="10"/>
     <menuitem id="menu_medsos_content" name="Source Contents" parent="menu_medsos_content_root"

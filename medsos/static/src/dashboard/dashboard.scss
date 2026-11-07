@@ -1,0 +1,283 @@
+// Medsos KPI dashboard (layout follows the Omni Referral dashboard).
+$medsos-card-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+$medsos-text: #1f2937;
+$medsos-muted: #6b7280;
+$medsos-line: #f3f4f6;
+
+.o_medsos_dashboard {
+    padding: 24px;
+    background: #f8f9fa;
+    height: 100%;
+    overflow-y: auto;
+    box-sizing: border-box;
+    color: $medsos-text;
+
+    // ── Header ──
+    .o_medsos_dash_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 14px 20px;
+        margin-bottom: 20px;
+        box-shadow: $medsos-card-shadow;
+    }
+    .o_medsos_filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .o_medsos_filter_box {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: #f8f9fa;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 3px 10px;
+        font-size: 12px;
+    }
+    .o_medsos_date_input {
+        width: 180px;
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        color: $medsos-text;
+        cursor: pointer;
+        text-align: center;
+        &:focus { outline: none; }
+    }
+    .o_medsos_select {
+        border: none;
+        background: transparent;
+        font-size: 12px;
+        color: $medsos-text;
+        cursor: pointer;
+        max-width: 170px;
+        padding: 3px 4px;
+        &:focus { outline: none; }
+    }
+
+    .o_medsos_dash_loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px;
+        background: #fff;
+        border-radius: 10px;
+    }
+
+    // ── KPI cards ──
+    .o_medsos_kpi_grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .o_medsos_kpi_card {
+        background: #fff;
+        border-radius: 0.25rem;
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-shadow: $medsos-card-shadow;
+        transition: box-shadow 0.2s, transform 0.2s;
+        cursor: pointer;
+        &:hover {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+        }
+    }
+    .o_medsos_kpi_icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 0.25rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 22px;
+    }
+    .o_medsos_kpi_body { flex: 1; min-width: 0; }
+    .o_medsos_kpi_label {
+        font-size: 12px;
+        color: $medsos-muted;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        margin-bottom: 4px;
+    }
+    .o_medsos_kpi_value {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.2;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .o_medsos_kpi_sub {
+        font-size: 11px;
+        color: #9ca3af;
+        margin-top: 3px;
+    }
+    .o_medsos_delta_up { color: #059669; font-weight: 600; }
+    .o_medsos_delta_down { color: #dc2626; font-weight: 600; }
+    .o_medsos_delta_none { color: #9ca3af; }
+
+    // ── Cards & charts ──
+    .o_medsos_charts_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .o_medsos_card {
+        background: #fff;
+        border-radius: 0.25rem;
+        padding: 20px;
+        box-shadow: $medsos-card-shadow;
+        min-width: 0;
+    }
+    .o_medsos_card_wide { grid-column: 1 / -1; }
+    .o_medsos_card_header {
+        display: flex;
+        align-items: center;
+        font-size: 14px;
+        margin-bottom: 14px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid $medsos-line;
+    }
+    .o_medsos_chart {
+        width: 100%;
+        height: 280px;
+    }
+    .o_medsos_badge {
+        background: #f0eff5;
+        color: #71639e;
+        font-size: 11px;
+    }
+    .o_medsos_empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 160px;
+        padding: 24px 16px;
+        color: #9ca3af;
+        font-size: 13px;
+    }
+
+    // ── Bottom: top posts + queue ──
+    .o_medsos_bottom_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+    .o_medsos_table_wrap { overflow-x: auto; }
+    .o_medsos_table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        th {
+            padding: 8px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            color: $medsos-muted;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            white-space: nowrap;
+            border-bottom: 2px solid $medsos-line;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #f9fafb;
+            vertical-align: middle;
+        }
+        tbody tr {
+            cursor: pointer;
+            &:hover { background: #fafafa; }
+            &:last-child td { border-bottom: none; }
+        }
+    }
+    .o_medsos_post_cell { max-width: 0; width: 60%; }
+    .o_medsos_rank {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+    }
+    .rank-gold { background: #fef3c7; color: #b45309; }
+    .rank-silver { background: #f3f4f6; color: #4b5563; }
+    .rank-bronze { background: #fde8d8; color: #c2410c; }
+    .rank-default { background: #f3f4f6; color: #9ca3af; }
+    .o_medsos_platform_dot {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #fff;
+        font-size: 13px;
+    }
+
+    .o_medsos_queue_stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-bottom: 14px;
+    }
+    .o_medsos_queue_stat {
+        text-align: center;
+        background: #f8f9fa;
+        border-radius: 8px;
+        padding: 10px 4px;
+        cursor: pointer;
+        transition: background 0.15s;
+        &:hover { background: #f0eff5; }
+    }
+    .o_medsos_queue_value { font-size: 20px; font-weight: 700; line-height: 1.2; }
+    .o_medsos_queue_label { font-size: 11px; color: $medsos-muted; }
+    .o_medsos_upcoming_row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        &:hover { background: #f8f9fa; }
+    }
+
+    // ── Responsive ──
+    @media (max-width: 1200px) {
+        .o_medsos_kpi_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .o_medsos_bottom_grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 900px) {
+        .o_medsos_charts_grid { grid-template-columns: minmax(0, 1fr); }
+        .o_medsos_chart { height: 240px; }
+    }
+    @media (max-width: 640px) {
+        padding: 12px;
+        .o_medsos_dash_header { padding: 10px 14px; }
+        .o_medsos_kpi_grid { grid-template-columns: minmax(0, 1fr); }
+        .o_medsos_kpi_card { padding: 14px; gap: 12px; }
+        .o_medsos_kpi_icon { width: 40px; height: 40px; font-size: 18px; }
+        .o_medsos_kpi_value { font-size: 18px; }
+        .o_medsos_card { padding: 14px; }
+        .o_medsos_chart { height: 220px; }
+        .o_medsos_date_input { width: 160px; }
+    }
+}

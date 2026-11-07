@@ -94,6 +94,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     │   ├── medsos_post.py         ← medsos.post (= publikasi per akun), medsos.post.log (+ POST_TYPES, cron)
     │   ├── medsos_generated.py    ← medsos.generated (konten generate per platform)
     │   ├── medsos_insight.py      ← medsos.post.insight
+    │   └── medsos_dashboard.py    ← medsos.dashboard (AbstractModel): get_dashboard_data() untuk dasbor KPI
     ├── wizard/
     │   ├── generate_wizard.py     ← medsos.generate.wizard (+ .line): pilih PLATFORM → konten generate
     │   ├── generate_wizard_views.xml
@@ -106,7 +107,11 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock). Belum mencakup fitur 2026-10-28..30 (lihat bagian 9)
     └── static/
         ├── description/           ← icon.png (256²), banner.png (560×280), index.html
+        ├── lib/                   ← echarts/echarts.min.js (5.6.1, Apache-2.0), flatpickr/ (4.6.13, MIT) — dimuat on-demand
+        │                            oleh dasbor (`loadJS`/`loadCSS`), TIDAK masuk bundle backend
         └── src/
+            ├── dashboard/         ← dasbor KPI (client action `medsos_dashboard`): dashboard.js/.xml/.scss (layout ala
+            │                        dashboard omni_referral_base)
             ├── js/media_file_field.js   ← widget `medsos_media_file` (extends BinaryField): ambil 1 frame video di browser → `avatar_128`, isi `duration`
             └── scss/generate_wizard.scss ← kartu preview wizard (2 kolom, caption scroll)  — keduanya di bundle `web.assets_backend`
 ```
@@ -246,7 +251,8 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   Kode error TikTok diterjemahkan ke pesan jelas (`TIKTOK_ERROR_HINTS`), mis.
   `unaudited_client_can_only_post_to_private_accounts` = akun TikTok harus Private. Halaman
   `/medsos/privacy` dan `/medsos/data-deletion` sudah punya bagian TikTok (teks Facebook tidak diubah,
-  demi review Meta). Belum: video demo + submit review TikTok.
+  demi review Meta). Review TikTok tahap 1 **diajukan 2026-11-07** (Production, status "In review"; jangan
+  Recall). Setelah disetujui: ganti Client Key/Secret platform TikTok di live ke milik Production, connect ulang akun.
   **Review TikTok tahap 1 tanpa `video.list`** (keputusan user 2026-11-07): post sandbox selalu "Only me",
   jadi insight tidak bisa didemokan. Scope default platform = `user.info.basic,user.info.profile,
   user.info.stats,video.publish` (dan baris video.list di Privacy Policy dihapus). Tahap 2 (setelah lolos
@@ -254,9 +260,9 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 - Uji OAuth lokal: platform Facebook lokal memakai scope klasik (tanpa `oauth_config_id`), redirect
   `http://localhost:8069/medsos/oauth/facebook/callback` berjalan; App Secret harus diisi di platform lokal.
   Setelah ubah `meta.py`, restart service `odoo-server-19.0`.
-- Status 2026-11-06: perubahan di atas sudah diuji di lokal, **belum di-upload ke live** (erp.selstudio.id).
-  File: `services/meta.py`, `wizard/connect_wizard.py`, `wizard/connect_wizard_views.xml`, `models/medsos_post.py`,
-  `i18n/id.po`, `i18n/medsos.pot`, `data/platform_data.xml` → upgrade `--i18n-overwrite` + `docker restart odoo19`.
+- Status 2026-11-07: semua perubahan di atas **sudah di-upload ke live** oleh user (erp.selstudio.id).
+  Deploy ke live selalu dilakukan user sendiri: agent cukup memberi daftar file, lalu user upgrade
+  `--i18n-overwrite` + `docker restart odoo19`.
 
 ⚠️ Semua endpoint & nama metrik ditulis berdasarkan dokumentasi publik dan **belum diuji ke API
 live** (belum ada token/app). Wajib diverifikasi saat integrasi nyata — Meta sering mengubah
@@ -304,14 +310,19 @@ Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya **kecuali** teks bar
 petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote only X of Y…".
 
 **Berikutnya (usulan prioritas):**
-1. **OAuth "Connect Account"** — controller `/medsos/oauth/<platform>/start|callback` agar user tidak
-   menempel token manual (Meta, X PKCE, TikTok). Untuk Meta: ambil daftar Page + IG Business otomatis.
-2. **Uji API live** per platform dengan developer app sandbox; perbaiki mapping metrik.
+1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram dan TikTok. Belum: Threads dan X (PKCE).
+2. **Uji API live** per platform: Facebook dan TikTok sudah; Instagram menunggu App Review Meta; Threads & X belum.
 3. ~~AI caption generator~~ — selesai (v19.0.1.1.0). Lanjutan: uji ke API live, retry otomatis jika caption melebihi batas, antrian async untuk generate banyak platform.
 4. Upload video ke X (chunked INIT/APPEND/FINALIZE) & Facebook Reels API.
-5. Dashboard OWL (KPI: reach, ER, best time to post, top content per kategori).
-6. Komentar/inbox: tarik komentar & balas dari Odoo.
-7. Validasi media (ukuran, rasio, durasi, format JPEG IG) sebelum publish.
+5. ~~Dashboard OWL~~ — selesai 2026-11-07 (menu Medsos › Dashboard, item pertama sehingga app terbuka di dasbor).
+   Filter: preset 7/30/90 hari/1 tahun, rentang tanggal (flatpickr), platform, akun. Isi: 6 kartu KPI (posts,
+   reach, impressions/views, engagement, ER tertimbang = Σengagement/Σreach, followers) + perubahan vs periode
+   sebelumnya; tren (hari ≤62 hari, minggu ≤190, bulan), donut per platform (warna `brand_color`), heatmap waktu
+   terbaik (hari × jam zona waktu user, rata-rata engagement per post), kategori teratas, donut sentimen komentar,
+   5 post teratas, antrian publikasi. Metrik = nilai terakhir post yang `published_date`-nya di periode; semua
+   search memakai hak user (rule multi-company berlaku), `_check_access()` wajib grup Medsos User. Maks. 3 tahun.
+6. ~~Komentar/inbox~~ — selesai (`medsos.comment`).
+7. Validasi media sebelum publish: JPEG IG dan FPS/durasi TikTok sudah; ukuran & rasio per platform belum.
 8. Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
 9. Settings: bagian AI sudah ada; tambahkan `medsos.public_base_url` & `medsos.insight_days` ke halaman yang sama.
 10. Unit test untuk fitur baru: top-up varian & retry (`LLMClient._request`), `list_models` per penyedia, `action_medsos_test_llm`/`action_medsos_load_models`, `default_get` Settings, larangan hapus `medsos.generated` bila ada post aktif, compute `avatar_128`.
@@ -331,6 +342,8 @@ petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote 
   - List x2many dengan `editable=` tidak membuka dialog saat klik; hapus `editable` agar klik baris membuka form dialog.
   - Ukuran dialog wizard diatur lewat `context={'dialog_size': 'extra-large'}` pada action.
   - Perubahan Python/manifest/aset JS/SCSS butuh `-u medsos` **dan restart service**; perubahan view saja cukup `-u medsos`.
+    Mengubah file aset saja (template OWL `.xml`, `.js`, `.scss`) tetap butuh **restart service**: versi bundle
+    disimpan di cache proses, jadi refresh browser masih memuat bundle lama (hash `/web/assets/<hash>/` tidak berubah).
 - Tes UI di browser belum bisa dilakukan dari sesi agent (tool Chrome butuh sesi baru setelah ekstensi dipasang); verifikasi UI dilakukan user dan lewat shell.
 - Terjemahan lama di DB tidak ditimpa oleh `-u` biasa; setelah mengubah `id.po` jalankan sekali `-u medsos --i18n-overwrite`.
 - Menu root Medsos memakai `sequence="1"` (tampil paling awal, sebelum Discuss = 5).
