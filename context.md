@@ -201,7 +201,7 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 | Facebook | Graph `v23.0`. Text/link `/{page}/feed`, 1 foto `/{page}/photos`, multi foto (upload `published=false` → `attached_media`), video `graph-video…/{page}/videos`. Insight: reactions/comments/shares + `/insights` (`post_impressions`, `post_impressions_unique`, `post_clicks`) dengan fallback. Token: Page token; refresh = `fb_exchange_token`. |
 | Instagram | Graph `v23.0`. Container `/{ig}/media` (image_url / REELS video_url / STORIES / CAROUSEL children) → cek `status_code` → `/{ig}/media_publish`. Insight: `reach,saved,shares,views,total_interactions` (fallback). `impressions` IG sudah diganti `views`. Gambar harus JPEG & URL publik. |
 | Threads | `graph.threads.com/v1.0`. Container `/{user}/threads` (TEXT/IMAGE/VIDEO/CAROUSEL) → `/threads_publish`. Carousel: tunggu tiap item `FINISHED` dulu, kalau tidak Threads menjawab "Invalid parameter". Insight: `views,likes,replies,reposts,quotes,shares`. Refresh: `refresh_access_token?grant_type=th_refresh_token`. |
-| X | `api.x.com/2`, OAuth2 user token. Upload gambar `POST /2/media/upload` (multipart) → `POST /2/tweets`. **Video belum didukung** (perlu chunked upload). Insight: `public_metrics` (+`non_public_metrics` bila tersedia). Refresh: `/2/oauth2/token`. |
+| X | `api.x.com/2`, OAuth2 user token ("Continue with X", PKCE). Upload gambar `POST /2/media/upload` (multipart) → `POST /2/tweets`. **Video belum didukung** (perlu chunked upload). Insight: `public_metrics` (+`non_public_metrics` bila tersedia). Refresh: `/2/oauth2/token`. |
 | TikTok | `open.tiktokapis.com/v2`. `creator_info/query` (privacy) → `post/publish/video/init` atau `content/init` (PHOTO) dengan `PULL_FROM_URL` → `status/fetch`. Insight: `video/query` (view, like, comment, share). Domain URL media wajib diverifikasi; app belum audit hanya bisa `SELF_ONLY`. |
 
 ### Connect Facebook / Instagram (wizard `medsos.connect.wizard`, `FacebookOAuth` di `meta.py`)
@@ -329,8 +329,14 @@ Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya **kecuali** teks bar
 petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote only X of Y…".
 
 **Berikutnya (usulan prioritas):**
-1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram, TikTok dan Threads. Belum: X (PKCE).
-2. **Uji API live** per platform: Facebook dan TikTok sudah; Instagram menunggu App Review Meta; Threads & X belum.
+1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram, TikTok, Threads dan X (2026-11-08, PKCE).
+   X: `XOAuth` di `services/x.py` (authorize `x.com/i/oauth2/authorize` + S256, token `api.x.com/2/oauth2/token`
+   dengan Basic auth bila ada Client Secret), verifier disimpan di `medsos.connect.wizard.oauth_code_verifier`
+   (grup manager, dihapus setelah dipakai). Token akses 2 jam, `XConnector.token` refresh otomatis (refresh token
+   berganti tiap refresh). API X berbayar per request (kredit prabayar); post berisi URL jauh lebih mahal.
+   Diuji dengan mock; belum ke API asli.
+2. **Uji API live** per platform: Facebook, TikTok dan Threads sudah (Threads 2026-11-08: login, publish teks/carousel,
+   insight, balasan; App Review Threads disiapkan user); Instagram menunggu App Review Meta; X belum.
 3. ~~AI caption generator~~ — selesai (v19.0.1.1.0). Lanjutan: uji ke API live, retry otomatis jika caption melebihi batas, antrian async untuk generate banyak platform.
 4. Upload video ke X (chunked INIT/APPEND/FINALIZE) & Facebook Reels API.
 5. ~~Dashboard OWL~~ — selesai 2026-11-07 (menu Medsos › Dashboard, item pertama sehingga app terbuka di dasbor).

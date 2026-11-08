@@ -55,6 +55,17 @@
                         permissions) can log in.
                     </p>
                 </div>
+                <div invisible="platform_code != 'x'">
+                    <p>
+                        Log in with the X account to connect and authorize the app. The access token lasts 2 hours
+                        and is renewed automatically with the refresh token.
+                    </p>
+                    <p class="text-muted mb-0">
+                        The X API is paid per request from the prepaid credits of the developer account: publishing
+                        fails when the credits are used up. A post that contains a link costs more than a post
+                        without one.
+                    </p>
+                </div>
                 <div invisible="oauth_supported">
                     <p>
                         Logging in is not available yet for this platform. A Medsos manager adds the account
@@ -72,6 +83,9 @@
                     <button name="action_start" type="object" string="Continue with Threads"
                             class="btn-primary" icon="fa-at" data-hotkey="q"
                             invisible="platform_code != 'threads'"/>
+                    <button name="action_start" type="object" string="Continue with X"
+                            class="btn-primary" icon="fa-twitter" data-hotkey="q"
+                            invisible="platform_code != 'x'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
                             class="btn-primary" data-hotkey="q" invisible="oauth_supported"
                             groups="medsos.group_medsos_manager"/>
@@ -113,6 +127,10 @@
                     <div invisible="step != 'select'">
                         <p class="text-muted" invisible="platform_code != 'threads'">
                             Threads gave access to this profile. Click "Add Account" to manage it here. A profile
+                            already connected is updated with a new token.
+                        </p>
+                        <p class="text-muted" invisible="platform_code != 'x'">
+                            X gave access to this account. Click "Add Account" to manage it here. An account
                             already connected is updated with a new token.
                         </p>
                         <p class="text-muted" invisible="platform_code != 'tiktok'">

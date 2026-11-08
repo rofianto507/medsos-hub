@@ -7,9 +7,10 @@ from odoo.tools import str2bool
 from ..services.base import MedsosApiError
 from ..services.meta import FacebookOAuth, ThreadsOAuth
 from ..services.tiktok import TikTokOAuth
+from ..services.x import XOAuth
 
 # Platforms that can be connected with the login flow (others: paste a token on the account).
-OAUTH_CLASSES = {'facebook': FacebookOAuth, 'threads': ThreadsOAuth, 'tiktok': TikTokOAuth}
+OAUTH_CLASSES = {'facebook': FacebookOAuth, 'threads': ThreadsOAuth, 'tiktok': TikTokOAuth, 'x': XOAuth}
 OAUTH_PLATFORMS = tuple(OAUTH_CLASSES)
 
 
@@ -36,6 +37,8 @@ class MedsosConnectWizard(models.TransientModel):
     instagram_enabled = fields.Boolean(compute='_compute_instagram_enabled')
     step = fields.Selection([('start', 'Start'), ('select', 'Select')], default='start')
     oauth_state = fields.Char(copy=False, groups='medsos.group_medsos_manager')
+    # PKCE secret of the login in progress (X): sent again when the code is exchanged
+    oauth_code_verifier = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     error_message = fields.Text(readonly=True)
     fb_user_id = fields.Char(copy=False, groups='medsos.group_medsos_manager')
     line_ids = fields.One2many('medsos.connect.wizard.line', 'wizard_id', string='Pages')
@@ -106,9 +109,14 @@ class MedsosConnectWizard(models.TransientModel):
                                        self.platform_id.name))
         self._check_company_allowed()
         state = secrets.token_urlsafe(32)
-        self.sudo().write({'oauth_state': state, 'error_message': False})
+        oauth = self._oauth()
+        vals = {'oauth_state': state, 'error_message': False, 'oauth_code_verifier': False}
+        extra = {}
+        if getattr(oauth, 'uses_pkce', False):
+            vals['oauth_code_verifier'] = extra['code_verifier'] = oauth.new_code_verifier()
+        self.sudo().write(vals)
         try:
-            url = self._oauth().authorize_url(state, self.platform_id._oauth_redirect_uri())
+            url = oauth.authorize_url(state, self.platform_id._oauth_redirect_uri(), **extra)
         except MedsosApiError as e:
             raise UserError(str(e)) from e
         return {'type': 'ir.actions.act_url', 'url': url, 'target': 'self'}
@@ -120,6 +128,8 @@ class MedsosConnectWizard(models.TransientModel):
             return self._oauth_finish_tiktok(code)
         if self.platform_code == 'threads':
             return self._oauth_finish_threads(code)
+        if self.platform_code == 'x':
+            return self._oauth_finish_x(code)
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
         pages = oauth.pages(user_token, instagram=self.instagram_enabled)
@@ -167,6 +177,22 @@ class MedsosConnectWizard(models.TransientModel):
             name=profile.get('name') or username or profile['id'],
             category=username and f'@{username}',
             picture_url=profile.get('threads_profile_picture_url')))])
+
+    def _oauth_finish_x(self, code):
+        """X gives access to one account: the one the user logged in with (PKCE login)."""
+        oauth = self._oauth()
+        verifier = self.sudo().oauth_code_verifier
+        self.sudo().oauth_code_verifier = False  # a verifier can be used only once
+        if not verifier:
+            raise MedsosApiError('This X login has expired. Click "Continue with X" again.')
+        tokens = oauth.user_token(code, self.platform_id._oauth_redirect_uri(), code_verifier=verifier)
+        profile = oauth.profile(tokens['access_token'])
+        username = profile.get('username')
+        self._set_lines([(self.platform_id, dict(
+            tokens, external_id=profile['external_id'],
+            name=profile.get('name') or username or profile['external_id'],
+            category=username and f'@{username}',
+            picture_url=profile.get('avatar_url')))])
 
     def _set_lines(self, entries):
         """Store the accounts found, as (platform, values) pairs, for the user to pick."""

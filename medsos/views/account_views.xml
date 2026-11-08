@@ -211,11 +211,9 @@
                                 </ol>
                             </div>
                             <div class="text-muted" invisible="platform_code != 'x'">
-                                <ol>
-                                    <li>Open the X developer portal and select your app.</li>
-                                    <li>Run the OAuth 2.0 flow with offline access and copy the access and refresh tokens.</li>
-                                    <li>Paste them above and click "Test Connection".</li>
-                                </ol>
+                                The tokens are stored when the account is added with "Connect Account". The access
+                                token lasts 2 hours and is renewed automatically with the refresh token. If the
+                                renewal fails, connect the account again.
                             </div>
                             <div class="text-muted" invisible="platform_code != 'tiktok'">
                                 The tokens are stored when the account is added with "Connect Account" and the

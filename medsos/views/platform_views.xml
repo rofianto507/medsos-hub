@@ -102,6 +102,12 @@
                                         App ID. Add the callback URL below to "Redirect Callback URLs" of the
                                         Threads use case.
                                     </div>
+                                    <div class="text-muted small" colspan="2" invisible="code != 'x'">
+                                        In the X Developer Console, open the app > User authentication settings:
+                                        permissions "Read and write", type "Web App" (confidential client), and add the
+                                        callback URL below. Then copy the OAuth 2.0 "Client ID" and "Client Secret"
+                                        (not the API Key). The X API is paid per request from prepaid credits.
+                                    </div>
                                     <field name="redirect_uri"/>
                                     <field name="oauth_callback_url" widget="CopyClipboardChar"/>
                                 </group>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-07 04:59+0000\n"
-"PO-Revision-Date: 2026-11-07 04:59+0000\n"
+"POT-Creation-Date: 2026-11-08 15:14+0000\n"
+"PO-Revision-Date: 2026-11-08 15:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1222,6 +1222,11 @@ msgid "Continue with TikTok"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with X"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Could not load the models"
@@ -1934,6 +1939,15 @@ msgid "Impressions, or views when the platform gives no impressions"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the X Developer Console, open the app &gt; User authentication settings:\n"
+"                                        permissions \"Read and write\", type \"Web App\" (confidential client), and add the\n"
+"                                        callback URL below. Then copy the OAuth 2.0 \"Client ID\" and \"Client Secret\"\n"
+"                                        (not the API Key). The X API is paid per request from prepaid credits."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__include
 msgid "Include"
 msgstr ""
@@ -2305,6 +2319,13 @@ msgstr ""
 msgid ""
 "Log in with the TikTok account to connect. TikTok asks which permissions this app\n"
 "                        gets. The access token is created for you and renewed automatically."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the X account to connect and authorize the app. The access token lasts 2 hours\n"
+"                        and is renewed automatically with the refresh token."
 msgstr ""
 
 #. module: medsos
@@ -2783,6 +2804,11 @@ msgid "OAuth Token URL"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_code_verifier
+msgid "Oauth Code Verifier"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_state
 msgid "Oauth State"
 msgstr ""
@@ -2874,11 +2900,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Open the Meta Graph API Explorer and select your app."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Open the X developer portal and select your app."
 msgstr ""
 
 #. module: medsos
@@ -2974,11 +2995,6 @@ msgstr ""
 msgid ""
 "Paste the access token from the platform developer portal, then click\n"
 "                                \"Test Connection\"."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Paste them above and click \"Test Connection\"."
 msgstr ""
 
 #. module: medsos
@@ -3548,13 +3564,6 @@ msgid "Rewriting the caption with AI..."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid ""
-"Run the OAuth 2.0 flow with offline access and copy the access and refresh "
-"tokens."
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Same as source content"
 msgstr ""
@@ -3982,6 +3991,14 @@ msgid "The Facebook Page linked to an Instagram account."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"The X API is paid per request from the prepaid credits of the developer account: publishing\n"
+"                        fails when the credits are used up. A post that contains a link costs more than a post\n"
+"                        without one."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
 msgid "The confirmation code must be unique."
 msgstr ""
@@ -4059,6 +4076,14 @@ msgid ""
 "The tokens are stored when the account is added with \"Connect Account\" and the\n"
 "                                access token is renewed automatically. When the refresh token expires, connect the\n"
 "                                account again."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The tokens are stored when the account is added with \"Connect Account\". The access\n"
+"                                token lasts 2 hours and is renewed automatically with the refresh token. If the\n"
+"                                renewal fails, connect the account again."
 msgstr ""
 
 #. module: medsos
@@ -4545,6 +4570,13 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__x
 msgid "X API v2"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"X gave access to this account. Click \"Add Account\" to manage it here. An account\n"
+"                            already connected is updated with a new token."
 msgstr ""
 
 #. module: medsos

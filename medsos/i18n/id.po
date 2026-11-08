@@ -2558,11 +2558,6 @@ msgstr "Buka Meta Graph API Explorer dan pilih aplikasi Anda."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Open the X developer portal and select your app."
-msgstr "Buka portal developer X dan pilih aplikasi Anda."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "Paste it above and click \"Test Connection\"."
 msgstr "Tempel di atas lalu klik \"Test Connection\"."
 
@@ -2572,16 +2567,6 @@ msgid ""
 "Paste the access token from the platform developer portal, then click\n"
 "                                \"Test Connection\"."
 msgstr "Tempel access token dari portal developer platform, lalu klik \"Test Connection\"."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Paste them above and click \"Test Connection\"."
-msgstr "Tempel di atas lalu klik \"Test Connection\"."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid "Run the OAuth 2.0 flow with offline access and copy the access and refresh tokens."
-msgstr "Jalankan alur OAuth 2.0 dengan akses offline lalu salin access token dan refresh token."
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__scheduled_count
@@ -4052,3 +4037,66 @@ msgstr ""
 "Selama izin Threads belum disetujui Meta, hanya profil yang ditambahkan ke aplikasi\n"
 "                        sebagai \"Threads Tester\" (dan diterima di Threads lewat Settings &gt; Account &gt; Website\n"
 "                        permissions) yang dapat masuk."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with X"
+msgstr "Lanjutkan dengan X"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the X Developer Console, open the app &gt; User authentication settings:\n"
+"                                        permissions \"Read and write\", type \"Web App\" (confidential client), and add the\n"
+"                                        callback URL below. Then copy the OAuth 2.0 \"Client ID\" and \"Client Secret\"\n"
+"                                        (not the API Key). The X API is paid per request from prepaid credits."
+msgstr ""
+"Di X Developer Console, buka aplikasi &gt; User authentication settings:\n"
+"                                        izin \"Read and write\", tipe \"Web App\" (confidential client), lalu tambahkan\n"
+"                                        URL callback di bawah. Kemudian salin \"Client ID\" dan \"Client Secret\" OAuth 2.0\n"
+"                                        (bukan API Key). API X dibayar per permintaan dari kredit prabayar."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the X account to connect and authorize the app. The access token lasts 2 hours\n"
+"                        and is renewed automatically with the refresh token."
+msgstr ""
+"Masuk dengan akun X yang akan dihubungkan dan izinkan aplikasi ini. Token akses berlaku 2 jam\n"
+"                        dan diperbarui otomatis dengan refresh token."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__oauth_code_verifier
+msgid "Oauth Code Verifier"
+msgstr "Kode Verifier OAuth"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"The X API is paid per request from the prepaid credits of the developer account: publishing\n"
+"                        fails when the credits are used up. A post that contains a link costs more than a post\n"
+"                        without one."
+msgstr ""
+"API X dibayar per permintaan dari kredit prabayar akun developer: publikasi\n"
+"                        gagal jika kredit habis. Post yang berisi tautan lebih mahal daripada post\n"
+"                        tanpa tautan."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The tokens are stored when the account is added with \"Connect Account\". The access\n"
+"                                token lasts 2 hours and is renewed automatically with the refresh token. If the\n"
+"                                renewal fails, connect the account again."
+msgstr ""
+"Token disimpan saat akun ditambahkan lewat \"Connect Account\". Token akses\n"
+"                                berlaku 2 jam dan diperbarui otomatis dengan refresh token. Jika pembaruan\n"
+"                                gagal, hubungkan akun lagi."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"X gave access to this account. Click \"Add Account\" to manage it here. An account\n"
+"                            already connected is updated with a new token."
+msgstr ""
+"X memberi akses ke akun ini. Klik \"Add Account\" untuk mengelolanya di sini. Akun\n"
+"                            yang sudah terhubung akan diperbarui dengan token baru."

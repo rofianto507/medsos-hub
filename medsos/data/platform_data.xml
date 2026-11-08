@@ -96,7 +96,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="True"/>
             <field name="recommended_ratio">16:9, 1:1</field>
-            <field name="note">OAuth 2.0 user-context token. 280 characters for standard accounts (links count as 23). Video upload is planned for a next version.</field>
+            <field name="note">Connect it with "Continue with X" (OAuth 2.0 with PKCE): use the OAuth 2.0 Client ID and Client Secret of the X app. Access tokens last 2 hours and are renewed automatically. The X API is paid per request from prepaid credits; a post with a link costs more. 280 characters for standard accounts (links count as 23). Video upload is planned for a next version.</field>
         </record>
 
         <record id="platform_tiktok" model="medsos.platform">

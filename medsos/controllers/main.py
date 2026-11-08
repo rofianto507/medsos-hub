@@ -136,6 +136,20 @@ date), used to show a summary of the public response.</li>
 </ul>
 <p>We do not receive your Threads or Instagram password, your private messages, or posts of other
 profiles beyond the replies to your own posts.</p>
+<h2>Data we receive from X</h2>
+<p>When you connect an X account with "Continue with X" (OAuth 2.0), you authorize Medsos Hub with these
+scopes:</p>
+<ul>
+<li>Profile (<code>users.read</code>): user ID, name, username, profile picture and public counts
+(followers, following, posts), used to show which account is connected.</li>
+<li>Posting (<code>tweet.write</code>, <code>media.write</code>): the right to publish the posts and
+images you prepare in the app to your X account. Nothing is posted without your action.</li>
+<li>Post metrics (<code>tweet.read</code>): impressions, likes, replies, reposts, quotes, bookmarks and
+clicks of the posts published through the app, used in the analytics.</li>
+<li>An access token and a refresh token (<code>offline.access</code>), used only for the actions above
+and renewed automatically.</li>
+</ul>
+<p>We do not receive your X password, your direct messages, or posts of other accounts.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -210,6 +224,15 @@ archive) it. Its access token is removed.</li>
 <strong>Medsos Hub</strong> and remove it. The access is revoked immediately and Medsos Hub removes
 the token it holds.</li>
 <li>Or email us as described above and we delete your Threads data within 30 days.</li>
+</ol>
+<h2>X accounts</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the X account and delete (or archive)
+it. Its access and refresh tokens are removed.</li>
+<li>On X, go to <strong>Settings and privacy &gt; Security and account access &gt; Apps and
+sessions &gt; Connected apps</strong>, select <strong>Medsos Hub</strong> and revoke access. The tokens
+stop working immediately.</li>
+<li>Or email us as described above and we delete your X data within 30 days.</li>
 </ol>
 """, path="/medsos/data-deletion")
 
