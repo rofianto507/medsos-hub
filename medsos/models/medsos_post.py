@@ -480,7 +480,11 @@ class MedsosPost(models.Model):
         self.ensure_one()
         if not self.external_url:
             raise UserError(self.env._('This post has no public URL yet.'))
-        return {'type': 'ir.actions.act_url', 'url': self.external_url, 'target': 'new'}
+        url = self.external_url
+        if url.startswith('/') and self.platform_code == 'facebook':
+            # posts published before the fix kept Facebook's relative reel link
+            url = 'https://www.facebook.com' + url
+        return {'type': 'ir.actions.act_url', 'url': url, 'target': 'new'}
 
     # ── Core logic ────────────────────────────────────────────────────
     def _log(self, action, status, message, response=None):

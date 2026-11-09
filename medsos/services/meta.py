@@ -325,7 +325,7 @@ class FacebookConnector(_MetaGraphConnector):
             raise MedsosApiError(f'Unexpected response: {data}')
         permalink = f'https://www.facebook.com/{post_id}'
         try:
-            permalink = self._get(post_id, fields='permalink_url').get('permalink_url') or permalink
+            permalink = _fb_url(self._get(post_id, fields='permalink_url').get('permalink_url')) or permalink
         except MedsosApiError:
             pass
         return {'external_id': post_id, 'external_url': permalink, 'raw': data}
@@ -368,7 +368,7 @@ class FacebookConnector(_MetaGraphConnector):
                     'created_time': _graph_time(item.get('created_time')),
                     'like_count': item.get('like_count') or 0,
                     'reply_count': item.get('comment_count') or 0,
-                    'permalink_url': item.get('permalink_url'),
+                    'permalink_url': _fb_url(item.get('permalink_url')),
                 })
             paging = data.get('paging') or {}
             after = (paging.get('cursors') or {}).get('after')
@@ -411,6 +411,13 @@ def _graph_time(value):
     except ValueError:
         return None
     return parsed.astimezone(timezone.utc).replace(tzinfo=None)
+
+
+def _fb_url(url):
+    """Facebook returns some permalinks (reels) without the domain: '/reel/123/'."""
+    if url and url.startswith('/'):
+        return 'https://www.facebook.com' + url
+    return url
 
 
 class _ContainerMixin:
