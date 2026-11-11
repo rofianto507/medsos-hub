@@ -119,7 +119,7 @@ class TestMedsosGenerator(TransactionCase):
         wizard.write({'account_ids': [(6, 0, mine.ids)],
                       'scheduled_date': '2030-01-01 08:00:00', 'interval_minutes': 30})
         action = wizard.action_confirm()
-        posts = self.env['medsos.post'].search(action['domain'])
+        posts = self.env['medsos.post'].search(action['params']['next']['domain'])
         self.assertEqual(len(posts), 2)
         self.assertTrue(all(p.platform_code == 'facebook' and p.state == 'scheduled' for p in posts))
         self.assertEqual(len(set(posts.mapped('scheduled_date'))), 2, 'Posts must be spread in time')

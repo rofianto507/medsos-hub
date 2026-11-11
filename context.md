@@ -1,7 +1,7 @@
 # Medsos — Project Context
 
 > Ringkasan project untuk melanjutkan pengembangan (manusia maupun AI agent).
-> Terakhir diperbarui: **2026-10-30** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM; belum ada commit untuk perubahan setelah 2026-10-27).
+> Terakhir diperbarui: **2026-11-11** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM; connector Facebook, Instagram, Threads, X, TikTok dengan OAuth "Connect Account"; semua perubahan sampai 2026-11-11 sudah di-commit).
 
 ---
 
@@ -104,7 +104,8 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── data/                      ← sequence, config_parameter, platform_data, ir_cron
     ├── security/                  ← security.xml (privilege + 2 grup + rule multi-company), ir.model.access.csv
     ├── i18n/                      ← medsos.pot, id.po
-    ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock). Belum mencakup fitur 2026-10-28..30 (lihat bagian 9)
+    ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock): generator, wizard publish, engagement
+    ├── tests/test_features.py     ← 31 unit test: LLMClient (retry 5xx, list_models, model), top-up varian, Settings AI, hapus generate, thumbnail media, link FB, PKCE X
     └── static/
         ├── description/           ← icon.png (256²), banner.png (560×280), index.html
         ├── lib/                   ← echarts/echarts.min.js (5.6.1, Apache-2.0), flatpickr/ (4.6.13, MIT) — dimuat on-demand
@@ -320,13 +321,19 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 **Selesai (v19.0.1.1.0):** master data lengkap, generator konten berbasis LLM (multi-provider, prompt per platform, banyak varian), wizard preview, lapisan konten generate → publikasi per akun,
 penjadwalan + kalender, connector 5 platform, cron publish/insight/token, log API, analitik
 (pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 9 unit test.
-Sudah terinstall di DB `medsos`; 9 test lulus terakhir pada 2026-10-27.
+Sudah terinstall di DB `medsos`; 40 test lulus terakhir pada 2026-11-11.
 
-**Ditambahkan 2026-10-28..30 (belum di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
+**Ditambahkan 2026-10-28..30 (sudah di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
 hapus model Tag; hapus konten generate; kartu preview generate; top-up varian bila LLM kurang; retry 5xx;
 Settings AI baru (status, link key, Test Connection, Load Models, bawaan wizard; kreativitas disembunyikan); model Gemini 3.x.
-Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya **kecuali** teks baru terakhir: pesan galat hapus konten generate,
-petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote only X of Y…".
+Terjemahan `.pot`/`id.po` sudah diselaraskan untuk semuanya (diekspor ulang 2026-11-11; msgid yang kosong di `id.po`
+hanya nama teknis/merek seperti Facebook, TikTok, `account_id`).
+
+**Ditambahkan 2026-11-09..11:** X "Continue with X" (PKCE) dan login X di live berhasil (publish menunggu kredit X);
+link permalink Facebook relatif (`/reel/...`) diberi domain (`_fb_url`, juga di `action_open_external`);
+pesan "sudah ada post aktif" di wizard publish diperjelas. Token Facebook bisa dicabut Facebook bila akun yang sama
+login ulang dan hanya mencentang sebagian halaman — akun harus dihubungkan ulang dengan semua halaman dicentang.
+User reviewer untuk App Review sudah ada di server live.
 
 **Berikutnya (usulan prioritas):**
 1. ~~OAuth "Connect Account"~~ — selesai untuk Facebook/Instagram, TikTok, Threads dan X (2026-11-08, PKCE).
@@ -350,7 +357,7 @@ petunjuk & label "characters" di kartu preview, dan pesan warning "The AI wrote 
 7. Validasi media sebelum publish: JPEG IG dan FPS/durasi TikTok sudah; ukuran & rasio per platform belum.
 8. Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
 9. Settings: bagian AI sudah ada; tambahkan `medsos.public_base_url` & `medsos.insight_days` ke halaman yang sama.
-10. Unit test untuk fitur baru: top-up varian & retry (`LLMClient._request`), `list_models` per penyedia, `action_medsos_test_llm`/`action_medsos_load_models`, `default_get` Settings, larangan hapus `medsos.generated` bila ada post aktif, compute `avatar_128`.
+10. ~~Unit test untuk fitur baru~~ — selesai 2026-11-11 (`tests/test_features.py`, total 40 test lulus). Belum ada test untuk connector TikTok/Threads/dashboard/komentar.
 11. Validasi server untuk `medsos.media` (hanya gambar/video; saat ini hanya filter picker di UI) dan thumbnail untuk media yang hanya punya `external_url`.
 12. Pilihan media per varian / beri LLM info jumlah & tipe media (agar caption cocok untuk carousel); selaraskan ulang `.pot`/`id.po` (lihat daftar di atas).
 

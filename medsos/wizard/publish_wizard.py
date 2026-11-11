@@ -120,8 +120,10 @@ class MedsosPublishWizard(models.TransientModel):
         used = generated.post_ids.filtered(
             lambda p: p.state not in ('cancelled', 'failed')).account_id & self.account_ids
         if used:
-            raise UserError(self.env._('Already has an active post for: %s.',
-                                       ', '.join(used.mapped('name'))))
+            raise UserError(self.env._(
+                'This content already has a post (draft, scheduled or published) for: %s. '
+                'Cancel that post first, or generate a new variant to post it again.',
+                ', '.join(used.mapped('name'))))
         if self.mode == 'schedule' and not self.scheduled_date:
             raise UserError(self.env._('Set the schedule date first.'))
         if self.platform_code == 'tiktok' and not self.tiktok_privacy_level:

@@ -232,12 +232,6 @@ msgid "Activity Type Icon"
 msgstr "Ikon Tipe Aktivitas"
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/publish_wizard.py:0
-msgid "Already has an active post for: %s."
-msgstr "Sudah memiliki postingan aktif untuk: %s."
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__alt_text
 msgid "Alt Text"
 msgstr "Teks Alternatif"
@@ -4100,3 +4094,9 @@ msgid ""
 msgstr ""
 "X memberi akses ke akun ini. Klik \"Add Account\" untuk mengelolanya di sini. Akun\n"
 "                            yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "This content already has a post (draft, scheduled or published) for: %s. Cancel that post first, or generate a new variant to post it again."
+msgstr "Konten ini sudah punya post (draf, terjadwal, atau terbit) untuk: %s. Batalkan post tersebut lebih dulu, atau buat varian baru untuk memposting lagi."
