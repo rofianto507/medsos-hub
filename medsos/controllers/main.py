@@ -150,6 +150,19 @@ clicks of the posts published through the app, used in the analytics.</li>
 and renewed automatically.</li>
 </ul>
 <p>We do not receive your X password, your direct messages, or posts of other accounts.</p>
+<h2>Data we receive from LinkedIn</h2>
+<p>When you connect a LinkedIn profile with "Continue with LinkedIn" (Sign In with LinkedIn using OpenID
+Connect), you choose which permissions Medsos Hub gets. With them the app receives:</p>
+<ul>
+<li>Basic profile (<code>openid</code>, <code>profile</code>): member ID, name and profile picture, used to
+show which profile is connected.</li>
+<li>Posting (<code>w_member_social</code>): the right to publish the posts, images and videos you prepare in
+the app on your LinkedIn profile. Nothing is posted without your action.</li>
+<li>An access token, used only for the actions above. It expires after 60 days and you connect the
+profile again to renew it.</li>
+</ul>
+<p>We do not receive your LinkedIn password, your email address, your connections or your messages, and
+we do not read your feed.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -175,7 +188,7 @@ Page or ask us to delete your data at any time, see
 <ul>
 <li>You may connect only Pages and accounts that you own or are authorised to manage.</li>
 <li>You are responsible for the content you publish and must follow the terms of Facebook,
-Instagram, Threads, X and TikTok and applicable law.</li>
+Instagram, Threads, X, LinkedIn and TikTok and applicable law.</li>
 <li>AI-generated captions are suggestions: review them before publishing.</li>
 </ul>
 <h2>Availability</h2>
@@ -233,6 +246,14 @@ it. Its access and refresh tokens are removed.</li>
 sessions &gt; Connected apps</strong>, select <strong>Medsos Hub</strong> and revoke access. The tokens
 stop working immediately.</li>
 <li>Or email us as described above and we delete your X data within 30 days.</li>
+</ol>
+<h2>LinkedIn profiles</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the LinkedIn profile and delete (or
+archive) it. Its access token is removed.</li>
+<li>On LinkedIn, go to <strong>Settings &amp; Privacy &gt; Data privacy &gt; Permitted services</strong>,
+select <strong>Medsos Hub</strong> and remove it. The token stops working immediately.</li>
+<li>Or email us as described above and we delete your LinkedIn data within 30 days.</li>
 </ol>
 """, path="/medsos/data-deletion")
 

@@ -66,6 +66,17 @@
                         without one.
                     </p>
                 </div>
+                <div invisible="platform_code != 'linkedin'">
+                    <p>
+                        Log in with the LinkedIn account to connect and allow the app to post for you. Posts are
+                        published on the personal profile of that member. The access token lasts 60 days.
+                    </p>
+                    <p class="text-muted mb-0">
+                        LinkedIn does not renew the token by itself: connect the account again before it expires
+                        (the account card warns 7 days before). Company Pages and statistics need extra approval
+                        from LinkedIn and are not available yet.
+                    </p>
+                </div>
                 <div invisible="oauth_supported">
                     <p>
                         Logging in is not available yet for this platform. A Medsos manager adds the account
@@ -86,6 +97,9 @@
                     <button name="action_start" type="object" string="Continue with X"
                             class="btn-primary" icon="fa-twitter" data-hotkey="q"
                             invisible="platform_code != 'x'"/>
+                    <button name="action_start" type="object" string="Continue with LinkedIn"
+                            class="btn-primary" icon="fa-linkedin" data-hotkey="q"
+                            invisible="platform_code != 'linkedin'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
                             class="btn-primary" data-hotkey="q" invisible="oauth_supported"
                             groups="medsos.group_medsos_manager"/>
@@ -131,6 +145,10 @@
                         </p>
                         <p class="text-muted" invisible="platform_code != 'x'">
                             X gave access to this account. Click "Add Account" to manage it here. An account
+                            already connected is updated with a new token.
+                        </p>
+                        <p class="text-muted" invisible="platform_code != 'linkedin'">
+                            LinkedIn gave access to this profile. Click "Add Account" to manage it here. A profile
                             already connected is updated with a new token.
                         </p>
                         <p class="text-muted" invisible="platform_code != 'tiktok'">

@@ -53,9 +53,12 @@ class MedsosGenerateWizard(models.TransientModel):
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'x')])
     line_tiktok_ids = fields.One2many(
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'tiktok')])
+    line_linkedin_ids = fields.One2many(
+        'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'linkedin')])
 
     @api.depends('line_ids.include', 'line_facebook_ids.include', 'line_instagram_ids.include',
-                 'line_threads_ids.include', 'line_x_ids.include', 'line_tiktok_ids.include')
+                 'line_threads_ids.include', 'line_x_ids.include', 'line_tiktok_ids.include',
+                 'line_linkedin_ids.include')
     def _compute_selected_count(self):
         for wizard in self:
             wizard.lines_count = len(wizard.line_ids)
@@ -113,10 +116,10 @@ class MedsosGenerateWizard(models.TransientModel):
             else:
                 pool |= media
         videos = pool.filtered(lambda m: m.media_type == 'video')
-        if platform.code == 'tiktok' and videos:
+        if platform.code in ('tiktok', 'linkedin') and videos:
             for media in pool - videos[:1]:
-                reasons.append(('other', self.env._('%(name)s was not used: TikTok posts a single video.',
-                                          name=media.name)))
+                reasons.append(('other', self.env._('%(name)s was not used: %(platform)s posts a single video.',
+                                          name=media.name, platform=platform.name)))
             pool = videos[:1]
         if offset and len(pool) > 1:
             shift = offset % len(pool)

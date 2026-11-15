@@ -215,12 +215,16 @@
                                 token lasts 2 hours and is renewed automatically with the refresh token. If the
                                 renewal fails, connect the account again.
                             </div>
+                            <div class="text-muted" invisible="platform_code != 'linkedin'">
+                                The token is stored when the profile is added with "Connect Account". It lasts 60
+                                days and LinkedIn does not renew it: connect the profile again before it expires.
+                            </div>
                             <div class="text-muted" invisible="platform_code != 'tiktok'">
                                 The tokens are stored when the account is added with "Connect Account" and the
                                 access token is renewed automatically. When the refresh token expires, connect the
                                 account again.
                             </div>
-                            <div class="text-muted" invisible="platform_code in ('facebook', 'instagram', 'threads', 'x', 'tiktok')">
+                            <div class="text-muted" invisible="platform_code in ('facebook', 'instagram', 'threads', 'x', 'tiktok', 'linkedin')">
                                 Paste the access token from the platform developer portal, then click
                                 "Test Connection".
                             </div>

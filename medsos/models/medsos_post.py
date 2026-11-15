@@ -28,7 +28,10 @@ COMMENT_PLATFORMS = ('facebook', 'threads')
 ANALYZE_COMMENT_LIMIT = 120
 
 # Platforms where several media in one post are not called a "carousel" in their own app.
-MULTI_IMAGE_PLATFORMS = ('facebook', 'x')
+MULTI_IMAGE_PLATFORMS = ('facebook', 'x', 'linkedin')
+
+# Platforms whose connector cannot read statistics (no insight fetch, no error every day).
+NO_INSIGHT_PLATFORMS = ('linkedin',)
 
 
 def post_type_label(env, platform_code, post_type):
@@ -340,6 +343,8 @@ class MedsosPost(models.Model):
                         errors.append(self.env._(
                             'Instagram accepts JPEG images only, "%(name)s" is %(type)s.',
                             name=media.name, type=mimetype))
+            if platform.code == 'linkedin' and videos and (len(videos) > 1 or len(rec.media_ids) > 1):
+                errors.append(self.env._('LinkedIn posts either one video or images, not both.'))
             if rec.post_type == 'carousel' and len(rec.media_ids) < 2:
                 errors.append(self.env._('A carousel needs at least 2 media.'))
             if rec.post_type in ('reel', 'video') and not videos:
@@ -406,7 +411,13 @@ class MedsosPost(models.Model):
 
     def action_fetch_insights(self):
         posts = self.filtered(lambda p: p.state == 'published' and p.external_id)
+        unsupported = posts.filtered(lambda p: p.platform_code in NO_INSIGHT_PLATFORMS)
+        posts -= unsupported
         if not posts:
+            if unsupported:
+                raise UserError(self.env._(
+                    '%s gives no statistics to this kind of access yet, so there are no insights '
+                    'to fetch.', unsupported[0].platform_id.name))
             if self.filtered(lambda p: p.state == 'published'):
                 raise UserError(self.env._(
                     'The platform gave no public ID for this post (for example a private "Only me" '
@@ -619,6 +630,7 @@ class MedsosPost(models.Model):
         posts = self.search([
             ('state', '=', 'published'),
             ('external_id', '!=', False),
+            ('platform_code', 'not in', NO_INSIGHT_PLATFORMS),
             ('published_date', '>=', since),
         ], limit=batch_size, order='last_insight_date asc, id asc')
         for post in posts:

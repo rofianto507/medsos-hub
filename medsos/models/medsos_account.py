@@ -12,6 +12,9 @@ from ..services.base import MedsosApiError
 
 _logger = logging.getLogger(__name__)
 
+# The platform cannot renew the token (no refresh token for most apps): connect the account again.
+MANUAL_RENEWAL_PLATFORMS = ('linkedin',)
+
 
 class MedsosAccount(models.Model):
     _name = 'medsos.account'
@@ -249,6 +252,14 @@ class MedsosAccount(models.Model):
             ('token_expiry', '<', limit_date),
         ])
         for account in accounts:
+            if account.platform_code in MANUAL_RENEWAL_PLATFORMS and not account.sudo().refresh_token:
+                # nothing to renew with: the card warns 7 days before, the account is switched to
+                # "Error" only when the token has really expired
+                if account.token_expiry < fields.Datetime.now():
+                    account.write({'state': 'error', 'last_error': self.env._(
+                        'The access token has expired. Connect the account again with "Connect Account".')})
+                    self.env.cr.commit()
+                continue
             try:
                 account._refresh_token()
                 self.env.cr.commit()

@@ -83,6 +83,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     │   ├── llm.py                 ← LLMClient (Anthropic/Gemini/OpenAI via REST): complete(), list_models(), retry 5xx; MODEL_CHOICES, get_llm(env), parse_variants()
     │   ├── prompts.py             ← prompt bawaan per platform (PLATFORM_PROMPTS) + TONES, VARIANT_COUNTS
     │   ├── meta.py                ← FacebookConnector, InstagramConnector, ThreadsConnector
+    │   ├── linkedin.py            ← LinkedInOAuth + LinkedInConnector (Posts API, profil pribadi)
     │   ├── x.py                   ← XConnector (API v2)
     │   └── tiktok.py              ← TikTokConnector (Content Posting API v2)
     ├── models/
@@ -226,6 +227,24 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   seperti versi yang direview Meta (teks lama, tanpa kolom Platform, field Instagram tidak diminta, tanpa
   baris Instagram). Nyalakan (`True`) setelah izin Instagram disetujui Meta. DB lokal `medsos`: sudah `True`.
 - Instagram: komentar via `{media}/comments` (+replies), gambar wajib JPEG (validasi di `_check_publishable`).
+- **LinkedIn** (dibuat 2026-11-16, **belum diuji ke API asli**, hanya mock): tombol "Continue with LinkedIn"
+  (`LinkedInOAuth` + `LinkedInConnector` di `services/linkedin.py`). Scope `openid profile w_member_social`
+  (produk app "Sign In with LinkedIn using OpenID Connect" + "Share on LinkedIn", self-serve): posting ke **profil
+  pribadi** (author `urn:li:person:<sub>`, `sub` = userinfo `/v2/userinfo`). **Company Page** butuh
+  `w_organization_social` = Community Management API (harus disetujui LinkedIn; tier Development 500 panggilan/hari) →
+  belum didukung. Posts API `POST /rest/posts` (header `Linkedin-Version` = field `api_version` platform, default
+  `202610`, versi lama dipensiunkan berkala; `X-Restli-Protocol-Version: 2.0.0`); ID post dari header `x-restli-id`.
+  Gambar: Images API `initializeUpload` → PUT biner (pakai Authorization) → poll status `AVAILABLE`; satu gambar =
+  `content.media`, 2–20 = `content.multiImage`. Video: Videos API `initializeUpload` → PUT tiap bagian (4 MB, **tanpa**
+  Authorization, kumpulkan ETag) → `finalizeUpload` → poll; masih `PROCESSING` → `MedsosPublishPending` dengan
+  `external_container_id` = URN video (cron lanjut tanpa upload ulang). Satu post = satu video **atau** gambar,
+  tidak boleh campur. Teks `commentary` memakai "little text format": karakter `| { } @ [ ] ( ) < > # \ * _ ~` **wajib
+  di-escape** `\` (kalau tidak teks terpotong di kurung pertama) — `escape_commentary`; `#kata` dibiarkan agar jadi
+  hashtag. Token akses **60 hari, tanpa refresh token** (hanya mitra LinkedIn): kartu akun memberi peringatan 7 hari
+  sebelumnya, cron `_cron_refresh_tokens` melewati akun `MANUAL_RENEWAL_PLATFORMS` dan baru menandai `error` saat
+  token benar-benar habis; hubungkan ulang lewat Connect Account. **Tanpa insight & komentar** (`NO_INSIGHT_PLATFORMS`
+  di `medsos_post.py`; scope statistik terbatas). Batas 3000 karakter / 3-5 hashtag adalah pengetahuan umum, belum
+  ada di dokumentasi resmi yang dibaca. Callback: `https://erp.selstudio.id/medsos/oauth/linkedin/callback`.
 - **TikTok** (Login Kit): tombol "Continue with TikTok" di wizard yang sama (`TikTokOAuth` di `tiktok.py`).
   Redirect URI wajib HTTPS (localhost tidak bisa) → uji di live `https://erp.selstudio.id/medsos/oauth/tiktok/callback`.
   Access token **24 jam** (bukan 2 jam seperti dugaan awal), di-refresh otomatis oleh `TikTokConnector.token`

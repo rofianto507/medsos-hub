@@ -147,6 +147,10 @@
                             <field name="line_tiktok_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
                                    context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
                         </page>
+                        <page string="LinkedIn" name="page_linkedin" invisible="not line_linkedin_ids">
+                            <field name="line_linkedin_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
+                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
+                        </page>
                     </notebook>
                 </div>
                 <footer>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-11 02:18+0000\n"
-"PO-Revision-Date: 2026-11-11 02:18+0000\n"
+"POT-Creation-Date: 2026-11-15 23:55+0000\n"
+"PO-Revision-Date: 2026-11-15 23:55+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -78,13 +78,13 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "%(name)s was not used: %(platform)s posts one media only."
+msgid "%(name)s was not used: %(platform)s posts a single video."
 msgstr ""
 
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "%(name)s was not used: TikTok posts a single video."
+msgid "%(name)s was not used: %(platform)s posts one media only."
 msgstr ""
 
 #. module: medsos
@@ -161,6 +161,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%s does not support video."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"%s gives no statistics to this kind of access yet, so there are no insights "
+"to fetch."
 msgstr ""
 
 #. module: medsos
@@ -1207,6 +1215,11 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with LinkedIn"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid "Continue with Threads"
 msgstr ""
 
@@ -1935,6 +1948,15 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid ""
+"In the LinkedIn Developer Portal, create an app linked to a LinkedIn Page,\n"
+"                                        add the products \"Sign In with LinkedIn using OpenID Connect\" and \"Share on\n"
+"                                        LinkedIn\", and add the callback URL below to Auth &gt; \"Authorized redirect URLs\".\n"
+"                                        Then copy the \"Client ID\" and \"Primary Client Secret\" (Auth tab)."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
 "In the X Developer Console, open the app &gt; User authentication settings:\n"
 "                                        permissions \"Read and write\", type \"Web App\" (confidential client), and add the\n"
 "                                        callback URL below. Then copy the OAuth 2.0 \"Client ID\" and \"Client Secret\"\n"
@@ -2220,6 +2242,11 @@ msgid "Line Instagram"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_linkedin_ids
+msgid "Line Linkedin"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_threads_ids
 msgid "Line Threads"
 msgstr ""
@@ -2249,6 +2276,39 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__source_url
 msgid "Link / Source URL"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__linkedin
+#: model:medsos.platform,name:medsos.platform_linkedin
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "LinkedIn"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__linkedin
+msgid "LinkedIn API"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"LinkedIn does not renew the token by itself: connect the account again before it expires\n"
+"                        (the account card warns 7 days before). Company Pages and statistics need extra approval\n"
+"                        from LinkedIn and are not available yet."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"LinkedIn gave access to this profile. Click \"Add Account\" to manage it here. A profile\n"
+"                            already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "LinkedIn posts either one video or images, not both."
 msgstr ""
 
 #. module: medsos
@@ -2298,6 +2358,13 @@ msgid ""
 "Log in with the Facebook account that manages the Pages. Facebook asks which\n"
 "                        Pages this app may use and which permissions it gets. You then choose here the\n"
 "                        Pages to add. Their access tokens are created for you and do not expire."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the LinkedIn account to connect and allow the app to post for you. Posts are\n"
+"                        published on the personal profile of that member. The access token lasts 60 days."
 msgstr ""
 
 #. module: medsos
@@ -2999,6 +3066,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__account_type__personal
 msgid "Personal Account"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Personal profile"
 msgstr ""
 
 #. module: medsos
@@ -3993,6 +4066,14 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid ""
+"The access token has expired. Connect the account again with \"Connect "
+"Account\"."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
 msgid "The confirmation code must be unique."
 msgstr ""
@@ -4054,6 +4135,13 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
 msgid "The token is only visible to Medsos managers."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The token is stored when the profile is added with \"Connect Account\". It lasts 60\n"
+"                                days and LinkedIn does not renew it: connect the profile again before it expires."
 msgstr ""
 
 #. module: medsos

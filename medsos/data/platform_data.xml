@@ -123,6 +123,30 @@
             <field name="note">Connect it with "Continue with TikTok" (Login Kit). Content Posting API (Direct Post). The media URL domain must be verified in the TikTok developer portal. Unaudited apps can only publish privately (SELF_ONLY) on private accounts. Access tokens last 24 hours and are renewed automatically. Who can view the post, the allowed interactions and the commercial content disclosure are chosen on each post (TikTok tab).</field>
         </record>
 
+        <record id="platform_linkedin" model="medsos.platform">
+            <field name="name">LinkedIn</field>
+            <field name="code">linkedin</field>
+            <field name="sequence">60</field>
+            <field name="color">5</field>
+            <field name="website_url">https://www.linkedin.com</field>
+            <field name="api_base_url">https://api.linkedin.com</field>
+            <field name="api_version">202610</field>
+            <field name="auth_url">https://www.linkedin.com/oauth/v2/authorization</field>
+            <field name="token_url">https://www.linkedin.com/oauth/v2/accessToken</field>
+            <field name="scopes">openid profile w_member_social</field>
+            <field name="max_caption_length">3000</field>
+            <field name="max_hashtags">5</field>
+            <field name="max_media_count">20</field>
+            <field name="max_video_duration">1800</field>
+            <field name="support_text_only" eval="True"/>
+            <field name="support_image" eval="True"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="True"/>
+            <field name="support_link" eval="True"/>
+            <field name="recommended_ratio">1.91:1, 1:1, 4:5</field>
+            <field name="note">Connect it with "Continue with LinkedIn": posts on the personal profile of the member who logs in (Company Pages need the Community Management API approved by LinkedIn). Use the Client ID and Client Secret of the LinkedIn app (products "Sign In with LinkedIn using OpenID Connect" and "Share on LinkedIn"). Access tokens last 60 days and LinkedIn gives no refresh token: connect the account again before it expires. A post has either one video or up to 20 images. No statistics yet. "API Version" is the Linkedin-Version header (YYYYMM): LinkedIn retires old versions.</field>
+        </record>
+
     </data>
 
 

@@ -108,6 +108,12 @@
                                         callback URL below. Then copy the OAuth 2.0 "Client ID" and "Client Secret"
                                         (not the API Key). The X API is paid per request from prepaid credits.
                                     </div>
+                                    <div class="text-muted small" colspan="2" invisible="code != 'linkedin'">
+                                        In the LinkedIn Developer Portal, create an app linked to a LinkedIn Page,
+                                        add the products "Sign In with LinkedIn using OpenID Connect" and "Share on
+                                        LinkedIn", and add the callback URL below to Auth > "Authorized redirect URLs".
+                                        Then copy the "Client ID" and "Primary Client Secret" (Auth tab).
+                                    </div>
                                     <field name="redirect_uri"/>
                                     <field name="oauth_callback_url" widget="CopyClipboardChar"/>
                                 </group>

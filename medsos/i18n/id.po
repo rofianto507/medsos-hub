@@ -2425,12 +2425,6 @@ msgid "%(name)s was not used: %(platform)s posts one media only."
 msgstr "%(name)s tidak dipakai: %(platform)s hanya memposting satu media."
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "%(name)s was not used: TikTok posts a single video."
-msgstr "%(name)s tidak dipakai: TikTok hanya memposting satu video."
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
 msgstr "<i class=\"fa fa-refresh me-1\"/>Tulis Ulang"
@@ -4100,3 +4094,100 @@ msgstr ""
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "This content already has a post (draft, scheduled or published) for: %s. Cancel that post first, or generate a new variant to post it again."
 msgstr "Konten ini sudah punya post (draf, terjadwal, atau terbit) untuk: %s. Batalkan post tersebut lebih dulu, atau buat varian baru untuk memposting lagi."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "%(name)s was not used: %(platform)s posts a single video."
+msgstr "%(name)s tidak dipakai: %(platform)s hanya memposting satu video."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "%s gives no statistics to this kind of access yet, so there are no insights to fetch."
+msgstr "%s tidak memberi statistik untuk jenis akses ini, jadi belum ada insight yang bisa diambil."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with LinkedIn"
+msgstr "Lanjutkan dengan LinkedIn"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the LinkedIn Developer Portal, create an app linked to a LinkedIn Page,\n"
+"                                        add the products \"Sign In with LinkedIn using OpenID Connect\" and \"Share on\n"
+"                                        LinkedIn\", and add the callback URL below to Auth &gt; \"Authorized redirect URLs\".\n"
+"                                        Then copy the \"Client ID\" and \"Primary Client Secret\" (Auth tab)."
+msgstr "Di LinkedIn Developer Portal, buat aplikasi yang terhubung ke Page LinkedIn, tambahkan produk \"Sign In with LinkedIn using OpenID Connect\" dan \"Share on LinkedIn\", lalu tambahkan URL callback di bawah ke Auth &gt; \"Authorized redirect URLs\". Kemudian salin \"Client ID\" dan \"Primary Client Secret\" (tab Auth)."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_linkedin_ids
+msgid "Line Linkedin"
+msgstr "Baris LinkedIn"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__linkedin model:medsos.platform,name:medsos.platform_linkedin model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__linkedin
+msgid "LinkedIn API"
+msgstr "LinkedIn API"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"LinkedIn does not renew the token by itself: connect the account again before it expires\n"
+"                        (the account card warns 7 days before). Company Pages and statistics need extra approval\n"
+"                        from LinkedIn and are not available yet."
+msgstr ""
+"LinkedIn tidak memperbarui token secara otomatis: hubungkan akun lagi sebelum kedaluwarsa\n"
+"                        (kartu akun memberi peringatan 7 hari sebelumnya). Company Page dan statistik butuh persetujuan\n"
+"                        tambahan dari LinkedIn dan belum tersedia."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"LinkedIn gave access to this profile. Click \"Add Account\" to manage it here. A profile\n"
+"                            already connected is updated with a new token."
+msgstr ""
+"LinkedIn memberi akses ke profil ini. Klik \"Add Account\" untuk mengelolanya di sini. Profil\n"
+"                            yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "LinkedIn posts either one video or images, not both."
+msgstr "LinkedIn hanya menerima satu video atau gambar saja, tidak bisa keduanya."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the LinkedIn account to connect and allow the app to post for you. Posts are\n"
+"                        published on the personal profile of that member. The access token lasts 60 days."
+msgstr ""
+"Masuk dengan akun LinkedIn yang akan dihubungkan dan izinkan aplikasi memposting untuk Anda. Post\n"
+"                        terbit di profil pribadi anggota tersebut. Token akses berlaku 60 hari."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Personal profile"
+msgstr "Profil pribadi"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "The access token has expired. Connect the account again with \"Connect Account\"."
+msgstr "Token akses sudah kedaluwarsa. Hubungkan akun lagi lewat \"Connect Account\"."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The token is stored when the profile is added with \"Connect Account\". It lasts 60\n"
+"                                days and LinkedIn does not renew it: connect the profile again before it expires."
+msgstr ""
+"Token disimpan saat profil ditambahkan lewat \"Connect Account\". Token berlaku 60\n"
+"                                hari dan tidak diperbarui otomatis oleh LinkedIn: hubungkan profil lagi sebelum kedaluwarsa."

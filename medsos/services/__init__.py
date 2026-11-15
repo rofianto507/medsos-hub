@@ -1,4 +1,5 @@
 from .base import MedsosApiError, MedsosPublishPending  # noqa: F401
+from .linkedin import LinkedInConnector
 from .meta import FacebookConnector, InstagramConnector, ThreadsConnector
 from .x import XConnector
 from .tiktok import TikTokConnector
@@ -7,6 +8,7 @@ CONNECTORS = {
     'facebook': FacebookConnector,
     'instagram': InstagramConnector,
     'threads': ThreadsConnector,
+    'linkedin': LinkedInConnector,
     'x': XConnector,
     'tiktok': TikTokConnector,
 }

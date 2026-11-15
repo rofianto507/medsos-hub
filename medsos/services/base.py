@@ -75,6 +75,8 @@ class BaseConnector:
                 return data['detail']
             if data.get('errors'):
                 return str(data['errors'])
+            if data.get('message'):  # LinkedIn: {"status": 403, "code": "ACCESS_DENIED", "message": "..."}
+                return ' - '.join(str(p) for p in (data.get('code'), data['message']) if p)
         return f'HTTP {response.status_code}: {response.text[:500]}'
 
     def _request(self, method, url, **kwargs):
