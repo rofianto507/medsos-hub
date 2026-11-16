@@ -97,6 +97,7 @@ class TestYouTube(TransactionCase):
             return self.account._get_connector().publish(post)
 
     def test_authorize_url_asks_for_a_refresh_token(self):
+        self.platform.sudo().scopes = False  # the default scopes of the connector
         url = YouTubeOAuth(self.platform).authorize_url('st', 'https://odoo.test/medsos/oauth/youtube/callback')
         parsed = urlparse(url)
         query = parse_qs(parsed.query)
@@ -106,6 +107,7 @@ class TestYouTube(TransactionCase):
         self.assertEqual(query['access_type'], ['offline'])
         self.assertEqual(query['prompt'], ['consent'])
         self.assertIn('https://www.googleapis.com/auth/youtube.upload', query['scope'][0])
+        self.assertIn('https://www.googleapis.com/auth/youtube.force-ssl', query['scope'][0])
         self.platform.sudo().app_secret = ''
         with self.assertRaises(MedsosApiError):
             YouTubeOAuth(self.platform).authorize_url('st', 'https://odoo.test/cb')

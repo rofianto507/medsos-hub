@@ -4207,16 +4207,6 @@ msgstr ""
 "                            yang sudah terhubung akan diperbarui dengan token baru."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
-msgid ""
-"In the Google Cloud Console, create a project, enable the \"YouTube Data API v3\",\n"
-"                                        configure the OAuth consent screen (scopes youtube.upload and youtube.readonly) and\n"
-"                                        create an OAuth client ID of type \"Web application\" with the callback URL below as\n"
-"                                        \"Authorized redirect URI\". Then copy the \"Client ID\" and \"Client secret\". While the\n"
-"                                        consent screen is in \"Testing\" status, add the Google account as a test user."
-msgstr "Di Google Cloud Console, buat project, aktifkan \"YouTube Data API v3\", atur layar persetujuan OAuth (scope youtube.upload dan youtube.readonly) lalu buat OAuth client ID bertipe \"Web application\" dengan URL callback di bawah sebagai \"Authorized redirect URI\". Kemudian salin \"Client ID\" dan \"Client secret\". Selama layar persetujuan berstatus \"Testing\", tambahkan akun Google sebagai test user."
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_youtube_ids
 msgid "Line Youtube"
 msgstr "Baris YouTube"
@@ -4280,3 +4270,13 @@ msgstr "YouTube Data API"
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "YouTube channel"
 msgstr "Kanal YouTube"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the Google Cloud Console, create a project, enable the \"YouTube Data API v3\",\n"
+"                                        configure the OAuth consent screen (scopes youtube.upload, youtube.readonly and youtube.force-ssl) and\n"
+"                                        create an OAuth client ID of type \"Web application\" with the callback URL below as\n"
+"                                        \"Authorized redirect URI\". Then copy the \"Client ID\" and \"Client secret\". While the\n"
+"                                        consent screen is in \"Testing\" status, add the Google account as a test user."
+msgstr "Di Google Cloud Console, buat project, aktifkan \"YouTube Data API v3\", atur layar persetujuan OAuth (scope youtube.upload dan youtube.readonly) lalu buat OAuth client ID bertipe \"Web application\" dengan URL callback di bawah sebagai \"Authorized redirect URI\". Kemudian salin \"Client ID\" dan \"Client secret\". Selama layar persetujuan berstatus \"Testing\", tambahkan akun Google sebagai test user."

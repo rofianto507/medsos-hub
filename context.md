@@ -252,7 +252,7 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   ada di dokumentasi resmi yang dibaca. Callback: `https://erp.selstudio.id/medsos/oauth/linkedin/callback`.
 - **YouTube** (dibuat 2026-11-16, **belum diuji ke API asli**, hanya mock): tombol "Continue with YouTube"
   (`YouTubeOAuth` + `YouTubeConnector` di `services/youtube.py`). OAuth client Google Cloud tipe "Web application",
-  YouTube Data API v3 aktif, scope `youtube.upload` + `youtube.readonly`. Token akses **1 jam**, di-refresh otomatis
+  YouTube Data API v3 aktif, scope `youtube.upload` + `youtube.readonly` + `youtube.force-ssl` (komentar: `commentThreads.list` menolak `youtube.readonly` dengan `insufficientPermissions`; record platform `noupdate`, jadi di DB yang sudah ada isi field Scopes harus diubah manual). Token akses **1 jam**, di-refresh otomatis
   dengan refresh token (tidak berubah); `prompt=consent` agar Google selalu memberi refresh token. Selama layar
   persetujuan berstatus **Testing**, refresh token hanya **7 hari** (error `invalid_grant` → pesan "connect again").
   Upload = **Short** (vertikal/persegi, maks 3 menit): judul = baris pertama caption (maks 100), `#Shorts` ditambah ke

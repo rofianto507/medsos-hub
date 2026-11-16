@@ -1,7 +1,8 @@
 """YouTube connector (YouTube Data API v3): uploads videos and Shorts to a channel.
 
 Google OAuth 2.0 (authorization code flow, ``access_type=offline`` so that Google gives a refresh
-token). Scopes: ``youtube.upload`` (post) and ``youtube.readonly`` (channel, statistics, comments).
+token). Scopes: ``youtube.upload`` (post), ``youtube.readonly`` (channel, statistics) and
+``youtube.force-ssl`` (reading the comments).
 Access tokens last 1 hour and are renewed with the refresh token, which does not change. While the
 Google Cloud OAuth app is in "Testing" status, refresh tokens expire after 7 days.
 A Short is an ordinary upload: a vertical or square video of at most 3 minutes (``#Shorts`` is added
@@ -25,8 +26,10 @@ AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth'
 TOKEN_URL = 'https://oauth2.googleapis.com/token'
 DEFAULT_API_URL = 'https://www.googleapis.com'
 DEFAULT_API_VERSION = 'v3'
+# youtube.force-ssl is the scope Google asks for reading comments (youtube.readonly is not enough)
 DEFAULT_SCOPES = ('https://www.googleapis.com/auth/youtube.upload '
-                  'https://www.googleapis.com/auth/youtube.readonly')
+                  'https://www.googleapis.com/auth/youtube.readonly '
+                  'https://www.googleapis.com/auth/youtube.force-ssl')
 TITLE_LENGTH = 100
 DESCRIPTION_BYTES = 5000
 CATEGORY_ID = '22'  # "People & Blogs": a category is required, the user can change it in YouTube Studio

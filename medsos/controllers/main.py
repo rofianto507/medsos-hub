@@ -171,8 +171,10 @@ permissions Medsos Hub gets. With them the app receives:</p>
 counts (subscribers, videos), used to show which channel is connected.</li>
 <li>Uploading (<code>youtube.upload</code>): the right to upload the videos you prepare in the app to your
 channel. Nothing is uploaded without your action.</li>
-<li>Video statistics and comments (<code>youtube.readonly</code>): views, likes and public comments of the
-videos published through the app, used in the analytics and the comment summary.</li>
+<li>Video statistics (<code>youtube.readonly</code>): views and likes of the videos published through the
+app, used in the analytics.</li>
+<li>Comments (<code>youtube.force-ssl</code>): the app only reads the public comments of the videos it
+published, for the comment summary. It does not post, edit, moderate or delete comments.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your Google password or your email address, and we do not read your Gmail, Drive or

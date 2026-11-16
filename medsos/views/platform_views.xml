@@ -116,7 +116,7 @@
                                     </div>
                                     <div class="text-muted small" colspan="2" invisible="code != 'youtube'">
                                         In the Google Cloud Console, create a project, enable the "YouTube Data API v3",
-                                        configure the OAuth consent screen (scopes youtube.upload and youtube.readonly) and
+                                        configure the OAuth consent screen (scopes youtube.upload, youtube.readonly and youtube.force-ssl) and
                                         create an OAuth client ID of type "Web application" with the callback URL below as
                                         "Authorized redirect URI". Then copy the "Client ID" and "Client secret". While the
                                         consent screen is in "Testing" status, add the Google account as a test user.

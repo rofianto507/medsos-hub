@@ -157,7 +157,7 @@
             <field name="api_version">v3</field>
             <field name="auth_url">https://accounts.google.com/o/oauth2/v2/auth</field>
             <field name="token_url">https://oauth2.googleapis.com/token</field>
-            <field name="scopes">https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly</field>
+            <field name="scopes">https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl</field>
             <field name="max_caption_length">5000</field>
             <field name="max_hashtags">15</field>
             <field name="max_media_count">1</field>
