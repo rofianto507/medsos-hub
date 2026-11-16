@@ -48,6 +48,9 @@ TIKTOK_PRIVACY = [
     ('SELF_ONLY', 'Only me'),
 ]
 
+# A YouTube Short lasts at most 3 minutes (the platform setting "Max Video Duration" overrides it).
+YOUTUBE_SHORT_SECONDS = 180
+
 # Frame rates TikTok accepts (it answers "frame_rate_check_failed" otherwise).
 TIKTOK_MIN_FPS = 23
 TIKTOK_MAX_FPS = 60
@@ -285,6 +288,37 @@ class MedsosPost(models.Model):
                                          name=video.name, duration=duration))
         return errors
 
+    def _video_errors(self):
+        """Videos the platform would refuse or not treat as intended, found before uploading (an upload
+        can cost a lot of time, and on YouTube a part of the daily quota). TikTok has its own checks."""
+        self.ensure_one()
+        platform = self.platform_id
+        errors = []
+        if platform.code == 'tiktok':
+            return errors
+        for video in self.media_ids.filtered(lambda m: m.media_type == 'video'):
+            info = video._video_info() or {}
+            duration = round(info.get('duration') or 0) or video.duration
+            if platform.code == 'youtube':
+                if self.post_type == 'video':  # a regular video: no limit worth checking here
+                    continue
+                limit = platform.max_video_duration or YOUTUBE_SHORT_SECONDS
+                if duration and duration > limit:
+                    errors.append(self.env._(
+                        '"%(name)s" is %(duration)s seconds: a YouTube Short lasts at most %(max)s seconds. '
+                        'Change the post type to "Video" to upload it as a regular video.',
+                        name=video.name, duration=duration, max=limit))
+                if info.get('width') and info.get('height') and info['width'] > info['height']:
+                    errors.append(self.env._(
+                        '"%(name)s" is horizontal (%(width)s x %(height)s): a YouTube Short must be vertical '
+                        'or square. Change the post type to "Video" to upload it as a regular video.',
+                        name=video.name, width=info['width'], height=info['height']))
+            elif platform.max_video_duration and duration and duration > platform.max_video_duration:
+                errors.append(self.env._(
+                    '"%(name)s" is %(duration)s seconds: %(platform)s accepts videos up to %(max)s seconds.',
+                    name=video.name, duration=duration, platform=platform.name, max=platform.max_video_duration))
+        return errors
+
     @api.depends('platform_code')
     def _compute_supports_comments(self):
         for rec in self:
@@ -361,6 +395,8 @@ class MedsosPost(models.Model):
             # A publication already started on TikTok is only being followed up.
             if platform.code == 'tiktok' and not errors and not rec.external_container_id:
                 errors += rec._tiktok_errors()
+            if videos and not errors and not rec.external_container_id:
+                errors += rec._video_errors()
             if errors:
                 raise UserError('%s:\n- %s' % (rec.display_name, '\n- '.join(errors)))
 

@@ -4280,3 +4280,21 @@ msgid ""
 "                                        \"Authorized redirect URI\". Then copy the \"Client ID\" and \"Client secret\". While the\n"
 "                                        consent screen is in \"Testing\" status, add the Google account as a test user."
 msgstr "Di Google Cloud Console, buat project, aktifkan \"YouTube Data API v3\", atur layar persetujuan OAuth (scope youtube.upload dan youtube.readonly) lalu buat OAuth client ID bertipe \"Web application\" dengan URL callback di bawah sebagai \"Authorized redirect URI\". Kemudian salin \"Client ID\" dan \"Client secret\". Selama layar persetujuan berstatus \"Testing\", tambahkan akun Google sebagai test user."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "\"%(name)s\" is %(duration)s seconds: %(platform)s accepts videos up to %(max)s seconds."
+msgstr "\"%(name)s\" berdurasi %(duration)s detik: %(platform)s hanya menerima video sampai %(max)s detik."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "\"%(name)s\" is %(duration)s seconds: a YouTube Short lasts at most %(max)s seconds. Change the post type to \"Video\" to upload it as a regular video."
+msgstr "\"%(name)s\" berdurasi %(duration)s detik: YouTube Shorts maksimal %(max)s detik. Ubah jenis post menjadi \"Video\" untuk mengunggahnya sebagai video biasa."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "\"%(name)s\" is horizontal (%(width)s x %(height)s): a YouTube Short must be vertical or square. Change the post type to \"Video\" to upload it as a regular video."
+msgstr "\"%(name)s\" berorientasi horizontal (%(width)s x %(height)s): YouTube Shorts harus vertikal atau persegi. Ubah jenis post menjadi \"Video\" untuk mengunggahnya sebagai video biasa."

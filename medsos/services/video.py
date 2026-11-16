@@ -49,8 +49,20 @@ def _read_moov(stream):
         stream.seek(size - header_size, 1)
 
 
+def _rotated(moov, trak):
+    """True when the track is shown turned by 90 or 270 degrees (the ``tkhd`` matrix): videos recorded
+    on a phone are often stored horizontal with such a rotation, and are vertical when played."""
+    tkhd = next(_find(moov, *trak, ['tkhd']), None)
+    if not tkhd:
+        return False
+    start = tkhd[0] + (52 if moov[tkhd[0]] == 1 else 40)  # version 1 has longer date fields
+    a, b, _u, c, d = struct.unpack('>iiiii', moov[start:start + 20])
+    return a == 0 and d == 0 and b != 0 and c != 0
+
+
 def video_info(stream):
-    """Return {'fps', 'width', 'height', 'duration'} of the first video track, or None."""
+    """Return {'fps', 'width', 'height', 'duration'} of the first video track, or None.
+    ``width`` and ``height`` are those of the video as it is played (rotation applied)."""
     try:
         moov = _read_moov(stream)
         if not moov:
@@ -72,6 +84,8 @@ def video_info(stream):
                          for k in range(count))
             stsd = next(_find(moov, *stbl, ['stsd']))
             width, height = struct.unpack('>HH', moov[stsd[0] + 40:stsd[0] + 44])
+            if _rotated(moov, trak):
+                width, height = height, width
             seconds = duration / timescale if timescale else 0
             return {
                 'fps': frames / seconds if seconds else 0,

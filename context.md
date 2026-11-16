@@ -108,6 +108,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── i18n/                      ← medsos.pot, id.po
     ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock): generator, wizard publish, engagement
     ├── tests/test_linkedin.py     ← 16 unit test LinkedIn (API di-mock): escape teks, OAuth, publish teks/gambar/video, token, cron
+    ├── tests/test_video_checks.py ← 7 unit test validasi video (video_info + rotasi HP, batas Short YouTube, durasi per platform)
     ├── tests/test_youtube.py      ← 14 unit test YouTube (API di-mock): OAuth, refresh token, upload Shorts, kuota, insight, komentar
     ├── tests/test_features.py     ← 31 unit test: LLMClient (retry 5xx, list_models, model), top-up varian, Settings AI, hapus generate, thumbnail media, link FB, PKCE X
     └── static/
@@ -262,6 +263,11 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   komentar didukung (`COMMENT_PLATFORMS`). Callback: `https://erp.selstudio.id/medsos/oauth/youtube/callback`.
   Halaman Privacy memuat pernyataan Google API Services User Data Policy (Limited Use). Helper bersama `_send`,
   `_json`, `_binary(_with_type)` kini ada di `BaseConnector` (dipakai LinkedIn & YouTube).
+- **Validasi video sebelum publish** (`MedsosPost._video_errors`, dipanggil di `_check_publishable` selain TikTok yang
+  punya `_tiktok_errors` sendiri): durasi > `max_video_duration` platform ditolak; YouTube Short (`post_type != 'video'`)
+  juga harus ≤ 180 dtk dan tidak horizontal (pesan menyarankan jenis post "Video"). Ukuran/durasi dibaca dari file
+  upload oleh `services/video.py` — **rotasi matriks `tkhd` diterapkan** (video HP sering tersimpan landscape tapi
+  diputar vertikal). Video tanpa file upload (hanya URL) tidak dicek. Post yang sudah mulai (container id) dilewati.
 - **TikTok** (Login Kit): tombol "Continue with TikTok" di wizard yang sama (`TikTokOAuth` di `tiktok.py`).
   Redirect URI wajib HTTPS (localhost tidak bisa) → uji di live `https://erp.selstudio.id/medsos/oauth/tiktok/callback`.
   Access token **24 jam** (bukan 2 jam seperti dugaan awal), di-refresh otomatis oleh `TikTokConnector.token`
@@ -357,7 +363,7 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 **Selesai (v19.0.1.1.0):** master data lengkap, generator konten berbasis LLM (multi-provider, prompt per platform, banyak varian), wizard preview, lapisan konten generate → publikasi per akun,
 penjadwalan + kalender, connector 7 platform, cron publish/insight/token, log API, analitik
 (pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 9 unit test.
-Sudah terinstall di DB `medsos`; 70 test lulus terakhir pada 2026-11-16.
+Sudah terinstall di DB `medsos`; 77 test lulus terakhir pada 2026-11-16.
 
 **Ditambahkan 2026-10-28..30 (sudah di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
 hapus model Tag; hapus konten generate; kartu preview generate; top-up varian bila LLM kurang; retry 5xx;
