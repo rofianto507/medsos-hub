@@ -1,23 +1,29 @@
 {
-    'name': 'Medsos - Social Media Content Hub',
+    'name': 'Medsos Hub',
     'version': '19.0.1.1.0',
     'summary': 'Generate, schedule, publish and analyze social media content '
-               '(Facebook, Instagram, Threads, X, TikTok)',
+               '(Facebook, Instagram, Threads, X, TikTok, LinkedIn, YouTube)',
     'description': """
-Medsos - Social Media Content Hub
-=================================
+Medsos Hub - Social Media Content Hub
+===============================================
 * Master data: platforms, business accounts, categories, hashtags and
   AI prompts.
-* AI content generator: turn one source content into several different,
-  ready-to-publish captions per platform (LLM prompts tuned for each platform),
-  then schedule / publish them to the accounts of that platform.
+* One-click "Connect account" (OAuth) for Facebook / Instagram, Threads, X,
+  TikTok, LinkedIn and YouTube; tokens are refreshed automatically.
+* AI content generator (Claude, Gemini or OpenAI with your own API key): turn
+  one source content into several different, ready-to-publish captions per
+  platform (LLM prompts tuned for each platform), then schedule / publish them
+  to the accounts of that platform.
 * Scheduling & automatic publishing (cron) to Facebook Pages, Instagram
-  Business, Threads, X (Twitter) and TikTok through their official APIs.
+  Business, Threads, X (Twitter), TikTok, LinkedIn and YouTube (Shorts and
+  videos) through their official APIs, with media checks before publishing.
 * KPI dashboard: reach, engagement and engagement rate with the change
   against the previous period, trend, best time to post, top platforms,
   categories and posts, comment sentiment and the publishing queue.
 * Analytics: impressions, reach, views, likes, comments, shares, saves /
   bookmarks, engagement and engagement rate per post, account and content.
+* Comments inbox (Facebook, Threads, YouTube) with AI sentiment.
+* English UI with a complete Indonesian translation.
 """,
     'category': 'Marketing/Social Marketing',
     'author': 'Sel Studio',

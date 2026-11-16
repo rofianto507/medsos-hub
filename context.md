@@ -10,7 +10,7 @@
 | Properti | Nilai |
 |---|---|
 | Nama teknis | `medsos` |
-| Nama tampilan | Medsos - Social Media Content Hub |
+| Nama tampilan | Medsos Hub (tagline: Social Media Content Hub) |
 | Odoo | **19.0** (Community/Enterprise) |
 | Author / Maintainer | Sel Studio — https://selstudio.id — support@selstudio.id |
 | Lisensi | **OPL-1** (berbayar, `price: 99.0`, `currency: USD` — harga sementara) |
@@ -108,6 +108,9 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── i18n/                      ← medsos.pot, id.po
     ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock): generator, wizard publish, engagement
     ├── tests/test_linkedin.py     ← 16 unit test LinkedIn (API di-mock): escape teks, OAuth, publish teks/gambar/video, token, cron
+    ├── tests/test_post_flow.py    ← 21 test alur post (publish/pending/gagal/ulang), cron publish & insight, snapshot insight, komentar (connector dipalsukan)
+    ├── tests/test_dashboard.py    ← 13 test dashboard: KPI, rate, periode, delta, tren, jam terbaik, kategori, sentimen, hak akses
+    ├── tests/test_threads_tiktok.py ← 26 test konektor Threads & TikTok (API di-mock): container/carousel/pending, token, insight, cek sebelum publish
     ├── tests/test_video_checks.py ← 7 unit test validasi video (video_info + rotasi HP, batas Short YouTube, durasi per platform)
     ├── tests/test_youtube.py      ← 14 unit test YouTube (API di-mock): OAuth, refresh token, upload Shorts, kuota, insight, komentar
     ├── tests/test_features.py     ← 31 unit test: LLMClient (retry 5xx, list_models, model), top-up varian, Settings AI, hapus generate, thumbnail media, link FB, PKCE X
@@ -263,6 +266,10 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   komentar didukung (`COMMENT_PLATFORMS`). Callback: `https://erp.selstudio.id/medsos/oauth/youtube/callback`.
   Halaman Privacy memuat pernyataan Google API Services User Data Policy (Limited Use). Helper bersama `_send`,
   `_json`, `_binary(_with_type)` kini ada di `BaseConnector` (dipakai LinkedIn & YouTube).
+- **Catatan menulis test:** DB tes `medsos` berisi data asli, sedangkan cron memproses semua post → test cron harus
+  menyisihkan post asli dulu (`setUp` di `test_post_flow.py`). `assertRaises` Odoo membatalkan (savepoint) apa yang ditulis
+  panggilan itu, termasuk log → uji log dengan `try/except`. Patch `env.cr.commit` dan `env.cr.rollback` untuk cron.
+  Cron insight/komentar kini menulis ulang log error **setelah** `rollback` (sebelumnya log error ikut terhapus).
 - **Validasi video sebelum publish** (`MedsosPost._video_errors`, dipanggil di `_check_publishable` selain TikTok yang
   punya `_tiktok_errors` sendiri): durasi > `max_video_duration` platform ditolak; YouTube Short (`post_type != 'video'`)
   juga harus ≤ 180 dtk dan tidak horizontal (pesan menyarankan jenis post "Video"). Ukuran/durasi dibaca dari file
@@ -363,7 +370,7 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 **Selesai (v19.0.1.1.0):** master data lengkap, generator konten berbasis LLM (multi-provider, prompt per platform, banyak varian), wizard preview, lapisan konten generate → publikasi per akun,
 penjadwalan + kalender, connector 7 platform, cron publish/insight/token, log API, analitik
 (pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 9 unit test.
-Sudah terinstall di DB `medsos`; 77 test lulus terakhir pada 2026-11-16.
+Sudah terinstall di DB `medsos`; 137 test lulus terakhir pada 2026-11-16.
 
 **Ditambahkan 2026-10-28..30 (sudah di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
 hapus model Tag; hapus konten generate; kartu preview generate; top-up varian bila LLM kurang; retry 5xx;
@@ -397,7 +404,7 @@ User reviewer untuk App Review sudah ada di server live.
    search memakai hak user (rule multi-company berlaku), `_check_access()` wajib grup Medsos User. Maks. 3 tahun.
 6. ~~Komentar/inbox~~ — selesai (`medsos.comment`).
 7. Validasi media sebelum publish: JPEG IG dan FPS/durasi TikTok sudah; ukuran & rasio per platform belum.
-8. Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
+8. (Info modul: manifest + index.html sudah diperbarui 2026-11-16 untuk 7 platform.) Screenshot Apps Store + `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit.
 9. Settings: bagian AI sudah ada; tambahkan `medsos.public_base_url` & `medsos.insight_days` ke halaman yang sama.
 10. ~~Unit test untuk fitur baru~~ — selesai 2026-11-11 (`tests/test_features.py`, total 40 test lulus). Belum ada test untuk connector TikTok/Threads/dashboard/komentar.
 11. Validasi server untuk `medsos.media` (hanya gambar/video; saat ini hanya filter picker di UI) dan thumbnail untuk media yang hanya punya `external_url`.

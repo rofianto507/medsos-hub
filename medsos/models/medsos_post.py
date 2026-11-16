@@ -682,8 +682,9 @@ class MedsosPost(models.Model):
             try:
                 post._fetch_insights()
             except Exception as e:  # noqa: BLE001
-                self.env.cr.rollback()
+                self.env.cr.rollback()  # this also drops the error log written by the failed fetch
                 _logger.warning('Medsos: insight fetch failed for post %s: %s', post.id, e)
+                post._log('insight', 'error', str(e))
             self.env.cr.commit()
             if post.supports_comments:
                 try:
@@ -691,6 +692,7 @@ class MedsosPost(models.Model):
                 except Exception as e:  # noqa: BLE001
                     self.env.cr.rollback()
                     _logger.warning('Medsos: comment fetch failed for post %s: %s', post.id, e)
+                    post._log('comment', 'error', str(e))
                 self.env.cr.commit()
 
 

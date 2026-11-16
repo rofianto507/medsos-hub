@@ -1,6 +1,6 @@
 <section class="oe_container" style="padding: 32px 16px;">
     <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center;">
-        <h1 style="color: #5b36d6; font-weight: 700;">Medsos &mdash; Social Media Content Hub</h1>
+        <h1 style="color: #5b36d6; font-weight: 700;">Medsos Hub &mdash; Social Media Content Hub</h1>
         <h3 style="color: #555; font-weight: 400;">
             Write once. Generate posts for every platform. Schedule, publish and measure &mdash; all inside Odoo 19.
         </h3>
@@ -10,6 +10,8 @@
             <span style="background: #111; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">Threads</span>
             <span style="background: #111; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">X (Twitter)</span>
             <span style="background: #fe2c55; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">TikTok</span>
+            <span style="background: #0a66c2; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">LinkedIn</span>
+            <span style="background: #ff0000; color: #fff; padding: 4px 10px; border-radius: 12px; margin: 2px; display: inline-block;">YouTube</span>
         </p>
         <img src="banner.png" alt="Medsos banner" style="max-width: 100%; margin-top: 24px; border-radius: 8px;"/>
     </div>
@@ -25,7 +27,7 @@
                     <p>Create one <b>source content</b> (title, hook, body, media, hashtags, link) and let an <b>AI (LLM)</b>
                         write several different captions for each platform. Every platform has its own editable
                         <b>prompt</b> tuned to its style and limits (characters, hashtags, links), so Facebook,
-                        Instagram, Threads, X and TikTok each get captions that fit. Choose how many variants you
+                        Instagram, Threads, X, TikTok, LinkedIn and YouTube each get captions that fit. Choose how many variants you
                         want, review and edit them, then schedule or publish each one to the accounts of the
                         matching platform. Works with Claude, Gemini or OpenAI (your own API key).</p>
                 </td>
@@ -33,14 +35,16 @@
                     <h4>2. Scheduling &amp; Calendar</h4>
                     <p>Schedule posts on a <b>publishing calendar</b>, spread posts with a configurable interval,
                         and let the scheduler publish them automatically. Asynchronous publishing
-                        (Instagram/Threads containers, TikTok processing) is resumed automatically.</p>
+                        (Instagram/Threads containers, TikTok processing, YouTube uploads) is resumed automatically.
+                        Media is checked before publishing (format, duration, ratio) to avoid failed posts.</p>
                 </td>
             </tr>
             <tr>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>3. Direct Publishing via Official APIs</h4>
                     <p>Publish text, image, carousel, reels/video and stories through the official
-                        Meta Graph API, Threads API, X API v2 and TikTok Content Posting API.
+                        Meta Graph API, Threads API, X API v2, TikTok Content Posting API, LinkedIn Posts API and
+                        YouTube Data API v3 (Shorts and regular videos).
                         Every API call is logged on the post for easy troubleshooting.</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
@@ -55,12 +59,27 @@
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>5. Master Data</h4>
                     <p>Platforms (limits &amp; API settings), business accounts, content categories,
-                        hashtag library and AI prompts &mdash; all preconfigured for the 5 platforms.</p>
+                        hashtag library and AI prompts &mdash; all preconfigured for the 7 platforms.
+                        Accounts are added with a one-click <b>Connect account</b> (OAuth) button; access
+                        tokens are refreshed automatically.</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
-                    <h4>6. Security</h4>
+                    <h4>6. Comments &amp; Dashboard</h4>
+                    <p>Read the comments and replies of your Facebook, Threads and YouTube posts in one inbox and let
+                        the AI label their <b>sentiment</b>. The <b>KPI dashboard</b> shows reach, engagement rate,
+                        trend, best time to post, top posts and the publishing queue, compared with the previous
+                        period.</p>
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>7. Security</h4>
                     <p>Two access levels (User / Manager). API tokens and app secrets are visible to managers only.
                         Multi-company record rules included.</p>
+                </td>
+                <td style="width: 50%; vertical-align: top; padding: 12px;">
+                    <h4>8. Languages</h4>
+                    <p>English interface with a complete Indonesian translation.</p>
                 </td>
             </tr>
         </table>
@@ -72,7 +91,8 @@
         <h2 style="text-align: center; color: #5b36d6;">How It Works</h2>
         <ol style="font-size: 15px; line-height: 1.8;">
             <li>Configuration &rsaquo; Platforms: fill in your developer App ID / Secret.</li>
-            <li>Accounts: register your business accounts and paste their access tokens, then click <i>Test Connection</i>.</li>
+            <li>Accounts: click <i>Connect account</i>, sign in to the platform and choose the page / profile / channel
+                (access tokens can also be pasted manually), then click <i>Test Connection</i>.</li>
             <li>Settings &rsaquo; Medsos: choose the AI provider and enter your API key.</li>
             <li>Content &rsaquo; Source Contents: write your content and attach media.</li>
             <li>Click <i>Generate Content</i>, pick the platforms and the number of variants, review the captions.</li>
@@ -86,7 +106,7 @@
     <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
         <h2 style="text-align: center; color: #5b36d6;">Requirements &amp; Data Disclosure</h2>
         <ul style="font-size: 14px; line-height: 1.8;">
-            <li>A developer app on each platform you use (Meta for Developers, X Developer Portal, TikTok for Developers)
+            <li>A developer app on each platform you use (Meta for Developers, X Developer Portal, TikTok for Developers, LinkedIn Developers, Google Cloud Console)
                 with the publishing and insight permissions approved by the platform.</li>
             <li>Your Odoo server must be reachable through a public HTTPS URL: Instagram, Threads and TikTok download
                 media from that URL (configurable with the <code>medsos.public_base_url</code> system parameter).</li>
