@@ -219,12 +219,17 @@
                                 The token is stored when the profile is added with "Connect Account". It lasts 60
                                 days and LinkedIn does not renew it: connect the profile again before it expires.
                             </div>
+                            <div class="text-muted" invisible="platform_code != 'youtube'">
+                                The tokens are stored when the channel is added with "Connect Account". The access
+                                token lasts 1 hour and is renewed automatically with the refresh token. If the
+                                renewal fails (the refresh token was revoked or expired), connect the channel again.
+                            </div>
                             <div class="text-muted" invisible="platform_code != 'tiktok'">
                                 The tokens are stored when the account is added with "Connect Account" and the
                                 access token is renewed automatically. When the refresh token expires, connect the
                                 account again.
                             </div>
-                            <div class="text-muted" invisible="platform_code in ('facebook', 'instagram', 'threads', 'x', 'tiktok', 'linkedin')">
+                            <div class="text-muted" invisible="platform_code in ('facebook', 'instagram', 'threads', 'x', 'tiktok', 'linkedin', 'youtube')">
                                 Paste the access token from the platform developer portal, then click
                                 "Test Connection".
                             </div>

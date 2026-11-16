@@ -23,7 +23,7 @@ POST_TYPES = [
 ]
 
 # Platforms whose connector can read the comments of a post.
-COMMENT_PLATFORMS = ('facebook', 'threads')
+COMMENT_PLATFORMS = ('facebook', 'threads', 'youtube')
 # Comments sent to the AI in one analysis (the newest ones).
 ANALYZE_COMMENT_LIMIT = 120
 
@@ -104,6 +104,15 @@ class MedsosPost(models.Model):
              'TikTok publish_id).')
     error_message = fields.Text(readonly=True, copy=False)
     retry_count = fields.Integer(readonly=True, copy=False)
+
+    # ── YouTube ──
+    youtube_privacy = fields.Selection([
+        ('public', 'Public'),
+        ('unlisted', 'Unlisted'),
+        ('private', 'Private'),
+    ], 'Visibility', default='public', copy=False,
+        help='Who can watch the video on YouTube. A YouTube API project that Google has not verified '
+             'can force its videos to Private.')
 
     # ── TikTok Direct Post settings (chosen by the user, nothing preselected) ──
     tiktok_privacy_level = fields.Selection(

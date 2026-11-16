@@ -9,6 +9,7 @@ PLATFORM_CODES = [
     ('x', 'X (Twitter)'),
     ('tiktok', 'TikTok'),
     ('linkedin', 'LinkedIn'),
+    ('youtube', 'YouTube'),
 ]
 
 PROVIDER_BY_CODE = {
@@ -18,6 +19,7 @@ PROVIDER_BY_CODE = {
     'linkedin': 'linkedin',
     'x': 'x',
     'tiktok': 'tiktok',
+    'youtube': 'google',
 }
 
 
@@ -28,6 +30,7 @@ BRANDING = {
     'instagram': ('fa-instagram', '#E4405F'),
     'threads': ('fa-at', '#101010'),
     'linkedin': ('fa-linkedin', '#0A66C2'),
+    'youtube': ('fa-youtube-play', '#FF0000'),
     'x': ('fa-twitter', '#14171A'),
     'tiktok': ('fa-music', '#FE2C55'),
 }
@@ -46,6 +49,7 @@ class MedsosPlatform(models.Model):
         ('x', 'X API v2'),
         ('tiktok', 'TikTok API'),
         ('linkedin', 'LinkedIn API'),
+        ('google', 'YouTube Data API'),
     ], compute='_compute_provider', store=True)
     sequence = fields.Integer(default=10)
     active = fields.Boolean(default=True)

@@ -147,6 +147,30 @@
             <field name="note">Connect it with "Continue with LinkedIn": posts on the personal profile of the member who logs in (Company Pages need the Community Management API approved by LinkedIn). Use the Client ID and Client Secret of the LinkedIn app (products "Sign In with LinkedIn using OpenID Connect" and "Share on LinkedIn"). Access tokens last 60 days and LinkedIn gives no refresh token: connect the account again before it expires. A post has either one video or up to 20 images. No statistics yet. "API Version" is the Linkedin-Version header (YYYYMM): LinkedIn retires old versions.</field>
         </record>
 
+        <record id="platform_youtube" model="medsos.platform">
+            <field name="name">YouTube</field>
+            <field name="code">youtube</field>
+            <field name="sequence">70</field>
+            <field name="color">1</field>
+            <field name="website_url">https://www.youtube.com</field>
+            <field name="api_base_url">https://www.googleapis.com</field>
+            <field name="api_version">v3</field>
+            <field name="auth_url">https://accounts.google.com/o/oauth2/v2/auth</field>
+            <field name="token_url">https://oauth2.googleapis.com/token</field>
+            <field name="scopes">https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly</field>
+            <field name="max_caption_length">5000</field>
+            <field name="max_hashtags">15</field>
+            <field name="max_media_count">1</field>
+            <field name="max_video_duration">180</field>
+            <field name="support_text_only" eval="False"/>
+            <field name="support_image" eval="False"/>
+            <field name="support_video" eval="True"/>
+            <field name="support_carousel" eval="False"/>
+            <field name="support_link" eval="True"/>
+            <field name="recommended_ratio">9:16, 1:1</field>
+            <field name="note">Connect it with "Continue with YouTube" (Google sign-in): use the Client ID and Client Secret of a Google Cloud OAuth client (type "Web application") with the YouTube Data API v3 enabled. Videos are uploaded as Shorts (vertical or square, up to 3 minutes; #Shorts is added to the description). The first line of the caption is the video title (100 characters at most). The access token lasts 1 hour and is renewed automatically; while the Google Cloud consent screen is in "Testing" status the refresh token lasts only 7 days. An upload costs 1,600 units of the 10,000 units a day (about 6 videos a day). Videos of a project that Google has not verified can be forced to private. Insights (views, likes, comments) and comments are fetched.</field>
+        </record>
+
     </data>
 
 

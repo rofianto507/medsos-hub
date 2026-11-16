@@ -163,6 +163,23 @@ profile again to renew it.</li>
 </ul>
 <p>We do not receive your LinkedIn password, your email address, your connections or your messages, and
 we do not read your feed.</p>
+<h2>Data we receive from YouTube (Google)</h2>
+<p>When you connect a YouTube channel with "Continue with YouTube" (Google sign-in), you choose which
+permissions Medsos Hub gets. With them the app receives:</p>
+<ul>
+<li>Channel information (<code>youtube.readonly</code>): channel ID, name, handle, profile picture and public
+counts (subscribers, videos), used to show which channel is connected.</li>
+<li>Uploading (<code>youtube.upload</code>): the right to upload the videos you prepare in the app to your
+channel. Nothing is uploaded without your action.</li>
+<li>Video statistics and comments (<code>youtube.readonly</code>): views, likes and public comments of the
+videos published through the app, used in the analytics and the comment summary.</li>
+<li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
+</ul>
+<p>We do not receive your Google password or your email address, and we do not read your Gmail, Drive or
+private videos. The use and transfer to any other app of information received from Google APIs by Medsos
+Hub adheres to the
+<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
+Policy</a>, including the Limited Use requirements.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -188,7 +205,7 @@ Page or ask us to delete your data at any time, see
 <ul>
 <li>You may connect only Pages and accounts that you own or are authorised to manage.</li>
 <li>You are responsible for the content you publish and must follow the terms of Facebook,
-Instagram, Threads, X, LinkedIn and TikTok and applicable law.</li>
+Instagram, Threads, X, LinkedIn, YouTube and TikTok and applicable law.</li>
 <li>AI-generated captions are suggestions: review them before publishing.</li>
 </ul>
 <h2>Availability</h2>
@@ -254,6 +271,15 @@ archive) it. Its access token is removed.</li>
 <li>On LinkedIn, go to <strong>Settings &amp; Privacy &gt; Data privacy &gt; Permitted services</strong>,
 select <strong>Medsos Hub</strong> and remove it. The token stops working immediately.</li>
 <li>Or email us as described above and we delete your LinkedIn data within 30 days.</li>
+</ol>
+<h2>YouTube channels</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the YouTube channel and delete (or
+archive) it. Its access and refresh tokens are removed.</li>
+<li>In your Google account, go to <strong>Security &gt; Your connections to third-party apps and
+services</strong> (myaccount.google.com/permissions), select <strong>Medsos Hub</strong> and remove access.
+The tokens stop working immediately.</li>
+<li>Or email us as described above and we delete your YouTube data within 30 days.</li>
 </ol>
 """, path="/medsos/data-deletion")
 

@@ -15,10 +15,7 @@ import time
 from datetime import timedelta
 from urllib.parse import quote, urlencode
 
-import requests
-
 from odoo import fields
-from odoo.exceptions import UserError
 
 from .base import BaseConnector, MedsosApiError, MedsosPublishPending
 
@@ -145,36 +142,13 @@ class LinkedInConnector(BaseConnector):
             'Linkedin-Version': (self.platform.api_version or self.default_version).strip(),
         }
 
-    def _call(self, method, url, **kwargs):
-        """Like ``_request`` but returns the response: the new post ID is in a header."""
-        kwargs.setdefault('timeout', self.timeout)
-        try:
-            response = requests.request(method, url, **kwargs)
-        except requests.RequestException as e:
-            raise MedsosApiError(f'Network error: {e}') from e
-        if response.status_code >= 400:
-            try:
-                data = response.json()
-            except ValueError:
-                data = {'raw': response.text}
-            _logger.info('Medsos LinkedIn error %s %s -> %s', method, url, response.text[:1000])
-            raise MedsosApiError(self._extract_error(data, response))
-        return response
-
-    @staticmethod
-    def _json(response):
-        try:
-            return response.json()
-        except ValueError:
-            return {}
-
     @property
     def author(self):
         return f'urn:li:person:{self.external_id}'
 
     # ── Profile & token ───────────────────────────────────────────────
     def fetch_profile(self):
-        data = self._json(self._call('GET', f'{self.base_url}/v2/userinfo', headers={
+        data = self._json(self._send('GET', f'{self.base_url}/v2/userinfo', headers={
             'Authorization': f'Bearer {self.token}'}))
         if not data.get('sub'):
             raise MedsosApiError('LinkedIn did not return the member profile.')
@@ -203,29 +177,14 @@ class LinkedInConnector(BaseConnector):
         return _token_values(data)
 
     # ── Media ─────────────────────────────────────────────────────────
-    @staticmethod
-    def _binary(media):
-        """Bytes of the media: the uploaded file, or the download of its public URL."""
-        try:
-            return media._get_binary()[0]
-        except UserError:
-            if not media.external_url:
-                raise
-        try:
-            response = requests.get(media.external_url, timeout=120)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            raise MedsosApiError(f'Cannot download "{media.name}": {e}') from e
-        return response.content
-
     def _initialize(self, kind, body):
-        data = self._json(self._call(
+        data = self._json(self._send(
             'POST', f'{self.base_url}/rest/{kind}', params={'action': 'initializeUpload'},
             headers=self._headers(), json={'initializeUploadRequest': body}))
         return data.get('value') or {}
 
     def _status(self, kind, urn):
-        data = self._json(self._call(
+        data = self._json(self._send(
             'GET', f"{self.base_url}/rest/{kind}/{quote(urn, safe='')}", headers=self._headers()))
         return data.get('status')
 
@@ -233,7 +192,7 @@ class LinkedInConnector(BaseConnector):
         value = self._initialize('images', {'owner': self.author})
         if not (value.get('uploadUrl') and value.get('image')):
             raise MedsosApiError(f'LinkedIn did not accept the image "{media.name}": {value}')
-        self._call('PUT', value['uploadUrl'], headers={'Authorization': f'Bearer {self.token}'},
+        self._send('PUT', value['uploadUrl'], headers={'Authorization': f'Bearer {self.token}'},
                    data=self._binary(media))
         urn = value['image']
         if self._poll('images', urn, attempts=10, delay=2) != 'AVAILABLE':
@@ -262,11 +221,11 @@ class LinkedInConnector(BaseConnector):
         etags = []
         for part in value['uploadInstructions']:
             # no Authorization header on the upload URLs of videos
-            response = self._call(
+            response = self._send(
                 'PUT', part['uploadUrl'], headers={'Content-Type': 'application/octet-stream'},
                 data=raw[part['firstByte']:part['lastByte'] + 1])
             etags.append(response.headers.get('ETag') or response.headers.get('etag'))
-        self._call('POST', f'{self.base_url}/rest/videos', params={'action': 'finalizeUpload'},
+        self._send('POST', f'{self.base_url}/rest/videos', params={'action': 'finalizeUpload'},
                    headers=self._headers(), json={'finalizeUploadRequest': {
                        'video': urn, 'uploadToken': value.get('uploadToken') or '',
                        'uploadedPartIds': etags}})
@@ -315,7 +274,7 @@ class LinkedInConnector(BaseConnector):
             body['commentary'] = escape_commentary(text)
         if content:
             body['content'] = content
-        response = self._call('POST', f'{self.base_url}/rest/posts', headers=self._headers(), json=body)
+        response = self._send('POST', f'{self.base_url}/rest/posts', headers=self._headers(), json=body)
         urn = response.headers.get('x-restli-id')
         if not urn:
             raise MedsosApiError(f'Unexpected response: {response.status_code} {response.text[:300]}')

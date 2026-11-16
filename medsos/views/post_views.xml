@@ -122,6 +122,9 @@
                         </group>
                         <group>
                             <field name="scheduled_date" readonly="state == 'published'"/>
+                            <field name="platform_code" invisible="1"/>
+                            <field name="youtube_privacy" invisible="platform_code != 'youtube'"
+                                   readonly="state == 'published'"/>
                             <field name="published_date" invisible="not published_date"/>
                             <field name="user_id" widget="many2one_avatar_user"/>
                             <field name="external_id" invisible="not external_id"/>

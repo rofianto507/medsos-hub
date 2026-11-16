@@ -1970,7 +1970,7 @@ msgid "Views"
 msgstr "Tayangan"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__youtube_privacy model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Visibility"
 msgstr "Visibilitas"
 
@@ -4191,3 +4191,92 @@ msgid ""
 msgstr ""
 "Token disimpan saat profil ditambahkan lewat \"Connect Account\". Token berlaku 60\n"
 "                                hari dan tidak diperbarui otomatis oleh LinkedIn: hubungkan profil lagi sebelum kedaluwarsa."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with YouTube"
+msgstr "Lanjutkan dengan YouTube"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Google gave access to this YouTube channel. Click \"Add Account\" to manage it here. A\n"
+"                            channel already connected is updated with a new token."
+msgstr ""
+"Google memberi akses ke kanal YouTube ini. Klik \"Add Account\" untuk mengelolanya di sini. Kanal\n"
+"                            yang sudah terhubung akan diperbarui dengan token baru."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the Google Cloud Console, create a project, enable the \"YouTube Data API v3\",\n"
+"                                        configure the OAuth consent screen (scopes youtube.upload and youtube.readonly) and\n"
+"                                        create an OAuth client ID of type \"Web application\" with the callback URL below as\n"
+"                                        \"Authorized redirect URI\". Then copy the \"Client ID\" and \"Client secret\". While the\n"
+"                                        consent screen is in \"Testing\" status, add the Google account as a test user."
+msgstr "Di Google Cloud Console, buat project, aktifkan \"YouTube Data API v3\", atur layar persetujuan OAuth (scope youtube.upload dan youtube.readonly) lalu buat OAuth client ID bertipe \"Web application\" dengan URL callback di bawah sebagai \"Authorized redirect URI\". Kemudian salin \"Client ID\" dan \"Client secret\". Selama layar persetujuan berstatus \"Testing\", tambahkan akun Google sebagai test user."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_youtube_ids
+msgid "Line Youtube"
+msgstr "Baris YouTube"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Google account that owns the YouTube channel and allow the app to upload\n"
+"                        videos and read the statistics and comments. If the account has several channels, Google\n"
+"                        asks which one to use. The access token is renewed automatically."
+msgstr "Masuk dengan akun Google pemilik kanal YouTube dan izinkan aplikasi mengunggah video serta membaca statistik dan komentar. Jika akun punya beberapa kanal, Google akan menanyakan kanal mana yang dipakai. Token akses diperbarui otomatis."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__private
+msgid "Private"
+msgstr "Privat"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__public
+msgid "Public"
+msgstr "Publik"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The tokens are stored when the channel is added with \"Connect Account\". The access\n"
+"                                token lasts 1 hour and is renewed automatically with the refresh token. If the\n"
+"                                renewal fails (the refresh token was revoked or expired), connect the channel again."
+msgstr "Token disimpan saat kanal ditambahkan lewat \"Connect Account\". Token akses berlaku 1 jam dan diperbarui otomatis dengan refresh token. Jika pembaruan gagal (refresh token dicabut atau kedaluwarsa), hubungkan kanal lagi."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__unlisted
+msgid "Unlisted"
+msgstr "Tidak publik (unlisted)"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). An upload uses 1,600\n"
+"                        of the 10,000 API units of the day (about 6 videos a day). While the Google Cloud app is\n"
+"                        in \"Testing\" status, the connection lasts 7 days."
+msgstr "Video diunggah sebagai Shorts (vertikal atau persegi, maksimal 3 menit). Satu unggahan memakai 1.600 dari 10.000 unit API per hari (sekitar 6 video sehari). Selama aplikasi Google Cloud berstatus \"Testing\", koneksi hanya berlaku 7 hari."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__youtube_privacy
+msgid "Who can watch the video on YouTube. A YouTube API project that Google has not verified can force its videos to Private."
+msgstr "Siapa yang bisa menonton video di YouTube. Project API YouTube yang belum diverifikasi Google bisa dipaksa menjadi Privat."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube model:medsos.platform,name:medsos.platform_youtube model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "YouTube"
+msgstr "YouTube"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__google
+msgid "YouTube Data API"
+msgstr "YouTube Data API"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "YouTube channel"
+msgstr "Kanal YouTube"

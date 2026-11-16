@@ -14,7 +14,11 @@ Every connector receives a ``medsos.account`` record and implements:
 import logging
 import time
 
+import mimetypes
+
 import requests
+
+from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -93,6 +97,49 @@ class BaseConnector:
             _logger.info('Medsos API error %s %s -> %s', method, url, response.text[:1000])
             raise MedsosApiError(self._extract_error(data, response))
         return data
+
+    def _send(self, method, url, **kwargs):
+        """Like ``_request`` but returns the response: some APIs answer in the headers (new IDs,
+        upload URLs)."""
+        kwargs.setdefault('timeout', self.timeout)
+        try:
+            response = requests.request(method, url, **kwargs)
+        except requests.RequestException as e:
+            raise MedsosApiError(f'Network error: {e}') from e
+        if response.status_code >= 400:
+            try:
+                data = response.json()
+            except ValueError:
+                data = {'raw': response.text}
+            _logger.info('Medsos API error %s %s -> %s', method, url, response.text[:1000])
+            raise MedsosApiError(self._extract_error(data, response))
+        return response
+
+    @staticmethod
+    def _json(response):
+        try:
+            return response.json()
+        except ValueError:
+            return {}
+
+    @staticmethod
+    def _binary_with_type(media):
+        """(bytes, mimetype) of the media: the uploaded file, or the download of its public URL."""
+        try:
+            return media._get_binary()
+        except UserError:
+            if not media.external_url:
+                raise
+        try:
+            response = requests.get(media.external_url, timeout=120)
+            response.raise_for_status()
+        except requests.RequestException as e:
+            raise MedsosApiError(f'Cannot download "{media.name}": {e}') from e
+        mimetype = (response.headers.get('Content-Type') or '').split(';')[0].strip()
+        return response.content, mimetype or mimetypes.guess_type(media.external_url)[0] or ''
+
+    def _binary(self, media):
+        return self._binary_with_type(media)[0]
 
     def _wait(self, check, attempts=10, delay=3):
         """Poll ``check()`` until it returns a truthy value or the attempts are exhausted."""

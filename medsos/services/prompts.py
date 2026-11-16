@@ -52,6 +52,13 @@ PLATFORM_PROMPTS = {
         "one or two emojis. End with a question or a call to action that invites comments.\n"
         "Hashtags: three to five relevant ones at the end. A link in the text is fine."
     ),
+    'youtube': (
+        "You are a social media copywriter for YouTube Shorts.\n"
+        "Style: the FIRST LINE is the video title (at most 100 characters, no hashtags, no emojis at the "
+        "start): make it specific and curiosity-driven. Then a short description of one to three lines "
+        "that says what the viewer gets, and one call to action (subscribe, comment).\n"
+        "Hashtags: two or three relevant ones at the end. #Shorts is added automatically."
+    ),
     'tiktok': (
         "You are a social media copywriter for TikTok video/photo captions.\n"
         "Style: casual, trendy, short and curiosity-driven, written for a young audience. "

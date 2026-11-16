@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 23:55+0000\n"
-"PO-Revision-Date: 2026-11-15 23:55+0000\n"
+"POT-Creation-Date: 2026-11-16 03:02+0000\n"
+"PO-Revision-Date: 2026-11-16 03:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1234,6 +1234,11 @@ msgid "Continue with X"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid "Continue with YouTube"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Could not load the models"
@@ -1800,6 +1805,13 @@ msgid "Google Gemini"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
+msgid ""
+"Google gave access to this YouTube channel. Click \"Add Account\" to manage it here. A\n"
+"                            channel already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__has_message
@@ -1943,6 +1955,16 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Impressions, or views when the platform gives no impressions"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+msgid ""
+"In the Google Cloud Console, create a project, enable the \"YouTube Data API v3\",\n"
+"                                        configure the OAuth consent screen (scopes youtube.upload and youtube.readonly) and\n"
+"                                        create an OAuth client ID of type \"Web application\" with the callback URL below as\n"
+"                                        \"Authorized redirect URI\". Then copy the \"Client ID\" and \"Client secret\". While the\n"
+"                                        consent screen is in \"Testing\" status, add the Google account as a test user."
 msgstr ""
 
 #. module: medsos
@@ -2262,6 +2284,11 @@ msgid "Line X"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_youtube_ids
+msgid "Line Youtube"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__lines_count
 msgid "Lines Count"
 msgstr ""
@@ -2358,6 +2385,14 @@ msgid ""
 "Log in with the Facebook account that manages the Pages. Facebook asks which\n"
 "                        Pages this app may use and which permissions it gets. You then choose here the\n"
 "                        Pages to add. Their access tokens are created for you and do not expire."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Log in with the Google account that owns the YouTube channel and allow the app to upload\n"
+"                        videos and read the statistics and comments. If the account has several channels, Google\n"
+"                        asks which one to use. The access token is renewed automatically."
 msgstr ""
 
 #. module: medsos
@@ -3304,6 +3339,11 @@ msgid "Preview"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__private
+msgid "Private"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__profile_url
 msgid "Profile URL"
 msgstr ""
@@ -3317,6 +3357,11 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__ai_info
 msgid ""
 "Provider and model from Settings > Medsos that will write the captions."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__public
+msgid "Public"
 msgstr ""
 
 #. module: medsos
@@ -4169,6 +4214,14 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"The tokens are stored when the channel is added with \"Connect Account\". The access\n"
+"                                token lasts 1 hour and is renewed automatically with the refresh token. If the\n"
+"                                renewal fails (the refresh token was revoked or expired), connect the channel again."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "There are no comments to analyze. Click \"Fetch Insights\" first."
@@ -4505,6 +4558,11 @@ msgid "Unique people who saw the posts"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__unlisted
+msgid "Unlisted"
+msgstr ""
+
+#. module: medsos
 #: model:res.groups,name:medsos.group_medsos_user
 msgid "User"
 msgstr ""
@@ -4558,6 +4616,14 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). An upload uses 1,600\n"
+"                        of the 10,000 API units of the day (about 6 videos a day). While the Google Cloud app is\n"
+"                        in \"Testing\" status, the connection lasts 7 days."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "View Posts"
 msgstr ""
@@ -4570,6 +4636,7 @@ msgid "Views"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__youtube_privacy
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Visibility"
@@ -4616,6 +4683,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_level
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_level
 msgid "Who Can View"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__youtube_privacy
+msgid ""
+"Who can watch the video on YouTube. A YouTube API project that Google has "
+"not verified can force its videos to Private."
 msgstr ""
 
 #. module: medsos
@@ -4705,6 +4779,24 @@ msgstr ""
 msgid ""
 "You turned on \"Disclose Post Content\": select \"Your Brand\", \"Branded "
 "Content\" or both."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube
+#: model:medsos.platform,name:medsos.platform_youtube
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "YouTube"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__google
+msgid "YouTube Data API"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "YouTube channel"
 msgstr ""
 
 #. module: medsos

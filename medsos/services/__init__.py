@@ -3,6 +3,7 @@ from .linkedin import LinkedInConnector
 from .meta import FacebookConnector, InstagramConnector, ThreadsConnector
 from .x import XConnector
 from .tiktok import TikTokConnector
+from .youtube import YouTubeConnector
 
 CONNECTORS = {
     'facebook': FacebookConnector,
@@ -11,6 +12,7 @@ CONNECTORS = {
     'linkedin': LinkedInConnector,
     'x': XConnector,
     'tiktok': TikTokConnector,
+    'youtube': YouTubeConnector,
 }
 
 

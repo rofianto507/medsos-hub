@@ -9,10 +9,11 @@ from ..services.linkedin import LinkedInOAuth
 from ..services.meta import FacebookOAuth, ThreadsOAuth
 from ..services.tiktok import TikTokOAuth
 from ..services.x import XOAuth
+from ..services.youtube import YouTubeOAuth
 
 # Platforms that can be connected with the login flow (others: paste a token on the account).
 OAUTH_CLASSES = {'facebook': FacebookOAuth, 'threads': ThreadsOAuth, 'tiktok': TikTokOAuth, 'x': XOAuth,
-                 'linkedin': LinkedInOAuth}
+                 'linkedin': LinkedInOAuth, 'youtube': YouTubeOAuth}
 OAUTH_PLATFORMS = tuple(OAUTH_CLASSES)
 
 
@@ -134,6 +135,8 @@ class MedsosConnectWizard(models.TransientModel):
             return self._oauth_finish_x(code)
         if self.platform_code == 'linkedin':
             return self._oauth_finish_linkedin(code)
+        if self.platform_code == 'youtube':
+            return self._oauth_finish_youtube(code)
         oauth = self._oauth()
         user_token = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
         pages = oauth.pages(user_token, instagram=self.instagram_enabled)
@@ -208,6 +211,17 @@ class MedsosConnectWizard(models.TransientModel):
             name=profile.get('name') or profile['sub'],
             category=self.env._('Personal profile'),
             picture_url=profile.get('picture')))])
+
+    def _oauth_finish_youtube(self, code):
+        """Google gives access to one channel: the one chosen on the consent screen."""
+        oauth = self._oauth()
+        tokens = oauth.user_token(code, self.platform_id._oauth_redirect_uri())
+        channel = oauth.profile(tokens['access_token'])
+        self._set_lines([(self.platform_id, dict(
+            tokens, external_id=channel['external_id'], name=channel['name'],
+            category=channel['username'] if str(channel['username']).startswith('@')
+            else self.env._('YouTube channel'),
+            picture_url=channel['avatar_url']))])
 
     def _set_lines(self, entries):
         """Store the accounts found, as (platform, values) pairs, for the user to pick."""

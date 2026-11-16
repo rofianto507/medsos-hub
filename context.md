@@ -1,7 +1,7 @@
 # Medsos — Project Context
 
 > Ringkasan project untuk melanjutkan pengembangan (manusia maupun AI agent).
-> Terakhir diperbarui: **2026-11-11** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM; connector Facebook, Instagram, Threads, X, TikTok dengan OAuth "Connect Account"; semua perubahan sampai 2026-11-11 sudah di-commit).
+> Terakhir diperbarui: **2026-11-16** — versi modul **19.0.1.1.0** (generator konten berbasis AI/LLM; connector Facebook, Instagram, Threads, X, TikTok, LinkedIn, YouTube dengan OAuth "Connect Account"; YouTube belum di-commit).
 
 ---
 
@@ -84,6 +84,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     │   ├── prompts.py             ← prompt bawaan per platform (PLATFORM_PROMPTS) + TONES, VARIANT_COUNTS
     │   ├── meta.py                ← FacebookConnector, InstagramConnector, ThreadsConnector
     │   ├── linkedin.py            ← LinkedInOAuth + LinkedInConnector (Posts API, profil pribadi)
+    │   ├── youtube.py             ← YouTubeOAuth + YouTubeConnector (Data API v3: upload Shorts, statistik, komentar)
     │   ├── x.py                   ← XConnector (API v2)
     │   └── tiktok.py              ← TikTokConnector (Content Posting API v2)
     ├── models/
@@ -106,6 +107,8 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
     ├── security/                  ← security.xml (privilege + 2 grup + rule multi-company), ir.model.access.csv
     ├── i18n/                      ← medsos.pot, id.po
     ├── tests/test_generator.py    ← 9 unit test (post_install, LLM di-mock): generator, wizard publish, engagement
+    ├── tests/test_linkedin.py     ← 16 unit test LinkedIn (API di-mock): escape teks, OAuth, publish teks/gambar/video, token, cron
+    ├── tests/test_youtube.py      ← 14 unit test YouTube (API di-mock): OAuth, refresh token, upload Shorts, kuota, insight, komentar
     ├── tests/test_features.py     ← 31 unit test: LLMClient (retry 5xx, list_models, model), top-up varian, Settings AI, hapus generate, thumbnail media, link FB, PKCE X
     └── static/
         ├── description/           ← icon.png (256²), banner.png (560×280), index.html
@@ -124,7 +127,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
 
 | Model | Fungsi | Field kunci |
 |---|---|---|
-| `medsos.platform` | Master platform (5 record default, `noupdate`) | `code` (facebook/instagram/threads/x/tiktok, unik), `provider`, `api_base_url`, `api_version`, `app_id`/`app_secret` (grup manager), batas: `max_caption_length`, `max_hashtags`, `max_media_count`, `max_video_duration`, `support_*`, `ai_prompt` (kosong = prompt bawaan `services/prompts.py`) |
+| `medsos.platform` | Master platform (7 record default, `noupdate`) | `code` (facebook/instagram/threads/x/tiktok/linkedin/youtube, unik), `provider`, `api_base_url`, `api_version`, `app_id`/`app_secret` (grup manager), batas: `max_caption_length`, `max_hashtags`, `max_media_count`, `max_video_duration`, `support_*`, `ai_prompt` (kosong = prompt bawaan `services/prompts.py`) |
 | `medsos.account` | Akun bisnis per platform (mail.thread) | `platform_id`, `external_id` (Page ID / IG Business ID / Threads ID / X ID / TikTok open_id), `access_token`/`refresh_token` (grup manager), `token_expiry`, `token_status` (compute), `state` (draft/connected/error/disabled), `followers_count`, statistik agregat |
 | `medsos.content.category` | Kategori konten (menu Configuration › Categories) | `name` unik |
 | `medsos.hashtag` | Pustaka hashtag (disimpan tanpa `#`); dikirim ke AI sebagai "preferred hashtags" | `platform_ids` (kosong = semua platform) |
@@ -204,6 +207,8 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
 | Instagram | Graph `v23.0`. Container `/{ig}/media` (image_url / REELS video_url / STORIES / CAROUSEL children) → cek `status_code` → `/{ig}/media_publish`. Insight: `reach,saved,shares,views,total_interactions` (fallback). `impressions` IG sudah diganti `views`. Gambar harus JPEG & URL publik. |
 | Threads | `graph.threads.com/v1.0`. Container `/{user}/threads` (TEXT/IMAGE/VIDEO/CAROUSEL) → `/threads_publish`. Carousel: tunggu tiap item `FINISHED` dulu, kalau tidak Threads menjawab "Invalid parameter". Insight: `views,likes,replies,reposts,quotes,shares`. Refresh: `refresh_access_token?grant_type=th_refresh_token`. |
 | X | `api.x.com/2`, OAuth2 user token ("Continue with X", PKCE). Upload gambar `POST /2/media/upload` (multipart) → `POST /2/tweets`. **Video belum didukung** (perlu chunked upload). Insight: `public_metrics` (+`non_public_metrics` bila tersedia). Refresh: `/2/oauth2/token`. |
+| LinkedIn | `api.linkedin.com` (`/rest/posts`, `/rest/images`, `/rest/videos`, `/v2/userinfo`), OAuth 2.0 tanpa PKCE, profil pribadi. Tanpa insight/komentar. Detail di bagian OAuth. |
+| YouTube | `www.googleapis.com/youtube/v3` + upload resumable `/upload/youtube/v3/videos` (POST `uploadType=resumable` → header `Location` → PUT file). OAuth Google (`access_type=offline`, `prompt=consent`). Insight: `videos?part=statistics` (views/likes/comments). Komentar: `commentThreads` + `comments?parentId`. Detail di bagian OAuth. |
 | TikTok | `open.tiktokapis.com/v2`. `creator_info/query` (privacy) → `post/publish/video/init` atau `content/init` (PHOTO) dengan `PULL_FROM_URL` → `status/fetch`. Insight: `video/query` (view, like, comment, share). Domain URL media wajib diverifikasi; app belum audit hanya bisa `SELF_ONLY`. |
 
 ### Connect Facebook / Instagram (wizard `medsos.connect.wizard`, `FacebookOAuth` di `meta.py`)
@@ -245,6 +250,18 @@ Interface: `fetch_profile()`, `refresh_token()`, `publish(post)` → `{external_
   token benar-benar habis; hubungkan ulang lewat Connect Account. **Tanpa insight & komentar** (`NO_INSIGHT_PLATFORMS`
   di `medsos_post.py`; scope statistik terbatas). Batas 3000 karakter / 3-5 hashtag adalah pengetahuan umum, belum
   ada di dokumentasi resmi yang dibaca. Callback: `https://erp.selstudio.id/medsos/oauth/linkedin/callback`.
+- **YouTube** (dibuat 2026-11-16, **belum diuji ke API asli**, hanya mock): tombol "Continue with YouTube"
+  (`YouTubeOAuth` + `YouTubeConnector` di `services/youtube.py`). OAuth client Google Cloud tipe "Web application",
+  YouTube Data API v3 aktif, scope `youtube.upload` + `youtube.readonly`. Token akses **1 jam**, di-refresh otomatis
+  dengan refresh token (tidak berubah); `prompt=consent` agar Google selalu memberi refresh token. Selama layar
+  persetujuan berstatus **Testing**, refresh token hanya **7 hari** (error `invalid_grant` → pesan "connect again").
+  Upload = **Short** (vertikal/persegi, maks 3 menit): judul = baris pertama caption (maks 100), `#Shorts` ditambah ke
+  deskripsi bila `post_type != 'video'`; `youtube_privacy` per post (default public; project API yang belum
+  diverifikasi Google bisa dipaksa private). **Kuota**: `videos.insert` 1.600 unit dari 10.000/hari (~6 video/hari);
+  error `quotaExceeded` dijelaskan. Hanya video (tanpa gambar/teks); satu video per post (`_media_plan`). Insight &
+  komentar didukung (`COMMENT_PLATFORMS`). Callback: `https://erp.selstudio.id/medsos/oauth/youtube/callback`.
+  Halaman Privacy memuat pernyataan Google API Services User Data Policy (Limited Use). Helper bersama `_send`,
+  `_json`, `_binary(_with_type)` kini ada di `BaseConnector` (dipakai LinkedIn & YouTube).
 - **TikTok** (Login Kit): tombol "Continue with TikTok" di wizard yang sama (`TikTokOAuth` di `tiktok.py`).
   Redirect URI wajib HTTPS (localhost tidak bisa) → uji di live `https://erp.selstudio.id/medsos/oauth/tiktok/callback`.
   Access token **24 jam** (bukan 2 jam seperti dugaan awal), di-refresh otomatis oleh `TikTokConnector.token`
@@ -338,9 +355,9 @@ versi & metrik. Versi API bisa diubah per platform tanpa ubah kode (field `api_v
 ## 9. Status & Roadmap
 
 **Selesai (v19.0.1.1.0):** master data lengkap, generator konten berbasis LLM (multi-provider, prompt per platform, banyak varian), wizard preview, lapisan konten generate → publikasi per akun,
-penjadwalan + kalender, connector 5 platform, cron publish/insight/token, log API, analitik
+penjadwalan + kalender, connector 7 platform, cron publish/insight/token, log API, analitik
 (pivot/graph), security 2 level + multi-company, i18n Indonesia, aset Apps Store dasar, 9 unit test.
-Sudah terinstall di DB `medsos`; 40 test lulus terakhir pada 2026-11-11.
+Sudah terinstall di DB `medsos`; 70 test lulus terakhir pada 2026-11-16.
 
 **Ditambahkan 2026-10-28..30 (sudah di-commit, belum ada test otomatis):** thumbnail media (gambar + frame video dari browser) & dialog detail media;
 hapus model Tag; hapus konten generate; kartu preview generate; top-up varian bila LLM kurang; retry 5xx;

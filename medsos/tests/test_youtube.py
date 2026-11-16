@@ -1,0 +1,231 @@
+import json
+from datetime import timedelta
+from unittest.mock import patch
+from urllib.parse import parse_qs, urlparse
+
+from odoo import fields
+from odoo.tests import TransactionCase, tagged
+
+from odoo.addons.medsos.services.base import MedsosApiError
+from odoo.addons.medsos.services.youtube import YouTubeOAuth
+
+
+class _Resp:
+    def __init__(self, data=None, status=200, headers=None):
+        self._data = data
+        self.status_code = status
+        self.headers = headers or {}
+        self.text = json.dumps(data) if data is not None else ''
+
+    def json(self):
+        if self._data is None:
+            raise ValueError('no body')
+        return self._data
+
+
+def _comment(cid, text, parent=None):
+    return {'id': cid, 'snippet': {'textOriginal': text, 'authorDisplayName': 'Ann',
+                                   'publishedAt': '2026-11-16T10:30:00Z', 'likeCount': 2,
+                                   **({'parentId': parent} if parent else {})}}
+
+
+@tagged('post_install', '-at_install')
+class TestYouTube(TransactionCase):
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.platform = cls.env['medsos.platform'].search([('code', '=', 'youtube')])
+        cls.platform.sudo().write({'app_id': ' CID ', 'app_secret': ' SEC '})
+        cls.account = cls.env['medsos.account'].create({
+            'name': 'My Channel', 'platform_id': cls.platform.id, 'external_id': 'UC123',
+            'state': 'connected', 'access_token': 'AT', 'refresh_token': 'RT',
+            'token_expiry': fields.Datetime.now() + timedelta(minutes=50)})
+        cls.content = cls.env['medsos.content'].create({'name': 'YouTube test'})
+
+    def setUp(self):
+        super().setUp()
+        self.calls = []
+        self.upload_error = None
+        patcher = patch('odoo.addons.medsos.services.base.requests.request', side_effect=self._fake)
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def _fake(self, method, url, **kwargs):
+        self.calls.append((method, url, kwargs))
+        if url == 'https://oauth2.googleapis.com/token':
+            if kwargs['data']['grant_type'] == 'refresh_token':
+                return _Resp({'access_token': 'AT-REFRESHED', 'expires_in': 3599})
+            return _Resp({'access_token': 'AT-NEW', 'refresh_token': 'RT-NEW', 'expires_in': 3599})
+        if url.endswith('/youtube/v3/channels'):
+            return _Resp({'items': [{'id': 'UC123', 'snippet': {
+                'title': 'My Channel', 'customUrl': '@mychannel',
+                'thumbnails': {'default': {'url': 'https://img/a.png'}}},
+                'statistics': {'subscriberCount': '120', 'videoCount': '7'}}]})
+        if url.endswith('/upload/youtube/v3/videos'):
+            if self.upload_error:
+                return _Resp({'error': {'code': 403, 'message': 'The request cannot be completed.',
+                                        'errors': [{'reason': self.upload_error}]}}, 403)
+            return _Resp(None, 200, {'Location': 'https://upload.test/session1'})
+        if url == 'https://upload.test/session1':
+            return _Resp({'id': 'VID1', 'status': {'privacyStatus': 'public'}})
+        if url.endswith('/youtube/v3/videos'):
+            return _Resp({'items': [{'statistics': {'viewCount': '90', 'likeCount': '9', 'commentCount': '3'}}]})
+        if url.endswith('/youtube/v3/commentThreads'):
+            return _Resp({'items': [
+                {'snippet': {'totalReplyCount': 1, 'topLevelComment': _comment('c1', 'Great!')},
+                 'replies': {'comments': [_comment('c1.r1', 'Thanks', 'c1')]}},
+                {'snippet': {'totalReplyCount': 2, 'topLevelComment': _comment('c2', 'Nice')},
+                 'replies': {'comments': [_comment('c2.r1', 'one', 'c2')]}},
+            ]})
+        if url.endswith('/youtube/v3/comments'):
+            return _Resp({'items': [_comment('c2.r1', 'one', 'c2'), _comment('c2.r2', 'two', 'c2')]})
+        return _Resp({'error': {'message': f'unexpected {url}'}}, 404)
+
+    def _post(self, caption='Hello', media=('video',), **vals):
+        post = self.env['medsos.post'].create(dict({
+            'account_id': self.account.id, 'content_id': self.content.id, 'caption': caption,
+            'post_type': 'reel'}, **vals))
+        for index, kind in enumerate(media):
+            post.media_ids |= self.env['medsos.media'].create({
+                'content_id': self.content.id, 'name': f'm{index}', 'media_type': kind,
+                'external_url': f'https://example.com/m{index}'})
+        return post
+
+    def _publish(self, post, mimetype='video/mp4'):
+        with patch.object(type(self.env['medsos.media']), '_get_binary', lambda s: (b'0123456789', mimetype)):
+            return self.account._get_connector().publish(post)
+
+    def test_authorize_url_asks_for_a_refresh_token(self):
+        url = YouTubeOAuth(self.platform).authorize_url('st', 'https://odoo.test/medsos/oauth/youtube/callback')
+        parsed = urlparse(url)
+        query = parse_qs(parsed.query)
+        self.assertEqual(f'{parsed.scheme}://{parsed.netloc}{parsed.path}',
+                         'https://accounts.google.com/o/oauth2/v2/auth')
+        self.assertEqual(query['client_id'], ['CID'])
+        self.assertEqual(query['access_type'], ['offline'])
+        self.assertEqual(query['prompt'], ['consent'])
+        self.assertIn('https://www.googleapis.com/auth/youtube.upload', query['scope'][0])
+        self.platform.sudo().app_secret = ''
+        with self.assertRaises(MedsosApiError):
+            YouTubeOAuth(self.platform).authorize_url('st', 'https://odoo.test/cb')
+
+    def test_connect_wizard_creates_the_account(self):
+        self.account.unlink()
+        wizard = self.env['medsos.connect.wizard'].create({'platform_id': self.platform.id})
+        self.assertTrue(wizard.oauth_supported)
+        self.assertTrue(wizard.action_start()['url'].startswith('https://accounts.google.com/'))
+        wizard._oauth_finish('CODE')
+        line = wizard.line_ids
+        self.assertEqual((line.external_id, line.name, line.sudo().access_token, line.sudo().refresh_token),
+                         ('UC123', 'My Channel', 'AT-NEW', 'RT-NEW'))
+        wizard.action_add()
+        account = self.env['medsos.account'].search([('platform_id', '=', self.platform.id)])
+        self.assertEqual((account.external_id, account.state), ('UC123', 'connected'))
+        self.assertTrue(account.token_expiry > fields.Datetime.now() + timedelta(minutes=50))
+
+    def test_no_refresh_token_is_refused(self):
+        with patch('odoo.addons.medsos.services.base.requests.request',
+                   return_value=_Resp({'access_token': 'A', 'expires_in': 3599})):
+            with self.assertRaises(MedsosApiError):
+                YouTubeOAuth(self.platform).user_token('CODE', 'https://odoo.test/cb')
+
+    def test_fetch_profile(self):
+        values = self.account._get_connector().fetch_profile()
+        self.assertEqual((values['external_id'], values['username'], values['followers_count'],
+                          values['media_count']), ('UC123', '@mychannel', 120, 7))
+        self.assertEqual(values['profile_url'], 'https://www.youtube.com/@mychannel')
+
+    def test_expiring_token_is_renewed_first(self):
+        self.account.token_expiry = fields.Datetime.now() + timedelta(minutes=2)
+        self.account._get_connector().fetch_profile()
+        self.assertEqual(self.account.sudo().access_token, 'AT-REFRESHED')
+        self.assertEqual(self.account.sudo().refresh_token, 'RT')  # Google keeps the same one
+        channel_call = [c for c in self.calls if c[1].endswith('/channels')][0]
+        self.assertEqual(channel_call[2]['headers']['Authorization'], 'Bearer AT-REFRESHED')
+
+    def test_revoked_refresh_token_gives_a_clear_message(self):
+        self.account.token_expiry = fields.Datetime.now() - timedelta(minutes=1)
+        error = {'error': 'invalid_grant', 'error_description': 'Token has been expired or revoked.'}
+        with patch('odoo.addons.medsos.services.base.requests.request', return_value=_Resp(error, 400)):
+            with self.assertRaises(MedsosApiError) as ctx:
+                self.account._get_connector().fetch_profile()
+        self.assertIn('Connect the account again', str(ctx.exception))
+
+    def test_publish_short(self):
+        result = self._publish(self._post('Big news (soon)\nSecond line #odoo', link_url='https://a.com/p'))
+        session = [c for c in self.calls if c[1].endswith('/upload/youtube/v3/videos')][0]
+        self.assertEqual(session[2]['params'], {'uploadType': 'resumable', 'part': 'snippet,status'})
+        self.assertEqual(session[2]['headers']['X-Upload-Content-Length'], '10')
+        self.assertEqual(session[2]['headers']['Authorization'], 'Bearer AT')
+        body = session[2]['json']
+        self.assertEqual(body['snippet']['title'], 'Big news (soon)')
+        self.assertTrue(body['snippet']['description'].endswith('#Shorts'))
+        self.assertIn('https://a.com/p', body['snippet']['description'])
+        self.assertEqual(body['status']['privacyStatus'], 'public')
+        self.assertFalse(body['status']['selfDeclaredMadeForKids'])
+        upload = [c for c in self.calls if c[1] == 'https://upload.test/session1'][0]
+        self.assertEqual((upload[0], upload[2]['data']), ('PUT', b'0123456789'))
+        self.assertEqual(upload[2]['headers']['Content-Type'], 'video/mp4')
+        self.assertEqual(result['external_id'], 'VID1')
+        self.assertEqual(result['external_url'], 'https://www.youtube.com/shorts/VID1')
+
+    def test_regular_video_and_privacy(self):
+        result = self._publish(self._post('A long video', post_type='video', youtube_privacy='unlisted'),
+                               mimetype='application/octet-stream')
+        session = [c for c in self.calls if c[1].endswith('/upload/youtube/v3/videos')][0]
+        self.assertEqual(session[2]['json']['status']['privacyStatus'], 'unlisted')
+        self.assertNotIn('#Shorts', session[2]['json']['snippet']['description'])
+        self.assertEqual(session[2]['headers']['X-Upload-Content-Type'], 'video/mp4')
+        self.assertEqual(result['external_url'], 'https://www.youtube.com/watch?v=VID1')
+
+    def test_title_is_the_first_line_cut_at_100(self):
+        post = self._post('x' * 150 + '\nrest')
+        title = self.account._get_connector()._title(post)
+        self.assertEqual(len(title), 100)
+        self.assertTrue(title.endswith('…'))
+        self.assertEqual(self.account._get_connector()._title(self._post('a <b> c')), 'a b c')
+
+    def test_quota_error_is_explained(self):
+        self.upload_error = 'quotaExceeded'
+        with self.assertRaises(MedsosApiError) as ctx:
+            self._publish(self._post())
+        self.assertIn('quota', str(ctx.exception))
+
+    def test_video_is_required(self):
+        with self.assertRaises(MedsosApiError):
+            self._publish(self._post(media=()))
+        with self.assertRaises(Exception):
+            self._post(media=('image',)).action_publish_now()  # the platform does not take images
+
+    def test_insights(self):
+        post = self._post()
+        post.external_id = 'VID1'
+        result = self.account._get_connector().fetch_insights(post)
+        self.assertEqual((result['views'], result['likes'], result['comments']), (90, 9, 3))
+        call = [c for c in self.calls if c[1].endswith('/youtube/v3/videos')][0]
+        self.assertEqual(call[2]['params'], {'part': 'statistics', 'id': 'VID1'})
+
+    def test_comments_with_all_replies(self):
+        post = self._post()
+        post.external_id = 'VID1'
+        self.assertTrue(post.supports_comments)
+        comments = self.account._get_connector().fetch_comments(post)
+        self.assertEqual([c['external_id'] for c in comments], ['c1', 'c1.r1', 'c2', 'c2.r1', 'c2.r2'])
+        self.assertEqual(comments[0]['reply_count'], 1)
+        self.assertEqual(comments[1]['parent_external_id'], 'c1')
+        self.assertEqual(comments[0]['message'], 'Great!')
+        self.assertEqual(comments[0]['created_time'].isoformat(), '2026-11-16T10:30:00')
+        self.assertEqual(comments[0]['permalink_url'], 'https://www.youtube.com/watch?v=VID1&lc=c1')
+
+    def test_generate_wizard_posts_one_video_and_no_images(self):
+        video = self.env['medsos.media'].create({
+            'content_id': self.content.id, 'name': 'v', 'media_type': 'video', 'external_url': 'https://e.com/v'})
+        video2 = video.copy({'name': 'v2'})
+        image = self.env['medsos.media'].create({
+            'content_id': self.content.id, 'name': 'i', 'media_type': 'image', 'external_url': 'https://e.com/i'})
+        wizard = self.env['medsos.generate.wizard']
+        media, reasons = wizard._media_plan(video | video2 | image, self.platform)
+        self.assertEqual(media, video)
+        self.assertEqual(len(reasons), 2)
+        self.assertEqual(wizard._auto_post_type(media, self.platform), 'reel')

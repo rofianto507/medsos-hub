@@ -43,7 +43,7 @@ class TestLinkedIn(TransactionCase):
         super().setUp()
         self.calls = []
         self.video_status = ['AVAILABLE']
-        patcher = patch('odoo.addons.medsos.services.linkedin.requests.request', side_effect=self._fake)
+        patcher = patch('odoo.addons.medsos.services.base.requests.request', side_effect=self._fake)
         patcher.start()
         self.addCleanup(patcher.stop)
         sleeper = patch('odoo.addons.medsos.services.linkedin.time.sleep')
@@ -200,7 +200,7 @@ class TestLinkedIn(TransactionCase):
     def test_api_error_message(self):
         def fail(method, url, **kwargs):
             return _Resp({'status': 403, 'code': 'ACCESS_DENIED', 'message': 'Not enough permissions'}, 403)
-        with patch('odoo.addons.medsos.services.linkedin.requests.request', side_effect=fail):
+        with patch('odoo.addons.medsos.services.base.requests.request', side_effect=fail):
             with self.assertRaisesRegex(MedsosApiError, 'ACCESS_DENIED - Not enough permissions'):
                 self._publish(self._post('Hello'))
 
