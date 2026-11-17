@@ -76,6 +76,7 @@ repo_medsos/                       ← root repo (branch 19.0) — modul langsun
 ├── .gitignore
 └── medsos/
     ├── __manifest__.py            ← license, price, currency, images, support
+    ├── doc/index.rst              ← dokumentasi Apps Store (instalasi, konfigurasi, setup platform, batasan)
     ├── __init__.py                ← import services, models, wizard
     ├── services/                  ← lapisan API (tanpa ORM model)
     │   ├── __init__.py            ← registry CONNECTORS + get_connector(account)
@@ -404,7 +405,7 @@ User reviewer untuk App Review sudah ada di server live.
    search memakai hak user (rule multi-company berlaku), `_check_access()` wajib grup Medsos User. Maks. 3 tahun.
 6. ~~Komentar/inbox~~ — selesai (`medsos.comment`).
 7. Validasi media sebelum publish: JPEG IG dan FPS/durasi TikTok sudah; ukuran & rasio per platform belum.
-8. Info modul (manifest, index.html, ikon, banner) sudah diperbarui 2026-11-16 untuk 7 platform; 6 screenshot (`*_screenshot.png`, diambil dari DB demo `medsos_demo` berisi data contoh 'Kopi Senja', bukan data asli) sudah dipasang di `images` + index.html. Sisa: `doc/index.rst`, lalu push ke GitHub branch `19.0` & submit. DB `medsos_demo` boleh dihapus kapan saja (login admin/admin, hanya data contoh).
+8. Info modul (manifest, index.html, ikon, banner) sudah diperbarui 2026-11-16 untuk 7 platform; 6 screenshot (`*_screenshot.png`, diambil dari DB demo `medsos_demo` berisi data contoh 'Kopi Senja', bukan data asli) sudah dipasang di `images` + index.html. Dokumentasi Apps Store `medsos/doc/index.rst` sudah ada (2026-11-17; tervalidasi docutils tanpa warning). Sisa: push ke GitHub branch `19.0` & submit. DB `medsos_demo` boleh dihapus kapan saja (login admin/admin, hanya data contoh).
 9. Settings: bagian AI sudah ada; tambahkan `medsos.public_base_url` & `medsos.insight_days` ke halaman yang sama.
 10. ~~Unit test untuk fitur baru~~ — selesai 2026-11-11 (`tests/test_features.py`, total 40 test lulus). Belum ada test untuk connector TikTok/Threads/dashboard/komentar.
 11. Validasi server untuk `medsos.media` (hanya gambar/video; saat ini hanya filter picker di UI) dan thumbnail untuk media yang hanya punya `external_url`.
