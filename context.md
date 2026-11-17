@@ -13,7 +13,7 @@
 | Nama tampilan | Medsos Hub (tagline: Social Media Content Hub) |
 | Odoo | **19.0** (Community/Enterprise) |
 | Author / Maintainer | Sel Studio — https://selstudio.id — support@selstudio.id |
-| Lisensi | **OPL-1** (berbayar, `price: 99.0`, `currency: USD` — harga sementara) |
+| Lisensi | **OPL-1** (berbayar, `price: 129.0`, `currency: USD` — harga rilis pertama; rencana naik ke 149 setelah ulasan dan platform lolos review) |
 | Kategori | Marketing/Social Marketing |
 | Dependensi | `base`, `web`, `mail` (+ python `requests`) |
 | Target | Dipublish di **Odoo Apps Store** |

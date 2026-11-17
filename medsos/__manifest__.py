@@ -77,7 +77,7 @@ Medsos Hub - Social Media Content Hub
         'static/description/connect_screenshot.png',
     ],
     'license': 'OPL-1',
-    'price': 99.0,
+    'price': 129.0,
     'currency': 'USD',
     'installable': True,
     'application': True,
