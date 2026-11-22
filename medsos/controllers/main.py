@@ -84,7 +84,10 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
         html = (
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>'
             '<meta name="viewport" content="width=device-width, initial-scale=1"/>'
-            f'<title>{escape(title)} - Medsos Hub</title><style>{self.LEGAL_CSS}</style></head>'
+            f'<title>{escape(title)} - Medsos Hub</title>'
+            '<link rel="icon" type="image/png" href="/medsos/static/description/favicon.png"/>'
+            '<link rel="apple-touch-icon" href="/medsos/static/description/apple-touch-icon.png"/>'
+            f'<style>{self.LEGAL_CSS}</style></head>'
             f'<body><header><div class="bar"><span class="brand">Medsos Hub</span>'
             f'<nav>{links}</nav></div></header>'
             f'<main><h1>{escape(title)}</h1>{body}</main>'

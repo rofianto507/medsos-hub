@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <menuitem id="menu_medsos_root" name="Medsos" sequence="1"
+    <menuitem id="menu_medsos_root" name="Medsos Hub" sequence="1"
               web_icon="medsos,static/description/icon.png"
               groups="medsos.group_medsos_user"/>
 

@@ -1063,8 +1063,13 @@ msgid "Media Type"
 msgstr "Tipe Media"
 
 #. module: medsos
-#: model:ir.ui.menu,name:medsos.menu_medsos_root model:res.groups.privilege,name:medsos.privilege_medsos model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+#: model:res.groups.privilege,name:medsos.privilege_medsos model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Medsos"
+msgstr ""
+
+#. module: medsos
+#: model:ir.ui.menu,name:medsos.menu_medsos_root
+msgid "Medsos Hub"
 msgstr ""
 
 #. module: medsos
