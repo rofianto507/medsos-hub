@@ -36,7 +36,7 @@ comments) back into one dashboard — all inside Odoo.
 | Platform | Publishing | Insights | Comments |
 |---|---|---|---|
 | ![](https://img.shields.io/badge/-Facebook-1877F2?logo=facebook&logoColor=white) | Text, link, photos, video | Yes | Yes |
-| ![](https://img.shields.io/badge/-Instagram-E4405F?logo=instagram&logoColor=white) | Image (PNG and WebP are converted to JPEG), carousel, reel, story | Yes | — |
+| ![](https://img.shields.io/badge/-Instagram-E4405F?logo=instagram&logoColor=white) | Image (PNG and WebP are converted to JPEG), carousel, reel, story | Yes | Yes |
 | ![](https://img.shields.io/badge/-Threads-000000?logo=threads&logoColor=white) | Text, image, video, carousel | Yes | Yes |
 | ![](https://img.shields.io/badge/-X-000000?logo=x&logoColor=white) | Text, images (video not yet) | Yes | — |
 | ![](https://img.shields.io/badge/-TikTok-000000?logo=tiktok&logoColor=white) | Video, photo post (Direct Post) | Yes | — |

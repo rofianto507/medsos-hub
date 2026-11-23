@@ -31,6 +31,7 @@ class TestInstagramPageLogin(_ApiCase):
         super().setUp()
         self.page_has_instagram = True
         self.refuse_instagram = False
+        self.comments = {'data': []}
         self.env['ir.config_parameter'].sudo().set_param('medsos.public_base_url', 'https://erp.example.com')
 
     def _fake(self, method, url, kwargs):
@@ -64,6 +65,8 @@ class TestInstagramPageLogin(_ApiCase):
         if url.endswith('/M1') and 'permalink' in params.get('fields', ''):
             return _Resp({'permalink': 'https://www.instagram.com/p/M1/', 'like_count': 4,
                           'comments_count': 1})
+        if url.endswith('/M1/comments'):
+            return _Resp(self.comments)
         if url.endswith('/M1/insights'):
             return _Resp({'data': [{'name': name, 'values': [{'value': value}]} for name, value in (
                 ('reach', 50), ('saved', 2), ('shares', 1), ('views', 80), ('total_interactions', 8))]})
@@ -239,3 +242,23 @@ class TestInstagramPageLogin(_ApiCase):
             media._jpeg_attachment()
         with self.assertRaisesRegex(UserError, 'Instagram accepts JPEG images'):
             self._post(media)._check_publishable()
+
+    def test_comments_are_read_with_their_replies(self):
+        post = self.env['medsos.post'].create({
+            'account_id': self.account.id, 'content_id': self.content.id, 'caption': 'Hi',
+            'external_id': 'M1', 'state': 'published'})
+        self.assertTrue(post.supports_comments)
+        self.comments = {'data': [
+            {'id': 'c1', 'text': 'Mantap', 'username': 'ann', 'timestamp': '2026-11-23T10:00:00+0000',
+             'like_count': 2, 'replies': {'data': [
+                 {'id': 'c1r1', 'text': 'Terima kasih', 'username': 'kopi',
+                  'timestamp': '2026-11-23T11:00:00+0000', 'like_count': 0}]}},
+            {'id': 'c2', 'text': 'Harga?', 'username': 'bob', 'timestamp': '2026-11-23T12:00:00+0000'}]}
+        comments = self.account._get_connector().fetch_comments(post)
+        self.assertEqual([(c['external_id'], c['parent_external_id']) for c in comments],
+                         [('c1', None), ('c1r1', 'c1'), ('c2', None)])
+        self.assertEqual((comments[0]['author_name'], comments[0]['reply_count'], comments[0]['like_count']),
+                         ('ann', 1, 2))
+        call = self._called('/M1/comments')[0]
+        self.assertTrue(call[1].startswith(f'{FB_GRAPH}/v26.0/'))
+        self.assertEqual(call[2]['params']['access_token'], 'PAGETOKEN')

@@ -22,7 +22,7 @@ Medsos Hub - Social Media Content Hub
   categories and posts, comment sentiment and the publishing queue.
 * Analytics: impressions, reach, views, likes, comments, shares, saves /
   bookmarks, engagement and engagement rate per post, account and content.
-* Comments inbox (Facebook, Threads, YouTube) with AI sentiment.
+* Comments inbox (Facebook, Instagram, Threads, YouTube) with AI sentiment.
 * English UI with a complete Indonesian translation.
 """,
     'category': 'Marketing/Social Marketing',

@@ -31,8 +31,8 @@ Overview
   content and category, with pivot and graph reports.
 * **Dashboard** - KPI cards with the change against the previous period, trend, best time
   to post, top platforms, categories and posts, comment sentiment and the publishing queue.
-* **Public response** - read the comments and replies of your posts (Facebook, Threads and
-  YouTube) and let the AI label their sentiment and summarize the response.
+* **Public response** - read the comments and replies of your posts (Facebook, Instagram,
+  Threads and YouTube) and let the AI label their sentiment and summarize the response.
 * **One-click "Connect Account"** (OAuth) for all seven platforms. Access tokens are
   refreshed automatically where the platform allows it.
 * English interface with a complete Indonesian translation.
@@ -271,7 +271,7 @@ Please read this before buying. The platforms decide what their APIs allow.
 * **Tokens** - Facebook Page tokens do not expire, but other platforms expire (LinkedIn after
   60 days without refresh, TikTok and YouTube access tokens are short-lived and renewed
   automatically). The account card warns you before a token that cannot be renewed expires.
-* **Comments** are read for Facebook, Threads and YouTube.
+* **Comments** are read for Facebook, Instagram, Threads and YouTube.
 * Captions are not cut automatically. If an AI caption is longer than the platform limit you
   are warned and the post is blocked until you shorten it.
 * API behaviour and metric names change from time to time. The API version of each platform
