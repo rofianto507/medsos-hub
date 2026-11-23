@@ -164,8 +164,10 @@ in the Instagram settings) linked to a Facebook Page (a new Page is free).
 #. In the Meta app, add the use case *Manage messaging & content on Instagram* and keep the
    *API setup with Facebook login*.
 #. Make sure the Facebook login of the app asks for ``instagram_basic``,
-   ``instagram_content_publish``, ``instagram_manage_comments`` and ``instagram_manage_insights``
-   next to the Page permissions (a Facebook Login for Business configuration lists them).
+   ``instagram_content_publish`` and ``instagram_manage_comments`` next to the Page permissions
+   (a Facebook Login for Business configuration lists them). Instagram reach and saves need
+   ``instagram_manage_insights``, which Meta does not offer in that configuration: likes and
+   comments are still read.
 #. Request the Instagram permissions through Meta App Review.
 #. *Medsos > Accounts > Connect Account > Facebook > Continue with Facebook*: the Instagram
    account linked to each Page appears next to it, ready to be added. No setting is needed.

@@ -129,12 +129,11 @@ Creator) account linked to that Page can be connected too. You choose the Page a
 Medsos Hub gets. With them the app receives:</p>
 <ul>
 <li>Basic profile (<code>instagram_basic</code>): account ID, username, name, profile picture and
-public counts (followers, following, posts), used to show which account is connected.</li>
+public counts (followers, following, posts), used to show which account is connected. Also the like and
+comment counts of the posts published through the app, used in the analytics.</li>
 <li>Posting (<code>instagram_content_publish</code>): the right to publish the photos, videos,
 carousels, reels and stories you prepare in the app to your Instagram account. Nothing is posted without
 your action.</li>
-<li>Insights (<code>instagram_manage_insights</code>): reach, views, saves and shares of the posts
-published through the app, used in the analytics.</li>
 <li>Comments (<code>instagram_manage_comments</code>): the app only reads the public comments of
 the posts it published (username, text and date), for the comment summary. It does not post, hide or
 delete comments.</li>
