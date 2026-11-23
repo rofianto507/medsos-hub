@@ -2,6 +2,30 @@ from odoo import api, fields, models
 
 from ..services.prompts import default_prompt
 
+INSTAGRAM_NOTE = ('Business/Creator account linked to a Facebook Page. Connect it with "Continue with '
+                  'Facebook": the account appears next to its Page. Account ID = Instagram Business Account ID. '
+                  'Media must be reachable through a public HTTPS URL. Images are sent as JPEG (PNG and WebP are '
+                  'converted automatically).')
+PREVIOUS_INSTAGRAM_NOTES = (
+    'Business/Creator account linked to a Facebook Page. Connect it with "Continue with Facebook": the account '
+    'appears next to its Page. Account ID = Instagram Business Account ID. Media must be reachable through a '
+    'public HTTPS URL. Images: JPEG only.',
+)
+INSTAGRAM_SCOPES = ('instagram_basic,instagram_content_publish,instagram_manage_insights,'
+                    'instagram_manage_comments,pages_show_list,pages_read_engagement')
+# values of the versions that tried the Instagram Login and the Unified Login (neither is open to
+# new Meta apps without a Page or a business portfolio): they are put back
+DISCARDED_INSTAGRAM_SCOPES = ('instagram_basic,instagram_content_publish,instagram_manage_comments,'
+                              'instagram_manage_insights')
+DISCARDED_INSTAGRAM_NOTES = (
+    'Business or Creator account, no Facebook Page needed.',
+)
+DISCARDED_INSTAGRAM_URLS = {
+    'api_base_url': ('https://graph.instagram.com',),
+    'auth_url': ('https://www.instagram.com/oauth/authorize',),
+    'token_url': ('https://api.instagram.com/oauth/access_token',),
+}
+
 PLATFORM_CODES = [
     ('facebook', 'Facebook'),
     ('instagram', 'Instagram'),
@@ -141,6 +165,31 @@ class MedsosPlatform(models.Model):
                 vals['brand_color'] = color
             if vals:
                 platform.write(vals)
+
+    @api.model
+    def _apply_instagram_page_login(self):
+        """Put the Instagram platform back to its Facebook Login values (records are noupdate).
+        Only the values of the discarded versions are replaced, so credentials and customized
+        values are kept."""
+        platform = self.search([('code', '=', 'instagram')], limit=1)
+        if not platform:
+            return
+        vals = {}
+        facebook = {
+            'api_base_url': 'https://graph.facebook.com',
+            'auth_url': 'https://www.facebook.com/v26.0/dialog/oauth',
+            'token_url': 'https://graph.facebook.com/v26.0/oauth/access_token',
+        }
+        for name, discarded in DISCARDED_INSTAGRAM_URLS.items():
+            if platform[name] in discarded:
+                vals[name] = facebook[name]
+        scopes = platform.scopes or ''
+        if 'instagram_business_' in scopes or scopes == DISCARDED_INSTAGRAM_SCOPES:
+            vals['scopes'] = INSTAGRAM_SCOPES
+        if (platform.note or '').startswith(DISCARDED_INSTAGRAM_NOTES) or platform.note in PREVIOUS_INSTAGRAM_NOTES:
+            vals['note'] = INSTAGRAM_NOTE
+        if vals:
+            platform.write(vals)
 
     def _get_ai_prompt(self):
         self.ensure_one()

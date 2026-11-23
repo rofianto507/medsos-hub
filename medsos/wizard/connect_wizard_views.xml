@@ -10,19 +10,13 @@
             <form string="Connect Account">
                 <field name="platform_code" invisible="1"/>
                 <field name="oauth_supported" invisible="1"/>
-                <field name="instagram_enabled" invisible="1"/>
                 <group>
                     <field name="platform_id" options="{'no_create': True, 'no_open': True}"/>
                     <field name="company_id" options="{'no_create': True, 'no_open': True}"
                            groups="base.group_multi_company"/>
                 </group>
                 <div invisible="platform_code != 'facebook'">
-                    <p invisible="instagram_enabled">
-                        Log in with the Facebook account that manages the Pages. Facebook asks which
-                        Pages this app may use and which permissions it gets. You then choose here the
-                        Pages to add. Their access tokens are created for you and do not expire.
-                    </p>
-                    <p invisible="not instagram_enabled">
+                    <p>
                         Log in with the Facebook account that manages the Pages. Facebook asks which
                         Pages this app may use and which permissions it gets. You then choose here the
                         Pages to add, and the Instagram accounts linked to them. Their access tokens are
@@ -89,7 +83,18 @@
                         in "Testing" status, the connection lasts 7 days.
                     </p>
                 </div>
-                <div invisible="oauth_supported">
+                <div invisible="platform_code != 'instagram'">
+                    <p>
+                        Instagram accounts are connected through their Facebook Page: click "Continue with
+                        Facebook" and choose the Page. The Instagram Business or Creator account linked to each
+                        Page appears next to it, ready to be added.
+                    </p>
+                    <p class="text-muted mb-0">
+                        Meta offers no Instagram login without a Facebook Page. If the account is not linked to a
+                        Page yet, link it first in the Instagram settings (a new Page is free).
+                    </p>
+                </div>
+                <div invisible="oauth_supported or platform_code == 'instagram'">
                     <p>
                         Logging in is not available yet for this platform. A Medsos manager adds the account
                         manually: the account ID and the access token created in the developer portal of the
@@ -115,8 +120,12 @@
                     <button name="action_start" type="object" string="Continue with YouTube"
                             class="btn-primary" icon="fa-youtube-play" data-hotkey="q"
                             invisible="platform_code != 'youtube'"/>
+                    <button name="action_start_with_facebook" type="object" string="Continue with Facebook"
+                            class="btn-primary" icon="fa-facebook" data-hotkey="q"
+                            invisible="platform_code != 'instagram'"/>
                     <button name="action_add_manually" type="object" string="Add Manually"
-                            class="btn-primary" data-hotkey="q" invisible="oauth_supported"
+                            class="btn-primary" data-hotkey="q"
+                            invisible="oauth_supported or platform_code == 'instagram'"
                             groups="medsos.group_medsos_manager"/>
                     <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
                 </footer>
@@ -146,12 +155,15 @@
                 </header>
                 <sheet>
                     <field name="step" invisible="1"/>
-                    <field name="instagram_enabled" invisible="1"/>
+                    <field name="has_instagram" invisible="1"/>
                     <div class="oe_title">
                         <h1><field name="display_name" readonly="1"/></h1>
                     </div>
                     <div class="alert alert-danger" role="alert" invisible="not error_message">
                         <field name="error_message"/>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not notice_message">
+                        <field name="notice_message"/>
                     </div>
                     <div invisible="step != 'select'">
                         <p class="text-muted" invisible="platform_code != 'threads'">
@@ -174,12 +186,12 @@
                             TikTok gave access to this account. Click "Add Account" to manage it here. An account
                             already connected is updated with a new token.
                         </p>
-                        <p class="text-muted" invisible="platform_code != 'facebook' or instagram_enabled">
+                        <p class="text-muted" invisible="platform_code != 'facebook' or has_instagram">
                             Facebook gave access to these Pages. Switch off the ones you do not want to manage
                             here, then click "Add Selected Pages". Pages already connected are updated with a
                             new token.
                         </p>
-                        <p class="text-muted" invisible="platform_code != 'facebook' or not instagram_enabled">
+                        <p class="text-muted" invisible="platform_code != 'facebook' or not has_instagram">
                             Facebook gave access to these Pages and to the Instagram accounts linked to them.
                             Switch off the ones you do not want to manage here, then click "Add Selected
                             Pages". Accounts already connected are updated with a new token.
@@ -190,12 +202,12 @@
                                 <field name="picture_url" widget="image_url" options="{'size': [32, 32]}"
                                        nolabel="1"/>
                                 <field name="platform_id" options="{'no_open': True}"
-                                       column_invisible="not parent.instagram_enabled"/>
+                                       column_invisible="not parent.has_instagram"/>
                                 <field name="name"/>
                                 <field name="category"/>
                                 <field name="external_id" optional="hide"/>
                                 <field name="parent_external_id" optional="hide"
-                                       column_invisible="not parent.instagram_enabled"/>
+                                       column_invisible="not parent.has_instagram"/>
                                 <field name="tasks" optional="hide"/>
                                 <field name="connected_info"/>
                             </list>

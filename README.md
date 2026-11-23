@@ -36,7 +36,7 @@ comments) back into one dashboard — all inside Odoo.
 | Platform | Publishing | Insights | Comments |
 |---|---|---|---|
 | ![](https://img.shields.io/badge/-Facebook-1877F2?logo=facebook&logoColor=white) | Text, link, photos, video | Yes | Yes |
-| ![](https://img.shields.io/badge/-Instagram-E4405F?logo=instagram&logoColor=white) | Image (JPEG), carousel, reel, story | Yes | — |
+| ![](https://img.shields.io/badge/-Instagram-E4405F?logo=instagram&logoColor=white) | Image (PNG and WebP are converted to JPEG), carousel, reel, story | Yes | — |
 | ![](https://img.shields.io/badge/-Threads-000000?logo=threads&logoColor=white) | Text, image, video, carousel | Yes | Yes |
 | ![](https://img.shields.io/badge/-X-000000?logo=x&logoColor=white) | Text, images (video not yet) | Yes | — |
 | ![](https://img.shields.io/badge/-TikTok-000000?logo=tiktok&logoColor=white) | Video, photo post (Direct Post) | Yes | — |
@@ -62,7 +62,7 @@ The exact limits of each platform are described in
 - Publishing **calendar**, interval between accounts, *Publish Now* or schedule.
 - Scheduled actions publish on time and resume asynchronous publications (Instagram and Threads
   containers, TikTok and video processing).
-- Checks before publishing: account, caption length, media type, JPEG for Instagram, video
+- Checks before publishing: account, caption length, media type, video
   duration and orientation for YouTube Shorts, frame rate and duration for TikTok.
 - Every API call is logged on the post.
 
@@ -160,6 +160,7 @@ Full documentation (configuration, platform setup, limitations, troubleshooting)
 
 - **App review is yours to pass.** Meta (Facebook, Instagram, Threads) and TikTok require your developer
   app to be reviewed before people outside your team can log in or before posts are public.
+- Instagram needs a Business or Creator account linked to a Facebook Page: it is connected next to its Page with "Continue with Facebook".
 - X video upload is not supported yet, and the X API is billed per request.
 - An unaudited TikTok app can only publish to private accounts.
 - LinkedIn posts go to a personal profile; there are no insights or comments for LinkedIn.

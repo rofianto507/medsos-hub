@@ -10,6 +10,7 @@ from odoo.exceptions import UserError, ValidationError
 from ..services.base import MedsosApiError, MedsosPublishPending
 from ..services.llm import get_llm, parse_comment_analysis
 from ..services.prompts import comment_analysis_prompts
+from .medsos_content import JPEG_CONVERTIBLE
 
 _logger = logging.getLogger(__name__)
 
@@ -380,12 +381,13 @@ class MedsosPost(models.Model):
                 errors.append(self.env._('%(platform)s allows at most %(count)s media.',
                                          platform=platform.name, count=platform.max_media_count))
             if platform.code == 'instagram':
+                # Instagram accepts JPEG only: PNG, WebP, GIF... are converted when the post is sent
                 for media in rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file):
                     mimetype = media._get_attachment().mimetype
-                    if mimetype and mimetype != 'image/jpeg':
+                    if mimetype and mimetype not in JPEG_CONVERTIBLE:
                         errors.append(self.env._(
-                            'Instagram accepts JPEG images only, "%(name)s" is %(type)s.',
-                            name=media.name, type=mimetype))
+                            'Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), '
+                            '"%(name)s" is %(type)s.', name=media.name, type=mimetype))
             if platform.code == 'linkedin' and videos and (len(videos) > 1 or len(rec.media_ids) > 1):
                 errors.append(self.env._('LinkedIn posts either one video or images, not both.'))
             if rec.post_type == 'carousel' and len(rec.media_ids) < 2:
@@ -556,7 +558,7 @@ class MedsosPost(models.Model):
     def _publish(self):
         self.ensure_one()
         connector = self.account_id._get_connector()
-        if self.media_ids._ensure_access_tokens():
+        if self.media_ids._ensure_access_tokens(jpeg=self.platform_code == 'instagram'):
             self.env.cr.commit()  # the platform fetches the media from another connection
         try:
             result = connector.publish(self)

@@ -1,6 +1,9 @@
 import io
 import ipaddress
+import os
 from urllib.parse import quote, urlparse
+
+from PIL import Image, ImageOps
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
@@ -18,6 +21,31 @@ def _is_public_host(host):
     except ValueError:
         return True  # a domain name
     return ip.is_global
+
+
+# Image formats converted to JPEG for the platforms that accept JPEG only (Instagram)
+JPEG_CONVERTIBLE = ('image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/bmp', 'image/tiff')
+JPEG_COPY = 'Medsos JPEG copy'  # description of the converted attachments
+JPEG_MAX_BYTES = 8 * 1024 * 1024  # Instagram refuses images over 8 MB
+
+
+def _to_jpeg(raw):
+    """JPEG bytes of an image: transparency is laid on white, the EXIF rotation is applied and a
+    file over the Instagram limit is scaled down."""
+    image = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+    if image.mode in ('RGBA', 'LA') or (image.mode == 'P' and 'transparency' in image.info):
+        image = image.convert('RGBA')
+        flat = Image.new('RGB', image.size, (255, 255, 255))
+        flat.paste(image, mask=image.getchannel('A'))
+        image = flat
+    else:
+        image = image.convert('RGB')
+    while True:
+        out = io.BytesIO()
+        image.save(out, 'JPEG', quality=92, optimize=True)
+        if out.tell() <= JPEG_MAX_BYTES or max(image.size) <= 1080:
+            return out.getvalue()
+        image = image.resize((int(image.width * 0.8), int(image.height * 0.8)), Image.LANCZOS)
 
 
 class MedsosContent(models.Model):
@@ -260,15 +288,55 @@ class MedsosMedia(models.Model):
                 return None
         return video_info(io.BytesIO(attachment.raw or b''))
 
-    def _get_public_url(self, check_reachable=True):
+    def _jpeg_attachment(self):
+        """The file of an image as a JPEG (the file itself when it already is one). The converted
+        copy is kept and made again when the image changes."""
+        self.ensure_one()
+        attachment = self._get_attachment()
+        if not attachment or attachment.mimetype == 'image/jpeg':
+            return attachment
+        if attachment.mimetype not in JPEG_CONVERTIBLE:
+            raise UserError(self.env._('"%(name)s" is %(type)s, which cannot be converted to JPEG.',
+                                       name=self.name, type=attachment.mimetype or '?'))
+        Attachment = self.env['ir.attachment'].sudo()
+        name = f'{self.id}-{attachment.checksum}.jpg'
+        copies = Attachment.search([('res_model', '=', self._name), ('res_id', '=', self.id),
+                                    ('res_field', '=', False), ('description', '=', JPEG_COPY)])
+        copy = copies.filtered(lambda a: a.name == name)[:1]
+        (copies - copy).unlink()  # copies of an earlier version of the image
+        if not copy:
+            try:
+                raw = _to_jpeg(attachment.raw)
+            except (OSError, ValueError) as e:
+                raise UserError(self.env._('"%(name)s" cannot be converted to JPEG: %(error)s',
+                                           name=self.name, error=e)) from e
+            copy = Attachment.create({
+                'name': name, 'raw': raw, 'mimetype': 'image/jpeg', 'description': JPEG_COPY,
+                'res_model': self._name, 'res_id': self.id,
+            })
+        return copy
+
+    def _jpeg_copy_exists(self):
+        self.ensure_one()
+        checksum = self._get_attachment().checksum
+        return bool(self.env['ir.attachment'].sudo().search_count([
+            ('res_model', '=', self._name), ('res_id', '=', self.id), ('res_field', '=', False),
+            ('description', '=', JPEG_COPY), ('name', '=', f'{self.id}-{checksum}.jpg')]))
+
+    def _get_public_url(self, check_reachable=True, jpeg=False):
         """Public URL the platform servers can download the media from.
 
         ``check_reachable``: refuse a localhost / private address, which the platform cannot
-        download from (it then answers with an unclear "invalid image" error)."""
+        download from (it then answers with an unclear "invalid image" error).
+        ``jpeg``: for the platforms that accept JPEG only: an image of another format is served as
+        a JPEG copy."""
         self.ensure_one()
         if self.external_url:
             return self.external_url
-        attachment = self._get_attachment()
+        if jpeg and self.media_type == 'image':
+            attachment = self._jpeg_attachment()
+        else:
+            attachment = self._get_attachment()
         if not attachment:
             raise UserError(self.env._('Media "%s" has no file.', self.name))
         icp = self.env['ir.config_parameter'].sudo()
@@ -280,16 +348,24 @@ class MedsosMedia(models.Model):
                 'public HTTPS address of this Odoo, or fill in the Public URL of the media.',
                 name=self.name, url=base_url))
         token = attachment.generate_access_token()[0]
-        filename = quote(self.file_name or attachment.name or 'media')
-        return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{filename}?access_token={token}"
+        filename = self.file_name or attachment.name or 'media'
+        if attachment.mimetype == 'image/jpeg' and not filename.lower().endswith(('.jpg', '.jpeg')):
+            filename = os.path.splitext(filename)[0] + '.jpg'
+        return f"{base_url.rstrip('/')}/web/content/{attachment.id}/{quote(filename)}?access_token={token}"
 
-    def _ensure_access_tokens(self):
-        """Create the access token of the hosted files. Returns True when one was created: the
-        platform downloads the file while this transaction is still open, so the token must be
-        committed before the platform is called (otherwise it gets a 404)."""
+    def _ensure_access_tokens(self, jpeg=False):
+        """Create the access token of the hosted files (and the JPEG copies of the images when
+        ``jpeg``). Returns True when something was created: the platform downloads the file while
+        this transaction is still open, so it must be committed before the platform is called
+        (otherwise it gets a 404)."""
         created = False
         for rec in self.filtered(lambda m: m.file and not m.external_url):
-            attachment = rec._get_attachment()
+            if jpeg and rec.media_type == 'image':
+                existed = rec._get_attachment().mimetype == 'image/jpeg' or rec._jpeg_copy_exists()
+                attachment = rec._jpeg_attachment()
+                created = created or not existed
+            else:
+                attachment = rec._get_attachment()
             if attachment and not attachment.access_token:
                 attachment.generate_access_token()
                 created = True

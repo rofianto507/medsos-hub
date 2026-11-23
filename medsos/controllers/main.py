@@ -123,6 +123,25 @@ choose for each post. Nothing is posted without your action.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your TikTok password, your private messages, or videos of other users.</p>
+<h2>Data we receive from Instagram</h2>
+<p>When you connect a Facebook Page with "Continue with Facebook", the Instagram professional (Business or
+Creator) account linked to that Page can be connected too. You choose the Page and the permissions
+Medsos Hub gets. With them the app receives:</p>
+<ul>
+<li>Basic profile (<code>instagram_basic</code>): account ID, username, name, profile picture and
+public counts (followers, following, posts), used to show which account is connected.</li>
+<li>Posting (<code>instagram_content_publish</code>): the right to publish the photos, videos,
+carousels, reels and stories you prepare in the app to your Instagram account. Nothing is posted without
+your action.</li>
+<li>Insights (<code>instagram_manage_insights</code>): reach, views, saves and shares of the posts
+published through the app, used in the analytics.</li>
+<li>Comments (<code>instagram_manage_comments</code>): the app only reads the public comments of
+the posts it published (username, text and date), for the comment summary. It does not post, hide or
+delete comments.</li>
+<li>The access token of the linked Page, used only for the actions above.</li>
+</ul>
+<p>We do not receive your Instagram password or your direct messages, and we do not read posts of other
+accounts.</p>
 <h2>Data we receive from Threads</h2>
 <p>When you connect a Threads profile with "Continue with Threads", you choose which permissions
 Medsos Hub gets. With them the app receives:</p>
@@ -251,6 +270,15 @@ services permissions</strong>, select <strong>Medsos Hub</strong> and remove acc
 working immediately.</li>
 <li>Or email us as described above and we delete your TikTok data within 30 days.</li>
 </ol>
+<h2>Instagram accounts</h2>
+<ol>
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the Instagram account and delete (or
+archive) it. Its access token is removed.</li>
+<li>On Facebook or in the Meta Business Suite, remove <strong>Medsos Hub</strong> from your connected apps
+(<strong>Settings &gt; Business integrations</strong>). The access is revoked and Medsos Hub removes the
+token it holds.</li>
+<li>Or email us as described above and we delete your Instagram data within 30 days.</li>
+</ol>
 <h2>Threads profiles</h2>
 <ol>
 <li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the Threads profile and delete (or
@@ -314,8 +342,10 @@ The tokens stop working immediately.</li>
         if not payload or not payload.get('user_id'):
             return request.make_json_response({'error': 'invalid signed_request'}, status=400)
         user_id = str(payload['user_id'])
+        # the Instagram accounts connected next to a Page belong to the same Meta app and user
+        platforms = platform | env['medsos.platform'].search([('code', '=', 'instagram')], limit=1)
         accounts = env['medsos.account'].with_context(active_test=False).search([
-            ('platform_id', '=', platform.id), ('fb_user_id', '=', user_id)])
+            ('platform_id', 'in', platforms.ids), ('fb_user_id', '=', user_id)])
         # the Page tokens are the personal data we hold: remove them and stop using the accounts
         accounts.write({'access_token': False, 'refresh_token': False, 'token_expiry': False,
                         'state': 'disabled', 'active': False})

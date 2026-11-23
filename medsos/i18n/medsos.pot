@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 08:20+0000\n"
-"PO-Revision-Date: 2026-11-16 08:20+0000\n"
+"POT-Creation-Date: 2026-11-23 12:42+0000\n"
+"PO-Revision-Date: 2026-11-23 12:42+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "\"%(name)s\" cannot be converted to JPEG: %(error)s"
+msgstr ""
 
 #. module: medsos
 #. odoo-python
@@ -37,6 +43,12 @@ msgstr ""
 msgid ""
 "\"%(name)s\" is %(duration)s seconds: a YouTube Short lasts at most %(max)s "
 "seconds. Change the post type to \"Video\" to upload it as a regular video."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "\"%(name)s\" is %(type)s, which cannot be converted to JPEG."
 msgstr ""
 
 #. module: medsos
@@ -1837,6 +1849,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__has_instagram
+msgid "Has Instagram"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__has_message
@@ -2082,20 +2099,34 @@ msgid "Instagram"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__instagram_enabled
-msgid "Instagram Enabled"
-msgstr ""
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
-msgid "Instagram accepts JPEG images only, \"%(name)s\" is %(type)s."
+msgid ""
+"Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), "
+"\"%(name)s\" is %(type)s."
 msgstr ""
 
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "Instagram account"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Instagram accounts are connected through their Facebook Page: click \"Continue with\n"
+"                        Facebook\" and choose the Page. The Instagram Business or Creator account linked to each\n"
+"                        Page appears next to it, ready to be added."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid ""
+"Instagram accounts could not be read, so only the Pages are listed. The "
+"Instagram permissions may not be approved yet for the Meta app, or were not "
+"allowed in the login dialog."
 msgstr ""
 
 #. module: medsos
@@ -2407,14 +2438,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid ""
-"Log in with the Facebook account that manages the Pages. Facebook asks which\n"
-"                        Pages this app may use and which permissions it gets. You then choose here the\n"
-"                        Pages to add. Their access tokens are created for you and do not expire."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
-msgid ""
 "Log in with the Google account that owns the YouTube channel and allow the app to upload\n"
 "                        videos and read the statistics and comments. If the account has several channels, Google\n"
 "                        asks which one to use. The access token is renewed automatically."
@@ -2578,13 +2601,13 @@ msgid "Medsos"
 msgstr ""
 
 #. module: medsos
-#: model:ir.ui.menu,name:medsos.menu_medsos_root
-msgid "Medsos Hub"
+#: model:ir.model,name:medsos.model_medsos_dashboard
+msgid "Medsos Dashboard"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_dashboard
-msgid "Medsos Dashboard"
+#: model:ir.ui.menu,name:medsos.menu_medsos_root
+msgid "Medsos Hub"
 msgstr ""
 
 #. module: medsos
@@ -2632,6 +2655,13 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__meta
 msgid "Meta Graph API"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Meta offers no Instagram login without a Facebook Page. If the account is not linked to a\n"
+"                        Page yet, link it first in the Instagram settings (a new Page is free)."
 msgstr ""
 
 #. module: medsos
@@ -2874,6 +2904,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "Nothing to create: include at least one line."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__notice_message
+msgid "Notice Message"
 msgstr ""
 
 #. module: medsos
@@ -4129,6 +4164,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_connect_wizard_line__parent_external_id
 msgid "The Facebook Page linked to an Instagram account."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "The Facebook platform is not available."
 msgstr ""
 
 #. module: medsos

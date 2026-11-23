@@ -98,11 +98,14 @@ class FacebookOAuth(BaseConnector):
         field when the login did not grant the Instagram permissions: the Pages are then listed
         without it, so connecting Facebook keeps working."""
         fields = f'{self.PAGE_FIELDS},{self.INSTAGRAM_FIELD}' if instagram else self.PAGE_FIELDS
+        self.instagram_refused = False  # set when Meta refused the Instagram field (see below)
         try:
             pages = self._list_pages(user_token, fields)
-        except MedsosApiError:
+        except MedsosApiError as e:
             if fields == self.PAGE_FIELDS:
                 raise
+            _logger.info('Facebook: Meta refused the Instagram field of the Pages: %s', e)
+            self.instagram_refused = True
             fields = self.PAGE_FIELDS
             pages = self._list_pages(user_token, fields)
         # Pages owned by a business portfolio (e.g. a Page linked to Instagram) are left out of
@@ -463,6 +466,9 @@ class InstagramConnector(_ContainerMixin, _MetaGraphConnector):
 
     ``account.external_id`` = Instagram Business Account ID,
     ``account.access_token`` = Page (or user) token with instagram_content_publish permission.
+    The account is linked to a Facebook Page: "Continue with Facebook" lists it next to its Page.
+    Meta offers no Instagram login without a Page or a business portfolio to new apps (the
+    Instagram Login and the Unified Login were both tried), so the Page is required.
     """
 
     publish_endpoint = 'media_publish'
@@ -489,7 +495,7 @@ class InstagramConnector(_ContainerMixin, _MetaGraphConnector):
             payload.setdefault('media_type', 'VIDEO')
             payload['video_url'] = item._get_public_url()
         else:
-            payload['image_url'] = item._get_public_url()
+            payload['image_url'] = item._get_public_url(jpeg=True)  # Instagram accepts JPEG only
         return payload
 
     def _create_container(self, post):

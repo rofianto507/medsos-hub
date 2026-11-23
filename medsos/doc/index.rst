@@ -44,7 +44,7 @@ Supported content per platform
 Platform              Publishing (see *Limitations* for details)
 ====================  ==========================================================================
 Facebook Pages        Text, link, one or several photos, video
-Instagram Business    Image (JPEG), carousel, reel, story
+Instagram Business    Image (PNG/WebP are converted to JPEG), carousel, reel, story
 Threads               Text, image, video, carousel
 X (Twitter)           Text, images (video is not supported yet)
 TikTok                Video, photo post (Direct Post with the required creator options)
@@ -146,14 +146,37 @@ Your Odoo also publishes the pages some platforms ask for during app review:
 ``/medsos/data-deletion`` (data deletion instructions). Threads additionally uses
 ``/medsos/threads/uninstall`` and ``/medsos/threads/deletion``.
 
-Facebook and Instagram
-----------------------
+Facebook
+--------
 
 Create a Meta app, add the Facebook Login use case and fill the *App ID* and *App Secret*
 on the platform. Facebook Pages need the Page permissions to publish and read insights.
-Instagram needs an Instagram Business account linked to a Page and the Instagram permissions
-approved through Meta App Review. When asked which Pages the app may use, select them
-explicitly and tick every Page you want to connect.
+When asked which Pages the app may use, select them explicitly and tick every Page you want
+to connect.
+
+Instagram
+---------
+
+Instagram is connected through the Facebook Page it is linked to, with the same Meta app and the
+same login as Facebook. The account must be a *Business* or *Creator* account (free to switch to
+in the Instagram settings) linked to a Facebook Page (a new Page is free).
+
+#. In the Meta app, add the use case *Manage messaging & content on Instagram* and keep the
+   *API setup with Facebook login*.
+#. Make sure the Facebook login of the app asks for ``instagram_basic``,
+   ``instagram_content_publish``, ``instagram_manage_comments`` and ``instagram_manage_insights``
+   next to the Page permissions (a Facebook Login for Business configuration lists them).
+#. Request the Instagram permissions through Meta App Review.
+#. *Medsos > Accounts > Connect Account > Facebook > Continue with Facebook*: the Instagram
+   account linked to each Page appears next to it, ready to be added. No setting is needed.
+
+Until Meta approves the Instagram permissions, only people who have a role in the Meta app are asked
+for them. For everybody else only the Pages are listed, with a notice that the Instagram accounts
+could not be read.
+
+Meta has closed the Instagram login without a Facebook Page to new apps. The remaining
+alternative, the *Unified Login*, needs a Facebook account, a Meta business portfolio and the
+Instagram account added to that portfolio, which is harder than linking a Page.
 
 Threads
 -------
@@ -209,7 +232,7 @@ Usage
    **Analyze Comments** to label the sentiment and summarize the response.
 
 Before a post is accepted, the module checks the account, the caption length and the media
-(for example JPEG for Instagram, video duration and orientation for YouTube Shorts, frame rate
+(for example video duration and orientation for YouTube Shorts, frame rate
 and duration for TikTok).
 
 
@@ -242,7 +265,9 @@ Please read this before buying. The platforms decide what their APIs allow.
   Management API, which is not supported. Insights and comments are not available.
 * **YouTube** - videos only. Uploading a video costs 1,600 of the 10,000 daily API quota units
   (about six uploads per day). A Short must be vertical or square and at most 3 minutes.
-* **Instagram** - images must be JPEG and reachable at a public URL.
+* **Instagram** - Business or Creator accounts only, linked to a Facebook Page (Meta offers no
+  Instagram login without a Page to new apps). Images are sent as JPEG: PNG, WebP and GIF are converted for you, and the file must be reachable at a public URL.
+  Instagram gives no insights for carousels and allows 100 API posts per 24 hours.
 * **Tokens** - Facebook Page tokens do not expire, but other platforms expire (LinkedIn after
   60 days without refresh, TikTok and YouTube access tokens are short-lived and renewed
   automatically). The account card warns you before a token that cannot be renewed expires.

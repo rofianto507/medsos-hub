@@ -48,7 +48,7 @@
             <field name="support_carousel" eval="True"/>
             <field name="support_link" eval="False"/>
             <field name="recommended_ratio">4:5, 1:1 (feed), 9:16 (reels/story)</field>
-            <field name="note">Business/Creator account linked to a Facebook Page. Connect it with "Continue with Facebook": the account appears next to its Page. Account ID = Instagram Business Account ID. Media must be reachable through a public HTTPS URL. Images: JPEG only.</field>
+            <field name="note">Business/Creator account linked to a Facebook Page. Connect it with "Continue with Facebook": the account appears next to its Page. Account ID = Instagram Business Account ID. Media must be reachable through a public HTTPS URL. Images are sent as JPEG (PNG and WebP are converted automatically).</field>
         </record>
 
         <record id="platform_threads" model="medsos.platform">
@@ -176,4 +176,6 @@
 
     <!-- Branding of the account cards (only fills icons / colors still on the default) -->
     <function model="medsos.platform" name="_apply_branding"/>
+    <!-- Existing databases: Instagram goes back to its Facebook Login values (only discarded values are replaced) -->
+    <function model="medsos.platform" name="_apply_instagram_page_login"/>
 </odoo>

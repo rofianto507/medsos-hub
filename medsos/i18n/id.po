@@ -3290,12 +3290,6 @@ msgid "Instagram account"
 msgstr "Akun Instagram"
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Instagram accepts JPEG images only, \"%(name)s\" is %(type)s."
-msgstr "Instagram hanya menerima gambar JPEG, \"%(name)s\" bertipe %(type)s."
-
-#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_connect_wizard_line__parent_external_id
 msgid "The Facebook Page linked to an Instagram account."
 msgstr "Page Facebook yang terhubung dengan akun Instagram."
@@ -3356,14 +3350,6 @@ msgid ""
 "                            here, then click \"Add Selected Pages\". Pages already connected are updated with a\n"
 "                            new token."
 msgstr "Facebook memberi akses ke Page berikut. Matikan yang tidak ingin dikelola di sini, lalu klik \"Tambahkan Page Terpilih\". Page yang sudah terhubung akan diperbarui dengan token baru."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
-msgid ""
-"Log in with the Facebook account that manages the Pages. Facebook asks which\n"
-"                        Pages this app may use and which permissions it gets. You then choose here the\n"
-"                        Pages to add. Their access tokens are created for you and do not expire."
-msgstr "Login dengan akun Facebook yang mengelola Page. Facebook akan menanyakan Page mana yang boleh dipakai aplikasi ini dan izin apa yang diberikan. Setelah itu Anda memilih Page yang ingin ditambahkan di sini. Token aksesnya dibuat otomatis dan tidak kedaluwarsa."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -3476,11 +3462,6 @@ msgstr "Semua orang"
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__mutual_follow_friends model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__mutual_follow_friends
 msgid "Friends"
 msgstr "Teman"
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__instagram_enabled
-msgid "Instagram Enabled"
-msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -4303,3 +4284,63 @@ msgstr "\"%(name)s\" berdurasi %(duration)s detik: YouTube Shorts maksimal %(max
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "\"%(name)s\" is horizontal (%(width)s x %(height)s): a YouTube Short must be vertical or square. Change the post type to \"Video\" to upload it as a regular video."
 msgstr "\"%(name)s\" berorientasi horizontal (%(width)s x %(height)s): YouTube Shorts harus vertikal atau persegi. Ubah jenis post menjadi \"Video\" untuk mengunggahnya sebagai video biasa."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Meta offers no Instagram login without a Facebook Page. If the account is not linked to a\n"
+"                        Page yet, link it first in the Instagram settings (a new Page is free)."
+msgstr ""
+"Meta tidak menyediakan login Instagram tanpa Halaman Facebook. Jika akun belum tertaut ke\n"
+"                        Halaman, tautkan dulu di pengaturan Instagram (Halaman baru gratis)."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
+msgid ""
+"Instagram accounts are connected through their Facebook Page: click \"Continue with\n"
+"                        Facebook\" and choose the Page. The Instagram Business or Creator account linked to each\n"
+"                        Page appears next to it, ready to be added."
+msgstr ""
+"Akun Instagram dihubungkan lewat Halaman Facebook-nya: klik \"Lanjutkan dengan Facebook\" lalu\n"
+"                        pilih Halamannya. Akun Instagram Bisnis atau Kreator yang tertaut ke setiap Halaman\n"
+"                        muncul di sampingnya, siap ditambahkan."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "The Facebook platform is not available."
+msgstr "Platform Facebook tidak tersedia."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__notice_message
+msgid "Notice Message"
+msgstr "Pesan Pemberitahuan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__has_instagram
+msgid "Has Instagram"
+msgstr "Ada Instagram"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/connect_wizard.py:0
+msgid "Instagram accounts could not be read, so only the Pages are listed. The Instagram permissions may not be approved yet for the Meta app, or were not allowed in the login dialog."
+msgstr "Akun Instagram tidak bisa dibaca, sehingga hanya Halaman yang ditampilkan. Izin Instagram mungkin belum disetujui untuk aplikasi Meta, atau tidak diizinkan di dialog login."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "\"%(name)s\" cannot be converted to JPEG: %(error)s"
+msgstr "\"%(name)s\" tidak bisa dikonversi ke JPEG: %(error)s"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
+msgid "\"%(name)s\" is %(type)s, which cannot be converted to JPEG."
+msgstr "\"%(name)s\" berjenis %(type)s, yang tidak bisa dikonversi ke JPEG."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), \"%(name)s\" is %(type)s."
+msgstr "Instagram menerima gambar JPEG (PNG, WebP dan GIF dikonversi otomatis), \"%(name)s\" berjenis %(type)s."
