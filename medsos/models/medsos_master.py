@@ -20,6 +20,7 @@ class MedsosContentCategory(models.Model):
 class MedsosHashtag(models.Model):
     _name = 'medsos.hashtag'
     _description = 'Hashtag Library'
+    _inherit = ['medsos.company.guard']
     _order = 'sequence, name'
 
     name = fields.Char('Hashtag', required=True, help='Without the # sign.')

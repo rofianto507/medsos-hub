@@ -68,7 +68,8 @@ INSIGHT_FIELDS = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares'
 class MedsosPost(models.Model):
     _name = 'medsos.post'
     _description = 'Social Media Post'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.company.guard', 'mail.thread', 'mail.activity.mixin']
+    _company_source = 'account_id'
     _order = 'scheduled_date desc, id desc'
     _check_company_auto = True
 

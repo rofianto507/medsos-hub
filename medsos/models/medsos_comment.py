@@ -4,6 +4,8 @@ from odoo import api, fields, models
 class MedsosPostComment(models.Model):
     """A comment (or reply) that the public left on a published post."""
     _name = 'medsos.post.comment'
+    _inherit = ['medsos.company.guard']
+    _company_source = 'post_id'
     _description = 'Post Comment'
     _order = 'created_time desc, id desc'
 

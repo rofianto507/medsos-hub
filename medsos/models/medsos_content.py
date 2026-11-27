@@ -51,7 +51,7 @@ def _to_jpeg(raw):
 class MedsosContent(models.Model):
     _name = 'medsos.content'
     _description = 'Source Content'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.company.guard', 'mail.thread', 'mail.activity.mixin']
     _order = 'create_date desc, id desc'
     _check_company_auto = True
 
@@ -203,6 +203,8 @@ class MedsosContent(models.Model):
 
 class MedsosMedia(models.Model):
     _name = 'medsos.media'
+    _inherit = ['medsos.company.guard']
+    _company_source = 'content_id'
     _description = 'Content Media'
     _order = 'sequence, id'
 

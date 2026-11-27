@@ -26,4 +26,21 @@
         <field name="model_id" ref="model_medsos_hashtag"/>
         <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
     </record>
+
+    <!-- Shared hashtags (no company) are used by every partner: only managers change them. Rules of
+         different groups are added up, so the manager rule lifts the restriction of the user rule. -->
+    <record id="rule_medsos_hashtag_user_write" model="ir.rule">
+        <field name="name">Medsos Hashtag: users change the ones of their company</field>
+        <field name="model_id" ref="model_medsos_hashtag"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('medsos.group_medsos_user'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
+    <record id="rule_medsos_hashtag_manager_write" model="ir.rule">
+        <field name="name">Medsos Hashtag: managers also change the shared ones</field>
+        <field name="model_id" ref="model_medsos_hashtag"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('medsos.group_medsos_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+    </record>
 </odoo>

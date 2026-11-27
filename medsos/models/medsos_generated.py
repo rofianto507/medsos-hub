@@ -7,7 +7,8 @@ from .medsos_post import POST_TYPES, post_type_label
 class MedsosGenerated(models.Model):
     _name = 'medsos.generated'
     _description = 'Generated Content'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.company.guard', 'mail.thread', 'mail.activity.mixin']
+    _company_source = 'content_id'
     _order = 'id desc'
 
     name = fields.Char(compute='_compute_name', store=True, readonly=False)

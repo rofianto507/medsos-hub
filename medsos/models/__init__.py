@@ -1,3 +1,4 @@
+from . import medsos_company_guard
 from . import medsos_platform
 from . import medsos_master
 from . import medsos_account

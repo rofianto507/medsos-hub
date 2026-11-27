@@ -14,6 +14,8 @@ class MedsosPostInsight(models.Model):
     rates above 100%. Without reach the rate stays 0 (= not available).
     """
     _name = 'medsos.post.insight'
+    _inherit = ['medsos.company.guard']
+    _company_source = 'post_id'
     _description = 'Post Insight Snapshot'
     _order = 'date desc, id desc'
 

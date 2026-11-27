@@ -156,6 +156,15 @@ class MedsosAccount(models.Model):
             rates = [r for r in published.mapped('engagement_rate') if r]
             rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
 
+    @api.model
+    def fields_get(self, allfields=None, attributes=None):
+        """The web client offers "Archive" whenever the field "active" is not read-only, also to
+        users who may only read accounts. They disconnect with the button instead."""
+        res = super().fields_get(allfields, attributes)
+        if 'readonly' in res.get('active', {}) and not self.has_access('write'):
+            res['active']['readonly'] = True
+        return res
+
     # ── Disconnecting ─────────────────────────────────────────────────
     def write(self, vals):
         if 'active' in vals and not vals['active']:
