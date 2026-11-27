@@ -157,7 +157,7 @@
             <field name="api_version">v3</field>
             <field name="auth_url">https://accounts.google.com/o/oauth2/v2/auth</field>
             <field name="token_url">https://oauth2.googleapis.com/token</field>
-            <field name="scopes">https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl</field>
+            <field name="scopes">https://www.googleapis.com/auth/youtube.force-ssl</field>
             <field name="max_caption_length">5000</field>
             <field name="max_hashtags">15</field>
             <field name="max_media_count">1</field>
@@ -179,5 +179,6 @@
     <!-- Existing databases: Instagram goes back to its Facebook Login values (only discarded values are replaced) -->
     <function model="medsos.platform" name="_apply_instagram_page_login"/>
     <function model="medsos.platform" name="_apply_youtube_note"/>
+    <function model="medsos.platform" name="_apply_youtube_scope"/>
     <function model="medsos.post" name="_apply_derived_metric_rules"/>
 </odoo>

@@ -1,8 +1,8 @@
 """YouTube connector (YouTube Data API v3): uploads videos and Shorts to a channel.
 
 Google OAuth 2.0 (authorization code flow, ``access_type=offline`` so that Google gives a refresh
-token). Scopes: ``youtube.upload`` (post), ``youtube.readonly`` (channel, statistics) and
-``youtube.force-ssl`` (reading the comments).
+token). One scope, ``youtube.force-ssl``: it is the only one that can read comments, and it also
+covers the upload, the channel and the statistics, so asking for more would only add overlap.
 Access tokens last 1 hour and are renewed with the refresh token, which does not change. While the
 Google Cloud OAuth app is in "Testing" status, refresh tokens expire after 7 days.
 A Short is an ordinary upload: a vertical or square video of at most 3 minutes (``#Shorts`` is added
@@ -29,10 +29,9 @@ TOKEN_URL = 'https://oauth2.googleapis.com/token'
 REVOKE_URL = 'https://oauth2.googleapis.com/revoke'
 DEFAULT_API_URL = 'https://www.googleapis.com'
 DEFAULT_API_VERSION = 'v3'
-# youtube.force-ssl is the scope Google asks for reading comments (youtube.readonly is not enough)
-DEFAULT_SCOPES = ('https://www.googleapis.com/auth/youtube.upload '
-                  'https://www.googleapis.com/auth/youtube.readonly '
-                  'https://www.googleapis.com/auth/youtube.force-ssl')
+# The single scope that covers upload, channel, statistics and comments (reading comments accepts no
+# other one).
+DEFAULT_SCOPES = 'https://www.googleapis.com/auth/youtube.force-ssl'
 TITLE_LENGTH = 100
 DESCRIPTION_BYTES = 5000
 CATEGORY_ID = '22'  # "People & Blogs": a category is required, the user can change it in YouTube Studio
@@ -132,7 +131,6 @@ class YouTubeOAuth(BaseConnector):
             'scope': ' '.join((self.platform.scopes or DEFAULT_SCOPES).replace(',', ' ').split()),
             'access_type': 'offline',   # give a refresh token
             'prompt': 'consent',        # ... every time (Google gives it only on the first consent)
-            'include_granted_scopes': 'true',
         }
         return f'{AUTHORIZE_URL}?{urlencode(params)}'
 

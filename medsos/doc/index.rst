@@ -211,9 +211,9 @@ YouTube
 -------
 
 In Google Cloud Console create an OAuth client of type *Web application*, enable the
-**YouTube Data API v3** and fill the client ID and secret. The default scopes are
-``youtube.upload``, ``youtube.readonly`` and ``youtube.force-ssl`` (the last one is needed to
-read comments). While the consent screen is in *Testing*, add your Google account as a test
+**YouTube Data API v3** and fill the client ID and secret. The app asks for one scope,
+``youtube.force-ssl``: it is needed to read comments and also covers the upload, the channel and
+the statistics, so add only this one on the consent screen. While the consent screen is in *Testing*, add your Google account as a test
 user and note that its refresh token lasts 7 days.
 
 Archiving or deleting a YouTube account disconnects it: the access is revoked at Google and the

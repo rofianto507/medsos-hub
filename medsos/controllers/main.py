@@ -49,7 +49,8 @@ class MedsosOAuthController(http.Controller):
 
 
 class MedsosLegalController(http.Controller):
-    """Public pages that Meta asks for in App Review: privacy policy, terms and data deletion."""
+    """Public pages the platforms ask for in their app reviews: home page, privacy policy, terms and
+    data deletion."""
 
     LEGAL_CSS = """
 :root{--brand:#5b4a8a;--bg:#f5f4f8;--text:#262432;--muted:#6b687a}
@@ -78,13 +79,14 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
         contact = params.get_param('medsos.contact_email') or 'support@selstudio.id'
         links = ''.join(
             f'<a href="{url}"{" class=active" if url == path else ""}>{label}</a>'
-            for url, label in (('/medsos/privacy', 'Privacy Policy'),
+            for url, label in (('/medsos', 'Home'),
+                               ('/medsos/privacy', 'Privacy Policy'),
                                ('/medsos/terms', 'Terms of Service'),
                                ('/medsos/data-deletion', 'Data Deletion')))
         html = (
             '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/>'
             '<meta name="viewport" content="width=device-width, initial-scale=1"/>'
-            f'<title>{escape(title)} - Medsos Hub</title>'
+            f'<title>{escape(title if title == "Medsos Hub" else f"{title} - Medsos Hub")}</title>'
             '<link rel="icon" type="image/png" href="/medsos/static/description/favicon.png"/>'
             '<link rel="apple-touch-icon" href="/medsos/static/description/apple-touch-icon.png"/>'
             f'<style>{self.LEGAL_CSS}</style></head>'
@@ -95,6 +97,41 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
             f'<a href="mailto:{escape(contact)}">{escape(contact)}</a>. '
             'Last updated: November 2026.</footer></body></html>')
         return request.make_response(html, headers=[('Content-Type', 'text/html; charset=utf-8')])
+
+    # Google asks for a home page that needs no login and does not redirect.
+    @http.route('/medsos', type='http', auth='public', methods=['GET'], sitemap=False)
+    def home(self, **kwargs):
+        return self._page('Medsos Hub', """
+<p><strong>Medsos Hub</strong> is a social media management app for businesses, operated by Sel Studio.
+Write one piece of content, turn it into a caption for each platform, schedule it, publish it to your own
+accounts and follow how it performs, all in one place.</p>
+<h2>What you can do</h2>
+<ul>
+<li>Prepare content with text, images and videos, with optional AI caption suggestions that you review
+before publishing.</li>
+<li>Publish now or on a schedule to your Facebook Pages, Instagram, Threads, X, TikTok, LinkedIn and
+YouTube accounts. Nothing is published without your action.</li>
+<li>See the statistics and public comments of the posts published through the app, as far as each
+platform allows it.</li>
+</ul>
+<h2>How Medsos Hub uses your YouTube data</h2>
+<p>Medsos Hub uses YouTube API Services. After you connect your channel with your Google account, it uses
+that access only to:</p>
+<ul>
+<li>show which channel is connected (name, handle, picture, subscriber and video counts);</li>
+<li>upload the videos you prepare and choose to publish;</li>
+<li>show the views, likes and comment counts of those videos;</li>
+<li>list the public comments of those videos.</li>
+</ul>
+<p>It does not edit or delete your videos or comments. You can disconnect the channel at any time. Read
+the <a href="/medsos/privacy">Privacy Policy</a>, the <a href="/medsos/terms">Terms of Service</a> and the
+<a href="/medsos/data-deletion">Data Deletion</a> instructions. YouTube features are also subject to the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
+<a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
+<h2>Access</h2>
+<p>Medsos Hub is a web application for the users of the business that runs it:
+<a href="/web/login">log in to Medsos Hub</a>.</p>
+""", path='/medsos')
 
     @http.route('/medsos/privacy', type='http', auth='public', methods=['GET'], sitemap=False)
     def privacy(self, **kwargs):
@@ -188,19 +225,22 @@ we do not read your feed.</p>
 <p>Medsos Hub uses <strong>YouTube API Services</strong>. By connecting a YouTube channel you also agree
 to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google handles your
 data as described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
-<p>When you connect a YouTube channel with "Continue with YouTube" (Google sign-in), you choose which
-permissions Medsos Hub gets. With them the app receives:</p>
+<p>When you connect a YouTube channel with "Continue with YouTube" (Google sign-in), Medsos Hub asks
+for one permission, <code>youtube.force-ssl</code>. It is the only permission that lets an app read
+comments, and it also covers the upload and the statistics. Google describes it as being able to see,
+edit and permanently delete your videos, ratings, comments and captions. Medsos Hub does not edit or
+delete anything: it uses the permission only for the following.</p>
 <ul>
-<li>Channel information (<code>youtube.readonly</code>): channel ID, name, handle, profile picture and public
-counts (subscribers, videos), used to show which channel is connected.</li>
-<li>Uploading (<code>youtube.upload</code>): the right to upload the videos you prepare in the app to your
-channel. Nothing is uploaded without your action.</li>
-<li>Video statistics (<code>youtube.readonly</code>): views, likes and comment counts of the videos
-published through the app, shown on each post as YouTube reports them. The app does not compute other
-metrics from them and does not combine them with data of other sources.</li>
-<li>Comments (<code>youtube.force-ssl</code>): the app only reads the public comments of the videos it
-published and lists them on the post. YouTube comments are not analysed, scored or sent to an AI
-service. The app does not post, edit, moderate or delete comments.</li>
+<li>Channel information: channel ID, name, handle, profile picture and public counts (subscribers,
+videos), used to show which channel is connected.</li>
+<li>Uploading the videos you prepare in the app to your channel. Nothing is uploaded without your
+action.</li>
+<li>Video statistics: views, likes and comment counts of the videos published through the app, shown on
+each post as YouTube reports them. The app does not compute other metrics from them and does not
+combine them with data of other sources.</li>
+<li>Comments: the app only reads the public comments of the videos it published and lists them on the
+post. YouTube comments are not analysed, scored or sent to an AI service. The app does not post, edit,
+moderate or delete comments.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your Google password or your email address, and we do not read your Gmail, Drive or

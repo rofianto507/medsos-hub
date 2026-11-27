@@ -113,8 +113,8 @@ class TestYouTube(TransactionCase):
         self.assertEqual(query['client_id'], ['CID'])
         self.assertEqual(query['access_type'], ['offline'])
         self.assertEqual(query['prompt'], ['consent'])
-        self.assertIn('https://www.googleapis.com/auth/youtube.upload', query['scope'][0])
-        self.assertIn('https://www.googleapis.com/auth/youtube.force-ssl', query['scope'][0])
+        self.assertEqual(query['scope'], ['https://www.googleapis.com/auth/youtube.force-ssl'])
+        self.assertNotIn('include_granted_scopes', query)
         self.platform.sudo().app_secret = ''
         with self.assertRaises(MedsosApiError):
             YouTubeOAuth(self.platform).authorize_url('st', 'https://odoo.test/cb')
@@ -372,4 +372,15 @@ class TestYouTube(TransactionCase):
         self.assertEqual((post.insight_ids.impressions, post.insight_ids.engagement,
                           post.insight_ids.engagement_rate), (0, 0, 0.0))
         self.assertTrue(post.comment_ids)
+
+    def test_former_default_scopes_are_reduced_to_one(self):
+        base = 'https://www.googleapis.com/auth/youtube'
+        platform = self.platform.sudo()
+        for former in (f'{base}.upload {base}.readonly {base}.force-ssl', f'{base}.upload {base}.readonly'):
+            platform.scopes = former
+            self.env['medsos.platform']._apply_youtube_scope()
+            self.assertEqual(platform.scopes, f'{base}.force-ssl')
+        platform.scopes = f'{base}.force-ssl {base}-nology'
+        self.env['medsos.platform']._apply_youtube_scope()
+        self.assertEqual(platform.scopes, f'{base}.force-ssl {base}-nology')
 

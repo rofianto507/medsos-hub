@@ -66,6 +66,11 @@ YOUTUBE_NOTE_LIMITS = (
     'By default Google allows 100 uploads a day. YouTube can keep a video private depending on the '
     'channel settings. Archiving or deleting the account revokes the access and deletes the YouTube data.')
 
+# Scopes of earlier versions: youtube.force-ssl alone covers them all.
+FORMER_YOUTUBE_SCOPES = {f'https://www.googleapis.com/auth/{name}'
+                         for name in ('youtube.upload', 'youtube.readonly', 'youtube.force-ssl')}
+YOUTUBE_SCOPE = 'https://www.googleapis.com/auth/youtube.force-ssl'
+
 
 class MedsosPlatform(models.Model):
     _name = 'medsos.platform'
@@ -172,6 +177,15 @@ class MedsosPlatform(models.Model):
                 vals['brand_color'] = color
             if vals:
                 platform.write(vals)
+
+    @api.model
+    def _apply_youtube_scope(self):
+        """The platform records are "noupdate": replace the former default scopes, but leave a list
+        the user extended with other scopes alone."""
+        for platform in self.search([('code', '=', 'youtube')]):
+            scopes = set((platform.scopes or '').replace(',', ' ').split())
+            if scopes and scopes != {YOUTUBE_SCOPE} and scopes <= FORMER_YOUTUBE_SCOPES:
+                platform.scopes = YOUTUBE_SCOPE
 
     @api.model
     def _apply_youtube_note(self):
