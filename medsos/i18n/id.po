@@ -4344,3 +4344,53 @@ msgstr "\"%(name)s\" berjenis %(type)s, yang tidak bisa dikonversi ke JPEG."
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), \"%(name)s\" is %(type)s."
 msgstr "Instagram menerima gambar JPEG (PNG, WebP dan GIF dikonversi otomatis), \"%(name)s\" berjenis %(type)s."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+". Their posts are\n"
+"                    counted; open a post to see its numbers."
+msgstr ""
+". Post-nya tetap\n"
+"                    dihitung; buka post untuk melihat angkanya."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+msgid "<i class=\"fa fa-eye me-1\" title=\"Views\"/>"
+msgstr "<i class=\"fa fa-eye me-1\" title=\"Tayangan\"/>"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+msgid "<i class=\"fa fa-thumbs-up ms-2 me-1\" title=\"Likes\"/>"
+msgstr "<i class=\"fa fa-thumbs-up ms-2 me-1\" title=\"Suka\"/>"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__allows_derived_metrics
+msgid "Allows Derived Metrics"
+msgstr "Mengizinkan Metrik Turunan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+"Statistics, followers and comments of these platforms are not combined with other data,\n"
+"                    as their policies require:"
+msgstr ""
+"Statistik, follower, dan komentar platform berikut tidak digabung dengan data lain,\n"
+"                    sesuai kebijakannya:"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"The comments are listed as the platform gives them. Its policies do not\n"
+"                                    allow sentiment analysis or an AI summary without a separate approval."
+msgstr ""
+"Komentar ditampilkan sebagaimana diberikan platform. Kebijakannya tidak\n"
+"                                    mengizinkan analisis sentimen atau ringkasan AI tanpa persetujuan terpisah."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "The policies of %s do not allow analyzing its comments without a separate approval."
+msgstr "Kebijakan %s tidak mengizinkan analisis komentarnya tanpa persetujuan terpisah."

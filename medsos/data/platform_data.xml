@@ -179,4 +179,5 @@
     <!-- Existing databases: Instagram goes back to its Facebook Login values (only discarded values are replaced) -->
     <function model="medsos.platform" name="_apply_instagram_page_login"/>
     <function model="medsos.platform" name="_apply_youtube_note"/>
+    <function model="medsos.post" name="_apply_derived_metric_rules"/>
 </odoo>

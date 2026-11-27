@@ -33,6 +33,11 @@ MULTI_IMAGE_PLATFORMS = ('facebook', 'x', 'linkedin')
 
 # Platforms whose connector cannot read statistics (no insight fetch, no error every day).
 NO_INSIGHT_PLATFORMS = ('linkedin',)
+# YouTube API Services Developer Policies (III.E.4.h): no metric or other data may be derived from the
+# API data, and it is not merged with data of other sources, unless Google approved it after an audit.
+# For these platforms: no engagement (rate), no comment sentiment or AI summary, and their numbers
+# stay out of the combined totals of the dashboard and analytics.
+NO_DERIVED_METRIC_PLATFORMS = ('youtube',)
 
 
 def post_type_label(env, platform_code, post_type):
@@ -162,6 +167,7 @@ class MedsosPost(models.Model):
     response_summary = fields.Text('Public Response Summary', readonly=True, copy=False,
                                    help='Written by the AI from the comments of the post.')
     supports_comments = fields.Boolean(compute='_compute_supports_comments')
+    allows_derived_metrics = fields.Boolean(compute='_compute_allows_derived_metrics')
 
     # ── Latest metrics (copied from the newest insight snapshot) ─────
     impressions = fields.Integer(compute='_compute_latest_insight', store=True)
@@ -358,6 +364,26 @@ class MedsosPost(models.Model):
             for fname in INSIGHT_FIELDS:
                 rec[fname] = latest[fname] if latest else 0
 
+    @api.depends('platform_code')
+    def _compute_allows_derived_metrics(self):
+        for rec in self:
+            rec.allows_derived_metrics = rec.platform_code not in NO_DERIVED_METRIC_PLATFORMS
+
+    @api.model
+    def _apply_derived_metric_rules(self):
+        """Run on upgrade: remove what was derived before the rule existed."""
+        posts = self.sudo().with_context(active_test=False).search(
+            [('platform_code', 'in', NO_DERIVED_METRIC_PLATFORMS)])
+        posts.comment_ids.filtered('sentiment').write({'sentiment': False})
+        posts.filtered(lambda p: p.response_summary or p.comments_analyzed_date).write(
+            {'response_summary': False, 'comments_analyzed_date': False})
+        insights = posts.insight_ids
+        # impressions used to be a copy of the views
+        insights.filtered('impressions').write({'impressions': 0})
+        if insights:
+            for name in ('engagement', 'engagement_rate'):
+                self.env.add_to_compute(insights._fields[name], insights)
+
     # ── Validation ────────────────────────────────────────────────────
     def _check_publishable(self):
         for rec in self:
@@ -501,6 +527,10 @@ class MedsosPost(models.Model):
     def action_analyze_comments(self):
         """Let the AI label the sentiment of the comments and summarize the public response."""
         self.ensure_one()
+        if not self.allows_derived_metrics:
+            raise UserError(self.env._(
+                'The policies of %s do not allow analyzing its comments without a separate approval.',
+                self.platform_id.name))
         comments = self.comment_ids.filtered('message').sorted(
             lambda c: (c.created_time or c.create_date, c.id))
         if not comments:

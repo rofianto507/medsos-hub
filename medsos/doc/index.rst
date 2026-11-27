@@ -32,7 +32,8 @@ Overview
 * **Dashboard** - KPI cards with the change against the previous period, trend, best time
   to post, top platforms, categories and posts, comment sentiment and the publishing queue.
 * **Public response** - read the comments and replies of your posts (Facebook, Instagram,
-  Threads and YouTube) and let the AI label their sentiment and summarize the response.
+  Threads and YouTube) and let the AI label their sentiment and summarize the response (not for
+  YouTube, see *Limitations*).
 * **One-click "Connect Account"** (OAuth) for all seven platforms. Access tokens are
   refreshed automatically where the platform allows it.
 * English interface with a complete Indonesian translation.
@@ -273,7 +274,10 @@ Please read this before buying. The platforms decide what their APIs allow.
 * **LinkedIn** - posts go to a personal profile; Company Pages need LinkedIn's Community
   Management API, which is not supported. Insights and comments are not available.
 * **YouTube** - videos only. By default Google allows 100 uploads per day. A Short must be vertical
-  or square and at most 3 minutes.
+  or square and at most 3 minutes. The YouTube API policies forbid derived metrics and combining its
+  data without a separate approval after an audit, so for YouTube there is no engagement rate, no
+  comment sentiment or AI summary, and its numbers are not part of the dashboard and analytics totals.
+  Views, likes, comment counts and the comments themselves are shown on each post.
 * **Instagram** - Business or Creator accounts only, linked to a Facebook Page (Meta offers no
   Instagram login without a Page to new apps). Images are sent as JPEG: PNG, WebP and GIF are converted for you, and the file must be reachable at a public URL.
   Instagram gives no insights for carousels and allows 100 API posts per 24 hours.

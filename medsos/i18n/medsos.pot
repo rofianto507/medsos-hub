@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 01:19+0000\n"
-"PO-Revision-Date: 2026-11-27 01:19+0000\n"
+"POT-Creation-Date: 2026-11-27 01:33+0000\n"
+"PO-Revision-Date: 2026-11-27 01:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -255,6 +255,14 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+". Their posts are\n"
+"                    counted; open a post to see its numbers."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 msgid "1 account"
 msgstr ""
@@ -325,6 +333,11 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+msgid "<i class=\"fa fa-eye me-1\" title=\"Views\"/>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-heart ms-2 me-1\" title=\"Engagement\"/>"
 msgstr ""
 
@@ -341,6 +354,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+msgid "<i class=\"fa fa-thumbs-up ms-2 me-1\" title=\"Likes\"/>"
 msgstr ""
 
 #. module: medsos
@@ -651,6 +669,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_privacy_hint
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_privacy_hint
 msgid "Allowed Viewers"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__allows_derived_metrics
+msgid "Allows Derived Metrics"
 msgstr ""
 
 #. module: medsos
@@ -4024,6 +4047,14 @@ msgid "Statistics"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+"Statistics, followers and comments of these platforms are not combined with other data,\n"
+"                    as their policies require:"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
@@ -4189,6 +4220,13 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+msgid ""
+"The comments are listed as the platform gives them. Its policies do not\n"
+"                                    allow sentiment analysis or an AI summary without a separate approval."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
 msgid "The confirmation code must be unique."
 msgstr ""
@@ -4233,6 +4271,14 @@ msgstr ""
 msgid ""
 "The platform is still processing the media. Publishing will continue "
 "automatically."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid ""
+"The policies of %s do not allow analyzing its comments without a separate "
+"approval."
 msgstr ""
 
 #. module: medsos

@@ -195,10 +195,12 @@ permissions Medsos Hub gets. With them the app receives:</p>
 counts (subscribers, videos), used to show which channel is connected.</li>
 <li>Uploading (<code>youtube.upload</code>): the right to upload the videos you prepare in the app to your
 channel. Nothing is uploaded without your action.</li>
-<li>Video statistics (<code>youtube.readonly</code>): views and likes of the videos published through the
-app, used in the analytics.</li>
+<li>Video statistics (<code>youtube.readonly</code>): views, likes and comment counts of the videos
+published through the app, shown on each post as YouTube reports them. The app does not compute other
+metrics from them and does not combine them with data of other sources.</li>
 <li>Comments (<code>youtube.force-ssl</code>): the app only reads the public comments of the videos it
-published, for the comment summary. It does not post, edit, moderate or delete comments.</li>
+published and lists them on the post. YouTube comments are not analysed, scored or sent to an AI
+service. The app does not post, edit, moderate or delete comments.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your Google password or your email address, and we do not read your Gmail, Drive or
@@ -209,7 +211,7 @@ Policy</a>, including the Limited Use requirements.</p>
 <p><strong>Storage and deletion of YouTube data.</strong> The data is stored on the server of the Medsos
 Hub operator. When you disconnect the channel in Medsos Hub (archive or delete the account), the app
 revokes its access at Google right away and deletes the tokens, the channel picture and counts, the video
-statistics, the comments and the comment summary. The posts you wrote stay, including their link to the
+statistics and the comments. The posts you wrote stay, including their link to the
 video, and so does the channel name and ID on the archived account; ask us to delete those too and we do
 it within 7 calendar days. You can also revoke the access on the
 <a href="https://security.google.com/settings/security/permissions">Google security settings page</a>;
@@ -221,7 +223,7 @@ address at the bottom of this page.</p>
 <ul>
 <li>To publish and schedule the posts you create.</li>
 <li>To show performance statistics and a summary of public comments to the Page owner.</li>
-<li>Comment text may be sent to an AI service to summarise sentiment. It is not used to
+<li>Comment text may be sent to an AI service to summarise sentiment (not for YouTube). It is not used to
 train AI models or for advertising.</li>
 </ul>
 <h2>Sharing and storage</h2>
@@ -328,7 +330,7 @@ select <strong>Medsos Hub</strong> and remove it. The token stops working immedi
 <ol>
 <li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the YouTube channel and delete (or
 archive) it. The access is revoked at Google, and the tokens, channel picture and counts, video
-statistics, comments and comment summary are deleted right away.</li>
+statistics and comments are deleted right away.</li>
 <li>Or open the <a href="https://security.google.com/settings/security/permissions">Google security
 settings page</a>, select <strong>Medsos Hub</strong> and remove access. The tokens stop working
 immediately, and the stored YouTube data is deleted within 30 days.</li>

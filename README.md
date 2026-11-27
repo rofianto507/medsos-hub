@@ -165,6 +165,8 @@ Full documentation (configuration, platform setup, limitations, troubleshooting)
 - An unaudited TikTok app can only publish to private accounts.
 - LinkedIn posts go to a personal profile; there are no insights or comments for LinkedIn.
 - By default Google allows 100 YouTube uploads a day.
+- YouTube has no engagement rate, comment sentiment or AI summary, and its numbers are not part of
+  the dashboard totals: its API policies require a separate approval for that.
 
 ## Data and privacy
 

@@ -309,9 +309,8 @@ class YouTubeConnector(BaseConnector):
             raise MedsosApiError('Video not found on YouTube (it may still be processing or have been deleted).')
         stats = items[0].get('statistics') or {}
         views = int(stats.get('viewCount') or 0)
-        return {
+        return {  # only what YouTube reports, under its own meaning
             'views': views,
-            'impressions': views,
             'likes': int(stats.get('likeCount') or 0),
             'comments': int(stats.get('commentCount') or 0),
             'raw': data,

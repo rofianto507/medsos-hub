@@ -76,6 +76,13 @@
             <t t-elif="state.data">
                 <t t-set="kpi" t-value="state.data.kpi"/>
 
+                <div t-if="state.data.left_out_platforms" class="alert alert-info py-2 small" role="status">
+                    <i class="fa fa-info-circle me-1"/>
+                    Statistics, followers and comments of these platforms are not combined with other data,
+                    as their policies require: <t t-esc="state.data.left_out_platforms"/>. Their posts are
+                    counted; open a post to see its numbers.
+                </div>
+
                 <!-- KPI cards -->
                 <div class="o_medsos_kpi_grid">
                     <t t-call="medsos.KpiCard">

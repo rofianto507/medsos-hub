@@ -111,6 +111,8 @@
         <field name="name">Insight History</field>
         <field name="res_model">medsos.post.insight</field>
         <field name="view_mode">graph,pivot,list,form</field>
+        <!-- YouTube numbers are not combined with other data (YouTube API policies) -->
+        <field name="domain">[('platform_id.code', '!=', 'youtube')]</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No insight yet</p>
             <p>Insights are fetched automatically every 6 hours for published posts.</p>

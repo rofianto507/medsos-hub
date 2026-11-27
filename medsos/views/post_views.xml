@@ -43,6 +43,7 @@
             <kanban highlight_color="color" default_group_by="state" sample="1"
                     group_create="0" group_edit="0" group_delete="0" records_draggable="0">
                 <field name="state"/>
+                <field name="allows_derived_metrics"/>
                 <templates>
                     <t t-name="card">
                         <field name="account_id" class="fw-bold"/>
@@ -52,9 +53,15 @@
                             <i class="fa fa-clock-o me-1" title="Scheduled"/><field name="scheduled_date"/>
                         </div>
                         <div class="small" invisible="state != 'published'">
-                            <i class="fa fa-eye me-1" title="Reach"/><field name="reach"/>
-                            <i class="fa fa-heart ms-2 me-1" title="Engagement"/><field name="engagement"/>
-                            <span class="ms-2"><field name="engagement_rate"/> %</span>
+                            <t t-if="record.allows_derived_metrics.raw_value">
+                                <i class="fa fa-eye me-1" title="Reach"/><field name="reach"/>
+                                <i class="fa fa-heart ms-2 me-1" title="Engagement"/><field name="engagement"/>
+                                <span class="ms-2"><field name="engagement_rate"/> %</span>
+                            </t>
+                            <t t-else="">
+                                <i class="fa fa-eye me-1" title="Views"/><field name="views"/>
+                                <i class="fa fa-thumbs-up ms-2 me-1" title="Likes"/><field name="likes"/>
+                            </t>
                         </div>
                         <footer class="pt-1">
                             <field name="platform_id" class="badge text-bg-light"/>
@@ -94,7 +101,7 @@
                     <button name="action_fetch_insights" type="object" string="Fetch Insights"
                             class="btn-primary" invisible="state != 'published' or not external_id"/>
                     <button name="action_analyze_comments" type="object" string="Analyze Comments"
-                            invisible="state != 'published' or not fetched_comment_count"/>
+                            invisible="state != 'published' or not fetched_comment_count or not allows_derived_metrics"/>
                     <button name="action_open_external" type="object" string="Open Post"
                             icon="fa-external-link" invisible="not external_url"/>
                     <button name="action_reset_draft" type="object" string="Reset to Draft"
@@ -246,15 +253,16 @@
                         </page>
                         <page string="Insights" name="insights" invisible="state != 'published'">
                             <div class="alert alert-info" role="status"
-                                 invisible="reach or views or impressions or not last_insight_date">
+                                 invisible="reach or views or impressions or not last_insight_date or not allows_derived_metrics">
                                 The platform has not reported reach or views for this post yet. They usually
                                 appear with a delay: fetch the insights again later. The engagement rate
                                 stays at 0 until then.
                             </div>
                             <field name="platform_code" invisible="1"/>
+                            <field name="allows_derived_metrics" invisible="1"/>
                             <group>
                                 <group string="Visibility">
-                                    <field name="impressions"/>
+                                    <field name="impressions" invisible="not allows_derived_metrics"/>
                                     <field name="reach"/>
                                     <field name="views"/>
                                     <field name="clicks"/>
@@ -264,8 +272,8 @@
                                     <field name="comments"/>
                                     <field name="shares"/>
                                     <field name="saves" invisible="platform_code in ('facebook', 'threads')"/>
-                                    <field name="engagement"/>
-                                    <field name="engagement_rate"/>
+                                    <field name="engagement" invisible="not allows_derived_metrics"/>
+                                    <field name="engagement_rate" invisible="not allows_derived_metrics"/>
                                     <field name="last_insight_date"/>
                                 </group>
                             </group>
@@ -279,8 +287,10 @@
                                     <field name="comments" string="Comm."/>
                                     <field name="shares"/>
                                     <field name="saves" string="Saves" optional="hide"/>
-                                    <field name="engagement" string="Eng."/>
-                                    <field name="engagement_rate" string="ER %"/>
+                                    <field name="engagement" string="Eng."
+                                           column_invisible="not parent.allows_derived_metrics"/>
+                                    <field name="engagement_rate" string="ER %"
+                                           column_invisible="not parent.allows_derived_metrics"/>
                                 </list>
                             </field>
                         </page>
@@ -290,6 +300,10 @@
                                 Reading comments is not available yet for this platform.
                             </div>
                             <div invisible="not supports_comments">
+                                <div class="alert alert-info" role="status" invisible="allows_derived_metrics">
+                                    The comments are listed as the platform gives them. Its policies do not
+                                    allow sentiment analysis or an AI summary without a separate approval.
+                                </div>
                                 <div class="o_medsos_summary rounded border-start border-4 border-primary bg-light p-3 mb-3"
                                      invisible="not response_summary">
                                     <div class="d-flex align-items-center mb-1">
@@ -300,10 +314,11 @@
                                     </div>
                                     <field name="response_summary" nolabel="1"/>
                                 </div>
-                                <div class="alert alert-light border" role="status" invisible="response_summary">
+                                <div class="alert alert-light border" role="status"
+                                     invisible="response_summary or not allows_derived_metrics">
                                     No summary yet. Click "Fetch Insights", then "Analyze Comments".
                                 </div>
-                                <div class="mb-3" invisible="not fetched_comment_count">
+                                <div class="mb-3" invisible="not fetched_comment_count or not allows_derived_metrics">
                                     <div class="d-flex align-items-center mb-1">
                                         <span class="fw-bold me-auto">Sentiment</span>
                                         <span class="small text-muted" invisible="not comments_fetched_date">
@@ -316,6 +331,7 @@
                                 <field name="comment_ids" readonly="1">
                                     <list decoration-muted="is_reply">
                                         <field name="sentiment" widget="badge"
+                                               column_invisible="not parent.allows_derived_metrics"
                                                decoration-success="sentiment == 'positive'"
                                                decoration-danger="sentiment == 'negative'"
                                                decoration-info="sentiment == 'neutral'"/>
@@ -431,7 +447,7 @@
         <field name="name">Post Performance</field>
         <field name="res_model">medsos.post</field>
         <field name="view_mode">pivot,graph,list,form</field>
-        <field name="domain">[('state', '=', 'published')]</field>
+        <field name="domain">[('state', '=', 'published'), ('platform_code', '!=', 'youtube')]</field>
     </record>
 
 </odoo>

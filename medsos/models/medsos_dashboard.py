@@ -7,12 +7,14 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
 from odoo.exceptions import AccessError
 
+from .medsos_post import NO_DERIVED_METRIC_PLATFORMS
+
 # Longest period the dashboard accepts (days); wider requests are cut to this.
 MAX_RANGE_DAYS = 3 * 366
 TOP_POST_LIMIT = 5
 QUEUE_LIMIT = 6
-POST_FIELDS = ['account_id', 'platform_id', 'content_id', 'published_date', 'reach', 'impressions',
-               'views', 'engagement']
+POST_FIELDS = ['account_id', 'platform_id', 'platform_code', 'content_id', 'published_date', 'reach',
+               'impressions', 'views', 'engagement']
 
 
 class MedsosDashboard(models.AbstractModel):
@@ -68,13 +70,20 @@ class MedsosDashboard(models.AbstractModel):
             domain.append(('account_id', '=', account_id))
         return domain
 
+    @staticmethod
+    def _combinable(posts):
+        """The posts whose numbers may be added to those of other posts."""
+        return [p for p in posts if p['platform_code'] not in NO_DERIVED_METRIC_PLATFORMS]
+
     def _totals(self, posts):
+        count = len(posts)  # the number of posts is our own data: every platform counts
+        posts = self._combinable(posts)
         reach = sum(p['reach'] for p in posts)
         views = sum(p['impressions'] or p['views'] for p in posts)
         engagement = sum(p['engagement'] for p in posts)
         rated = [p for p in posts if self._base(p)]
         rate = self._rate(sum(p['engagement'] for p in rated), sum(self._base(p) for p in rated))
-        return {'posts': len(posts), 'reach': reach, 'views': views,
+        return {'posts': count, 'reach': reach, 'views': views,
                 'engagement': engagement, 'engagement_rate': rate}
 
     def _buckets(self, d_from, d_to):
@@ -149,8 +158,14 @@ class MedsosDashboard(models.AbstractModel):
             acc_domain.append(('id', '=', account_id))
         accounts = Account.search(acc_domain)
 
-        kpi = dict(totals, followers=sum(accounts.mapped('followers_count')),
+        counted = accounts.filtered(lambda a: a.platform_code not in NO_DERIVED_METRIC_PLATFORMS)
+        kpi = dict(totals, followers=sum(counted.mapped('followers_count')),
                    accounts=len(accounts))
+        left_out = self.env['medsos.platform'].browse(
+            {a.platform_id.id for a in accounts - counted}
+            | {p['platform_id'][0] for p in posts if p['platform_code'] in NO_DERIVED_METRIC_PLATFORMS})
+        metric_posts = self._combinable(posts)
+        metric_domain = base_domain + period + [('platform_code', 'not in', NO_DERIVED_METRIC_PLATFORMS)]
         kpi['delta'] = {key: self._delta(totals[key], prev[key])
                         for key in ('posts', 'reach', 'views', 'engagement', 'engagement_rate')}
 
@@ -163,11 +178,12 @@ class MedsosDashboard(models.AbstractModel):
             'account_id': account_id,
             'kpi': kpi,
             'trend': self._trend(posts, d_from, d_to),
-            'by_platform': self._by_platform(posts),
-            'best_time': self._best_time(posts),
-            'by_category': self._by_category(posts),
-            'sentiment': self._sentiment(base_domain + period),
-            'top_posts': self._top_posts(base_domain + period),
+            'by_platform': self._by_platform(metric_posts),
+            'best_time': self._best_time(metric_posts),
+            'by_category': self._by_category(metric_posts),
+            'sentiment': self._sentiment(metric_domain),
+            'top_posts': self._top_posts(metric_domain),
+            'left_out_platforms': ', '.join(left_out.mapped('name')),
             'queue': self._queue(platform_id, account_id),
             'platforms': self._platform_options(),
             'accounts': [{'id': a.id, 'name': a.name, 'platform_id': a.platform_id.id}

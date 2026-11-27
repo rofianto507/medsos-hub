@@ -4,7 +4,9 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.medsos.services.base import MedsosApiError
 from odoo.addons.medsos.services.youtube import YouTubeOAuth
@@ -321,4 +323,53 @@ class TestYouTube(TransactionCase):
         self.env['medsos.platform']._apply_youtube_note()
         self.assertTrue(self.platform.note.startswith('Mine. By default Google allows 100 uploads'))
         self.assertTrue(self.platform.note.endswith('Keep.'))
+
+    # ── No derived metrics, nothing combined ──────────────────────────
+    def test_no_engagement_is_computed(self):
+        post = self._post_with_youtube_data()
+        self.assertEqual((post.likes, post.views), (9, 90))
+        self.assertEqual((post.engagement, post.engagement_rate), (0, 0.0))
+        self.assertFalse(post.allows_derived_metrics)
+
+    def test_comments_cannot_be_analyzed(self):
+        post = self._post_with_youtube_data()
+        with patch('odoo.addons.medsos.models.medsos_post.get_llm') as llm:
+            try:
+                post.action_analyze_comments()
+                self.fail('analysis must be refused')
+            except UserError as e:
+                self.assertIn('YouTube', str(e))
+        llm.assert_not_called()
+
+    def test_dashboard_counts_the_post_but_not_its_numbers(self):
+        post = self._post_with_youtube_data()
+        post.published_date = fields.Datetime.now()
+        data = self.env['medsos.dashboard'].get_dashboard_data(account_id=self.account.id)
+        kpi = data['kpi']
+        self.assertEqual((kpi['posts'], kpi['views'], kpi['engagement'], kpi['followers']), (1, 0, 0, 0))
+        self.assertFalse(data['top_posts'] or data['by_platform'] or data['by_category'])
+        self.assertEqual(sum(data['sentiment'].values()), 0)
+        self.assertEqual(data['left_out_platforms'], 'YouTube')
+
+    def test_analytics_actions_leave_youtube_out(self):
+        post = self._post_with_youtube_data()
+        for xmlid, record in (('medsos.action_medsos_post_performance', post),
+                              ('medsos.action_medsos_post_insight', post.insight_ids)):
+            action = self.env.ref(xmlid)
+            domain = safe_eval(action.domain)
+            self.assertFalse(record.filtered_domain(domain), xmlid)
+
+    def test_upgrade_removes_what_was_derived_before(self):
+        post = self._post_with_youtube_data()
+        post.comment_ids.sentiment = 'positive'
+        post.insight_ids.impressions = 90
+        self.env.cr.execute('UPDATE medsos_post_insight SET engagement = 12, engagement_rate = 13 '
+                            'WHERE id = %s', [post.insight_ids.id])
+        post.insight_ids.invalidate_recordset()
+        self.env['medsos.post']._apply_derived_metric_rules()
+        self.assertFalse(post.comment_ids.sentiment)
+        self.assertFalse(post.response_summary)
+        self.assertEqual((post.insight_ids.impressions, post.insight_ids.engagement,
+                          post.insight_ids.engagement_rate), (0, 0, 0.0))
+        self.assertTrue(post.comment_ids)
 

@@ -1,8 +1,12 @@
 from odoo import api, fields, models
 
+from .medsos_post import NO_DERIVED_METRIC_PLATFORMS
+
 
 class MedsosPostInsight(models.Model):
     """Snapshot of a post's metrics at a given time.
+
+    Neither is computed for the platforms in ``NO_DERIVED_METRIC_PLATFORMS`` (YouTube).
 
     Engagement = likes + comments + shares + saves
     Engagement rate = engagement / reach (fallback: impressions, views) * 100.
@@ -39,6 +43,9 @@ class MedsosPostInsight(models.Model):
     @api.depends('likes', 'comments', 'shares', 'saves', 'reach', 'impressions', 'views')
     def _compute_engagement(self):
         for rec in self:
+            if rec.post_id.platform_code in NO_DERIVED_METRIC_PLATFORMS:
+                rec.engagement, rec.engagement_rate = 0, 0.0
+                continue
             rec.engagement = rec.likes + rec.comments + rec.shares + rec.saves
             base = rec.reach or rec.impressions or rec.views
             rec.engagement_rate = (rec.engagement / base * 100.0) if base else 0.0
