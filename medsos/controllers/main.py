@@ -114,9 +114,18 @@ box-shadow:0 14px 40px rgba(38,36,50,.14)}
 .hero h1{font-size:2.1rem}.panel{padding:1.4rem 1.1rem}}
 """
 
-    def _page(self, title, body, path='', landing=False):
+    @staticmethod
+    def _operator():
+        """Who runs this installation, named on the public pages: set in Settings > Medsos, else
+        taken from the main company."""
         params = request.env['ir.config_parameter'].sudo()
-        contact = params.get_param('medsos.contact_email') or 'support@selstudio.id'
+        company = request.env.ref('base.main_company').sudo()
+        return (params.get_param('medsos.operator_name') or company.name,
+                params.get_param('medsos.contact_email') or company.email or '')
+
+    def _page(self, title, body, path='', landing=False):
+        operator, email = self._operator()
+        contact = (f' Contact: <a href="mailto:{escape(email)}">{escape(email)}</a>.' if email else '')
         links = ''.join(
             f'<a href="{url}"{" class=active" if url == path else ""}>{label}</a>'
             for url, label in (('/medsos', 'Home'),
@@ -133,8 +142,7 @@ box-shadow:0 14px 40px rgba(38,36,50,.14)}
             f'<body><header><div class="bar"><span class="brand">Medsos Hub</span>'
             f'<nav>{links}</nav></div></header>'
             + (body if landing else f'<main><h1>{escape(title)}</h1>{body}</main>') +
-            f'<footer>Operated by Sel Studio. Contact: '
-            f'<a href="mailto:{escape(contact)}">{escape(contact)}</a>. '
+            f'<footer>Operated by {escape(operator)}.{contact} '
             'Last updated: November 2026.</footer></body></html>')
         return request.make_response(html, headers=[('Content-Type', 'text/html; charset=utf-8')])
 
@@ -218,7 +226,7 @@ instructions. YouTube features are also subject to the
     @http.route('/medsos/privacy', type='http', auth='public', methods=['GET'], sitemap=False)
     def privacy(self, **kwargs):
         return self._page('Privacy Policy', """
-<p>Medsos Hub, operated by Sel Studio, helps businesses write, schedule and publish social media
+<p>Medsos Hub, operated by __OPERATOR__, helps businesses write, schedule and publish social media
 content and read how it performs. This page explains which data the app uses.</p>
 <h2>Data we receive from Facebook</h2>
 <ul>
@@ -357,7 +365,7 @@ except the processors needed to run the service (hosting and the AI service abov
 <p>Access tokens and statistics are kept while the account is connected. You can disconnect a
 Page or ask us to delete your data at any time, see
 <a href="/medsos/data-deletion">Data Deletion</a>.</p>
-""", path="/medsos/privacy")
+""".replace('__OPERATOR__', str(escape(self._operator()[0]))), path="/medsos/privacy")
 
     @http.route('/medsos/terms', type='http', auth='public', methods=['GET'], sitemap=False)
     def terms(self, **kwargs):

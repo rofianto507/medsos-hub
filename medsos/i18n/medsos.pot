@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 07:24+0000\n"
-"PO-Revision-Date: 2026-11-27 07:24+0000\n"
+"POT-Creation-Date: 2026-11-27 09:04+0000\n"
+"PO-Revision-Date: 2026-11-27 09:04+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -613,6 +613,18 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
 msgid "Add Selected Pages"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_contact_email
+msgid ""
+"Address for privacy questions and data deletion requests, shown on the "
+"public pages."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Address for privacy questions and data deletion requests."
 msgstr ""
 
 #. module: medsos
@@ -1231,6 +1243,12 @@ msgid "Consistent"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_contact_email
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Contact Email"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__external_container_id
 msgid "Container / Publish ID"
 msgstr ""
@@ -1552,6 +1570,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "ER %"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Email of the main company"
 msgstr ""
 
 #. module: medsos
@@ -2784,6 +2807,11 @@ msgid "Name"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Name of the main company"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
@@ -3143,6 +3171,12 @@ msgid "OpenAI"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_operator_name
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Operator Name"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_generate_wizard__instruction
 msgid ""
 "Optional guidance added to the AI prompt, e.g. \"mention the 20% discount\" "
@@ -3494,6 +3528,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comment_ids
 msgid "Public Comments"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Public Pages"
 msgstr ""
 
 #. module: medsos
@@ -4266,6 +4305,12 @@ msgid "The access tokens were removed. Use \"Connect Account\" to connect again.
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_operator_name
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "The business that runs this installation, named on the public pages."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "The comments are listed as the platform gives them. Its policies do not\n"
@@ -4317,6 +4362,17 @@ msgstr ""
 msgid ""
 "The platform is still processing the media. Publishing will continue "
 "automatically."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"The platforms ask for a public home page, privacy policy, terms of service and\n"
+"                                data deletion page in their app reviews: <code>/medsos</code>,\n"
+"                                <code>/medsos/privacy</code>, <code>/medsos/terms</code> and\n"
+"                                <code>/medsos/data-deletion</code>. Read them before you submit an app: you\n"
+"                                are responsible for their content. Empty fields = name and email of the main\n"
+"                                company."
 msgstr ""
 
 #. module: medsos

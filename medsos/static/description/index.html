@@ -42,7 +42,8 @@
             <tr>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>3. Direct Publishing via Official APIs</h4>
-                    <p>Publish text, image, carousel, reels/video and stories through the official
+                    <p>Publish text, images, carousels and videos (reels, and stories on Instagram), as far as each
+                        platform supports them, through the official
                         Meta Graph API, Threads API, X API v2, TikTok Content Posting API, LinkedIn Posts API and
                         YouTube Data API v3 (Shorts and regular videos).
                         Every API call is logged on the post for easy troubleshooting.</p>
@@ -50,9 +51,10 @@
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>4. Analytics &amp; Engagement</h4>
                     <p>Insights are collected periodically: <b>impressions, reach, views, likes, comments,
-                        shares, saves/bookmarks, clicks</b>. Medsos computes <b>engagement</b> and
-                        <b>engagement rate</b> per post, account, content and category, with pivot and graph
-                        reports to compare what works best.</p>
+                        shares, saves/bookmarks, clicks</b> (what is available depends on the platform). Medsos Hub computes
+                        <b>engagement</b> and <b>engagement rate</b> per post, account, content and category,
+                        with pivot and graph reports to compare what works best (not for YouTube: its API
+                        policies do not allow derived metrics without a separate approval).</p>
                 </td>
             </tr>
             <tr>
@@ -61,7 +63,8 @@
                     <p>Platforms (limits &amp; API settings), business accounts, content categories,
                         hashtag library and AI prompts &mdash; all preconfigured for the 7 platforms.
                         Accounts are added with a one-click <b>Connect account</b> (OAuth) button; access
-                        tokens are refreshed automatically.</p>
+                        tokens are renewed automatically where the platform allows it (a LinkedIn profile is
+                        usually connected again every 60 days).</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>6. Comments &amp; Dashboard</h4>
@@ -75,7 +78,9 @@
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>7. Security</h4>
                     <p>Two access levels (User / Manager). API tokens and app secrets are visible to managers only.
-                        Multi-company record rules included.</p>
+                        Multi-company record rules keep the data of each company apart; users connect and
+                        disconnect the accounts of their own company. Give the Manager role only to the people
+                        who run the installation: platform settings are shared by all companies.</p>
                 </td>
                 <td style="width: 50%; vertical-align: top; padding: 12px;">
                     <h4>8. Languages</h4>
@@ -116,7 +121,7 @@
         </div>
         <div style="margin: 28px 0; text-align: center;">
             <h4 style="margin-bottom: 4px;">One-click Connect Account</h4>
-            <p style="color: #555; margin-bottom: 12px;">Sign in to the platform and pick the page or channel. Access tokens are created and refreshed automatically.</p>
+            <p style="color: #555; margin-bottom: 12px;">Sign in to the platform and pick the page or channel. The access tokens are created for you.</p>
             <img src="connect_screenshot.png" alt="One-click Connect Account" style="max-width: 100%; border-radius: 8px;"/>
         </div>
     </div>
@@ -142,17 +147,31 @@
     <div class="oe_row" style="max-width: 1000px; margin: 0 auto;">
         <h2 style="text-align: center; color: #5b36d6;">Requirements &amp; Data Disclosure</h2>
         <ul style="font-size: 14px; line-height: 1.8;">
-            <li>A developer app on each platform you use (Meta for Developers, X Developer Portal, TikTok for Developers, LinkedIn Developers, Google Cloud Console)
-                with the publishing and insight permissions approved by the platform.</li>
+            <li>Your own developer app on each platform you use (Meta for Developers, X Developer Portal, TikTok for Developers, LinkedIn Developers, Google Cloud Console).
+                Most platforms must review and approve your app before it can be used with the full permissions.
+                The approval is not included with this module. API access, prices and limits are set by the
+                platforms and can change.</li>
+            <li><b>Testing status of X and LinkedIn:</b> both are built following the official API documentation and
+                have automated tests with a simulated API, but publishing to them has not been tested against the
+                live platforms yet. On X, connecting an account has been tested on a live server; publishing needs
+                X API credit. LinkedIn has not been tested against the live API.</li>
             <li>Your Odoo server must be reachable through a public HTTPS URL: Instagram, Threads and TikTok download
                 media from that URL (configurable with the <code>medsos.public_base_url</code> system parameter).</li>
             <li>Python library <code>requests</code> (included in standard Odoo installations).</li>
             <li>An API key of the AI provider you choose (Anthropic, Google Gemini or OpenAI) to generate captions.</li>
-            <li><b>Data flow:</b> this module sends the content you choose to publish, and requests profile and
-                post statistics, to the platforms you connect, using your own credentials. When you click
-                <i>Generate Content</i>, the source content (title, summary, body, call to action, link, category
-                and hashtags) is sent to the AI provider you configured, using your own API key. No data is sent to
-                Sel Studio or any other third party, and no usage statistics are collected.</li>
+            <li><b>Data flow:</b> this module sends the content you choose to publish, and requests profile,
+                post statistics and comments, to and from the platforms you connect, using your own credentials.
+                The AI features are optional and work only after you enter your own API key: when you generate or
+                rewrite captions, the source content (title, summary, body, call to action, link, category and
+                hashtags) and the captions being rewritten are sent to the AI provider you configured; when you
+                click <i>Analyze Comments</i>, the caption of the post and the text of its comments (without the
+                author names) are sent to it. No data is sent to Sel Studio, and no usage statistics are
+                collected.</li>
+            <li><b>Public pages:</b> the module adds a public home page, privacy policy, terms of service and data
+                deletion page (<code>/medsos</code>, <code>/medsos/privacy</code>, <code>/medsos/terms</code>,
+                <code>/medsos/data-deletion</code>) that the platforms ask for in their app reviews. They show the
+                operator name and contact email you set in <i>Settings &rsaquo; Medsos</i> (by default those of
+                your main company). Review them before use: you are responsible for their content.</li>
         </ul>
     </div>
 </section>
@@ -160,7 +179,6 @@
 <section class="oe_container" style="padding: 32px 16px;">
     <div class="oe_row" style="max-width: 1000px; margin: 0 auto; text-align: center;">
         <h3>Need help or customization?</h3>
-        <p>Contact us at <a href="mailto:support@selstudio.id">support@selstudio.id</a> &middot;
-            <a href="https://selstudio.id" target="_blank">selstudio.id</a></p>
+        <p>Contact us at <a href="mailto:support@selstudio.id">support@selstudio.id</a></p>
     </div>
 </section>

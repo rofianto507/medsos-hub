@@ -83,6 +83,27 @@
                         <!-- AI Creativity (medsos.llm_creativity: precise / balanced / creative) is not shown:
                              the default "creative" suits social media. Change the system parameter to override. -->
                     </block>
+                    <block title="Public Pages">
+                        <div class="col-12 o_setting_box">
+                            <div class="text-muted">
+                                The platforms ask for a public home page, privacy policy, terms of service and
+                                data deletion page in their app reviews: <code>/medsos</code>,
+                                <code>/medsos/privacy</code>, <code>/medsos/terms</code> and
+                                <code>/medsos/data-deletion</code>. Read them before you submit an app: you
+                                are responsible for their content. Empty fields = name and email of the main
+                                company.
+                            </div>
+                        </div>
+                        <setting string="Operator Name"
+                                 help="The business that runs this installation, named on the public pages.">
+                            <field name="medsos_operator_name" placeholder="Name of the main company"/>
+                        </setting>
+                        <setting string="Contact Email"
+                                 help="Address for privacy questions and data deletion requests.">
+                            <field name="medsos_contact_email" widget="email"
+                                   placeholder="Email of the main company"/>
+                        </setting>
+                    </block>
                     <block title="Generate Content Defaults">
                         <setting string="Caption Language"
                                  help="Preselected in the Generate Content window. Empty = same language as the source content.">

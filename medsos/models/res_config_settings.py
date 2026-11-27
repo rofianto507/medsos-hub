@@ -49,6 +49,13 @@ class ResConfigSettings(models.TransientModel):
         VARIANT_COUNTS, string='Default Variants per Platform', config_parameter='medsos.default_count',
         default='3')
 
+    medsos_operator_name = fields.Char(
+        'Operator Name', config_parameter='medsos.operator_name',
+        help='The business that runs this installation, named on the public pages.')
+    medsos_contact_email = fields.Char(
+        'Contact Email', config_parameter='medsos.contact_email',
+        help='Address for privacy questions and data deletion requests, shown on the public pages.')
+
     def _medsos_model_options(self, provider):
         """Models of the provider: the list loaded from its API, else the built-in one."""
         icp = self.env['ir.config_parameter'].sudo()

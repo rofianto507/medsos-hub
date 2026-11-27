@@ -4445,3 +4445,67 @@ msgstr ""
 #: model:ir.model,name:medsos.model_medsos_company_guard
 msgid "Keep records inside the allowed companies"
 msgstr "Menjaga data tetap di perusahaan yang diizinkan"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_contact_email
+msgid ""
+"Address for privacy questions and data deletion requests, shown on the "
+"public pages."
+msgstr ""
+"Alamat untuk pertanyaan privasi dan permintaan penghapusan data, ditampilkan"
+" di halaman publik."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Address for privacy questions and data deletion requests."
+msgstr "Alamat untuk pertanyaan privasi dan permintaan penghapusan data."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_contact_email
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Contact Email"
+msgstr "Email Kontak"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Email of the main company"
+msgstr "Email perusahaan utama"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Name of the main company"
+msgstr "Nama perusahaan utama"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_operator_name
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Operator Name"
+msgstr "Nama Pengelola"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "Public Pages"
+msgstr "Halaman Publik"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_operator_name
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid "The business that runs this installation, named on the public pages."
+msgstr "Usaha yang menjalankan instalasi ini, disebut di halaman publik."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+msgid ""
+"The platforms ask for a public home page, privacy policy, terms of service and\n"
+"                                data deletion page in their app reviews: <code>/medsos</code>,\n"
+"                                <code>/medsos/privacy</code>, <code>/medsos/terms</code> and\n"
+"                                <code>/medsos/data-deletion</code>. Read them before you submit an app: you\n"
+"                                are responsible for their content. Empty fields = name and email of the main\n"
+"                                company."
+msgstr ""
+"Platform meminta halaman publik berupa beranda, kebijakan privasi, ketentuan layanan, dan\n"
+"                                halaman penghapusan data saat meninjau aplikasi: <code>/medsos</code>,\n"
+"                                <code>/medsos/privacy</code>, <code>/medsos/terms</code>, dan\n"
+"                                <code>/medsos/data-deletion</code>. Baca halaman tersebut sebelum mengajukan\n"
+"                                aplikasi: isinya menjadi tanggung jawab Anda. Kolom kosong = nama dan email\n"
+"                                perusahaan utama."

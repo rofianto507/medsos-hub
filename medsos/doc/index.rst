@@ -147,6 +147,11 @@ Your Odoo also publishes the pages some platforms ask for during app review:
 ``/medsos/data-deletion`` (data deletion instructions). Threads additionally uses
 ``/medsos/threads/uninstall`` and ``/medsos/threads/deletion``.
 
+``/medsos`` is the public home page. The pages show the *Operator Name* and *Contact Email* of
+*Settings > Medsos > Public Pages* (empty: name and email of the main company). Set them and read
+the pages before you submit an app to a platform: as the operator you are responsible for their
+content.
+
 Facebook
 --------
 
@@ -203,6 +208,11 @@ private TikTok account.
 
 LinkedIn
 --------
+
+.. note::
+
+   Publishing to LinkedIn (and to X) has not been tested against the live platform yet: it has
+   automated tests with a simulated API only. On X, connecting an account has been tested.
 
 Create an app with the products *Sign In with LinkedIn using OpenID Connect* and *Share on
 LinkedIn*. Posting goes to the member's personal profile.
