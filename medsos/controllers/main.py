@@ -61,7 +61,7 @@ header{background:var(--brand);color:#fff}
 header .bar{max-width:820px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;
 gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
 header .brand{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
-nav a{color:#fff;text-decoration:none;opacity:.8;margin-left:1.1rem;padding:.25rem 0;
+nav a{color:#fff;text-decoration:none;white-space:nowrap;opacity:.8;margin-left:1.1rem;padding:.25rem 0;
 border-bottom:2px solid transparent}
 nav a:hover,nav a.active{opacity:1;border-bottom-color:#fff}
 main{max-width:820px;margin:1.75rem auto;background:#fff;border-radius:12px;
@@ -74,7 +74,47 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
 @media(max-width:600px){main{margin:1rem .75rem;padding:1.25rem}nav a{margin:0 1rem 0 0}}
 """
 
-    def _page(self, title, body, path=''):
+    HOME_CSS = """
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header .bar{max-width:1040px}footer{max-width:1040px;text-align:center}
+.hero{background:linear-gradient(135deg,#5b4a8a 0%,#7a62b8 60%,#9a82d6 100%);color:#fff;
+text-align:center;padding:3.5rem 0 4rem}
+.hero .logo{width:92px;height:92px;background:#fff;border-radius:22px;padding:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.hero h1{color:#fff;font-size:2.7rem;line-height:1.2;margin:1.1rem 0 .4rem}
+.hero p{max-width:660px;margin:0 auto;font-size:1.15rem;opacity:.95}
+.actions{margin-top:1.7rem;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.4rem;border-radius:999px;text-decoration:none;font-weight:600;
+border:2px solid #fff;color:#fff}
+.btn.solid{background:#fff;color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;list-style:none;padding:0;
+margin:-1.4rem auto 0}
+.chips li{background:#fff;border-radius:999px;padding:.45rem 1rem;font-weight:600;font-size:.95rem;
+box-shadow:0 4px 14px rgba(38,36,50,.12);margin:0}
+.chips li::before{content:"";display:inline-block;width:.65rem;height:.65rem;border-radius:50%;
+margin-right:.5rem;background:var(--dot)}
+section{margin:3.25rem 0}
+section>h2,.panel h2{text-align:center;font-size:1.65rem;color:var(--brand);margin:0 0 .4rem}
+.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 1.6rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.card{background:#fff;border-radius:14px;padding:1.4rem;box-shadow:0 1px 4px rgba(38,36,50,.09)}
+.card h3{margin:0 0 .3rem;font-size:1.08rem}
+.card p{margin:0;color:var(--muted)}
+.num{display:inline-flex;width:2.2rem;height:2.2rem;border-radius:50%;background:#efebf8;
+color:var(--brand);font-weight:700;align-items:center;justify-content:center;margin-bottom:.7rem}
+.shot{overflow:hidden;border-radius:14px;border:1px solid #e3e0ec;background:#fff;
+box-shadow:0 14px 40px rgba(38,36,50,.14)}
+/* the image has a frame and a menu bar around the screen: only the screen is shown */
+.shot img{display:block;width:105.87%;max-width:none;margin:-6.13% 0 -3% -2.93%}
+.panel{background:#fff;border-radius:16px;padding:2rem 2.25rem;box-shadow:0 1px 4px rgba(38,36,50,.09)}
+.panel ul{display:grid;grid-template-columns:1fr 1fr;gap:.7rem 1.5rem;list-style:none;padding:0}
+.panel li{background:var(--bg);border-radius:10px;padding:.8rem 1rem;margin:0}
+.panel .note{text-align:center;margin-bottom:0}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.panel ul{grid-template-columns:1fr}
+.hero h1{font-size:2.1rem}.panel{padding:1.4rem 1.1rem}}
+"""
+
+    def _page(self, title, body, path='', landing=False):
         params = request.env['ir.config_parameter'].sudo()
         contact = params.get_param('medsos.contact_email') or 'support@selstudio.id'
         links = ''.join(
@@ -89,10 +129,10 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
             f'<title>{escape(title if title == "Medsos Hub" else f"{title} - Medsos Hub")}</title>'
             '<link rel="icon" type="image/png" href="/medsos/static/description/favicon.png"/>'
             '<link rel="apple-touch-icon" href="/medsos/static/description/apple-touch-icon.png"/>'
-            f'<style>{self.LEGAL_CSS}</style></head>'
+            f'<style>{self.LEGAL_CSS}{self.HOME_CSS if landing else ""}</style></head>'
             f'<body><header><div class="bar"><span class="brand">Medsos Hub</span>'
             f'<nav>{links}</nav></div></header>'
-            f'<main><h1>{escape(title)}</h1>{body}</main>'
+            + (body if landing else f'<main><h1>{escape(title)}</h1>{body}</main>') +
             f'<footer>Operated by Sel Studio. Contact: '
             f'<a href="mailto:{escape(contact)}">{escape(contact)}</a>. '
             'Last updated: November 2026.</footer></body></html>')
@@ -102,36 +142,78 @@ footer{max-width:820px;margin:0 auto 2rem;padding:0 1.25rem;color:var(--muted);f
     @http.route('/medsos', type='http', auth='public', methods=['GET'], sitemap=False)
     def home(self, **kwargs):
         return self._page('Medsos Hub', """
-<p><strong>Medsos Hub</strong> is a social media management app for businesses, operated by Sel Studio.
-Write one piece of content, turn it into a caption for each platform, schedule it, publish it to your own
-accounts and follow how it performs, all in one place.</p>
+<div class="hero"><div class="wrap">
+<img class="logo" src="/medsos/static/description/icon.png" alt="Medsos Hub logo"/>
+<h1>Medsos Hub</h1>
+<p>A social media management app for businesses. Write your content once, adapt it for each platform,
+publish it to your own accounts and follow the response, all in one place.</p>
+<div class="actions">
+<a class="btn solid" href="/web/login">Log in to Medsos Hub</a>
+<a class="btn" href="#youtube-data">How we use your YouTube data</a>
+</div>
+</div></div>
+<div class="wrap">
+<ul class="chips" aria-label="Supported platforms">
+<li style="--dot:#1877f2">Facebook Pages</li><li style="--dot:#e4405f">Instagram</li>
+<li style="--dot:#101010">Threads</li><li style="--dot:#101010">X</li>
+<li style="--dot:#fe2c55">TikTok</li><li style="--dot:#0a66c2">LinkedIn</li>
+<li style="--dot:#ff0000">YouTube</li>
+</ul>
+
+<section>
 <h2>What you can do</h2>
-<ul>
-<li>Prepare content with text, images and videos, with optional AI caption suggestions that you review
-before publishing.</li>
-<li>Publish now or on a schedule to your Facebook Pages, Instagram, Threads, X, TikTok, LinkedIn and
-YouTube accounts. Nothing is published without your action.</li>
-<li>See the statistics and public comments of the posts published through the app, as far as each
-platform allows it.</li>
-</ul>
+<p class="lead">From the first draft to the published post. Nothing is published without your action.</p>
+<div class="grid">
+<div class="card"><h3>One content, many captions</h3>
+<p>Prepare text, images and videos once, with optional AI caption suggestions that you review and edit
+before publishing.</p></div>
+<div class="card"><h3>Publish and schedule</h3>
+<p>Publish now or at a chosen time to the accounts you connected, and see every post on a calendar.</p></div>
+<div class="card"><h3>Follow the response</h3>
+<p>See the statistics and public comments of the posts published through the app, as far as each platform
+allows it.</p></div>
+</div>
+</section>
+
+<section>
+<h2>How it works</h2>
+<p class="lead">You stay in control of every account and every post.</p>
+<div class="grid">
+<div class="card"><span class="num">1</span><h3>Connect your accounts</h3>
+<p>Sign in on the platform itself and choose what to share. Medsos Hub never sees your password.</p></div>
+<div class="card"><span class="num">2</span><h3>Prepare your posts</h3>
+<p>Add your media and captions. Each platform's limits are checked before a post is accepted.</p></div>
+<div class="card"><span class="num">3</span><h3>Publish and review</h3>
+<p>Publish or schedule, then open a post to read how your audience responds.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Your publishing calendar</h2>
+<p class="lead">Every scheduled and published post in one view. The screen shows sample data.</p>
+<div class="shot"><img src="/medsos/static/description/calendar_screenshot.png" loading="lazy"
+alt="Publishing calendar of Medsos Hub with scheduled posts of sample accounts"/></div>
+</section>
+
+<section class="panel" id="youtube-data">
 <h2>How Medsos Hub uses your YouTube data</h2>
-<p>Medsos Hub uses YouTube API Services. After you connect your channel with your Google account, it uses
-that access only to:</p>
+<p class="lead">Medsos Hub uses YouTube API Services. After you connect your channel with your Google
+account, it uses that access only to:</p>
 <ul>
-<li>show which channel is connected (name, handle, picture, subscriber and video counts);</li>
-<li>upload the videos you prepare and choose to publish;</li>
-<li>show the views, likes and comment counts of those videos;</li>
-<li>list the public comments of those videos.</li>
+<li>Show which channel is connected: name, handle, picture, subscriber and video counts.</li>
+<li>Upload the videos you prepare and choose to publish.</li>
+<li>Show the views, likes and comment counts of those videos.</li>
+<li>List the public comments of those videos.</li>
 </ul>
-<p>It does not edit or delete your videos or comments. You can disconnect the channel at any time. Read
-the <a href="/medsos/privacy">Privacy Policy</a>, the <a href="/medsos/terms">Terms of Service</a> and the
-<a href="/medsos/data-deletion">Data Deletion</a> instructions. YouTube features are also subject to the
+<p class="note">It does not edit or delete your videos or comments. You can disconnect the channel at any
+time. Read the <a href="/medsos/privacy">Privacy Policy</a>, the
+<a href="/medsos/terms">Terms of Service</a> and the <a href="/medsos/data-deletion">Data Deletion</a>
+instructions. YouTube features are also subject to the
 <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the
 <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
-<h2>Access</h2>
-<p>Medsos Hub is a web application for the users of the business that runs it:
-<a href="/web/login">log in to Medsos Hub</a>.</p>
-""", path='/medsos')
+</section>
+</div>
+""", path='/medsos', landing=True)
 
     @http.route('/medsos/privacy', type='http', auth='public', methods=['GET'], sitemap=False)
     def privacy(self, **kwargs):
