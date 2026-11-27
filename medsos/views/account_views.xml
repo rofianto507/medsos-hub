@@ -268,9 +268,9 @@
                 <filter name="error" string="Error" domain="[('state', '=', 'error')]"/>
                 <separator/>
                 <filter name="token_expiring" string="Token Expiring"
-                        domain="[('refresh_token_expiry', '=', False), ('token_expiry', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')), ('token_expiry', '&lt;', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                        domain="[('platform_code', 'not in', ('youtube', 'x', 'tiktok')), ('refresh_token_expiry', '=', False), ('token_expiry', '&gt;=', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')), ('token_expiry', '&lt;', (context_today() + datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
                 <filter name="token_expired" string="Token Expired"
-                        domain="[('refresh_token_expiry', '=', False), ('token_expiry', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                        domain="[('platform_code', 'not in', ('youtube', 'x', 'tiktok')), ('refresh_token_expiry', '=', False), ('token_expiry', '&lt;', datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'))]"/>
                 <separator/>
                 <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
                 <filter name="group_platform" string="Platform" context="{'group_by': 'platform_id'}"/>

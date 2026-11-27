@@ -3,10 +3,12 @@ from datetime import timedelta
 from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
+from lxml import etree
+
 from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, new_test_user, tagged
-from odoo.tools.safe_eval import safe_eval
+from odoo.tools.safe_eval import datetime, safe_eval
 
 from odoo.addons.medsos.services.base import MedsosApiError
 from odoo.addons.medsos.services.youtube import YouTubeOAuth
@@ -238,6 +240,47 @@ class TestYouTube(TransactionCase):
         self.assertEqual(media, video)
         self.assertEqual(len(reasons), 2)
         self.assertEqual(wizard._auto_post_type(media, self.platform), 'reel')
+
+    def _token_badge(self, user=None):
+        self.env.flush_all()
+        self.env.invalidate_all()
+        account = self.account.with_user(user) if user else self.account
+        return account.token_status, account.token_note
+
+    def test_the_expiry_of_a_self_renewed_token_is_not_announced(self):
+        for delta in (timedelta(minutes=50), timedelta(hours=-3)):
+            self.account.sudo().token_expiry = fields.Datetime.now() + delta
+            self.assertEqual(self._token_badge(), ('valid', False), delta)
+        partner = new_test_user(self.env, login='badge-partner', groups='medsos.group_medsos_user')
+        self.assertEqual(self._token_badge(partner), ('valid', False))
+
+    def test_the_expiry_of_the_refresh_token_is_still_announced(self):
+        # Google gives the refresh token 7 days while the app is in "Testing"
+        self.account.sudo().refresh_token_expiry = fields.Datetime.now() + timedelta(days=3, hours=1)
+        status, note = self._token_badge()
+        self.assertEqual(status, 'expiring')
+        self.assertIn('3', note)
+        self.account.sudo().refresh_token_expiry = fields.Datetime.now() - timedelta(days=1)
+        self.assertEqual(self._token_badge()[0], 'expired')
+
+    def test_without_a_refresh_token_the_access_token_expiry_counts(self):
+        self.account.sudo().write({'refresh_token': False,
+                                   'token_expiry': fields.Datetime.now() - timedelta(minutes=1)})
+        self.assertEqual(self._token_badge()[0], 'expired')
+
+    def test_other_platforms_keep_their_expiry_warning(self):
+        platform = self.env['medsos.platform'].search([('code', '=', 'facebook')])
+        account = self.env['medsos.account'].create({
+            'name': 'Page', 'platform_id': platform.id, 'external_id': 'BADGE-PAGE', 'access_token': 'PT',
+            'refresh_token': 'unused', 'token_expiry': fields.Datetime.now() - timedelta(days=1)})
+        self.assertEqual(account.token_status, 'expired')
+
+    def test_token_filters_leave_self_renewed_accounts_out(self):
+        self.account.sudo().token_expiry = fields.Datetime.now() - timedelta(hours=3)
+        arch = self.env.ref('medsos.view_medsos_account_search').arch
+        domain = etree.fromstring(arch).find(".//filter[@name='token_expired']").get('domain')
+        found = self.env['medsos.account'].search(safe_eval(domain, {'datetime': datetime}))
+        self.assertNotIn(self.account, found)
 
     # ── Disconnecting and retention ───────────────────────────────────
     def _post_with_youtube_data(self, fetched_days_ago=0):

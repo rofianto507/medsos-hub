@@ -14,6 +14,9 @@ _logger = logging.getLogger(__name__)
 
 # The platform cannot renew the token (no refresh token for most apps): connect the account again.
 MANUAL_RENEWAL_PLATFORMS = ('linkedin',)
+# Their connectors renew the short-lived access token (YouTube: 1 hour, X: 2 hours, TikTok: 24 hours)
+# with the refresh token whenever it is used: its expiry is nothing to warn about.
+AUTO_RENEWED_PLATFORMS = ('youtube', 'x', 'tiktok')
 # YouTube API Services Developer Policies: API data that cannot be refreshed is kept 30 days at most.
 YOUTUBE_RETENTION_DAYS = 30
 
@@ -99,14 +102,19 @@ class MedsosAccount(models.Model):
         'UNIQUE(platform_id, external_id)',
         'This platform account is already registered.')
 
-    @api.depends('token_expiry', 'refresh_token_expiry')
+    @api.depends('platform_code', 'access_token', 'refresh_token', 'token_expiry', 'refresh_token_expiry')
     def _compute_token_status(self):
         now = fields.Datetime.now()
+        # sudo: the tokens are reserved to managers, only their presence is used
         has_token = {rec.id: bool(rec.access_token) for rec in self.sudo()}
+        renews_itself = {rec.id: rec.platform_code in AUTO_RENEWED_PLATFORMS and bool(rec.refresh_token)
+                         for rec in self.sudo()}
         for rec in self:
             rec.token_note = False
-            # a short-lived token is renewed automatically: the refresh token decides
-            expiry = rec.refresh_token_expiry or rec.token_expiry
+            # a short-lived token is renewed automatically: the refresh token decides, and without an
+            # expiry date of its own (Google in production, X) there is nothing to warn about. A
+            # renewal that fails puts the account in "Error".
+            expiry = rec.refresh_token_expiry or (not renews_itself.get(rec.id) and rec.token_expiry)
             if not has_token.get(rec.id):
                 rec.token_status = 'none'
                 rec.token_note = self.env._('No token')
