@@ -5,7 +5,7 @@ from datetime import timedelta
 import requests
 
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 
 from ..services import get_connector
 from ..services.base import MedsosApiError
@@ -159,34 +159,52 @@ class MedsosAccount(models.Model):
     # ── Disconnecting ─────────────────────────────────────────────────
     def write(self, vals):
         if 'active' in vals and not vals['active']:
-            self.filtered(lambda a: a.active and a.platform_code == 'youtube')._disconnect_youtube()
+            archived = self.filtered('active')
+            if archived:
+                # the caller must be allowed to archive before anything is removed
+                archived.check_access('write')
+                archived._disconnect()
         return super().write(vals)
 
     def unlink(self):
         # an account with posts cannot be deleted: do not revoke its access before that error
-        self.filtered(lambda a: a.platform_code == 'youtube' and not a.post_ids)._disconnect_youtube()
+        youtube = self.filtered(lambda a: a.platform_code == 'youtube' and not a.post_ids)
+        if youtube:
+            youtube.check_access('unlink')
+            youtube._disconnect()
         return super().unlink()
 
-    def _disconnect_youtube(self):
-        """Archiving or deleting a YouTube channel disconnects it: the access is revoked at Google
-        right away and the data received from the YouTube API is deleted."""
-        for account in self:
-            # the caller must be allowed to change the account before anything is removed
-            account.check_access('write')
-            if account.sudo().access_token or account.sudo().refresh_token:
-                try:
-                    account._get_connector().revoke_token()
-                except MedsosApiError as e:
-                    # already revoked or Google unreachable: the local copy is deleted anyway
-                    _logger.warning('Medsos: could not revoke the YouTube access of %s: %s',
-                                    account.name, e)
-            account._delete_youtube_data()
-            account.sudo().write({
-                'access_token': False, 'refresh_token': False, 'token_expiry': False,
-                'refresh_token_expiry': False, 'avatar': False, 'followers_count': 0,
-                'following_count': 0, 'media_count': 0, 'platform_last_post_date': False,
-                'state': 'disabled', 'last_error': False,
-            })
+    def action_disconnect(self):
+        """The "Disconnect" button. Medsos users (partners) connect their own accounts, so they can
+        also disconnect them, although they only read accounts: reading is checked here, with the
+        company rule, and the change itself is made with sudo."""
+        if not self.env.user.has_group('medsos.group_medsos_user'):
+            raise AccessError(self.env._('Only Medsos users can disconnect an account.'))
+        self.check_access('read')
+        self._disconnect()
+        return self._notify(
+            self.env._('Disconnected'),
+            self.env._('The access tokens were removed. Use "Connect Account" to connect again.'))
+
+    def _disconnect(self):
+        """Remove the access to the accounts. The caller checks the access rights first.
+        YouTube: the access is also revoked at Google right away and the data received from the
+        YouTube API is deleted."""
+        for account in self.sudo():
+            vals = {'access_token': False, 'refresh_token': False, 'token_expiry': False,
+                    'refresh_token_expiry': False, 'state': 'disabled', 'last_error': False}
+            if account.platform_code == 'youtube':
+                if account.access_token or account.refresh_token:
+                    try:
+                        account._get_connector().revoke_token()
+                    except MedsosApiError as e:
+                        # already revoked or Google unreachable: the local copy is deleted anyway
+                        _logger.warning('Medsos: could not revoke the YouTube access of %s: %s',
+                                        account.name, e)
+                account._delete_youtube_data()
+                vals.update({'avatar': False, 'followers_count': 0, 'following_count': 0,
+                             'media_count': 0, 'platform_last_post_date': False})
+            account.write(vals)
 
     def _delete_youtube_data(self):
         """Statistics, comments and the summary made from them. The posts stay: their text and

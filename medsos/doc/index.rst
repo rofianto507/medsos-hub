@@ -216,8 +216,10 @@ In Google Cloud Console create an OAuth client of type *Web application*, enable
 the statistics, so add only this one on the consent screen. While the consent screen is in *Testing*, add your Google account as a test
 user and note that its refresh token lasts 7 days.
 
-Archiving or deleting a YouTube account disconnects it: the access is revoked at Google and the
-tokens, channel counts, video statistics and comments are deleted (the posts stay). The daily cron
+**Disconnect** on the account (also for Medsos users, on the accounts of their company), and
+archiving or deleting it, disconnect a YouTube channel: the access is revoked at Google and the
+tokens, channel counts, video statistics and comments are deleted (the posts stay). On the other
+platforms, **Disconnect** and archiving remove the stored tokens. The daily cron
 *Medsos: Refresh Access Tokens* also deletes YouTube data that could not be refreshed for 30 days.
 These rules come from the YouTube API Services Developer Policies. As the owner of the Google Cloud
 project you must also link the YouTube Terms of Service and the Google Privacy Policy from your own

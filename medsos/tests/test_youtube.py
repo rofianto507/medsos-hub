@@ -4,8 +4,8 @@ from unittest.mock import patch
 from urllib.parse import parse_qs, urlparse
 
 from odoo import fields
-from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import TransactionCase, new_test_user, tagged
 from odoo.tools.safe_eval import safe_eval
 
 from odoo.addons.medsos.services.base import MedsosApiError
@@ -287,6 +287,58 @@ class TestYouTube(TransactionCase):
         self.account.action_disable()
         self.assertFalse(self._revocations())
         self.assertTrue(post.comment_ids and post.insight_ids)
+
+    def _partner(self, login='medsos-partner', **kwargs):
+        return new_test_user(self.env, login=login, groups='medsos.group_medsos_user', **kwargs)
+
+    def test_a_partner_can_disconnect_the_channel_of_their_company(self):
+        post = self._post_with_youtube_data()
+        self.account.with_user(self._partner()).action_disconnect()
+        self.assertEqual(self._revocations()[0][2]['data'], {'token': 'RT'})
+        account = self.account.sudo()
+        self.assertFalse(account.access_token or account.refresh_token or account.token_expiry)
+        self.assertEqual((account.state, account.token_status, account.active), ('disabled', 'none', True))
+        self._assert_youtube_data_deleted(post)
+
+    def test_a_partner_still_cannot_archive_or_edit_accounts(self):
+        post = self._post_with_youtube_data()
+        account = self.account.with_user(self._partner())
+        for change in (account.action_archive, lambda: account.write({'name': 'Mine'}), account.unlink):
+            with self.assertRaises(AccessError):
+                change()
+        self.assertFalse(self._revocations())
+        self.assertEqual(self.account.sudo().refresh_token, 'RT')
+        self.assertTrue(post.comment_ids and post.insight_ids)
+
+    def test_a_partner_cannot_disconnect_another_company(self):
+        post = self._post_with_youtube_data()
+        company = self.env['res.company'].create({'name': 'Other partner'})
+        outsider = self._partner('medsos-outsider', company_id=company.id,
+                                 company_ids=[fields.Command.set(company.ids)])
+        with self.assertRaises(AccessError):
+            self.account.with_user(outsider).action_disconnect()
+        self.assertFalse(self._revocations())
+        self.assertEqual(self.account.sudo().refresh_token, 'RT')
+        self.assertTrue(post.comment_ids)
+
+    def test_users_without_medsos_access_cannot_disconnect(self):
+        user = new_test_user(self.env, login='medsos-nobody', groups='base.group_user')
+        with self.assertRaises(AccessError):
+            self.account.with_user(user).action_disconnect()
+        self.assertFalse(self._revocations())
+
+    def test_disconnecting_or_archiving_other_platforms_removes_the_tokens(self):
+        platform = self.env['medsos.platform'].search([('code', '=', 'facebook')])
+        for index, method in enumerate(('action_disconnect', 'action_archive')):
+            account = self.env['medsos.account'].create({
+                'name': f'Page {index}', 'platform_id': platform.id, 'external_id': f'PAGE-{index}',
+                'state': 'connected', 'access_token': 'PT', 'followers_count': 5,
+                'token_expiry': fields.Datetime.now() + timedelta(days=30)})
+            getattr(account, method)()
+            self.assertFalse(account.sudo().access_token or account.sudo().token_expiry, method)
+            # only YouTube data has to be removed with the access
+            self.assertEqual((account.state, account.followers_count), ('disabled', 5), method)
+        self.assertFalse(self._revocations())
 
     def test_old_comments_are_deleted_but_statistics_stay_while_authorized(self):
         post = self._post_with_youtube_data(fetched_days_ago=31)

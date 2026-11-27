@@ -4394,3 +4394,49 @@ msgstr ""
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "The policies of %s do not allow analyzing its comments without a separate approval."
 msgstr "Kebijakan %s tidak mengizinkan analisis komentarnya tanpa persetujuan terpisah."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid "Disconnect"
+msgstr "Putuskan Sambungan"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"Disconnect this YouTube channel? The access is revoked at Google, and its "
+"statistics and comments are deleted from Medsos Hub. Your videos stay on "
+"YouTube. Scheduled posts will not be published until you connect the channel"
+" again."
+msgstr ""
+"Putuskan sambungan channel YouTube ini? Aksesnya dicabut di Google, serta "
+"statistik dan komentarnya dihapus dari Medsos Hub. Video Anda tetap ada di "
+"YouTube. Post terjadwal tidak akan terbit sampai channel disambungkan lagi."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
+msgid ""
+"Disconnect this account? Its access tokens are removed and its scheduled "
+"posts will not be published until you connect it again."
+msgstr ""
+"Putuskan sambungan akun ini? Token aksesnya dihapus dan post terjadwalnya "
+"tidak akan terbit sampai akun disambungkan lagi."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Disconnected"
+msgstr "Sambungan Diputus"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "Only Medsos users can disconnect an account."
+msgstr "Hanya pengguna Medsos yang dapat memutus sambungan akun."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_account.py:0
+msgid "The access tokens were removed. Use \"Connect Account\" to connect again."
+msgstr ""
+"Token akses sudah dihapus. Gunakan \"Hubungkan Akun\" untuk menyambungkan "
+"lagi."

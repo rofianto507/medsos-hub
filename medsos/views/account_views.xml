@@ -132,6 +132,12 @@
                     <button name="action_reset" type="object" string="Reset"
                             invisible="state not in ('disabled', 'error')"
                             groups="medsos.group_medsos_manager"/>
+                    <button name="action_disconnect" type="object" string="Disconnect"
+                            invisible="token_status == 'none' or platform_code == 'youtube'"
+                            confirm="Disconnect this account? Its access tokens are removed and its scheduled posts will not be published until you connect it again."/>
+                    <button name="action_disconnect" type="object" string="Disconnect"
+                            invisible="token_status == 'none' or platform_code != 'youtube'"
+                            confirm="Disconnect this YouTube channel? The access is revoked at Google, and its statistics and comments are deleted from Medsos Hub. Your videos stay on YouTube. Scheduled posts will not be published until you connect the channel again."/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,connected"/>
                 </header>
                 <sheet>
@@ -149,6 +155,7 @@
                             <field name="total_reach" widget="statinfo" string="Reach"/>
                         </button>
                     </div>
+                    <field name="token_status" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
                             invisible="active"/>
                     <field name="avatar" widget="image" class="oe_avatar"/>

@@ -331,10 +331,11 @@ Hub adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
 Policy</a>, including the Limited Use requirements.</p>
 <p><strong>Storage and deletion of YouTube data.</strong> The data is stored on the server of the Medsos
-Hub operator. When you disconnect the channel in Medsos Hub (archive or delete the account), the app
+Hub operator. When you disconnect the channel in Medsos Hub (the <strong>Disconnect</strong> button on
+the account, or archiving or deleting it), the app
 revokes its access at Google right away and deletes the tokens, the channel picture and counts, the video
 statistics and the comments. The posts you wrote stay, including their link to the
-video, and so does the channel name and ID on the archived account; ask us to delete those too and we do
+video, and so does the channel name and ID on the disconnected account; ask us to delete those too and we do
 it within 7 calendar days. You can also revoke the access on the
 <a href="https://security.google.com/settings/security/permissions">Google security settings page</a>;
 data that can no longer be refreshed is deleted within 30 days, and so are comments that were not
@@ -450,8 +451,8 @@ select <strong>Medsos Hub</strong> and remove it. The token stops working immedi
 </ol>
 <h2>YouTube channels</h2>
 <ol>
-<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the YouTube channel and delete (or
-archive) it. The access is revoked at Google, and the tokens, channel picture and counts, video
+<li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the YouTube channel and click
+<strong>Disconnect</strong> (a Medsos manager can also archive or delete the account). The access is revoked at Google, and the tokens, channel picture and counts, video
 statistics and comments are deleted right away.</li>
 <li>Or open the <a href="https://security.google.com/settings/security/permissions">Google security
 settings page</a>, select <strong>Medsos Hub</strong> and remove access. The tokens stop working
