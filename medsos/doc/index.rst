@@ -215,6 +215,13 @@ In Google Cloud Console create an OAuth client of type *Web application*, enable
 read comments). While the consent screen is in *Testing*, add your Google account as a test
 user and note that its refresh token lasts 7 days.
 
+Archiving or deleting a YouTube account disconnects it: the access is revoked at Google and the
+tokens, channel counts, video statistics and comments are deleted (the posts stay). The daily cron
+*Medsos: Refresh Access Tokens* also deletes YouTube data that could not be refreshed for 30 days.
+These rules come from the YouTube API Services Developer Policies. As the owner of the Google Cloud
+project you must also link the YouTube Terms of Service and the Google Privacy Policy from your own
+terms and privacy pages.
+
 
 Usage
 =====
@@ -265,8 +272,8 @@ Please read this before buying. The platforms decide what their APIs allow.
   published as *Only me* has no public ID, so no insights are available for it.
 * **LinkedIn** - posts go to a personal profile; Company Pages need LinkedIn's Community
   Management API, which is not supported. Insights and comments are not available.
-* **YouTube** - videos only. Uploading a video costs 1,600 of the 10,000 daily API quota units
-  (about six uploads per day). A Short must be vertical or square and at most 3 minutes.
+* **YouTube** - videos only. By default Google allows 100 uploads per day. A Short must be vertical
+  or square and at most 3 minutes.
 * **Instagram** - Business or Creator accounts only, linked to a Facebook Page (Meta offers no
   Instagram login without a Page to new apps). Images are sent as JPEG: PNG, WebP and GIF are converted for you, and the file must be reachable at a public URL.
   Instagram gives no insights for carousels and allows 100 API posts per 24 hours.

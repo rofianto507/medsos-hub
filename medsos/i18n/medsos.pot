@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 12:50+0000\n"
-"PO-Revision-Date: 2026-11-23 12:50+0000\n"
+"POT-Creation-Date: 2026-11-27 01:19+0000\n"
+"PO-Revision-Date: 2026-11-27 01:19+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -4688,9 +4688,9 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid ""
-"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). An upload uses 1,600\n"
-"                        of the 10,000 API units of the day (about 6 videos a day). While the Google Cloud app is\n"
-"                        in \"Testing\" status, the connection lasts 7 days."
+"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). By default Google\n"
+"                        allows 100 uploads a day. While the Google Cloud app is in \"Testing\" status, the\n"
+"                        connection lasts 7 days."
 msgstr ""
 
 #. module: medsos
@@ -4758,8 +4758,8 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__youtube_privacy
 msgid ""
-"Who can watch the video on YouTube. A YouTube API project that Google has "
-"not verified can force its videos to Private."
+"Who can watch the video on YouTube. YouTube can still keep a video private, "
+"depending on the channel settings."
 msgstr ""
 
 #. module: medsos

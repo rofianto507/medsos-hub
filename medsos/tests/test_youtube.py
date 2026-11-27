@@ -47,12 +47,17 @@ class TestYouTube(TransactionCase):
         super().setUp()
         self.calls = []
         self.upload_error = None
+        self.revoke_fails = False
         patcher = patch('odoo.addons.medsos.services.base.requests.request', side_effect=self._fake)
         patcher.start()
         self.addCleanup(patcher.stop)
 
     def _fake(self, method, url, **kwargs):
         self.calls.append((method, url, kwargs))
+        if url == 'https://oauth2.googleapis.com/revoke':
+            if self.revoke_fails:
+                return _Resp({'error': 'invalid_token'}, 400)
+            return _Resp(None)
         if url == 'https://oauth2.googleapis.com/token':
             if kwargs['data']['grant_type'] == 'refresh_token':
                 return _Resp({'access_token': 'AT-REFRESHED', 'expires_in': 3599})
@@ -231,3 +236,89 @@ class TestYouTube(TransactionCase):
         self.assertEqual(media, video)
         self.assertEqual(len(reasons), 2)
         self.assertEqual(wizard._auto_post_type(media, self.platform), 'reel')
+
+    # ── Disconnecting and retention ───────────────────────────────────
+    def _post_with_youtube_data(self, fetched_days_ago=0):
+        post = self.env['medsos.post'].create({
+            'account_id': self.account.id, 'content_id': self.content.id, 'caption': 'Hello',
+            'external_id': 'VID1', 'state': 'published'})
+        self.env['medsos.post.insight'].create({'post_id': post.id, 'views': 90, 'likes': 9})
+        self.env['medsos.post.comment'].create({'post_id': post.id, 'external_id': 'c1', 'message': 'Hi'})
+        post.write({'response_summary': 'Good',
+                    'comments_fetched_date': fields.Datetime.now() - timedelta(days=fetched_days_ago)})
+        self.account.write({'followers_count': 120, 'media_count': 7})
+        return post
+
+    def _revocations(self):
+        return [c for c in self.calls if c[1] == 'https://oauth2.googleapis.com/revoke']
+
+    def _assert_youtube_data_deleted(self, post):
+        self.assertFalse(post.comment_ids)
+        self.assertFalse(post.insight_ids)
+        self.assertFalse(post.response_summary)
+        self.assertEqual((post.views, post.likes), (0, 0))
+
+    def test_archiving_revokes_the_access_and_deletes_the_data(self):
+        post = self._post_with_youtube_data()
+        self.account.action_archive()
+        self.assertEqual(self._revocations()[0][2]['data'], {'token': 'RT'})
+        account = self.account.sudo()
+        self.assertFalse(account.access_token or account.refresh_token or account.token_expiry)
+        self.assertEqual((account.followers_count, account.media_count, account.state), (0, 0, 'disabled'))
+        self._assert_youtube_data_deleted(post)
+        self.assertEqual((post.caption, post.external_id), ('Hello', 'VID1'))
+
+    def test_data_is_deleted_even_when_google_refuses_the_revocation(self):
+        post = self._post_with_youtube_data()
+        self.revoke_fails = True
+        self.account.action_archive()
+        self.assertFalse(self.account.sudo().refresh_token)
+        self._assert_youtube_data_deleted(post)
+
+    def test_deleting_an_account_revokes_the_access(self):
+        self.account.unlink()
+        self.assertEqual(len(self._revocations()), 1)
+
+    def test_other_changes_do_not_disconnect(self):
+        post = self._post_with_youtube_data()
+        self.account.write({'name': 'Renamed'})
+        self.account.action_disable()
+        self.assertFalse(self._revocations())
+        self.assertTrue(post.comment_ids and post.insight_ids)
+
+    def test_old_comments_are_deleted_but_statistics_stay_while_authorized(self):
+        post = self._post_with_youtube_data(fetched_days_ago=31)
+        self.env['medsos.account']._cron_purge_youtube_data()
+        self.assertFalse(post.comment_ids)
+        self.assertFalse(post.response_summary)
+        self.assertTrue(post.insight_ids)
+        self.assertEqual(self.account.sudo().refresh_token, 'RT')
+
+    def test_recent_comments_are_kept(self):
+        post = self._post_with_youtube_data(fetched_days_ago=5)
+        self.env['medsos.account']._cron_purge_youtube_data()
+        self.assertTrue(post.comment_ids and post.insight_ids)
+
+    def test_data_is_deleted_when_authorization_was_not_renewed_for_30_days(self):
+        post = self._post_with_youtube_data()
+        self.account.sudo().write({'state': 'error',
+                                   'token_expiry': fields.Datetime.now() - timedelta(days=31)})
+        self.env['medsos.account']._cron_purge_youtube_data()
+        self.assertFalse(self.account.sudo().refresh_token)
+        self._assert_youtube_data_deleted(post)
+
+    def test_the_daily_cron_purges_too(self):
+        post = self._post_with_youtube_data(fetched_days_ago=31)
+        self.env['medsos.account'].search([('id', '!=', self.account.id)]).write({'state': 'draft'})
+        with patch.object(self.env.cr, 'commit'):
+            self.env['medsos.account']._cron_refresh_tokens()
+        self.assertFalse(post.comment_ids)
+
+    def test_outdated_quota_note_is_replaced(self):
+        old = ('Mine. An upload costs 1,600 units of the 10,000 units a day (about 6 videos a day). Videos '
+               'of a project that Google has not verified can be forced to private. Keep.')
+        self.platform.write({'note': old})
+        self.env['medsos.platform']._apply_youtube_note()
+        self.assertTrue(self.platform.note.startswith('Mine. By default Google allows 100 uploads'))
+        self.assertTrue(self.platform.note.endswith('Keep.'))
+

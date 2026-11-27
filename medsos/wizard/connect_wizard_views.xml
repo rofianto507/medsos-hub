@@ -78,9 +78,9 @@
                         asks which one to use. The access token is renewed automatically.
                     </p>
                     <p class="text-muted mb-0">
-                        Videos are uploaded as Shorts (vertical or square, up to 3 minutes). An upload uses 1,600
-                        of the 10,000 API units of the day (about 6 videos a day). While the Google Cloud app is
-                        in "Testing" status, the connection lasts 7 days.
+                        Videos are uploaded as Shorts (vertical or square, up to 3 minutes). By default Google
+                        allows 100 uploads a day. While the Google Cloud app is in "Testing" status, the
+                        connection lasts 7 days.
                     </p>
                 </div>
                 <div invisible="platform_code != 'instagram'">

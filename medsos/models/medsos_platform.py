@@ -59,6 +59,13 @@ BRANDING = {
     'tiktok': ('fa-music', '#FE2C55'),
 }
 
+OUTDATED_YOUTUBE_NOTE = (
+    'An upload costs 1,600 units of the 10,000 units a day (about 6 videos a day). Videos of a project '
+    'that Google has not verified can be forced to private.')
+YOUTUBE_NOTE_LIMITS = (
+    'By default Google allows 100 uploads a day. YouTube can keep a video private depending on the '
+    'channel settings. Archiving or deleting the account revokes the access and deletes the YouTube data.')
+
 
 class MedsosPlatform(models.Model):
     _name = 'medsos.platform'
@@ -165,6 +172,15 @@ class MedsosPlatform(models.Model):
                 vals['brand_color'] = color
             if vals:
                 platform.write(vals)
+
+    @api.model
+    def _apply_youtube_note(self):
+        """The platform records are "noupdate": replace the outdated quota sentences of the note,
+        keeping anything else the user wrote."""
+        for platform in self.search([('code', '=', 'youtube')]):
+            note = platform.note or ''
+            if OUTDATED_YOUTUBE_NOTE in note:
+                platform.note = note.replace(OUTDATED_YOUTUBE_NOTE, YOUTUBE_NOTE_LIMITS)
 
     @api.model
     def _apply_instagram_page_login(self):

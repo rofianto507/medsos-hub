@@ -14,6 +14,8 @@ _logger = logging.getLogger(__name__)
 
 # The platform cannot renew the token (no refresh token for most apps): connect the account again.
 MANUAL_RENEWAL_PLATFORMS = ('linkedin',)
+# YouTube API Services Developer Policies: API data that cannot be refreshed is kept 30 days at most.
+YOUTUBE_RETENTION_DAYS = 30
 
 
 class MedsosAccount(models.Model):
@@ -154,6 +156,48 @@ class MedsosAccount(models.Model):
             rates = [r for r in published.mapped('engagement_rate') if r]
             rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
 
+    # ── Disconnecting ─────────────────────────────────────────────────
+    def write(self, vals):
+        if 'active' in vals and not vals['active']:
+            self.filtered(lambda a: a.active and a.platform_code == 'youtube')._disconnect_youtube()
+        return super().write(vals)
+
+    def unlink(self):
+        # an account with posts cannot be deleted: do not revoke its access before that error
+        self.filtered(lambda a: a.platform_code == 'youtube' and not a.post_ids)._disconnect_youtube()
+        return super().unlink()
+
+    def _disconnect_youtube(self):
+        """Archiving or deleting a YouTube channel disconnects it: the access is revoked at Google
+        right away and the data received from the YouTube API is deleted."""
+        for account in self:
+            # the caller must be allowed to change the account before anything is removed
+            account.check_access('write')
+            if account.sudo().access_token or account.sudo().refresh_token:
+                try:
+                    account._get_connector().revoke_token()
+                except MedsosApiError as e:
+                    # already revoked or Google unreachable: the local copy is deleted anyway
+                    _logger.warning('Medsos: could not revoke the YouTube access of %s: %s',
+                                    account.name, e)
+            account._delete_youtube_data()
+            account.sudo().write({
+                'access_token': False, 'refresh_token': False, 'token_expiry': False,
+                'refresh_token_expiry': False, 'avatar': False, 'followers_count': 0,
+                'following_count': 0, 'media_count': 0, 'platform_last_post_date': False,
+                'state': 'disabled', 'last_error': False,
+            })
+
+    def _delete_youtube_data(self):
+        """Statistics, comments and the summary made from them. The posts stay: their text and
+        video are the user's own."""
+        posts = self.env['medsos.post'].sudo().with_context(active_test=False).search(
+            [('account_id', 'in', self.ids)])
+        posts.comment_ids.unlink()
+        posts.insight_ids.unlink()
+        posts.write({'response_summary': False, 'comments_analyzed_date': False,
+                     'comments_fetched_date': False})
+
     # ── Connector helpers ─────────────────────────────────────────────
     def _get_connector(self):
         self.ensure_one()
@@ -243,6 +287,32 @@ class MedsosAccount(models.Model):
 
     # ── Cron ──────────────────────────────────────────────────────────
     @api.model
+    def _cron_purge_youtube_data(self):
+        """Delete YouTube data that was not refreshed for 30 days: channels whose authorization
+        could not be renewed (for example revoked on the Google security page), and comments of
+        posts that are no longer fetched."""
+        limit_date = fields.Datetime.now() - timedelta(days=YOUTUBE_RETENTION_DAYS)
+        lost = self.sudo().search([
+            ('platform_code', '=', 'youtube'),
+            ('token_expiry', '!=', False),
+            ('token_expiry', '<', limit_date),
+        ])
+        if lost:
+            lost._delete_youtube_data()
+            lost.write({'access_token': False, 'refresh_token': False, 'token_expiry': False,
+                        'refresh_token_expiry': False, 'avatar': False, 'followers_count': 0,
+                        'following_count': 0, 'media_count': 0, 'platform_last_post_date': False})
+        stale = self.env['medsos.post'].sudo().search([
+            ('platform_code', '=', 'youtube'),
+            ('comments_fetched_date', '!=', False),
+            ('comments_fetched_date', '<', limit_date),
+        ])
+        if stale:
+            stale.comment_ids.unlink()
+            stale.write({'response_summary': False, 'comments_analyzed_date': False,
+                         'comments_fetched_date': False})
+
+    @api.model
     def _cron_refresh_tokens(self):
         """Refresh tokens that expire within the next 7 days."""
         limit_date = fields.Datetime.now() + timedelta(days=7)
@@ -268,3 +338,5 @@ class MedsosAccount(models.Model):
                 account.write({'state': 'error', 'last_error': str(e)})
                 self.env.cr.commit()
                 _logger.warning('Medsos: token refresh failed for %s: %s', account.name, e)
+        # called from here: the cron record is "noupdate", so existing databases keep its code
+        self._cron_purge_youtube_data()

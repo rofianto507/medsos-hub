@@ -164,7 +164,7 @@ Full documentation (configuration, platform setup, limitations, troubleshooting)
 - X video upload is not supported yet, and the X API is billed per request.
 - An unaudited TikTok app can only publish to private accounts.
 - LinkedIn posts go to a personal profile; there are no insights or comments for LinkedIn.
-- YouTube uploads cost 1,600 of the 10,000 daily API quota units (about six uploads a day).
+- By default Google allows 100 YouTube uploads a day.
 
 ## Data and privacy
 

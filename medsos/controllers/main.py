@@ -185,6 +185,9 @@ profile again to renew it.</li>
 <p>We do not receive your LinkedIn password, your email address, your connections or your messages, and
 we do not read your feed.</p>
 <h2>Data we receive from YouTube (Google)</h2>
+<p>Medsos Hub uses <strong>YouTube API Services</strong>. By connecting a YouTube channel you also agree
+to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google handles your
+data as described in the <a href="http://www.google.com/policies/privacy">Google Privacy Policy</a>.</p>
 <p>When you connect a YouTube channel with "Continue with YouTube" (Google sign-in), you choose which
 permissions Medsos Hub gets. With them the app receives:</p>
 <ul>
@@ -203,6 +206,17 @@ private videos. The use and transfer to any other app of information received fr
 Hub adheres to the
 <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data
 Policy</a>, including the Limited Use requirements.</p>
+<p><strong>Storage and deletion of YouTube data.</strong> The data is stored on the server of the Medsos
+Hub operator. When you disconnect the channel in Medsos Hub (archive or delete the account), the app
+revokes its access at Google right away and deletes the tokens, the channel picture and counts, the video
+statistics, the comments and the comment summary. The posts you wrote stay, including their link to the
+video, and so does the channel name and ID on the archived account; ask us to delete those too and we do
+it within 7 calendar days. You can also revoke the access on the
+<a href="https://security.google.com/settings/security/permissions">Google security settings page</a>;
+data that can no longer be refreshed is deleted within 30 days, and so are comments that were not
+refreshed for 30 days. Medsos Hub shows no advertising and uses no third-party tracking: the web
+application only uses the cookies it needs to work, such as the login session cookie. Questions and complaints: use the contact
+address at the bottom of this page.</p>
 <h2>How the data is used</h2>
 <ul>
 <li>To publish and schedule the posts you create.</li>
@@ -231,6 +245,12 @@ Page or ask us to delete your data at any time, see
 Instagram, Threads, X, LinkedIn, YouTube and TikTok and applicable law.</li>
 <li>AI-generated captions are suggestions: review them before publishing.</li>
 </ul>
+<h2>YouTube</h2>
+<p>Medsos Hub uses YouTube API Services to upload videos to your channel and to read their statistics
+and comments. By using these features you agree to be bound by the
+<a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the
+<a href="http://www.google.com/policies/privacy">Google Privacy Policy</a> and our
+<a href="/medsos/privacy">Privacy Policy</a>.</p>
 <h2>Availability</h2>
 <p>The service is provided as is. Features depend on the platforms' APIs, which can change or
 limit access without notice.</p>
@@ -307,11 +327,12 @@ select <strong>Medsos Hub</strong> and remove it. The token stops working immedi
 <h2>YouTube channels</h2>
 <ol>
 <li>In Medsos Hub, open <strong>Medsos &gt; Accounts</strong>, open the YouTube channel and delete (or
-archive) it. Its access and refresh tokens are removed.</li>
-<li>In your Google account, go to <strong>Security &gt; Your connections to third-party apps and
-services</strong> (myaccount.google.com/permissions), select <strong>Medsos Hub</strong> and remove access.
-The tokens stop working immediately.</li>
-<li>Or email us as described above and we delete your YouTube data within 30 days.</li>
+archive) it. The access is revoked at Google, and the tokens, channel picture and counts, video
+statistics, comments and comment summary are deleted right away.</li>
+<li>Or open the <a href="https://security.google.com/settings/security/permissions">Google security
+settings page</a>, select <strong>Medsos Hub</strong> and remove access. The tokens stop working
+immediately, and the stored YouTube data is deleted within 30 days.</li>
+<li>Or email us as described above and we delete your YouTube data within 7 calendar days.</li>
 </ol>
 """, path="/medsos/data-deletion")
 

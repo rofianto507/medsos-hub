@@ -115,8 +115,8 @@ class MedsosPost(models.Model):
         ('unlisted', 'Unlisted'),
         ('private', 'Private'),
     ], 'Visibility', default='public', copy=False,
-        help='Who can watch the video on YouTube. A YouTube API project that Google has not verified '
-             'can force its videos to Private.')
+        help='Who can watch the video on YouTube. YouTube can still keep a video private, depending '
+             'on the channel settings.')
 
     # ── TikTok Direct Post settings (chosen by the user, nothing preselected) ──
     tiktok_privacy_level = fields.Selection(

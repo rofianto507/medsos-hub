@@ -4231,15 +4231,15 @@ msgstr "Tidak publik (unlisted)"
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 msgid ""
-"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). An upload uses 1,600\n"
-"                        of the 10,000 API units of the day (about 6 videos a day). While the Google Cloud app is\n"
-"                        in \"Testing\" status, the connection lasts 7 days."
-msgstr "Video diunggah sebagai Shorts (vertikal atau persegi, maksimal 3 menit). Satu unggahan memakai 1.600 dari 10.000 unit API per hari (sekitar 6 video sehari). Selama aplikasi Google Cloud berstatus \"Testing\", koneksi hanya berlaku 7 hari."
+"Videos are uploaded as Shorts (vertical or square, up to 3 minutes). By default Google\n"
+"                        allows 100 uploads a day. While the Google Cloud app is in \"Testing\" status, the\n"
+"                        connection lasts 7 days."
+msgstr "Video diunggah sebagai Shorts (vertikal atau persegi, maksimal 3 menit). Secara bawaan Google mengizinkan 100 unggahan per hari. Selama aplikasi Google Cloud berstatus \"Testing\", koneksi hanya berlaku 7 hari."
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__youtube_privacy
-msgid "Who can watch the video on YouTube. A YouTube API project that Google has not verified can force its videos to Private."
-msgstr "Siapa yang bisa menonton video di YouTube. Project API YouTube yang belum diverifikasi Google bisa dipaksa menjadi Privat."
+msgid "Who can watch the video on YouTube. YouTube can still keep a video private, depending on the channel settings."
+msgstr "Siapa yang bisa menonton video di YouTube. YouTube tetap bisa menjadikan video privat, tergantung pengaturan channel."
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube model:medsos.platform,name:medsos.platform_youtube model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form

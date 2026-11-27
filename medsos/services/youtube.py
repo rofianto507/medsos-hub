@@ -6,9 +6,11 @@ token). Scopes: ``youtube.upload`` (post), ``youtube.readonly`` (channel, statis
 Access tokens last 1 hour and are renewed with the refresh token, which does not change. While the
 Google Cloud OAuth app is in "Testing" status, refresh tokens expire after 7 days.
 A Short is an ordinary upload: a vertical or square video of at most 3 minutes (``#Shorts`` is added
-to the description). ``videos.insert`` costs 1,600 quota units: the default quota of 10,000 units a
-day allows about 6 uploads a day. Videos of an API project that is not verified by Google can be
-forced to "private": the privacy chosen on the post is only a request.
+to the description). Uploads have their own daily quota (by default 100 ``videos.insert`` calls a
+day), the other calls share 10,000 units a day. The privacy chosen on the post is a request:
+YouTube can still keep a video private, depending on the channel settings.
+Developer Policies: when the user disconnects, the token is revoked and the stored YouTube data is
+deleted; data that could not be refreshed for 30 days is deleted too (see ``medsos.account``).
 Reference: https://developers.google.com/youtube/v3/guides/using_resumable_upload_protocol
 """
 import logging
@@ -24,6 +26,7 @@ _logger = logging.getLogger(__name__)
 
 AUTHORIZE_URL = 'https://accounts.google.com/o/oauth2/v2/auth'
 TOKEN_URL = 'https://oauth2.googleapis.com/token'
+REVOKE_URL = 'https://oauth2.googleapis.com/revoke'
 DEFAULT_API_URL = 'https://www.googleapis.com'
 DEFAULT_API_VERSION = 'v3'
 # youtube.force-ssl is the scope Google asks for reading comments (youtube.readonly is not enough)
@@ -36,8 +39,8 @@ CATEGORY_ID = '22'  # "People & Blogs": a category is required, the user can cha
 
 # Readable explanation of the errors users meet most (the "reason" of the Google error).
 YOUTUBE_ERROR_HINTS = {
-    'quotaExceeded': 'The daily quota of the YouTube API is used up (an upload costs 1,600 of the 10,000 '
-                     'units a day). Try again tomorrow, or ask Google for more quota.',
+    'quotaExceeded': 'The daily quota of the YouTube API is used up (by default Google allows 100 uploads '
+                     'a day). Try again tomorrow, or ask Google for more quota.',
     'uploadLimitExceeded': 'This YouTube channel reached its daily upload limit. Try again later.',
     'youtubeSignupRequired': 'This Google account has no YouTube channel yet. Create one on youtube.com.',
     'insufficientPermissions': 'The Google account did not grant every permission needed. '
@@ -236,6 +239,13 @@ class YouTubeConnector(BaseConnector):
                     'with "Connect Account".') from e
             raise
         return _token_values(data)
+
+    def revoke_token(self):
+        """Revoke the grant at Google. The refresh token is preferred: revoking it ends the whole
+        grant, while the access token may already have expired."""
+        token = self.account.refresh_token or self.account.access_token
+        if token:
+            self._send('POST', REVOKE_URL, data={'token': token})
 
     # ── Publish ───────────────────────────────────────────────────────
     @staticmethod
