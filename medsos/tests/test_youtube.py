@@ -445,6 +445,19 @@ class TestYouTube(TransactionCase):
         self.assertFalse(data['top_posts'] or data['by_platform'] or data['by_category'])
         self.assertEqual(sum(data['sentiment'].values()), 0)
         self.assertEqual(data['left_out_platforms'], 'YouTube')
+        self.assertEqual(kpi['accounts'], 0)
+
+    def test_dashboard_counts_the_accounts_of_the_follower_total_only(self):
+        self.account.followers_count = 9000
+        platform = self.env['medsos.platform'].search([('code', '=', 'facebook')])
+        self.env['medsos.account'].create({
+            'name': 'Counted Page', 'platform_id': platform.id, 'external_id': 'COUNTED-PAGE',
+            'state': 'connected', 'followers_count': 40})
+        counted = self.env['medsos.account'].search(
+            [('state', '!=', 'disabled'), ('platform_code', '!=', 'youtube')])
+        kpi = self.env['medsos.dashboard'].get_dashboard_data()['kpi']
+        self.assertEqual((kpi['accounts'], kpi['followers']),
+                         (len(counted), sum(counted.mapped('followers_count'))))
 
     def test_analytics_actions_leave_youtube_out(self):
         post = self._post_with_youtube_data()

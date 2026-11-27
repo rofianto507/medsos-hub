@@ -159,8 +159,9 @@ class MedsosDashboard(models.AbstractModel):
         accounts = Account.search(acc_domain)
 
         counted = accounts.filtered(lambda a: a.platform_code not in NO_DERIVED_METRIC_PLATFORMS)
+        # "accounts" is shown under the follower total: only the accounts that are part of it
         kpi = dict(totals, followers=sum(counted.mapped('followers_count')),
-                   accounts=len(accounts))
+                   accounts=len(counted))
         left_out = self.env['medsos.platform'].browse(
             {a.platform_id.id for a in accounts - counted}
             | {p['platform_id'][0] for p in posts if p['platform_code'] in NO_DERIVED_METRIC_PLATFORMS})
