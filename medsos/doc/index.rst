@@ -195,6 +195,11 @@ only users added as *Threads Testers* can log in.
 X (Twitter)
 -----------
 
+.. note::
+
+   Publishing to X has not been tested against the live X API yet (it needs X API credit): it has
+   automated tests with a simulated API only. Connecting an X account has been tested.
+
 Create an app with OAuth 2.0 and user authentication in the X Developer Portal and fill the
 *Client ID* (and *Client Secret* for confidential clients). The X API is paid per request, so
 your X account needs credit.
@@ -208,11 +213,6 @@ private TikTok account.
 
 LinkedIn
 --------
-
-.. note::
-
-   Publishing to LinkedIn (and to X) has not been tested against the live platform yet: it has
-   automated tests with a simulated API only. On X, connecting an account has been tested.
 
 Create an app with the products *Sign In with LinkedIn using OpenID Connect* and *Share on
 LinkedIn*. Posting goes to the member's personal profile.
