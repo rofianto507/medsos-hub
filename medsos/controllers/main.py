@@ -60,7 +60,10 @@ font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 header{background:var(--brand);color:#fff}
 header .bar{max-width:820px;margin:0 auto;padding:1rem 1.25rem;display:flex;flex-wrap:wrap;
 gap:.5rem 1.5rem;align-items:center;justify-content:space-between}
-header .brand{font-weight:700;font-size:1.15rem;letter-spacing:.2px}
+header .brand{display:flex;align-items:center;gap:.65rem;font-weight:700;font-size:1.15rem;letter-spacing:.2px;
+color:#fff;text-decoration:none}
+header .brand img{width:38px;height:38px;background:#fff;border-radius:9px;padding:3px}
+nav{display:flex;flex-wrap:wrap;row-gap:.25rem}
 nav a{color:#fff;text-decoration:none;white-space:nowrap;opacity:.8;margin-left:1.1rem;padding:.25rem 0;
 border-bottom:2px solid transparent}
 nav a:hover,nav a.active{opacity:1;border-bottom-color:#fff}
@@ -139,7 +142,10 @@ box-shadow:0 14px 40px rgba(38,36,50,.14)}
             '<link rel="icon" type="image/png" href="/medsos/static/description/favicon.png"/>'
             '<link rel="apple-touch-icon" href="/medsos/static/description/apple-touch-icon.png"/>'
             f'<style>{self.LEGAL_CSS}{self.HOME_CSS if landing else ""}</style></head>'
-            f'<body><header><div class="bar"><span class="brand">Medsos Hub</span>'
+            # app reviews (TikTok) ask for the icon of the app at the top of the website, the privacy
+            # policy and the terms, the same one as the tab icon
+            '<body><header><div class="bar"><a class="brand" href="/medsos">'
+            '<img src="/medsos/static/description/icon.png" alt="Medsos Hub logo"/>Medsos Hub</a>'
             f'<nav>{links}</nav></div></header>'
             + (body if landing else f'<main><h1>{escape(title)}</h1>{body}</main>') +
             f'<footer>Operated by {escape(operator)}.{contact} '

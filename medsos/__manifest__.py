@@ -1,6 +1,6 @@
 {
     'name': 'Medsos Hub',
-    'version': '19.0.1.2.2',
+    'version': '19.0.1.2.3',
     'summary': 'Generate, schedule, publish and analyze social media content '
                '(Facebook, Instagram, Threads, X, TikTok, LinkedIn, YouTube)',
     'description': """

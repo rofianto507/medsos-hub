@@ -69,3 +69,10 @@ class TestPublicPages(HttpCase):
             html = page.read()
         self.assertFalse(re.findall(r'(?:href|src)="(?!mailto:)(?:https?:)?//[^"]*"', html))
 
+    def test_every_page_shows_the_name_and_icon_of_the_app_at_the_top(self):
+        for path, text in self._texts().items():
+            header = re.search(r'<header>.*?</header>', text, re.S).group(0)
+            self.assertIn('src="/medsos/static/description/icon.png"', header, path)
+            self.assertIn('Medsos Hub</a>', header, path)
+            self.assertIn('rel="icon" type="image/png" href="/medsos/static/description/favicon.png"', text, path)
+
