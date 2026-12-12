@@ -2,13 +2,17 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 from .medsos_post import POST_TYPES, post_type_label
+from .medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS
 
 
 class MedsosGenerated(models.Model):
     _name = 'medsos.generated'
     _description = 'Generated Content'
-    _inherit = ['medsos.company.guard', 'mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.company.guard', 'medsos.youtube.sums', 'mail.thread', 'mail.activity.mixin']
     _company_source = 'content_id'
+    _youtube_summed_fields = ('total_impressions', 'total_reach', 'total_views', 'total_likes',
+                              'total_comments', 'total_shares', 'total_saves', 'total_engagement',
+                              'avg_engagement_rate')
     _order = 'id desc'
 
     name = fields.Char(compute='_compute_name', store=True, readonly=False)
@@ -64,7 +68,9 @@ class MedsosGenerated(models.Model):
                  'post_ids.engagement', 'post_ids.engagement_rate')
     def _compute_analytics(self):
         for rec in self:
-            posts = rec.post_ids.filtered(lambda p: p.state == 'published')
+            # the numbers of YouTube are not added up (see medsos.youtube.sums)
+            posts = rec.post_ids.filtered(
+                lambda p: p.state == 'published' and p.platform_code not in NO_DERIVED_METRIC_PLATFORMS)
             rec.total_impressions = sum(posts.mapped('impressions'))
             rec.total_reach = sum(posts.mapped('reach'))
             rec.total_views = sum(posts.mapped('views'))

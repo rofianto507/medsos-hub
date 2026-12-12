@@ -24,8 +24,9 @@ YOUTUBE_RETENTION_DAYS = 30
 class MedsosAccount(models.Model):
     _name = 'medsos.account'
     _description = 'Social Media Business Account'
-    _inherit = ['mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.youtube.sums', 'mail.thread', 'mail.activity.mixin']
     _order = 'platform_id, name'
+    _youtube_summed_fields = ('followers_count', 'following_count', 'media_count')
 
     name = fields.Char(required=True, tracking=True)
     platform_id = fields.Many2one('medsos.platform', required=True, ondelete='restrict',

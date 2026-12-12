@@ -11,6 +11,7 @@ from ..services.base import MedsosApiError, MedsosPublishPending
 from ..services.llm import get_llm, parse_comment_analysis
 from ..services.prompts import comment_analysis_prompts
 from .medsos_content import JPEG_CONVERTIBLE
+from .medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS  # noqa: F401 (also imported from here)
 
 _logger = logging.getLogger(__name__)
 
@@ -37,7 +38,6 @@ NO_INSIGHT_PLATFORMS = ('linkedin',)
 # API data, and it is not merged with data of other sources, unless Google approved it after an audit.
 # For these platforms: no engagement (rate), no comment sentiment or AI summary, and their numbers
 # stay out of the combined totals of the dashboard and analytics.
-NO_DERIVED_METRIC_PLATFORMS = ('youtube',)
 
 
 def post_type_label(env, platform_code, post_type):
@@ -68,8 +68,10 @@ INSIGHT_FIELDS = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares'
 class MedsosPost(models.Model):
     _name = 'medsos.post'
     _description = 'Social Media Post'
-    _inherit = ['medsos.company.guard', 'mail.thread', 'mail.activity.mixin']
+    _inherit = ['medsos.company.guard', 'medsos.youtube.sums', 'mail.thread', 'mail.activity.mixin']
     _company_source = 'account_id'
+    _youtube_summed_fields = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares', 'saves',
+                              'clicks', 'engagement', 'engagement_rate')
     _order = 'scheduled_date desc, id desc'
     _check_company_auto = True
 

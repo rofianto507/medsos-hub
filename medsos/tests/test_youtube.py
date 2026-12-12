@@ -463,6 +463,62 @@ class TestYouTube(TransactionCase):
         self.assertEqual((kpi['accounts'], kpi['followers']),
                          (len(counted), sum(counted.mapped('followers_count'))))
 
+    # ── Sums of lists, pivot tables and graphs ────────────────────────
+    def _facebook_page(self, followers=40):
+        platform = self.env['medsos.platform'].search([('code', '=', 'facebook')])
+        return self.env['medsos.account'].create({
+            'name': 'Sum Page', 'platform_id': platform.id, 'external_id': 'SUM-PAGE',
+            'state': 'connected', 'followers_count': followers})
+
+    def test_groups_and_pivots_add_up_the_other_platforms_only(self):
+        page = self._facebook_page()
+        facebook = self.env['medsos.post'].create({
+            'account_id': page.id, 'content_id': self.content.id, 'caption': 'x', 'state': 'published',
+            'external_id': 'SUM-FB', 'published_date': fields.Datetime.now()})
+        self.env['medsos.post.insight'].create({'post_id': facebook.id, 'views': 100, 'likes': 10})
+        self._post_with_youtube_data()  # YouTube: 90 views, 9 likes
+        Post = self.env['medsos.post']
+        domain = [('id', 'in', (facebook | self.env['medsos.post'].search(
+            [('account_id', '=', self.account.id)])).ids)]
+        # by platform: the group of YouTube adds nothing up, whatever the measure
+        groups = dict((code, (views, likes)) for code, views, likes in Post._read_group(
+            domain, ['platform_code'], ['views:sum', 'likes:sum']))
+        self.assertEqual(groups['facebook'], (100, 10))
+        self.assertFalse(any(groups['youtube']))
+        # without grouping (the "Total" row of a pivot table): the other platforms only
+        total = Post._read_group(domain, [], ['views:sum', 'likes:sum', 'engagement_rate:avg'])[0]
+        self.assertEqual(total[:2], (100, 10))
+        # the post itself still shows its own numbers
+        self.assertEqual(self.env['medsos.post'].search([('account_id', '=', self.account.id)]).views, 90)
+
+    def test_followers_of_youtube_are_not_added_to_those_of_other_platforms(self):
+        self.account.followers_count = 9000
+        page = self._facebook_page(followers=40)
+        Account = self.env['medsos.account']
+        domain = [('id', 'in', (self.account | page).ids)]
+        self.assertEqual(Account._read_group(domain, [], ['followers_count:sum'])[0][0], 40)
+        self.assertEqual(Account.search(domain).filtered(lambda a: a == self.account).followers_count, 9000)
+
+    def test_totals_of_content_and_generated_content_leave_youtube_out(self):
+        post = self._post_with_youtube_data()
+        post.published_date = fields.Datetime.now()
+        self.assertEqual((post.views, post.likes), (90, 9))
+        generated = self.env['medsos.generated'].create({
+            'content_id': self.content.id, 'platform_id': self.platform.id, 'caption': 'x'})
+        post.generated_id = generated
+        self.assertEqual((generated.total_views, generated.total_likes, generated.total_comments), (0, 0, 0))
+        self.content.invalidate_recordset()
+        self.assertEqual(self.content.total_views, 0)
+
+    def test_posts_menu_has_no_pivot_and_public_response_leaves_youtube_out(self):
+        self.assertNotIn('pivot', self.env.ref('medsos.action_medsos_post').view_mode)
+        self.assertNotIn('graph', self.env.ref('medsos.action_medsos_post').view_mode)
+        post = self._post_with_youtube_data()
+        comments = self.env['medsos.post.comment'].search([('post_id', '=', post.id)])
+        self.assertTrue(comments)
+        action = self.env.ref('medsos.action_medsos_post_comment')
+        self.assertFalse(comments.filtered_domain(safe_eval(action.domain)))
+
     def test_analytics_actions_leave_youtube_out(self):
         post = self._post_with_youtube_data()
         for xmlid, record in (('medsos.action_medsos_post_performance', post),

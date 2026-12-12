@@ -11,15 +11,16 @@
                 <field name="name"/>
                 <field name="content_id" optional="hide"/>
                 <field name="platform_id"/>
+                <field name="platform_code" column_invisible="1"/>
                 <field name="post_type_label" string="Post Type" optional="show"/>
                 <field name="post_count" string="Posts"/>
                 <field name="published_count" string="Published" optional="show"/>
-                <field name="total_views" string="Views" optional="show"/>
-                <field name="total_likes" string="Likes" optional="show"/>
-                <field name="total_comments" string="Comments" optional="show"/>
-                <field name="total_shares" string="Shares" optional="hide"/>
-                <field name="total_reach" string="Reach" optional="hide"/>
-                <field name="avg_engagement_rate" string="ER %" optional="hide"/>
+                <field name="total_views" string="Views" optional="show" invisible="platform_code == 'youtube'"/>
+                <field name="total_likes" string="Likes" optional="show" invisible="platform_code == 'youtube'"/>
+                <field name="total_comments" string="Comments" optional="show" invisible="platform_code == 'youtube'"/>
+                <field name="total_shares" string="Shares" optional="hide" invisible="platform_code == 'youtube'"/>
+                <field name="total_reach" string="Reach" optional="hide" invisible="platform_code == 'youtube'"/>
+                <field name="avg_engagement_rate" string="ER %" optional="hide" invisible="platform_code == 'youtube'"/>
                 <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state == 'published'"
                        decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
@@ -109,7 +110,8 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Analytics" name="analytics">
+                        <page string="Analytics" name="analytics" invisible="platform_code == 'youtube'">
+                            <field name="platform_code" invisible="1"/>
                             <group>
                                 <group string="Visibility">
                                     <field name="total_impressions"/>

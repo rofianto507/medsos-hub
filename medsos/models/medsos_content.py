@@ -10,6 +10,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tools import html2plaintext
 
 from ..services.video import video_info
+from .medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS
 
 
 def _is_public_host(host):
@@ -140,7 +141,9 @@ class MedsosContent(models.Model):
                  'post_ids.engagement', 'post_ids.engagement_rate')
     def _compute_analytics(self):
         for rec in self:
-            posts = rec.post_ids.filtered(lambda p: p.state == 'published')
+            # the numbers of YouTube are not added to those of the other platforms
+            posts = rec.post_ids.filtered(
+                lambda p: p.state == 'published' and p.platform_code not in NO_DERIVED_METRIC_PLATFORMS)
             rec.total_impressions = sum(posts.mapped('impressions'))
             rec.total_reach = sum(posts.mapped('reach'))
             rec.total_views = sum(posts.mapped('views'))

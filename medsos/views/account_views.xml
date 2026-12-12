@@ -22,7 +22,8 @@
                 <field name="published_count" string="Published"/>
                 <field name="scheduled_count" string="Scheduled" optional="show"/>
                 <field name="last_post_date" widget="remaining_days" optional="show"/>
-                <field name="avg_engagement_rate" optional="hide"/>
+                <field name="avg_engagement_rate" optional="hide" invisible="platform_code == 'youtube'"/>
+                <field name="platform_code" column_invisible="1"/>
                 <field name="token_status" widget="badge"
                        decoration-success="token_status == 'valid'"
                        decoration-warning="token_status == 'expiring'"
@@ -147,11 +148,11 @@
                             <field name="post_count" widget="statinfo" string="Posts"/>
                         </button>
                         <button class="oe_stat_button" type="object" name="action_view_posts"
-                                icon="fa-line-chart">
+                                icon="fa-line-chart" invisible="platform_code == 'youtube'">
                             <field name="avg_engagement_rate" widget="statinfo" string="Avg. ER %"/>
                         </button>
                         <button class="oe_stat_button" type="object" name="action_view_posts"
-                                icon="fa-eye">
+                                icon="fa-eye" invisible="platform_code == 'youtube'">
                             <field name="total_reach" widget="statinfo" string="Reach"/>
                         </button>
                     </div>
@@ -190,9 +191,9 @@
                                 </group>
                                 <group>
                                     <field name="published_count"/>
-                                    <field name="total_reach"/>
-                                    <field name="total_engagement"/>
-                                    <field name="avg_engagement_rate"/>
+                                    <field name="total_reach" invisible="platform_code == 'youtube'"/>
+                                    <field name="total_engagement" invisible="platform_code == 'youtube'"/>
+                                    <field name="avg_engagement_rate" invisible="platform_code == 'youtube'"/>
                                 </group>
                             </group>
                         </page>

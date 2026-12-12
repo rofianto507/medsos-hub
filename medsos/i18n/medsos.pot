@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:14+0000\n"
-"PO-Revision-Date: 2026-12-12 06:14+0000\n"
+"POT-Creation-Date: 2026-12-12 06:40+0000\n"
+"PO-Revision-Date: 2026-12-12 06:40+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1529,6 +1529,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__display_name
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr ""
@@ -2003,6 +2004,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__id
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__id
 msgid "ID"
 msgstr ""
@@ -2354,6 +2356,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Latest metrics of the posts published in the period"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_youtube_sums
+msgid "Leave YouTube out of sums"
 msgstr ""
 
 #. module: medsos
