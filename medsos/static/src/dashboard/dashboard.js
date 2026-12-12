@@ -222,6 +222,28 @@ export class MedsosDashboard extends Component {
         this.openPosts(names[state], [["state", "=", state]], false);
     }
 
+    get youtubeLatestLabel() {
+        const panel = this.state.data.youtube;
+        return _t("The latest %(shown)s of %(total)s videos.", {
+            shown: panel.videos.length,
+            total: panel.published,
+        });
+    }
+
+    openAccount(accountId) {
+        this.action.doAction({
+            type: "ir.actions.act_window",
+            res_model: "medsos.account",
+            res_id: accountId,
+            views: [[false, "form"]],
+            target: "current",
+        });
+    }
+
+    openYoutubePosts() {
+        this.openPosts(_t("YouTube Videos"), [["state", "=", "published"], ["platform_code", "=", "youtube"]]);
+    }
+
     openPost(postId) {
         this.action.doAction({
             type: "ir.actions.act_window",

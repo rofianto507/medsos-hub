@@ -431,7 +431,13 @@ msgstr "Indeks Warna"
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 model:ir.model.fields,field_description:medsos.field_medsos_post__comments model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comments"
 msgstr "Komentar"
 
@@ -960,7 +966,13 @@ msgid "Leave empty to use the hashtag on every platform."
 msgstr "Kosongkan agar hashtag dipakai di semua platform."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Likes"
 msgstr "Suka"
 
@@ -1456,7 +1468,15 @@ msgid "Publish this post to the platform now?"
 msgstr "Publikasikan postingan ini ke platform sekarang?"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Published"
 msgstr "Terpublikasi"
 
@@ -1960,7 +1980,12 @@ msgid "Variants per Platform"
 msgstr "Varian per Platform"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
 msgid "Video"
 msgstr "Video"
 
@@ -1970,7 +1995,10 @@ msgid "Video duration in seconds."
 msgstr "Durasi video dalam detik."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__views model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__views
+#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Views"
 msgstr "Tayangan"
 
@@ -4242,7 +4270,10 @@ msgid "Who can watch the video on YouTube. YouTube can still keep a video privat
 msgstr "Siapa yang bisa menonton video di YouTube. YouTube tetap bisa menjadikan video privat, tergantung pengaturan channel."
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube model:medsos.platform,name:medsos.platform_youtube model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube
+#: model:medsos.platform,name:medsos.platform_youtube
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "YouTube"
 msgstr "YouTube"
 
@@ -4346,16 +4377,6 @@ msgid "Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), 
 msgstr "Instagram menerima gambar JPEG (PNG, WebP dan GIF dikonversi otomatis), \"%(name)s\" berjenis %(type)s."
 
 #. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid ""
-". Their posts are\n"
-"                    counted; open a post to see its numbers."
-msgstr ""
-". Post-nya tetap\n"
-"                    dihitung; buka post untuk melihat angkanya."
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "<i class=\"fa fa-eye me-1\" title=\"Views\"/>"
 msgstr "<i class=\"fa fa-eye me-1\" title=\"Tayangan\"/>"
@@ -4369,16 +4390,6 @@ msgstr "<i class=\"fa fa-thumbs-up ms-2 me-1\" title=\"Suka\"/>"
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__allows_derived_metrics
 msgid "Allows Derived Metrics"
 msgstr "Mengizinkan Metrik Turunan"
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid ""
-"Statistics, followers and comments of these platforms are not combined with other data,\n"
-"                    as their policies require:"
-msgstr ""
-"Statistik, follower, dan komentar platform berikut tidak digabung dengan data lain,\n"
-"                    sesuai kebijakannya:"
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -4509,3 +4520,61 @@ msgstr ""
 "                                <code>/medsos/data-deletion</code>. Baca halaman tersebut sebelum mengajukan\n"
 "                                aplikasi: isinya menjadi tanggung jawab Anda. Kolom kosong = nama dan email\n"
 "                                perusahaan utama."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Channel"
+msgstr "Channel"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+"Figures as reported by YouTube, shown on their own: they are not part of the"
+" totals above."
+msgstr ""
+"Angka sesuai laporan YouTube, ditampilkan terpisah: tidak termasuk dalam "
+"total di atas."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "No video was published in this period."
+msgstr "Tidak ada video yang dipublikasikan pada periode ini."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Open all"
+msgstr "Buka semua"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Published in this period"
+msgstr "Dipublikasikan pada periode ini"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Subscribers"
+msgstr "Subscriber"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Videos on the channel"
+msgstr "Video di channel"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "YouTube Videos"
+msgstr "Video YouTube"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "The latest %(shown)s of %(total)s videos."
+msgstr "%(shown)s video terbaru dari %(total)s video."

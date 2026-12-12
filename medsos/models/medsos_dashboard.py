@@ -12,6 +12,7 @@ from .medsos_post import NO_DERIVED_METRIC_PLATFORMS
 # Longest period the dashboard accepts (days); wider requests are cut to this.
 MAX_RANGE_DAYS = 3 * 366
 TOP_POST_LIMIT = 5
+YOUTUBE_VIDEO_LIMIT = 8
 QUEUE_LIMIT = 6
 POST_FIELDS = ['account_id', 'platform_id', 'platform_code', 'content_id', 'published_date', 'reach',
                'impressions', 'views', 'engagement']
@@ -162,9 +163,6 @@ class MedsosDashboard(models.AbstractModel):
         # "accounts" is shown under the follower total: only the accounts that are part of it
         kpi = dict(totals, followers=sum(counted.mapped('followers_count')),
                    accounts=len(counted))
-        left_out = self.env['medsos.platform'].browse(
-            {a.platform_id.id for a in accounts - counted}
-            | {p['platform_id'][0] for p in posts if p['platform_code'] in NO_DERIVED_METRIC_PLATFORMS})
         metric_posts = self._combinable(posts)
         metric_domain = base_domain + period + [('platform_code', 'not in', NO_DERIVED_METRIC_PLATFORMS)]
         kpi['delta'] = {key: self._delta(totals[key], prev[key])
@@ -184,7 +182,7 @@ class MedsosDashboard(models.AbstractModel):
             'by_category': self._by_category(metric_posts),
             'sentiment': self._sentiment(metric_domain),
             'top_posts': self._top_posts(metric_domain),
-            'left_out_platforms': ', '.join(left_out.mapped('name')),
+            'youtube': self._youtube_panel(platform_id, account_id, period),
             'queue': self._queue(platform_id, account_id),
             'platforms': self._platform_options(),
             'accounts': [{'id': a.id, 'name': a.name, 'platform_id': a.platform_id.id}
@@ -192,6 +190,46 @@ class MedsosDashboard(models.AbstractModel):
         }
 
     # ── Sections ──────────────────────────────────────────────────────
+    def _youtube_panel(self, platform_id, account_id, period):
+        """The YouTube numbers, as YouTube reports them: one card per channel and the videos of the
+        period. YouTube API policies do not allow to add them to those of other platforms, to compute
+        metrics from them or to rank them: nothing is summed here, every figure is shown on its own.
+        """
+        domain = [('platform_code', '=', 'youtube'), ('state', '!=', 'disabled')]
+        if platform_id:
+            domain.append(('platform_id', '=', platform_id))
+        if account_id:
+            domain.append(('id', '=', account_id))
+        channels = self.env['medsos.account'].search(domain)
+        if not channels:
+            return None
+        Post = self.env['medsos.post']
+        post_domain = [('state', '=', 'published'), ('account_id', 'in', channels.ids)] + period
+        counts = {channel.id: count for channel, count in Post._read_group(
+            post_domain, ['account_id'], ['__count'])}
+        videos = Post.search(post_domain, order='published_date desc, id desc', limit=YOUTUBE_VIDEO_LIMIT)
+        return {
+            'channels': [{
+                'id': channel.id,
+                'name': channel.name,
+                'username': channel.username if channel.username != channel.name else '',
+                'subscribers': channel.followers_count,
+                'videos': channel.media_count,
+                'published': counts.get(channel.id, 0),
+            } for channel in channels],
+            'videos': [{
+                'id': video.id,
+                'title': ((video.caption or '').strip().split('\n')[0] or video.display_name)[:90],
+                'account': video.account_id.name,
+                'date': fields.Datetime.to_string(
+                    self._local(video.published_date).replace(tzinfo=None))[:16] if video.published_date else '',
+                'views': video.views,
+                'likes': video.likes,
+                'comments': video.comments,
+            } for video in videos],
+            'published': sum(counts.values()),
+        }
+
     def _trend(self, posts, d_from, d_to):
         unit, starts = self._buckets(d_from, d_to)
         index = {s: i for i, s in enumerate(starts)}

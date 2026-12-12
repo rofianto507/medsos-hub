@@ -147,3 +147,69 @@ class TestDashboard(TransactionCase):
             'group_ids': [(6, 0, [self.env.ref('base.group_user').id,
                                   self.env.ref('medsos.group_medsos_user').id])]})
         self.assertIn('kpi', self.dashboard.with_user(member).get_dashboard_data())
+
+    # ── YouTube panel ─────────────────────────────────────────────────
+    def _youtube(self, name='Panel Channel', subscribers=120):
+        platform = self.env['medsos.platform'].search([('code', '=', 'youtube')])
+        return self.env['medsos.account'].create({
+            'name': name, 'platform_id': platform.id, 'external_id': f'YT-{name}', 'state': 'connected',
+            'followers_count': subscribers, 'media_count': 7})
+
+    def _video(self, channel, days_ago, views, likes=0, comments=0):
+        post = self._post(channel, days_ago)
+        self.env['medsos.post.insight'].create({
+            'post_id': post.id, 'views': views, 'likes': likes, 'comments': comments})
+        return post
+
+    def test_youtube_panel_shows_each_channel_and_video_as_reported(self):
+        first, second = self._youtube('Panel One', 500), self._youtube('Panel Two', 30)
+        self._video(first, 3, views=1000, likes=50, comments=4)
+        self._video(second, 1, views=200, likes=9, comments=1)
+        panel = self._data()['youtube']
+        channels = {c['name']: c for c in panel['channels']}
+        self.assertEqual((channels['Panel One']['subscribers'], channels['Panel One']['published']), (500, 1))
+        self.assertEqual((channels['Panel Two']['subscribers'], channels['Panel Two']['videos']), (30, 7))
+        # newest first, every video with its own numbers: nothing is added up
+        self.assertEqual([(v['account'], v['views'], v['likes'], v['comments']) for v in panel['videos']
+                          if v['account'].startswith('Panel')],
+                         [('Panel Two', 200, 9, 1), ('Panel One', 1000, 50, 4)])
+        self.assertTrue(all(set(v) == {'id', 'title', 'account', 'date', 'views', 'likes', 'comments'}
+                            for v in panel['videos']))
+        self.assertNotIn('views', panel)
+        self.assertNotIn('left_out_platforms', self._data())
+
+    def test_youtube_never_enters_the_combined_numbers(self):
+        self._post(self.acc_threads, 1, reach=1000, likes=40, comments=10)
+        before = self._data(account_id=self.acc_threads.id)['kpi']
+        self._video(self._youtube(), 1, views=5000, likes=300, comments=40)
+        kpi = self._data()['kpi']
+        self.assertEqual((before['reach'], before['views'], before['engagement']), (1000, 0, 50))
+        for key in ('reach', 'views', 'engagement'):
+            self.assertEqual(kpi[key], self._data(platform_id=False)['kpi'][key])
+        # one more published post is counted (it is our own data), its numbers are not
+        self.assertEqual(self._data(account_id=self.acc_threads.id)['kpi']['views'], before['views'])
+
+    def test_youtube_panel_follows_the_filters(self):
+        channel = self._youtube()
+        self._video(channel, 2, views=10)
+        platform = self.env['medsos.platform'].search([('code', '=', 'youtube')])
+        self.assertTrue(self._data(platform_id=platform.id)['youtube'])
+        self.assertTrue(self._data(account_id=channel.id)['youtube'])
+        # another platform or another account: no YouTube panel
+        self.assertIsNone(self._data(platform_id=self.threads.id)['youtube'])
+        self.assertIsNone(self._data(account_id=self.acc_threads.id)['youtube'])
+        # a period without video: the channel is shown, the list says so
+        old = self._data(days=1)['youtube']
+        self.assertEqual((len(old['channels']), old['videos'], old['published']), (1, [], 0))
+
+    def test_no_youtube_panel_without_a_connected_channel(self):
+        self.env['medsos.account'].search([('platform_code', '=', 'youtube')]).write({'state': 'disabled'})
+        self.assertIsNone(self._data()['youtube'])
+
+    def test_youtube_panel_lists_the_latest_videos_only(self):
+        channel = self._youtube()
+        for day in range(1, 11):
+            self._video(channel, day, views=day)
+        panel = self._data()['youtube']
+        self.assertEqual((len(panel['videos']), panel['published']), (8, 10))
+

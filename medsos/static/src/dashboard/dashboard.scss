@@ -161,6 +161,33 @@ $medsos-line: #f3f4f6;
         color: #71639e;
         font-size: 11px;
     }
+    // ── YouTube panel ──
+    .o_medsos_yt {
+        margin-bottom: 20px;
+        .o_medsos_yt_icon { color: #ff0000; font-size: 1.25rem; }
+        .o_medsos_yt_channels {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .o_medsos_yt_channel {
+            border: 1px solid $medsos-line;
+            border-radius: 10px;
+            padding: 12px 14px;
+            cursor: pointer;
+            &:hover { background: #fafafa; }
+        }
+        .o_medsos_yt_stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .o_medsos_yt_value { font-size: 1.15rem; font-weight: 700; }
+        .o_medsos_yt_label { font-size: 11px; color: $medsos-muted; line-height: 1.2; }
+    }
+
     .o_medsos_empty {
         display: flex;
         flex-direction: column;

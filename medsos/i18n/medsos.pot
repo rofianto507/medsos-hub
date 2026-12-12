@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 09:04+0000\n"
-"PO-Revision-Date: 2026-11-27 09:04+0000\n"
+"POT-Creation-Date: 2026-12-12 06:14+0000\n"
+"PO-Revision-Date: 2026-12-12 06:14+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -251,14 +251,6 @@ msgstr ""
 msgid ""
 ".\n"
 "                                Google offers a free usage tier for testing (limits apply)."
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid ""
-". Their posts are\n"
-"                    counted; open a post to see its numbers."
 msgstr ""
 
 #. module: medsos
@@ -998,6 +990,12 @@ msgid "Category name must be unique."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Channel"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_count
 msgid "Char Count"
 msgstr ""
@@ -1094,8 +1092,10 @@ msgid "Commented On"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
@@ -1750,6 +1750,14 @@ msgid "Fetching insights and comments from the platform..."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid ""
+"Figures as reported by YouTube, shown on their own: they are not part of the"
+" totals above."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__file
 msgid "File"
 msgstr ""
@@ -2369,6 +2377,8 @@ msgid "Leave empty to use the hashtag on every platform."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
@@ -2936,6 +2946,12 @@ msgid "No token"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "No video was published in this period."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Not Analyzed"
 msgstr ""
@@ -3146,6 +3162,12 @@ msgstr ""
 msgid ""
 "Open a source content and click \"Generate Content\" to create a caption for"
 " each platform."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Open all"
 msgstr ""
 
 #. module: medsos
@@ -3580,6 +3602,8 @@ msgid "Publish this post to the platform now?"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
@@ -3613,6 +3637,12 @@ msgstr ""
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Published Posts"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Published in this period"
 msgstr ""
 
 #. module: medsos
@@ -4126,14 +4156,6 @@ msgid "Statistics"
 msgstr ""
 
 #. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid ""
-"Statistics, followers and comments of these platforms are not combined with other data,\n"
-"                    as their policies require:"
-msgstr ""
-
-#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
@@ -4178,6 +4200,12 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__story
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
 msgid "Story"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Subscribers"
 msgstr ""
 
 #. module: medsos
@@ -4320,6 +4348,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
 msgid "The confirmation code must be unique."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "The latest %(shown)s of %(total)s videos."
 msgstr ""
 
 #. module: medsos
@@ -4813,6 +4847,8 @@ msgid "Variants per Platform"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video
@@ -4842,11 +4878,19 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Videos on the channel"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "View Posts"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__views
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
@@ -5000,6 +5044,8 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube
 #: model:medsos.platform,name:medsos.platform_youtube
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
@@ -5009,6 +5055,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__provider__google
 msgid "YouTube Data API"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "YouTube Videos"
 msgstr ""
 
 #. module: medsos

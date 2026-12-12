@@ -444,8 +444,12 @@ class TestYouTube(TransactionCase):
         self.assertEqual((kpi['posts'], kpi['views'], kpi['engagement'], kpi['followers']), (1, 0, 0, 0))
         self.assertFalse(data['top_posts'] or data['by_platform'] or data['by_category'])
         self.assertEqual(sum(data['sentiment'].values()), 0)
-        self.assertEqual(data['left_out_platforms'], 'YouTube')
         self.assertEqual(kpi['accounts'], 0)
+        # its numbers are shown in their own panel, as YouTube reports them
+        panel = data['youtube']
+        self.assertEqual([c['name'] for c in panel['channels']], ['My Channel'])
+        self.assertEqual((panel['videos'][0]['views'], panel['videos'][0]['likes'],
+                          panel['videos'][0]['comments']), (90, 9, 0))
 
     def test_dashboard_counts_the_accounts_of_the_follower_total_only(self):
         self.account.followers_count = 9000

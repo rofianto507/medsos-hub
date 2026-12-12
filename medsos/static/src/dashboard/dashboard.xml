@@ -76,13 +76,6 @@
             <t t-elif="state.data">
                 <t t-set="kpi" t-value="state.data.kpi"/>
 
-                <div t-if="state.data.left_out_platforms" class="alert alert-info py-2 small" role="status">
-                    <i class="fa fa-info-circle me-1"/>
-                    Statistics, followers and comments of these platforms are not combined with other data,
-                    as their policies require: <t t-esc="state.data.left_out_platforms"/>. Their posts are
-                    counted; open a post to see its numbers.
-                </div>
-
                 <!-- KPI cards -->
                 <div class="o_medsos_kpi_grid">
                     <t t-call="medsos.KpiCard">
@@ -146,6 +139,74 @@
                         <t t-set="delta" t-value="false"/>
                         <t t-set="sub" t-value="accountsLabel"/>
                     </t>
+                </div>
+
+                <!-- YouTube: its own figures, never added to those of the other platforms -->
+                <div t-if="state.data.youtube" class="o_medsos_card o_medsos_yt">
+                    <t t-set="yt" t-value="state.data.youtube"/>
+                    <div class="o_medsos_card_header">
+                        <i class="fa fa-youtube-play me-2 o_medsos_yt_icon"/>
+                        <span class="fw-semibold">YouTube</span>
+                        <span class="text-muted ms-2 small">
+                            Figures as reported by YouTube, shown on their own: they are not part of the totals above.
+                        </span>
+                    </div>
+                    <div class="o_medsos_yt_channels">
+                        <t t-foreach="yt.channels" t-as="channel" t-key="channel.id">
+                            <div class="o_medsos_yt_channel" t-on-click="() => this.openAccount(channel.id)">
+                                <div class="fw-semibold text-truncate" t-esc="channel.name"/>
+                                <div class="text-muted small text-truncate" t-if="channel.username" t-esc="channel.username"/>
+                                <div class="o_medsos_yt_stats">
+                                    <div>
+                                        <div class="o_medsos_yt_value" t-esc="fmt(channel.subscribers)"/>
+                                        <div class="o_medsos_yt_label">Subscribers</div>
+                                    </div>
+                                    <div>
+                                        <div class="o_medsos_yt_value" t-esc="fmt(channel.videos)"/>
+                                        <div class="o_medsos_yt_label">Videos on the channel</div>
+                                    </div>
+                                    <div>
+                                        <div class="o_medsos_yt_value" t-esc="fmt(channel.published)"/>
+                                        <div class="o_medsos_yt_label">Published in this period</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                    <div t-if="!yt.videos.length" class="o_medsos_empty py-3">
+                        <i class="fa fa-youtube-play fa-2x mb-2"/>
+                        <div>No video was published in this period.</div>
+                    </div>
+                    <div t-else="" class="o_medsos_table_wrap">
+                        <table class="o_medsos_table">
+                            <thead>
+                                <tr>
+                                    <th>Video</th>
+                                    <th>Channel</th>
+                                    <th>Published</th>
+                                    <th class="text-end">Views</th>
+                                    <th class="text-end">Likes</th>
+                                    <th class="text-end">Comments</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="yt.videos" t-as="video" t-key="video.id">
+                                    <tr t-on-click="() => this.openPost(video.id)">
+                                        <td class="o_medsos_post_cell"><div class="fw-semibold text-truncate" t-esc="video.title"/></td>
+                                        <td class="text-muted small text-nowrap" t-esc="video.account"/>
+                                        <td class="text-muted small text-nowrap" t-esc="video.date"/>
+                                        <td class="text-end" t-esc="fmt(video.views)"/>
+                                        <td class="text-end" t-esc="fmt(video.likes)"/>
+                                        <td class="text-end" t-esc="fmt(video.comments)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div class="text-muted small mt-2" t-if="yt.published > yt.videos.length">
+                            <t t-esc="youtubeLatestLabel"/>
+                            <a href="#" t-on-click.prevent="() => this.openYoutubePosts()">Open all</a>
+                        </div>
+                    </div>
                 </div>
 
                 <!-- Charts -->
