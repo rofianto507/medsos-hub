@@ -178,6 +178,15 @@ $medsos-line: #f3f4f6;
             cursor: pointer;
             &:hover { background: #fafafa; }
         }
+        .o_medsos_yt_head { display: flex; align-items: center; gap: 10px; min-width: 0; .min-w-0 { min-width: 0; } }
+        .o_medsos_yt_avatar {
+            width: 40px; height: 40px; flex: 0 0 40px;
+            border-radius: 50%; object-fit: cover;
+        }
+        .o_medsos_yt_avatar_ph {
+            display: inline-flex; align-items: center; justify-content: center;
+            background: #fdecec; color: #ff0000; font-size: 1.2rem;
+        }
         .o_medsos_yt_stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));

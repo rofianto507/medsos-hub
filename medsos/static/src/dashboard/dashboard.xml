@@ -154,8 +154,14 @@
                     <div class="o_medsos_yt_channels">
                         <t t-foreach="yt.channels" t-as="channel" t-key="channel.id">
                             <div class="o_medsos_yt_channel" t-on-click="() => this.openAccount(channel.id)">
-                                <div class="fw-semibold text-truncate" t-esc="channel.name"/>
-                                <div class="text-muted small text-truncate" t-if="channel.username" t-esc="channel.username"/>
+                                <div class="o_medsos_yt_head">
+                                    <img t-if="channel.avatar" class="o_medsos_yt_avatar" t-att-src="channel.avatar" alt=""/>
+                                    <span t-else="" class="o_medsos_yt_avatar o_medsos_yt_avatar_ph"><i class="fa fa-youtube-play"/></span>
+                                    <div class="min-w-0">
+                                        <div class="fw-semibold text-truncate" t-esc="channel.name"/>
+                                        <div class="text-muted small text-truncate" t-if="channel.username" t-esc="channel.username"/>
+                                    </div>
+                                </div>
                                 <div class="o_medsos_yt_stats">
                                     <div>
                                         <div class="o_medsos_yt_value" t-esc="fmt(channel.subscribers)"/>
@@ -163,11 +169,13 @@
                                     </div>
                                     <div>
                                         <div class="o_medsos_yt_value" t-esc="fmt(channel.videos)"/>
-                                        <div class="o_medsos_yt_label">Videos on the channel</div>
+                                        <div class="o_medsos_yt_label">Videos
+                                            <i class="fa fa-question-circle text-muted" data-tooltip="Total number of videos on the channel."/></div>
                                     </div>
                                     <div>
                                         <div class="o_medsos_yt_value" t-esc="fmt(channel.published)"/>
-                                        <div class="o_medsos_yt_label">Published in this period</div>
+                                        <div class="o_medsos_yt_label">Published
+                                            <i class="fa fa-question-circle text-muted" data-tooltip="Videos published in the selected period."/></div>
                                     </div>
                                 </div>
                             </div>

@@ -4552,8 +4552,8 @@ msgstr "Buka semua"
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Published in this period"
-msgstr "Dipublikasikan pada periode ini"
+msgid "Videos published in the selected period."
+msgstr "Video yang dipublikasikan pada periode terpilih."
 
 #. module: medsos
 #. odoo-javascript
@@ -4564,8 +4564,14 @@ msgstr "Subscriber"
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Videos on the channel"
-msgstr "Video di channel"
+msgid "Videos"
+msgstr "Video"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Total number of videos on the channel."
+msgstr "Jumlah seluruh video di channel."
 
 #. module: medsos
 #. odoo-javascript

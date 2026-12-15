@@ -3649,7 +3649,7 @@ msgstr ""
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Published in this period"
+msgid "Videos published in the selected period."
 msgstr ""
 
 #. module: medsos
@@ -4887,7 +4887,13 @@ msgstr ""
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Videos on the channel"
+msgid "Videos"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Total number of videos on the channel."
 msgstr ""
 
 #. module: medsos

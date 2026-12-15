@@ -212,6 +212,9 @@ class MedsosDashboard(models.AbstractModel):
             'channels': [{
                 'id': channel.id,
                 'name': channel.name,
+                'avatar': '/web/image/medsos.account/%d/avatar/96x96?unique=%s' % (
+                    channel.id, fields.Datetime.to_string(channel.write_date)[-8:].replace(':', ''))
+                if channel.avatar else '',
                 'username': channel.username if channel.username != channel.name else '',
                 'subscribers': channel.followers_count,
                 'videos': channel.media_count,
