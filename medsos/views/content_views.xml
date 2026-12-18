@@ -90,12 +90,7 @@
                             <field name="summary" placeholder="Short hook / summary used in captions..."/>
                             <label for="body"/>
                             <field name="body" placeholder="Full content (article, script, press release)..."/>
-                            <div class="d-flex align-items-center mt-3">
-                                <label for="media_ids" class="mb-0 me-3"/>
-                                <button name="action_open_image_wizard" type="object" class="btn btn-secondary btn-sm"
-                                        icon="fa-magic" string="Generate Image" invisible="not id"
-                                        title="Create an image from this content, with the colors of your branding"/>
-                            </div>
+                            <label for="media_ids"/>
                             <div class="alert alert-info" role="status" invisible="media_ids">
                                 No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot
                                 publish without one.

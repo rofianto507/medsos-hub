@@ -1,11 +1,21 @@
 // Source content form: the media of a content as a gallery of thumbnails.
 .o_medsos_gallery {
-    .o_kanban_renderer {
-        display: flex;
+    // block, so the "Media" label stays above the gallery
+    display: block !important;
+    width: 100%;
+    // the thumbnails, "Add Media" and "Generate Image" are all items of the same wrapping row
+    .o_field_x2many_kanban {
+        display: flex !important;
         flex-wrap: wrap;
         gap: 12px;
-        padding: 0;
+        width: 100%;
     }
+    .o_x2m_control_panel { display: none; }
+    // Odoo gives the renderer its own flex rules: !important makes its cards items of our row
+    .o_kanban_renderer {
+        display: contents !important;
+    }
+    .o_kanban_ghost { display: none !important; }
     .o_kanban_record {
         flex: 0 0 180px !important;
         width: 180px !important;
@@ -49,6 +59,21 @@
             font-size: 2rem;
             line-height: 1;
         }
+    }
+
+    // "Generate Image" tile, same shape as "Add Media"
+    .o_medsos_generate_tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        flex: 0 0 180px;
+        min-height: 200px;
+        border: 2px dashed #ced4da;
+        border-radius: 6px;
+        background: transparent;
+        i { font-size: 2rem; line-height: 1; }
     }
 
     // delete button on the thumbnail: shown when the pointer is over the card

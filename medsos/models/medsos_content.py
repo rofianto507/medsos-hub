@@ -246,8 +246,9 @@ class MedsosMedia(models.Model):
     file_name = fields.Char()
     avatar_128 = fields.Image(
         'Preview', compute='_compute_avatar_128', store=True, readonly=False, attachment=True,
-        max_width=128, max_height=128,
-        help='Thumbnail shown in lists. Named avatar_128 so the avatar tags widget can use it. '
+        max_width=640, max_height=640,
+        help='Thumbnail shown in the gallery and the lists (up to 640 px: tall images such as stories stay sharp too). '
+             'Named avatar_128 so the avatar tags widget can use it. '
              'Computed from image files; for videos the browser captures a frame on upload.')
     alt_text = fields.Char('Alt Text')
     duration = fields.Integer('Duration (s)', help='Video duration in seconds.')

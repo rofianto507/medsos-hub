@@ -2,7 +2,7 @@
 import { registry } from "@web/core/registry";
 import { BinaryField, binaryField } from "@web/views/fields/binary/binary_field";
 
-const THUMB_MAX_WIDTH = 256;
+const THUMB_MAX_WIDTH = 640;
 const FRAME_TIMEOUT_MS = 15000;
 
 /**

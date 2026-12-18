@@ -1,6 +1,6 @@
 {
     'name': 'Medsos Hub',
-    'version': '19.0.1.2.6',
+    'version': '19.0.1.2.8',
     'summary': 'Generate, schedule, publish and analyze social media content '
                '(Facebook, Instagram, Threads, X, TikTok, LinkedIn, YouTube)',
     'description': """
@@ -62,6 +62,7 @@ Medsos Hub - Social Media Content Hub
         'web.assets_backend': [
             'medsos/static/src/js/media_file_field.js',
             'medsos/static/src/js/media_x2many.js',
+            'medsos/static/src/js/media_x2many.xml',
             'medsos/static/src/js/media_video_player.js',
             'medsos/static/src/js/media_video_player.xml',
             'medsos/static/src/js/slow_actions.js',

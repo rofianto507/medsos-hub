@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- The x2many field of the media, plus a "Generate Image" tile after the gallery -->
+    <t t-name="medsos.MediaX2Many" t-inherit="web.X2ManyField" t-inherit-mode="primary">
+        <xpath expr="//KanbanRenderer" position="after">
+            <button t-if="!props.readonly" type="button" class="o_medsos_generate_tile btn btn-link"
+                    t-on-click.stop.prevent="onGenerateImage"
+                    title="Create an image from this content, with the colors of your branding">
+                <i class="fa fa-magic"/>
+                <span>Generate Image</span>
+            </button>
+        </xpath>
+    </t>
+
+</templates>
