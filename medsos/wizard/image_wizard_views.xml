@@ -8,36 +8,90 @@
             <form string="Generate Image">
                 <field name="content_id" invisible="1"/>
                 <field name="brand_id" invisible="1"/>
+                <field name="ai_ready" invisible="1"/>
+                <field name="swatches" invisible="1"/>
                 <field name="previous_headlines" invisible="1"/>
                 <div class="alert alert-info" role="status" invisible="brand_id">
                     This company has no branding yet: a preset is used. Set it up in
                     Configuration > Branding to use your logo, colors and tagline.
                 </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <group>
-                            <field name="color_mode"/>
-                            <field name="size"/>
-                            <field name="instruction" placeholder="e.g. focus on the discount"/>
-                            <field name="ai_info"/>
-                        </group>
-                        <button name="action_suggest" type="object" class="btn btn-primary mb-3"
-                                icon="fa-magic" string="Suggest Text" invisible="headline"
-                                title="The AI picks fitting sentences from the content"/>
-                        <button name="action_suggest" type="object" class="btn btn-secondary mb-3"
-                                icon="fa-refresh" string="Another Sentence" invisible="not headline"
-                                title="Ask the AI for a different text"/>
-                        <group>
-                            <field name="headline" placeholder="Main sentence of the image"/>
-                            <field name="support" placeholder="Optional supporting sentence"/>
-                            <field name="cta" placeholder="Optional, e.g. Learn more"/>
-                        </group>
+                <div class="alert alert-warning" role="status" invisible="ai_ready">
+                    The AI is not configured: write the text yourself, or set the provider and the key in
+                    Settings > Medsos.
+                </div>
+                <div class="row o_medsos_imgwiz">
+                    <div class="col-lg-6">
+
+                        <!-- 1. Text -->
+                        <div class="o_medsos_step">
+                            <div class="d-flex align-items-center mb-1">
+                                <span class="o_medsos_step_no">1</span>
+                                <h5 class="mb-0 me-auto">Text</h5>
+                                <button name="action_suggest" type="object" class="btn btn-primary btn-sm"
+                                        icon="fa-magic" string="Suggest Text" invisible="headline"
+                                        title="The AI picks fitting sentences from the content"/>
+                                <button name="action_suggest" type="object" class="btn btn-secondary btn-sm"
+                                        icon="fa-refresh" string="Another Sentence" invisible="not headline"
+                                        title="Ask the AI for a different text"/>
+                            </div>
+                            <div class="o_medsos_ai_note" invisible="not ai_ready">
+                                <field name="ai_info" nolabel="1"/>
+                            </div>
+                            <group>
+                                <field name="headline" placeholder="Main sentence of the image"/>
+                                <field name="support" placeholder="Optional supporting sentence"/>
+                                <field name="cta" placeholder="Optional, e.g. Learn more"/>
+                            </group>
+                            <details>
+                                <summary class="text-primary small">
+                                    Extra Instructions
+                                    <i class="fa fa-check-circle text-success ms-1" invisible="not instruction"
+                                       title="Instructions written"/>
+                                </summary>
+                                <div class="text-muted small mt-2">
+                                    Guidance for the AI when it suggests the text. It does not change the
+                                    colors or the layout. Press Suggest Text or Another Sentence to apply it.
+                                </div>
+                                <field name="instruction" placeholder="e.g. focus on the discount"
+                                       nolabel="1" class="mt-1"/>
+                            </details>
+                        </div>
+
+                        <!-- 2. Colors -->
+                        <div class="o_medsos_step">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="o_medsos_step_no">2</span>
+                                <h5 class="mb-0">Colors</h5>
+                            </div>
+                            <field name="color_mode" widget="medsos_choice_buttons"
+                                   options="{'style': 'swatch'}" nolabel="1"/>
+                        </div>
+
+                        <!-- 3. Size -->
+                        <div class="o_medsos_step">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="o_medsos_step_no">3</span>
+                                <h5 class="mb-0">Size</h5>
+                            </div>
+                            <field name="size" widget="medsos_choice_buttons"
+                                   options="{'style': 'shape'}" nolabel="1"/>
+                        </div>
                     </div>
-                    <div class="col-md-6">
-                        <field name="preview" widget="image" nolabel="1" class="o_medsos_image_preview"
-                               invisible="not preview"/>
-                        <div class="text-muted text-center mt-5" invisible="preview">
-                            The preview appears here once there is a headline.
+
+                    <div class="col-lg-6">
+                        <div class="o_medsos_preview">
+                            <field name="preview" widget="image" nolabel="1" class="o_medsos_image_preview"
+                                   invisible="not preview"/>
+                            <div class="o_medsos_placeholder text-center" invisible="preview">
+                                <div class="o_medsos_placeholder_art"/>
+                                <div class="text-muted mt-3">
+                                    The preview appears here once there is a headline.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_medsos_suggestion text-muted small text-center mt-2"
+                             invisible="suggest_count &lt; 1 or not preview">
+                            <i class="fa fa-magic me-1"/>Suggestion <field name="suggest_count"/>
                         </div>
                     </div>
                 </div>

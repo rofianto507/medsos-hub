@@ -190,7 +190,7 @@ class MedsosContent(models.Model):
             'view_mode': 'form',
             'views': [(False, 'form')],
             'target': 'new',
-            'context': {'default_content_id': self.id},
+            'context': {'default_content_id': self.id, 'dialog_size': 'extra-large'},
         }
 
     def action_view_media(self):

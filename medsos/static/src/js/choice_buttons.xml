@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.ChoiceButtons">
+        <div class="o_medsos_choices d-flex flex-wrap gap-2" t-att-class="'o_medsos_choices_' + style">
+            <button t-foreach="items" t-as="item" t-key="item.key" type="button"
+                    class="o_medsos_choice" t-att-class="{ active: item.key === value }"
+                    t-att-disabled="props.readonly" t-att-title="item.label"
+                    t-on-click.stop.prevent="() => this.select(item.key)">
+                <t t-if="style === 'swatch'">
+                    <span class="o_medsos_swatch"
+                          t-attf-style="background: linear-gradient(135deg, #{item.a}, #{item.b});"/>
+                    <span class="o_medsos_choice_label" t-out="item.label"/>
+                </t>
+                <t t-else="">
+                    <span class="o_medsos_shape" t-attf-style="aspect-ratio: #{item.ratio};"/>
+                    <span class="o_medsos_choice_label fw-bold" t-out="item.label"/>
+                    <span class="o_medsos_choice_hint" t-out="item.hint"/>
+                </t>
+            </button>
+        </div>
+    </t>
+
+</templates>

@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 07:27+0000\n"
-"PO-Revision-Date: 2026-12-18 07:27+0000\n"
+"POT-Creation-Date: 2026-12-18 12:29+0000\n"
+"PO-Revision-Date: 2026-12-18 12:29+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -344,6 +344,11 @@ msgid "<i class=\"fa fa-lock me-1\"/>Key saved"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<i class=\"fa fa-magic me-1\"/>Suggestion"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-pencil me-1\"/>Click to read the full text and edit"
 msgstr ""
@@ -375,6 +380,21 @@ msgid ""
 "                                    Load from TikTok what this account may post: its creator name, who can\n"
 "                                    view the post and which interactions are allowed.\n"
 "                                </span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<span class=\"o_medsos_step_no\">1</span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<span class=\"o_medsos_step_no\">2</span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<span class=\"o_medsos_step_no\">3</span>"
 msgstr ""
 
 #. module: medsos
@@ -655,6 +675,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__ai_ready
+msgid "Ai Ready"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "All accounts"
@@ -874,6 +899,8 @@ msgid "Bottom right"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/image_wizard.py:0
 #: model:ir.model,name:medsos.model_medsos_brand
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__brand_id
 msgid "Brand"
@@ -1167,6 +1194,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__color_mode
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Colors"
 msgstr ""
 
@@ -1438,7 +1466,8 @@ msgid "Create Generated Content"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.xml:0
 msgid "Create an image from this content, with the colors of your branding"
 msgstr ""
 
@@ -1804,6 +1833,13 @@ msgid "Extra Instructions"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"Extra Instructions\n"
+"                                    <i class=\"fa fa-check-circle text-success ms-1\" invisible=\"not instruction\" title=\"Instructions written\"/>"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook
 #: model:medsos.platform,name:medsos.platform_facebook
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
@@ -1865,6 +1901,18 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__fb_user_id
 msgid "Fb User"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Feed"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Feed 4:5"
 msgstr ""
 
 #. module: medsos
@@ -2025,10 +2073,11 @@ msgid "Generate Content for Platforms"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/models/medsos_content.py:0
+#: code:addons/medsos/static/src/js/media_x2many.xml:0
 #: code:addons/medsos/wizard/image_wizard.py:0
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Generate Image"
 msgstr ""
@@ -2104,6 +2153,13 @@ msgstr ""
 msgid ""
 "Google gave access to this YouTube channel. Click \"Add Account\" to manage it here. A\n"
 "                            channel already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"Guidance for the AI when it suggests the text. It does not change the\n"
+"                                    colors or the layout. Press Suggest Text or Another Sentence to apply it."
 msgstr ""
 
 #. module: medsos
@@ -2469,6 +2525,12 @@ msgid "Keep records inside the allowed companies"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Landscape"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__size__landscape
 msgid "Landscape 1200x630"
 msgstr ""
@@ -2679,6 +2741,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__source_url
 msgid "Link / Source URL"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Link preview"
 msgstr ""
 
 #. module: medsos
@@ -3660,6 +3728,12 @@ msgid "Platforms"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Portrait"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__size__portrait
 msgid "Portrait 1080x1350"
 msgstr ""
@@ -4146,6 +4220,12 @@ msgid "Retry Count"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/image_wizard.py:0
+msgid "Reversed"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid ""
 "Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
@@ -4395,6 +4475,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__size
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Size"
 msgstr ""
 
@@ -4452,6 +4533,12 @@ msgstr ""
 msgid ""
 "Spread the posts: each next account is scheduled N minutes after the "
 "previous one."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Square"
 msgstr ""
 
 #. module: medsos
@@ -4523,10 +4610,18 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__story
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__story
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
 msgid "Story"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Story / Reel"
 msgstr ""
 
 #. module: medsos
@@ -4556,6 +4651,11 @@ msgid "Suggest Text"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__suggest_count
+msgid "Suggestions"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__summary
 msgid "Summary / Hook"
 msgstr ""
@@ -4573,6 +4673,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__supports_comments
 msgid "Supports Comments"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__swatches
+msgid "Swatches"
 msgstr ""
 
 #. module: medsos
@@ -4617,6 +4722,11 @@ msgid "Testing the connection..."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Text"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__text
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__text
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__text
@@ -4636,6 +4746,13 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_text_only
 msgid "Text-only Post"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"The AI is not configured: write the text yourself, or set the provider and the key in\n"
+"                    Settings &gt; Medsos."
 msgstr ""
 
 #. module: medsos
@@ -4942,9 +5059,10 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_media__avatar_128
 msgid ""
-"Thumbnail shown in lists. Named avatar_128 so the avatar tags widget can use"
-" it. Computed from image files; for videos the browser captures a frame on "
-"upload."
+"Thumbnail shown in the gallery and the lists (up to 640 px: tall images such"
+" as stories stay sharp too). Named avatar_128 so the avatar tags widget can "
+"use it. Computed from image files; for videos the browser captures a frame "
+"on upload."
 msgstr ""
 
 #. module: medsos

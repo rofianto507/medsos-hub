@@ -4914,3 +4914,85 @@ msgstr "Tulis atau sarankan judul terlebih dahulu."
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "e.g. focus on the discount"
 msgstr "mis. fokus pada diskonnya"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Feed"
+msgstr "Feed"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Feed 4:5"
+msgstr "Feed 4:5"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Landscape"
+msgstr "Lanskap"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Link preview"
+msgstr "Pratinjau tautan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Portrait"
+msgstr "Potret"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/image_wizard.py:0
+msgid "Reversed"
+msgstr "Dibalik"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Square"
+msgstr "Persegi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0
+msgid "Story / Reel"
+msgstr "Story / Reel"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Suggestion"
+msgstr "Saran"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__suggest_count
+msgid "Suggestions"
+msgstr "Saran"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Text"
+msgstr "Teks"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"The AI is not configured: write the text yourself, or set the provider and the key in\n"
+"                    Settings &gt; Medsos."
+msgstr "AI belum dikonfigurasi: tulis teksnya sendiri, atau atur provider dan kunci di Settings > Medsos."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_media__avatar_128
+msgid "Thumbnail shown in the gallery and the lists (up to 640 px: tall images such as stories stay sharp too). Named avatar_128 so the avatar tags widget can use it. Computed from image files; for videos the browser captures a frame on upload."
+msgstr "Thumbnail yang tampil di galeri dan daftar (sampai 640 px: gambar tinggi seperti story tetap tajam). Dinamai avatar_128 agar widget avatar tags dapat memakainya. Dihitung dari file gambar; untuk video, browser mengambil satu frame saat upload."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"Guidance for the AI when it suggests the text. It does not change the\n"
+"                                    colors or the layout. Press Suggest Text or Another Sentence to apply it."
+msgstr "Arahan untuk AI saat menyarankan teks. Ini tidak mengubah warna atau tata letak. Tekan Suggest Text atau Another Sentence agar arahan dipakai."

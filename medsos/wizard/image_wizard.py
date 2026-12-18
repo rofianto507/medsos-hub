@@ -39,7 +39,10 @@ class MedsosImageWizard(models.TransientModel):
     support = fields.Text('Supporting Text')
     cta = fields.Char('Call to Action')
     previous_headlines = fields.Text(readonly=True, help='Earlier suggestions, so the AI does not repeat them.')
+    suggest_count = fields.Integer('Suggestions', readonly=True, default=0)
+    swatches = fields.Json(compute='_compute_swatches')
     ai_info = fields.Char('AI Model', compute='_compute_ai_info')
+    ai_ready = fields.Boolean(compute='_compute_ai_info')
     preview = fields.Image(compute='_compute_preview', store=True, max_width=720, max_height=720)
 
     # ── Defaults and options ──────────────────────────────────────────
@@ -59,6 +62,23 @@ class MedsosImageWizard(models.TransientModel):
         for wizard in self:
             wizard.brand_id = Brand._for_company(wizard.content_id.company_id) if wizard.content_id else False
 
+    @api.depends('brand_id.primary_color', 'brand_id.secondary_color')
+    def _compute_swatches(self):
+        """The gradients offered by the color buttons: the brand ones (when there is a brand), then the presets."""
+        for wizard in self:
+            items = []
+            brand = wizard.brand_id
+            if brand:
+                items += [
+                    {'key': 'brand', 'label': self.env._('Brand'),
+                     'a': brand.primary_color, 'b': brand.secondary_color},
+                    {'key': 'brand_reverse', 'label': self.env._('Reversed'),
+                     'a': brand.secondary_color, 'b': brand.primary_color},
+                ]
+            items += [{'key': key, 'label': value[0], 'a': value[1], 'b': value[2]}
+                      for key, value in imagegen.PRESETS.items()]
+            wizard.swatches = items
+
     def _compute_ai_info(self):
         configured = bool(self.env['ir.config_parameter'].sudo().get_param('medsos.llm_api_key'))
         try:
@@ -69,6 +89,7 @@ class MedsosImageWizard(models.TransientModel):
             else self.env._('Not configured (Settings > Medsos)')
         for wizard in self:
             wizard.ai_info = info
+            wizard.ai_ready = bool(llm)
 
     # ── Rendering ─────────────────────────────────────────────────────
     def _render_kwargs(self):
@@ -115,7 +136,7 @@ class MedsosImageWizard(models.TransientModel):
         if self.brand_id:
             user_lines.append(f'Brand: {self.brand_id.name}; tagline: {self.brand_id.tagline or "-"}')
         if self.instruction:
-            user_lines.append(f'Extra instructions: {self.instruction}')
+            user_lines.append(f'Extra instructions (follow them, using only facts from the content): {self.instruction}')
         if self.previous_headlines:
             user_lines.append('Headlines already suggested (write a clearly different one):')
             user_lines += [f'- {line}' for line in self.previous_headlines.splitlines() if line]
@@ -133,7 +154,8 @@ class MedsosImageWizard(models.TransientModel):
         previous = [line for line in (self.previous_headlines or '').splitlines() if line]
         if self.headline:
             previous.append(' '.join(self.headline.split()))
-        self.write({**text, 'previous_headlines': '\n'.join(previous[-5:])})
+        self.write({**text, 'previous_headlines': '\n'.join(previous[-5:]),
+                    'suggest_count': self.suggest_count + 1})
         return self._reopen()
 
     def _reopen(self):
@@ -145,6 +167,7 @@ class MedsosImageWizard(models.TransientModel):
             'views': [(False, 'form')],
             'target': 'new',
             'name': self.env._('Generate Image'),
+            'context': {'dialog_size': 'extra-large'},
         }
 
     # ── Result ────────────────────────────────────────────────────────
