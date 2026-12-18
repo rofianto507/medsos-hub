@@ -239,6 +239,18 @@ class MedsosMedia(models.Model):
              'Computed from image files; for videos the browser captures a frame on upload.')
     alt_text = fields.Char('Alt Text')
     duration = fields.Integer('Duration (s)', help='Video duration in seconds.')
+    video_url = fields.Char(compute='_compute_video_url')
+
+    @api.depends('file', 'media_type', 'write_date')
+    def _compute_video_url(self):
+        """Address the video player of the media form plays the uploaded file from."""
+        for rec in self:
+            if rec.id and rec.file and rec.media_type == 'video':
+                stamp = fields.Datetime.to_string(rec.write_date or fields.Datetime.now())
+                rec.video_url = '/web/content/medsos.media/%d/file?unique=%s' % (
+                    rec.id, stamp.replace(' ', '').replace(':', '').replace('-', ''))
+            else:
+                rec.video_url = False
 
     @api.depends('file', 'media_type')
     def _compute_avatar_128(self):

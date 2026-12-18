@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="medsos.VideoPlayer">
+        <video t-if="src" class="o_medsos_video" controls="controls" preload="metadata"
+               t-att-src="src" t-att-poster="poster"/>
+    </t>
+</templates>

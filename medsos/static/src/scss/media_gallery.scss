@@ -54,3 +54,13 @@
     // thumbnails can be dragged to change the order
     .o_draggable { cursor: grab; }
 }
+
+// Media form: the video player
+.o_medsos_video {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+    max-height: 420px;
+    border-radius: 6px;
+    background: #000;
+}

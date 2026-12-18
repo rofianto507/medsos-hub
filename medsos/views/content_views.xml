@@ -163,7 +163,10 @@
         <field name="arch" type="xml">
             <form string="Media">
                 <sheet>
-                    <div class="text-center mb-3" invisible="media_type != 'video' or not avatar_128">
+                    <div class="text-center mb-3" invisible="media_type != 'video' or not video_url">
+                        <field name="video_url" widget="medsos_video_player" nolabel="1" readonly="1"/>
+                    </div>
+                    <div class="text-center mb-3" invisible="media_type != 'video' or not avatar_128 or video_url">
                         <field name="avatar_128" widget="image" nolabel="1" readonly="1" force_save="1"
                                options="{'size': [0, 240]}"/>
                     </div>
@@ -171,7 +174,7 @@
                         <field name="file" widget="image" nolabel="1" readonly="1"
                                options="{'size': [0, 420]}"/>
                     </div>
-                    <div class="alert alert-info" role="alert" invisible="media_type != 'video'">
+                    <div class="alert alert-info" role="alert" invisible="media_type != 'video' or video_url">
                         Video files cannot be previewed here. Use "Open File" to play it in a new tab.
                     </div>
                     <group>
