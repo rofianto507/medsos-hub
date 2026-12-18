@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 06:40+0000\n"
-"PO-Revision-Date: 2026-12-12 06:40+0000\n"
+"POT-Creation-Date: 2026-12-18 07:15+0000\n"
+"PO-Revision-Date: 2026-12-18 07:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -382,6 +382,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "@mybrand"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "A TikTok post has either one video or photos only."
@@ -397,6 +402,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "A new access token has been stored."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "A supporting sentence from your content."
 msgstr ""
 
 #. module: medsos
@@ -827,9 +838,34 @@ msgid "Body"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_left
+msgid "Bottom left"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_right
+msgid "Bottom right"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_brand
+msgid "Brand"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_brand_color
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__brand_color
 msgid "Brand Color"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__name
+msgid "Brand Name"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__show_footer
+msgid "Brand name, handle and tagline at the bottom of the image."
 msgstr ""
 
 #. module: medsos
@@ -854,6 +890,14 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Branded content visibility cannot be set to private (\"Only me\")."
+msgstr ""
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_brand
+#: model:ir.ui.menu,name:medsos.menu_medsos_brand
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_list
+msgid "Branding"
 msgstr ""
 
 #. module: medsos
@@ -990,6 +1034,11 @@ msgid "Category name must be unique."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__text_align__center
+msgid "Center"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Channel"
@@ -1074,6 +1123,17 @@ msgid "Color Index"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Colors"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Colors must look like #RRGGBB, for example #6D28D9."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comm."
 msgstr ""
@@ -1122,6 +1182,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id
@@ -1349,6 +1410,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid
@@ -1370,6 +1432,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__create_date
@@ -1445,6 +1508,25 @@ msgid "Default Variants per Platform"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid "Delete"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0
+msgid "Delete Media"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0
+msgid "Delete the media \"%s\"? It is removed from this content when you save it."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid ""
 "Describes the style of this platform to the AI when content is generated.\n"
@@ -1511,6 +1593,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_company_guard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name
@@ -1817,6 +1900,11 @@ msgid "Following"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__font
+msgid "Font"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__platform_icon_class
 #: model:ir.model.fields,help:medsos.field_medsos_platform__icon_class
 msgid ""
@@ -1830,6 +1918,11 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_type_icon
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__handle
+msgid "For example @mybrand or mybrand.com."
 msgstr ""
 
 #. module: medsos
@@ -1932,6 +2025,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__handle
+msgid "Handle / Website"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__has_instagram
 msgid "Has Instagram"
 msgstr ""
@@ -1986,6 +2084,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_company_guard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id
@@ -2037,6 +2136,11 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_icon
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_icon
 msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Identity"
 msgstr ""
 
 #. module: medsos
@@ -2312,6 +2416,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid
@@ -2333,6 +2438,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__write_date
@@ -2359,8 +2465,20 @@ msgid "Latest metrics of the posts published in the period"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Learn more"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model,name:medsos.model_medsos_youtube_sums
 msgid "Leave YouTube out of sums"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__text_color
+msgid ""
+"Leave empty to choose white or dark automatically, whichever reads better."
 msgstr ""
 
 #. module: medsos
@@ -2381,6 +2499,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_hashtag__platform_ids
 msgid "Leave empty to use the hashtag on every platform."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__text_align__left
+msgid "Left"
 msgstr ""
 
 #. module: medsos
@@ -2589,6 +2712,23 @@ msgid "Login Configuration ID"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo
+msgid "Logo"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo_position
+msgid "Logo Position"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_brand
+msgid ""
+"Logo, colors, tagline and font. They are used to generate images from your "
+"contents."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__log_ids
 msgid "Logs"
 msgstr ""
@@ -2642,33 +2782,8 @@ msgid "Max. Video Duration (s)"
 msgstr ""
 
 #. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/media_x2many.js:0
-msgid "Delete Media"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/media_x2many.js:0
-msgid "Delete the media \"%s\"? It is removed from this content when you save it."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
-msgid "Delete"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
-msgid "Duration"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
-msgid "No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot publish without one."
-msgstr ""
-
-#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__media_mode
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids
@@ -2806,6 +2921,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Models loaded"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__montserrat
+msgid "Montserrat"
 msgstr ""
 
 #. module: medsos
@@ -2948,6 +3068,18 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_insight
 msgid "No insight yet"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__none
+msgid "No logo"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid ""
+"No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot\n"
+"                                publish without one."
 msgstr ""
 
 #. module: medsos
@@ -3177,6 +3309,11 @@ msgid "Open Post"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__open_sans
+msgid "Open Sans"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post
 msgid ""
 "Open a generated content and click \"Schedule / Publish\" to create posts "
@@ -3241,6 +3378,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Optional: e.g. mention the 20% discount..."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__oswald
+msgid "Oswald"
 msgstr ""
 
 #. module: medsos
@@ -3537,13 +3679,19 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__preview
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Preview"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__primary_color
+msgid "Primary Color"
 msgstr ""
 
 #. module: medsos
@@ -3660,12 +3808,6 @@ msgid "Published Posts"
 msgstr ""
 
 #. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Videos published in the selected period."
-msgstr ""
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Published posts cannot be cancelled."
@@ -3725,6 +3867,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/slow_actions.js:0
 msgid "Publishing to the platform..."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__raleway
+msgid "Raleway"
 msgstr ""
 
 #. module: medsos
@@ -3892,6 +4039,11 @@ msgid "Rewriting the caption with AI..."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__roboto
+msgid "Roboto"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Same as source content"
 msgstr ""
@@ -3986,6 +4138,11 @@ msgid "Scheduled Posts"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__secondary_color
+msgid "Secondary Color"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__select
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__select
 msgid "Select"
@@ -4063,6 +4220,11 @@ msgid "Set the scheduled date of \"%s\" first."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_brand
+msgid "Set up the branding of your company"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__sentiment_bar
 msgid "Share of positive / neutral / negative comments as one bar."
 msgstr ""
@@ -4097,8 +4259,18 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__show_footer
+msgid "Show Footer"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__show_limit
 msgid "Show Limit"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__name
+msgid "Shown in the footer of generated images."
 msgstr ""
 
 #. module: medsos
@@ -4155,6 +4327,11 @@ msgstr ""
 msgid ""
 "Spread the posts: each next account is scheduled N minutes after the "
 "previous one."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__logo
+msgid "Square or horizontal logo with a transparent background works best."
 msgstr ""
 
 #. module: medsos
@@ -4223,6 +4400,11 @@ msgid "Story"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Style"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Subscribers"
@@ -4246,6 +4428,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__supports_comments
 msgid "Supports Comments"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__tagline
+msgid "Tagline"
 msgstr ""
 
 #. module: medsos
@@ -4289,6 +4476,16 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__text
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__text
 msgid "Text / Thread"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__text_align
+msgid "Text Align"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__text_color
+msgid "Text Color"
 msgstr ""
 
 #. module: medsos
@@ -4353,6 +4550,14 @@ msgid "The access tokens were removed. Use \"Connect Account\" to connect again.
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid ""
+"The branding of this company is the base of the images generated from a content:\n"
+"                        colors for the gradient, logo, font and footer. It does not change the colors or\n"
+"                        the logo of the company in the rest of Odoo."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_operator_name
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "The business that runs this installation, named on the public pages."
@@ -4368,6 +4573,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_deletion_request_code_unique
 msgid "The confirmation code must be unique."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__secondary_color
+msgid "The gradient goes from the primary to the secondary color."
 msgstr ""
 
 #. module: medsos
@@ -4510,6 +4720,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.constraint,message:medsos.constraint_medsos_post_comment_external_uniq
 msgid "This comment is already stored for the post."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_brand_company_uniq
+msgid "This company already has a brand."
 msgstr ""
 
 #. module: medsos
@@ -4745,6 +4960,16 @@ msgid "Top Posts"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_left
+msgid "Top left"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_right
+msgid "Top right"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_list
 msgid "Total"
 msgstr ""
@@ -4802,6 +5027,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__total_views
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__total_views
 msgid "Total Views"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Total number of videos on the channel."
 msgstr ""
 
 #. module: medsos
@@ -4878,6 +5109,11 @@ msgid "Video"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__video_url
+msgid "Video Url"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_media__duration
 msgid "Video duration in seconds."
 msgstr ""
@@ -4887,6 +5123,12 @@ msgstr ""
 msgid ""
 "Video files cannot be previewed here. Use \"Open File\" to play it in a new "
 "tab."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+msgid "Videos"
 msgstr ""
 
 #. module: medsos
@@ -4900,13 +5142,7 @@ msgstr ""
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Videos"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid "Total number of videos on the channel."
+msgid "Videos published in the selected period."
 msgstr ""
 
 #. module: medsos
@@ -5107,6 +5343,12 @@ msgid "Your Brand"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Your headline appears here"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Paid partnership\"."
@@ -5169,6 +5411,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_content.py:0
 msgid "content_id"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "e.g. Sel Studio"
 msgstr ""
 
 #. module: medsos

@@ -11,6 +11,11 @@
         <field name="model_id" ref="model_medsos_media"/>
         <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
+    <record id="rule_medsos_brand_company" model="ir.rule">
+        <field name="name">Medsos Brand: multi-company</field>
+        <field name="model_id" ref="model_medsos_brand"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
     <record id="rule_medsos_post_log_company" model="ir.rule">
         <field name="name">Medsos Post Log: multi-company</field>
         <field name="model_id" ref="model_medsos_post_log"/>

@@ -431,13 +431,7 @@ msgstr "Indeks Warna"
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__comments
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__comments model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comments"
 msgstr "Komentar"
 
@@ -966,13 +960,7 @@ msgid "Leave empty to use the hashtag on every platform."
 msgstr "Kosongkan agar hashtag dipakai di semua platform."
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__likes
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Likes"
 msgstr "Suka"
 
@@ -1485,15 +1473,7 @@ msgid "Publish this post to the platform now?"
 msgstr "Publikasikan postingan ini ke platform sekarang?"
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Published"
 msgstr "Terpublikasi"
 
@@ -1997,12 +1977,7 @@ msgid "Variants per Platform"
 msgstr "Varian per Platform"
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
 msgid "Video"
 msgstr "Video"
 
@@ -2012,10 +1987,7 @@ msgid "Video duration in seconds."
 msgstr "Durasi video dalam detik."
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__views
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__views model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Views"
 msgstr "Tayangan"
 
@@ -4287,10 +4259,7 @@ msgid "Who can watch the video on YouTube. YouTube can still keep a video privat
 msgstr "Siapa yang bisa menonton video di YouTube. YouTube tetap bisa menjadikan video privat, tergantung pengaturan channel."
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube
-#: model:medsos.platform,name:medsos.platform_youtube
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube model:medsos.platform,name:medsos.platform_youtube model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "YouTube"
 msgstr "YouTube"
 
@@ -4430,24 +4399,13 @@ msgstr "Putuskan Sambungan"
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid ""
-"Disconnect this YouTube channel? The access is revoked at Google, and its "
-"statistics and comments are deleted from Medsos Hub. Your videos stay on "
-"YouTube. Scheduled posts will not be published until you connect the channel"
-" again."
-msgstr ""
-"Putuskan sambungan channel YouTube ini? Aksesnya dicabut di Google, serta "
-"statistik dan komentarnya dihapus dari Medsos Hub. Video Anda tetap ada di "
-"YouTube. Post terjadwal tidak akan terbit sampai channel disambungkan lagi."
+msgid "Disconnect this YouTube channel? The access is revoked at Google, and its statistics and comments are deleted from Medsos Hub. Your videos stay on YouTube. Scheduled posts will not be published until you connect the channel again."
+msgstr "Putuskan sambungan channel YouTube ini? Aksesnya dicabut di Google, serta statistik dan komentarnya dihapus dari Medsos Hub. Video Anda tetap ada di YouTube. Post terjadwal tidak akan terbit sampai channel disambungkan lagi."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form
-msgid ""
-"Disconnect this account? Its access tokens are removed and its scheduled "
-"posts will not be published until you connect it again."
-msgstr ""
-"Putuskan sambungan akun ini? Token aksesnya dihapus dan post terjadwalnya "
-"tidak akan terbit sampai akun disambungkan lagi."
+msgid "Disconnect this account? Its access tokens are removed and its scheduled posts will not be published until you connect it again."
+msgstr "Putuskan sambungan akun ini? Token aksesnya dihapus dan post terjadwalnya tidak akan terbit sampai akun disambungkan lagi."
 
 #. module: medsos
 #. odoo-python
@@ -4465,9 +4423,7 @@ msgstr "Hanya pengguna Medsos yang dapat memutus sambungan akun."
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "The access tokens were removed. Use \"Connect Account\" to connect again."
-msgstr ""
-"Token akses sudah dihapus. Gunakan \"Hubungkan Akun\" untuk menyambungkan "
-"lagi."
+msgstr "Token akses sudah dihapus. Gunakan \"Hubungkan Akun\" untuk menyambungkan lagi."
 
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_company_guard
@@ -4476,12 +4432,8 @@ msgstr "Menjaga data tetap di perusahaan yang diizinkan"
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_contact_email
-msgid ""
-"Address for privacy questions and data deletion requests, shown on the "
-"public pages."
-msgstr ""
-"Alamat untuk pertanyaan privasi dan permintaan penghapusan data, ditampilkan"
-" di halaman publik."
+msgid "Address for privacy questions and data deletion requests, shown on the public pages."
+msgstr "Alamat untuk pertanyaan privasi dan permintaan penghapusan data, ditampilkan di halaman publik."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
@@ -4489,8 +4441,7 @@ msgid "Address for privacy questions and data deletion requests."
 msgstr "Alamat untuk pertanyaan privasi dan permintaan penghapusan data."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_contact_email
-#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_contact_email model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Contact Email"
 msgstr "Email Kontak"
 
@@ -4505,8 +4456,7 @@ msgid "Name of the main company"
 msgstr "Nama perusahaan utama"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_operator_name
-#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+#: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_operator_name model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Operator Name"
 msgstr "Nama Pengelola"
 
@@ -4516,8 +4466,7 @@ msgid "Public Pages"
 msgstr "Halaman Publik"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_operator_name
-#: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+#: model:ir.model.fields,help:medsos.field_res_config_settings__medsos_operator_name model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "The business that runs this installation, named on the public pages."
 msgstr "Usaha yang menjalankan instalasi ini, disebut di halaman publik."
 
@@ -4547,12 +4496,8 @@ msgstr "Channel"
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
-msgid ""
-"Figures as reported by YouTube, shown on their own: they are not part of the"
-" totals above."
-msgstr ""
-"Angka sesuai laporan YouTube, ditampilkan terpisah: tidak termasuk dalam "
-"total di atas."
+msgid "Figures as reported by YouTube, shown on their own: they are not part of the totals above."
+msgstr "Angka sesuai laporan YouTube, ditampilkan terpisah: tidak termasuk dalam total di atas."
 
 #. module: medsos
 #. odoo-javascript
@@ -4606,3 +4551,200 @@ msgstr "%(shown)s video terbaru dari %(total)s video."
 #: model:ir.model,name:medsos.model_medsos_youtube_sums
 msgid "Leave YouTube out of sums"
 msgstr "Mengecualikan YouTube dari penjumlahan"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "A supporting sentence from your content."
+msgstr "Kalimat pendukung dari konten Anda."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_left
+msgid "Bottom left"
+msgstr "Kiri bawah"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_right
+msgid "Bottom right"
+msgstr "Kanan bawah"
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_brand
+msgid "Brand"
+msgstr "Merek"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__name
+msgid "Brand Name"
+msgstr "Nama Merek"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__show_footer
+msgid "Brand name, handle and tagline at the bottom of the image."
+msgstr "Nama merek, handle, dan tagline di bagian bawah gambar."
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_brand model:ir.ui.menu,name:medsos.menu_medsos_brand model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_list
+msgid "Branding"
+msgstr "Branding"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__text_align__center
+msgid "Center"
+msgstr "Tengah"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Colors"
+msgstr "Warna"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Colors must look like #RRGGBB, for example #6D28D9."
+msgstr "Warna harus berbentuk #RRGGBB, misalnya #6D28D9."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__font
+msgid "Font"
+msgstr "Font"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__handle
+msgid "For example @mybrand or mybrand.com."
+msgstr "Contoh: @merekanda atau merekanda.com."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__handle
+msgid "Handle / Website"
+msgstr "Handle / Website"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Identity"
+msgstr "Identitas"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Learn more"
+msgstr "Pelajari selengkapnya"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__text_color
+msgid "Leave empty to choose white or dark automatically, whichever reads better."
+msgstr "Kosongkan agar putih atau gelap dipilih otomatis, mana yang lebih terbaca."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__text_align__left
+msgid "Left"
+msgstr "Kiri"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo
+msgid "Logo"
+msgstr "Logo"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo_position
+msgid "Logo Position"
+msgstr "Posisi Logo"
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_brand
+msgid "Logo, colors, tagline and font. They are used to generate images from your contents."
+msgstr "Logo, warna, tagline, dan font. Semuanya dipakai untuk membuat gambar dari konten Anda."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__none
+msgid "No logo"
+msgstr "Tanpa logo"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__primary_color
+msgid "Primary Color"
+msgstr "Warna Primer"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__secondary_color
+msgid "Secondary Color"
+msgstr "Warna Sekunder"
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_brand
+msgid "Set up the branding of your company"
+msgstr "Atur branding perusahaan Anda"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__show_footer
+msgid "Show Footer"
+msgstr "Tampilkan Footer"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__name
+msgid "Shown in the footer of generated images."
+msgstr "Ditampilkan di footer gambar yang dihasilkan."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__logo
+msgid "Square or horizontal logo with a transparent background works best."
+msgstr "Logo persegi atau horizontal dengan latar transparan hasilnya paling baik."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid "Style"
+msgstr "Gaya"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__tagline
+msgid "Tagline"
+msgstr "Tagline"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__text_align
+msgid "Text Align"
+msgstr "Perataan Teks"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__text_color
+msgid "Text Color"
+msgstr "Warna Teks"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+msgid ""
+"The branding of this company is the base of the images generated from a content:\n"
+"                        colors for the gradient, logo, font and footer. It does not change the colors or\n"
+"                        the logo of the company in the rest of Odoo."
+msgstr "Branding perusahaan ini menjadi dasar gambar yang dihasilkan dari sebuah konten: warna gradasi, logo, font, dan footer. Ini tidak mengubah warna atau logo perusahaan di bagian Odoo lainnya."
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__secondary_color
+msgid "The gradient goes from the primary to the secondary color."
+msgstr "Gradasi berjalan dari warna primer ke warna sekunder."
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_brand_company_uniq
+msgid "This company already has a brand."
+msgstr "Perusahaan ini sudah memiliki branding."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_left
+msgid "Top left"
+msgstr "Kiri atas"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_right
+msgid "Top right"
+msgstr "Kanan atas"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_media__video_url
+msgid "Video Url"
+msgstr "URL Video"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0
+msgid "Your headline appears here"
+msgstr "Judul Anda tampil di sini"

@@ -37,6 +37,8 @@
     <menuitem id="menu_medsos_config" name="Configuration" parent="menu_medsos_root" sequence="90"/>
     <menuitem id="menu_medsos_platform" name="Platforms" parent="menu_medsos_config"
               action="action_medsos_platform" sequence="10" groups="medsos.group_medsos_manager"/>
+    <menuitem id="menu_medsos_brand" name="Branding" parent="menu_medsos_config"
+              action="action_medsos_brand_open" sequence="20"/>
     <menuitem id="menu_medsos_category" name="Categories" parent="menu_medsos_config"
               action="action_medsos_content_category" sequence="30"/>
     <menuitem id="menu_medsos_hashtag" name="Hashtag Library" parent="menu_medsos_config"

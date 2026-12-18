@@ -47,6 +47,7 @@ Medsos Hub - Social Media Content Hub
         'views/platform_views.xml',
         'views/account_views.xml',
         'views/master_views.xml',
+        'views/brand_views.xml',
         'views/content_views.xml',
         'views/generated_views.xml',
         'views/post_views.xml',

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_brand_form" model="ir.ui.view">
+        <field name="name">medsos.brand.form</field>
+        <field name="model">medsos.brand</field>
+        <field name="arch" type="xml">
+            <form string="Branding" create="false" delete="false">
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        The branding of this company is the base of the images generated from a content:
+                        colors for the gradient, logo, font and footer. It does not change the colors or
+                        the logo of the company in the rest of Odoo.
+                    </div>
+                    <group>
+                        <group string="Identity">
+                            <field name="name" placeholder="e.g. Sel Studio"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="tagline"/>
+                            <field name="handle" placeholder="@mybrand"/>
+                            <field name="logo" widget="image" options="{'size': [96, 96]}"/>
+                        </group>
+                        <group string="Preview">
+                            <field name="preview" widget="image" nolabel="1" colspan="2"
+                                   options="{'size': [270, 270]}"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Colors">
+                            <field name="primary_color" widget="color"/>
+                            <field name="secondary_color" widget="color"/>
+                            <field name="text_color" widget="color"/>
+                        </group>
+                        <group string="Style">
+                            <field name="font"/>
+                            <field name="text_align"/>
+                            <field name="logo_position"/>
+                            <field name="show_footer"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- The menu opens the brand of the current company directly (see action_open_brand) -->
+    <record id="action_medsos_brand_open" model="ir.actions.server">
+        <field name="name">Branding</field>
+        <field name="model_id" ref="model_medsos_brand"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_brand()</field>
+    </record>
+
+</odoo>

@@ -23,3 +23,5 @@ access_medsos_post_comment_manager,medsos.post.comment manager,model_medsos_post
 access_medsos_connect_wizard_user,medsos.connect.wizard user,model_medsos_connect_wizard,group_medsos_user,1,1,1,1
 access_medsos_connect_wizard_line_user,medsos.connect.wizard.line user,model_medsos_connect_wizard_line,group_medsos_user,1,1,1,1
 access_medsos_deletion_request_manager,medsos.deletion.request manager,model_medsos_deletion_request,group_medsos_manager,1,0,0,0
+access_medsos_brand_user,medsos.brand user,model_medsos_brand,group_medsos_user,1,1,1,0
+access_medsos_brand_manager,medsos.brand manager,model_medsos_brand,group_medsos_manager,1,1,1,1
