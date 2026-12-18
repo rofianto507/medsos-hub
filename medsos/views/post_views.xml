@@ -165,7 +165,6 @@
                                     <field name="name"/>
                                     <field name="media_type"/>
                                     <field name="file_name"/>
-                                    <field name="external_url"/>
                                 </list>
                             </field>
                         </page>

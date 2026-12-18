@@ -1061,8 +1061,8 @@ msgstr "Media \"%s\" harus diunggah sebagai file untuk platform ini."
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_content.py:0
-msgid "Media \"%s\" needs a file or a public URL."
-msgstr "Media \"%s\" membutuhkan file atau URL publik."
+msgid "Media \"%s\" needs a file."
+msgstr "Media \"%s\" membutuhkan file."
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__media_count
@@ -1296,11 +1296,6 @@ msgid "Optional guidance added to the AI prompt, e.g. \"mention the 20% discount
 msgstr "Arahan opsional yang ditambahkan ke prompt AI, mis. \"sebutkan diskon 20%\" atau \"sasar pemilik usaha kecil\"."
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_media__external_url
-msgid "Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is used. Instagram, Threads and TikTok download media from this URL, so it must be reachable from the internet."
-msgstr "URL publik opsional (CDN / storage). Jika kosong, URL Odoo bertoken digunakan. Instagram, Threads dan TikTok mengunduh media dari URL ini, jadi harus dapat diakses dari internet."
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Optional: e.g. mention the 20% discount..."
 msgstr "Opsional: mis. sebutkan diskon 20%..."
@@ -1445,11 +1440,6 @@ msgstr "URL Profil"
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__provider
 msgid "Provider"
 msgstr "Penyedia"
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_media__external_url
-msgid "Public URL"
-msgstr "URL Publik"
 
 #. module: medsos
 #. odoo-python
@@ -2644,8 +2634,8 @@ msgstr "Platform Punya Ikon"
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_content.py:0
-msgid "Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, which is not reachable from the internet. Set the system parameter \"medsos.public_base_url\" to a public HTTPS address of this Odoo, or fill in the Public URL of the media."
-msgstr "Media \"%(name)s\" tidak bisa dikirim: platform mengunduhnya dari %(url)s, yang tidak bisa dijangkau dari internet. Isi parameter sistem \"medsos.public_base_url\" dengan alamat HTTPS publik Odoo ini, atau isi Public URL pada media."
+msgid "Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, which is not reachable from the internet. Set the system parameter \"medsos.public_base_url\" to a public HTTPS address of this Odoo."
+msgstr "Media \"%(name)s\" tidak bisa dikirim: platform mengunduhnya dari %(url)s, yang tidak bisa dijangkau dari internet. Isi parameter sistem \"medsos.public_base_url\" dengan alamat HTTPS publik Odoo ini."
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form

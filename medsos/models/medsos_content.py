@@ -226,11 +226,6 @@ class MedsosMedia(models.Model):
         max_width=128, max_height=128,
         help='Thumbnail shown in lists. Named avatar_128 so the avatar tags widget can use it. '
              'Computed from image files; for videos the browser captures a frame on upload.')
-    external_url = fields.Char(
-        'Public URL',
-        help='Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is used. '
-             'Instagram, Threads and TikTok download media from this URL, so it must be '
-             'reachable from the internet.')
     alt_text = fields.Char('Alt Text')
     duration = fields.Integer('Duration (s)', help='Video duration in seconds.')
 
@@ -245,11 +240,11 @@ class MedsosMedia(models.Model):
                 # video: keep the frame the browser captured on upload
                 rec.avatar_128 = rec.avatar_128
 
-    @api.constrains('file', 'external_url')
+    @api.constrains('file')
     def _check_source(self):
         for rec in self:
-            if not rec.file and not rec.external_url:
-                raise ValidationError(self.env._('Media "%s" needs a file or a public URL.', rec.name))
+            if not rec.file:
+                raise ValidationError(self.env._('Media "%s" needs a file.', rec.name))
 
     @api.constrains('file')
     def _check_file_type(self):
@@ -336,8 +331,6 @@ class MedsosMedia(models.Model):
         ``jpeg``: for the platforms that accept JPEG only: an image of another format is served as
         a JPEG copy."""
         self.ensure_one()
-        if self.external_url:
-            return self.external_url
         if jpeg and self.media_type == 'image':
             attachment = self._jpeg_attachment()
         else:
@@ -350,7 +343,7 @@ class MedsosMedia(models.Model):
             raise UserError(self.env._(
                 'Media "%(name)s" cannot be sent: the platform downloads it from %(url)s, which is not '
                 'reachable from the internet. Set the system parameter "medsos.public_base_url" to a '
-                'public HTTPS address of this Odoo, or fill in the Public URL of the media.',
+                'public HTTPS address of this Odoo.',
                 name=self.name, url=base_url))
         token = attachment.generate_access_token()[0]
         filename = self.file_name or attachment.name or 'media'
@@ -364,7 +357,7 @@ class MedsosMedia(models.Model):
         this transaction is still open, so it must be committed before the platform is called
         (otherwise it gets a 404)."""
         created = False
-        for rec in self.filtered(lambda m: m.file and not m.external_url):
+        for rec in self.filtered('file'):
             if jpeg and rec.media_type == 'image':
                 existed = rec._get_attachment().mimetype == 'image/jpeg' or rec._jpeg_copy_exists()
                 attachment = rec._jpeg_attachment()

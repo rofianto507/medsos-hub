@@ -7,6 +7,7 @@ from odoo import fields
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 
+from odoo.addons.medsos.tests.media_helper import create_media
 from odoo.addons.medsos.models.medsos_post import NO_INSIGHT_PLATFORMS
 from odoo.addons.medsos.services.base import MedsosApiError, MedsosPublishPending
 from odoo.addons.medsos.services.linkedin import LinkedInOAuth, escape_commentary
@@ -84,9 +85,7 @@ class TestLinkedIn(TransactionCase):
         post = self.env['medsos.post'].create(dict({
             'account_id': self.account.id, 'content_id': self.content.id, 'caption': caption}, **vals))
         for index, kind in enumerate(media):
-            post.media_ids |= self.env['medsos.media'].create({
-                'content_id': self.content.id, 'name': f'm{index}', 'media_type': kind,
-                'external_url': f'https://example.com/m{index}'})
+            post.media_ids |= create_media(self.env, self.content, f'm{index}', kind)
         return post
 
     def _publish(self, post):
@@ -246,9 +245,8 @@ class TestLinkedIn(TransactionCase):
         system, _user = wizard._build_prompts(self.platform)
         self.assertIn('LinkedIn', system)
         self.assertIn('at most 3000 characters', system)
-        medias = self.env['medsos.media'].create([
-            {'content_id': self.content.id, 'name': 'v', 'media_type': 'video', 'external_url': 'https://a/v'},
-            {'content_id': self.content.id, 'name': 'i', 'media_type': 'image', 'external_url': 'https://a/i'}])
+        medias = (create_media(self.env, self.content, 'v', 'video')
+                  | create_media(self.env, self.content, 'i', 'image'))
         selected, reasons = wizard._media_plan(medias, self.platform)
         self.assertEqual(selected, medias[0])
         self.assertIn('LinkedIn posts a single video', reasons[0][1])

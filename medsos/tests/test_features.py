@@ -10,6 +10,7 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools.misc import file_open
 
+from odoo.addons.medsos.tests.media_helper import create_media
 from odoo.addons.medsos.services import llm as llm_module
 from odoo.addons.medsos.services.base import MedsosApiError
 from odoo.addons.medsos.services.llm import CUSTOM_MODEL, LLMClient
@@ -261,17 +262,16 @@ class TestGeneratedAndMedia(TransactionCase):
         with file_open('medsos/static/description/icon.png', 'rb') as f:
             frame = base64.b64encode(f.read())
         content = self.env['medsos.content'].create({'name': 'Video thumb test'})
-        video = self.env['medsos.media'].create({
-            'content_id': content.id, 'name': 'clip', 'media_type': 'video',
-            'external_url': 'https://example.com/a.mp4', 'avatar_128': frame})
+        video = create_media(self.env, content, 'clip', 'video', avatar_128=frame)
         self.assertTrue(video.avatar_128, 'The frame sent by the browser must be stored')
 
-    def test_media_needs_file_or_url(self):
+    def test_media_needs_file(self):
         content = self.env['medsos.content'].create({'name': 'No file test'})
-        media = self.env['medsos.media'].create({
-            'content_id': content.id, 'name': 'img', 'external_url': 'https://example.com/a.png'})
         with self.assertRaises(ValidationError):
-            media.external_url = False
+            self.env['medsos.media'].create({'content_id': content.id, 'name': 'img'})
+        media = create_media(self.env, content, 'img')
+        with self.assertRaises(ValidationError):
+            media.file = False
 
 
 @tagged('post_install', '-at_install')

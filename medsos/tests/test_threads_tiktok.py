@@ -5,6 +5,7 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
 
+from odoo.addons.medsos.tests.media_helper import create_media, patch_public_url
 from odoo.addons.medsos.services.base import MedsosApiError, MedsosPublishPending
 from odoo.addons.medsos.services.tiktok import TikTokOAuth
 
@@ -27,6 +28,7 @@ class _ApiCase(TransactionCase):
 
     def setUp(self):
         super().setUp()
+        patch_public_url(self)
         self.calls = []
         patcher = patch('odoo.addons.medsos.services.base.requests.request', side_effect=self._route)
         patcher.start()
@@ -48,8 +50,7 @@ class _ApiCase(TransactionCase):
     def _media(self, content, kind='image', count=1):
         media = self.env['medsos.media']
         for index in range(count):
-            media |= media.create({'content_id': content.id, 'name': f'm{index}', 'media_type': kind,
-                                   'external_url': f'https://example.com/m{index}'})
+            media |= create_media(self.env, content, f'm{index}', kind)
         return media
 
 

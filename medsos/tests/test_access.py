@@ -2,6 +2,8 @@ from odoo import fields
 from odoo.exceptions import AccessError
 from odoo.tests import TransactionCase, new_test_user, tagged
 
+from odoo.addons.medsos.tests.media_helper import create_media
+
 
 @tagged('post_install', '-at_install')
 class TestSharedHashtags(TransactionCase):
@@ -78,9 +80,7 @@ class TestCompanyBoundaries(TransactionCase):
         post = env['medsos.post'].create({'account_id': account.id, 'content_id': content.id})
         return {
             'content': content, 'account': account, 'post': post,
-            'media': env['medsos.media'].create({
-                'content_id': content.id, 'name': key, 'media_type': 'image',
-                'external_url': 'https://example.com/a.jpg'}),
+            'media': create_media(env, content, key),
             'generated': env['medsos.generated'].create({
                 'content_id': content.id, 'platform_id': cls.platform.id}),
             'insight': env['medsos.post.insight'].create({'post_id': post.id}),

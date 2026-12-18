@@ -2659,8 +2659,7 @@ msgstr ""
 msgid ""
 "Media \"%(name)s\" cannot be sent: the platform downloads it from %(url)s, "
 "which is not reachable from the internet. Set the system parameter "
-"\"medsos.public_base_url\" to a public HTTPS address of this Odoo, or fill "
-"in the Public URL of the media."
+"\"medsos.public_base_url\" to a public HTTPS address of this Odoo."
 msgstr ""
 
 #. module: medsos
@@ -2678,7 +2677,7 @@ msgstr ""
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_content.py:0
-msgid "Media \"%s\" needs a file or a public URL."
+msgid "Media \"%s\" needs a file."
 msgstr ""
 
 #. module: medsos
@@ -3213,14 +3212,6 @@ msgid ""
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_media__external_url
-msgid ""
-"Optional public URL (CDN / storage). When empty, a tokenized Odoo URL is "
-"used. Instagram, Threads and TikTok download media from this URL, so it must"
-" be reachable from the internet."
-msgstr ""
-
-#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Optional: e.g. mention the 20% discount..."
 msgstr ""
@@ -3576,11 +3567,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary
 msgid "Public Response Summary"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_media__external_url
-msgid "Public URL"
 msgstr ""
 
 #. module: medsos

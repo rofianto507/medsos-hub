@@ -14,11 +14,9 @@ Every connector receives a ``medsos.account`` record and implements:
 import logging
 import time
 
-import mimetypes
 
 import requests
 
-from odoo.exceptions import UserError
 
 _logger = logging.getLogger(__name__)
 
@@ -124,19 +122,8 @@ class BaseConnector:
 
     @staticmethod
     def _binary_with_type(media):
-        """(bytes, mimetype) of the media: the uploaded file, or the download of its public URL."""
-        try:
-            return media._get_binary()
-        except UserError:
-            if not media.external_url:
-                raise
-        try:
-            response = requests.get(media.external_url, timeout=120)
-            response.raise_for_status()
-        except requests.RequestException as e:
-            raise MedsosApiError(f'Cannot download "{media.name}": {e}') from e
-        mimetype = (response.headers.get('Content-Type') or '').split(';')[0].strip()
-        return response.content, mimetype or mimetypes.guess_type(media.external_url)[0] or ''
+        """(bytes, mimetype) of the uploaded file of the media."""
+        return media._get_binary()
 
     def _binary(self, media):
         return self._binary_with_type(media)[0]

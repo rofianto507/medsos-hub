@@ -86,8 +86,7 @@
                             <field name="summary" placeholder="Short hook / summary used in captions..."/>
                             <label for="body"/>
                             <field name="body" placeholder="Full content (article, script, press release)..."/>
-                        </page>
-                        <page string="Media" name="media">
+                            <label for="media_ids"/>
                             <field name="media_ids">
                                 <list>
                                     <field name="sequence" widget="handle"/>
@@ -97,7 +96,6 @@
                                     <field name="media_type"/>
                                     <field name="file" filename="file_name"/>
                                     <field name="file_name" column_invisible="1"/>
-                                    <field name="external_url" optional="show"/>
                                     <field name="duration" optional="hide"/>
                                     <field name="alt_text" optional="hide"/>
                                 </list>
@@ -152,10 +150,6 @@
                         <field name="file" widget="image" nolabel="1" readonly="1"
                                options="{'size': [0, 420]}"/>
                     </div>
-                    <div class="text-center mb-3" invisible="media_type != 'image' or file or not external_url">
-                        <field name="external_url" widget="image_url" nolabel="1" readonly="1"
-                               options="{'size': [0, 420]}"/>
-                    </div>
                     <div class="alert alert-info" role="alert" invisible="media_type != 'video'">
                         Video files cannot be previewed here. Use "Open File" to play it in a new tab.
                     </div>
@@ -170,13 +164,12 @@
                             <field name="file" widget="medsos_media_file" filename="file_name"
                                    options="{'accepted_file_extensions': 'image/*,video/*'}"/>
                             <field name="file_name" invisible="1"/>
-                            <field name="external_url"/>
                             <field name="alt_text"/>
                         </group>
                     </group>
                     <button name="action_open_file" type="object" string="Open File"
                             class="btn-secondary" icon="fa-external-link"
-                            invisible="not id or (not file and not external_url)"/>
+                            invisible="not id or not file"/>
                 </sheet>
             </form>
         </field>
