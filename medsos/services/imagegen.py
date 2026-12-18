@@ -31,6 +31,15 @@ PRESETS = {
 }
 DEFAULT_PRESET = 'violet'
 
+# key -> label
+LAYOUTS = {
+    'bold': 'Bold',
+    'minimal': 'Minimal',
+    'quote': 'Quote',
+    'split': 'Split',
+}
+TEXT_SCALES = {'small': 0.8, 'medium': 1.0, 'large': 1.2}
+
 # key -> (label, width, height)
 SIZES = {
     'square': ('Square 1080x1080', 1080, 1080),
@@ -157,9 +166,21 @@ def _logo_needs_backdrop(logo, background_rgb):
     return abs(luminance(avg) - luminance(background_rgb)) < 0.3
 
 
+def _stack(blocks, gap, top, bottom):
+    """Draw the blocks [(height, draw(y))] one under the other, centered between top and bottom."""
+    if not blocks:
+        return
+    total = sum(height for height, _draw in blocks) + gap * (len(blocks) - 1)
+    y = top + max(0, (bottom - top - total) // 2)
+    for height, draw_block in blocks:
+        draw_block(y)
+        y += height + gap
+
+
 def render(width, height, headline, support='', cta='', *, color_a=None, color_b=None,
            text_color=None, font='montserrat', align='left', logo=None, logo_position='top_left',
-           brand_name='', tagline='', handle='', show_footer=True, quality=92):
+           brand_name='', tagline='', handle='', show_footer=True, layout='bold',
+           text_scale='medium', quality=92):
     """Return the JPEG bytes of the image.
 
     :param headline: main sentence (required)
@@ -167,6 +188,8 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     :param cta: optional call to action, drawn as a pill
     :param logo: bytes of the logo image, or None
     :param logo_position: top_left, top_right, bottom_left, bottom_right or none
+    :param layout: bold, minimal, quote or split (see LAYOUTS)
+    :param text_scale: small, medium or large (see TEXT_SCALES)
     """
     headline = clean_text(headline)[:MAX_TEXT_LENGTH]
     support = clean_text(support)[:MAX_TEXT_LENGTH]
@@ -175,7 +198,11 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
         raise ValueError('The image needs a headline.')
     if font not in FONTS:
         font = 'montserrat'
-    align = 'center' if align == 'center' else 'left'
+    if layout not in LAYOUTS:
+        layout = 'bold'
+    scale = TEXT_SCALES.get(text_scale, 1.0)
+    split, quote, minimal = layout == 'split', layout == 'quote', layout == 'minimal'
+    align = 'center' if (align == 'center' or quote) else 'left'
 
     rgb_a = hex_to_rgb(color_a, PRESETS[DEFAULT_PRESET][1])
     rgb_b = hex_to_rgb(color_b, PRESETS[DEFAULT_PRESET][2])
@@ -195,9 +222,22 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     # tall formats (story/reel): the apps cover the top and the bottom with their own interface
     safe = int(height * 0.1) if height / width > 1.6 else 0
     top, bottom = margin + safe, height - margin - safe
-    inner = width - 2 * margin
+    text_w = width - 2 * margin
 
-    # header (logo) and footer (name, handle, tagline) heights
+    # "split": the supporting text, the call to action and the footer sit on a light panel
+    panel_top = int(height * 0.6) if split else None
+    if split:
+        draw.rectangle((0, panel_top, width, height), fill=(255, 255, 255, 244))
+        head_ink, body_ink, footer_ink, footer_soft = ink, (63, 63, 70, 255), (24, 24, 27, 255), (113, 113, 122, 255)
+        pill_fill = rgb_a if luminance(rgb_a) <= luminance(rgb_b) else rgb_b
+        pill_ink = (255, 255, 255) if luminance(pill_fill) < 0.5 else (24, 24, 27)
+    else:
+        head_ink, body_ink = ink + (255,), soft_ink
+        footer_ink, footer_soft = ink + (255,), soft_ink
+        pill_fill = ink
+        pill_ink = (255, 255, 255) if luminance(ink) < 0.4 else (24, 24, 27)
+
+    # logo and footer sizes
     logo_h = int(unit * 0.085)
     logo_img = _prepare_logo(logo, logo_h) if logo_position != 'none' else None
     small = _font(font, False, max(18, int(unit * 0.026)))
@@ -214,44 +254,98 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     logo_at_top = bool(logo_img) and logo_position.startswith('top')
     logo_at_bottom = bool(logo_img) and logo_position.startswith('bottom')
     pad = int(logo_h * 0.18)
-    block_top = top + (logo_h + pad * 2 + margin // 3 if logo_at_top else 0)
-    block_bottom = bottom - ((footer_h + margin // 2) if footer_lines else 0) \
-        - (logo_h + pad * 2 + margin // 3 if logo_at_bottom else 0)
+    logo_band = logo_h + pad * 2 + margin // 3
+    free_top = top + (logo_band if logo_at_top else 0)
+    free_bottom = bottom - ((footer_h + margin // 2) if footer_lines else 0) - (logo_band if logo_at_bottom else 0)
+    free_bottom = max(free_bottom, free_top + int(unit * 0.3))
 
-    # text block, vertically centered in the free area
-    text_w = inner
-    cta_h = int(unit * 0.075) if cta else 0
     gap = int(unit * 0.035)
-    avail = max(block_bottom - block_top, int(unit * 0.3))
-    support_share = 0.28 if support else 0
-    head_font, head_lines, head_lh = _fit(
-        draw, headline, font, True, text_w,
-        int((avail - cta_h) * (1 - support_share)) - (gap if support else 0),
-        int(unit * (0.095 if len(headline) < 60 else 0.075)), int(unit * 0.04))
-    sup_font = sup_lines = sup_lh = None
-    sup_total = 0
-    if support:
-        sup_font, sup_lines, sup_lh = _fit(
-            draw, support, font, False, text_w, int(avail * support_share),
-            int(unit * 0.04), int(unit * 0.024), 1.35)
-        sup_total = sup_lh * len(sup_lines) + gap
-    total = head_lh * len(head_lines) + sup_total + (cta_h + gap if cta else 0)
-    y = block_top + max(0, (avail - total) // 2)
+    cta_h = int(unit * 0.075) if cta else 0
+    cta_font = _font(font, True, max(20, int(unit * 0.032)))
+    heavy = not (minimal or quote)
+    head_start = unit * (0.095 if len(headline) < 60 else 0.075) * scale * (0.72 if minimal else 0.8 if quote else 0.85 if split else 1)
+    head_min = int(unit * 0.035)
 
-    y = _draw_lines(draw, head_lines, head_font, head_lh, margin, y, text_w, align, ink)
-    if support:
-        y += gap
-        y = _draw_lines(draw, sup_lines, sup_font, sup_lh, margin, y, text_w, align, soft_ink)
-    if cta:
-        y += gap
-        cta_font = _font(font, True, max(20, int(unit * 0.032)))
+    def headline_block(max_h):
+        head_font, lines, line_h = _fit(draw, headline, font, heavy, text_w, max_h, int(head_start), head_min)
+        return line_h * len(lines), lambda y: _draw_lines(
+            draw, lines, head_font, line_h, margin, y, text_w, align, head_ink)
+
+    def support_block(max_h):
+        start = int(unit * (0.036 if minimal else 0.04) * scale)
+        sup_font, lines, line_h = _fit(draw, support, font, False, text_w, max_h, start, int(unit * 0.022), 1.35)
+        return line_h * len(lines), lambda y: _draw_lines(
+            draw, lines, sup_font, line_h, margin, y, text_w, align, body_ink)
+
+    def cta_block():
         pill_w = int(draw.textlength(cta, font=cta_font) + cta_h * 0.9)
         px = margin if align == 'left' else margin + (text_w - pill_w) // 2
-        draw.rounded_rectangle((px, y, px + pill_w, y + cta_h), radius=cta_h // 2, fill=ink + (255,))
-        pill_ink = (255, 255, 255) if luminance(ink) < 0.4 else (24, 24, 27)
-        tw = draw.textlength(cta, font=cta_font)
-        draw.text((px + (pill_w - tw) / 2, y + (cta_h - cta_font.size) / 2 - cta_font.size * 0.08),
-                  cta, font=cta_font, fill=pill_ink)
+
+        def draw_cta(y):
+            if minimal:
+                draw.rounded_rectangle((px, y, px + pill_w, y + cta_h), radius=cta_h // 2, outline=ink + (255,), width=3)
+                color = ink
+            else:
+                draw.rounded_rectangle((px, y, px + pill_w, y + cta_h), radius=cta_h // 2, fill=pill_fill + (255,))
+                color = pill_ink
+            tw = draw.textlength(cta, font=cta_font)
+            draw.text((px + (pill_w - tw) / 2, y + (cta_h - cta_font.size) / 2 - cta_font.size * 0.08),
+                      cta, font=cta_font, fill=color)
+        return cta_h, draw_cta
+
+    def mark_block():  # big opening quotation mark
+        mark_font = _font(font, True, int(unit * 0.3))
+
+        def draw_mark(y):
+            w = draw.textlength('\u201c', font=mark_font)
+            x = margin + (text_w - w) / 2
+            draw.text((x, y - int(unit * 0.085)), '\u201c', font=mark_font, fill=ink + (120,))
+        return int(unit * 0.11), draw_mark
+
+    def accent_block():  # short bar above the headline
+        bar_h = max(6, int(unit * 0.012))
+        return bar_h, lambda y: draw.rounded_rectangle(
+            (margin, y, margin + int(unit * 0.12), y + bar_h), radius=bar_h // 2, fill=ink + (255,))
+
+    def line_block():  # short rule between the quote and its supporting line
+        return max(4, int(unit * 0.008)), lambda y: draw.rounded_rectangle(
+            (margin + (text_w - int(unit * 0.1)) // 2, y, margin + (text_w + int(unit * 0.1)) // 2,
+             y + max(4, int(unit * 0.008))), radius=2, fill=ink + (180,))
+
+    if split:
+        head_top, head_bottom = free_top, panel_top - margin // 3
+        body_top, body_bottom = panel_top + margin // 2, free_bottom
+        blocks = [headline_block(max(head_bottom - head_top, int(unit * 0.2)))]
+        _stack(blocks, gap, head_top, head_bottom)
+        body = []
+        reserved = (cta_h + gap) if cta else 0
+        if support:
+            body.append(support_block(max(body_bottom - body_top - reserved, int(unit * 0.1))))
+        if cta:
+            body.append(cta_block())
+        _stack(body, gap, body_top, body_bottom)
+    else:
+        blocks, reserved = [], 0
+        if quote:
+            blocks.append(mark_block())
+            reserved += blocks[-1][0] + gap
+        if minimal:
+            blocks.append(accent_block())
+            reserved += blocks[-1][0] + gap
+        if support and quote:
+            reserved += max(4, int(unit * 0.008)) + gap
+        if cta:
+            reserved += cta_h + gap
+        avail = max(free_bottom - free_top - reserved, int(unit * 0.25))
+        share = 0.28 if support else 0
+        blocks.append(headline_block(int(avail * (1 - share)) - (gap if support else 0)))
+        if support:
+            if quote:
+                blocks.append(line_block())
+            blocks.append(support_block(int(avail * share)))
+        if cta:
+            blocks.append(cta_block())
+        _stack(blocks, gap, free_top, free_bottom)
 
     # logo, on a white rounded backdrop when it would blend into the background
     if logo_img:
@@ -259,7 +353,7 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
         ly = top if logo_at_top else bottom - logo_h
         if logo_at_bottom and footer_lines:
             ly -= footer_h + margin // 2
-        if _logo_needs_backdrop(logo_img, middle):
+        if _logo_needs_backdrop(logo_img, middle if not (split and logo_at_bottom) else (255, 255, 255)):
             draw.rounded_rectangle(
                 (lx - pad, ly - pad, lx + logo_img.width + pad, ly + logo_h + pad),
                 radius=int((logo_h + 2 * pad) * 0.28), fill=(255, 255, 255, 235))
@@ -270,7 +364,7 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     for text, f in footer_lines:
         tw = draw.textlength(text, font=f)
         fx = margin if align == 'left' else (width - tw) / 2
-        draw.text((fx, fy), text, font=f, fill=ink + (255,) if f is small_bold else soft_ink)
+        draw.text((fx, fy), text, font=f, fill=footer_ink if f is small_bold else footer_soft)
         fy += int(f.size * 1.4)
 
     out = io.BytesIO()
