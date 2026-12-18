@@ -2642,6 +2642,18 @@ msgid "Max. Video Duration (s)"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0
+msgid "Delete Media"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0
+msgid "Delete the media \"%s\"? It is removed from this content when you save it."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Delete"
 msgstr ""
