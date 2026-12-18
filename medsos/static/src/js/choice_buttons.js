@@ -8,7 +8,9 @@ import { standardFieldProps } from "@web/views/fields/standard_field_props";
  * A selection field shown as buttons instead of a dropdown (wizard "Generate Image").
  * - style "swatch": one button per gradient; the colors come from the JSON field `swatches` of the record
  *   (list of {key, label, a, b});
- * - style "shape": one button per image format, with a small box of the same proportions.
+ * - style "shape": one button per image format, with a small box of the same proportions;
+ * - style "layout": one button per layout style, with a small drawing of it;
+ * - style "plain": one text button per choice.
  */
 export class MedsosChoiceButtons extends Component {
     static template = "medsos.ChoiceButtons";
@@ -33,6 +35,9 @@ export class MedsosChoiceButtons extends Component {
             landscape: { label: _t("Landscape"), hint: _t("Link preview"), ratio: "1.91 / 1" },
         };
         const selection = this.props.record.fields[this.props.name].selection || [];
+        if (this.style === "plain" || this.style === "layout") {
+            return selection.map(([key, label]) => ({ key, label }));
+        }
         return selection.map(([key, label]) => ({ key, ...(shapes[key] || { label, hint: "", ratio: "1 / 1" }) }));
     }
 

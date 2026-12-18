@@ -4996,3 +4996,58 @@ msgid ""
 "Guidance for the AI when it suggests the text. It does not change the\n"
 "                                    colors or the layout. Press Suggest Text or Another Sentence to apply it."
 msgstr "Arahan untuk AI saat menyarankan teks. Ini tidak mengubah warna atau tata letak. Tekan Suggest Text atau Another Sentence agar arahan dipakai."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Advanced"
+msgstr "Lanjutan"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__brand
+msgid "As in Branding"
+msgstr "Sesuai Branding"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__bold
+msgid "Bold"
+msgstr "Tegas"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__large
+msgid "Large"
+msgstr "Besar"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__medium
+msgid "Medium"
+msgstr "Sedang"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__minimal
+msgid "Minimal"
+msgstr "Minimal"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__quote
+msgid "Quote"
+msgstr "Kutipan"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__small
+msgid "Small"
+msgstr "Kecil"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__split
+msgid "Split"
+msgstr "Terbagi"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__text_size
+msgid "Text Size"
+msgstr "Ukuran Teks"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Text size"
+msgstr "Ukuran teks"

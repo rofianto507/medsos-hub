@@ -33,6 +33,21 @@ class MedsosImageWizard(models.TransientModel):
         help='"Brand" uses the colors of the Branding of the company.')
     size = fields.Selection(
         [(key, value[0]) for key, value in imagegen.SIZES.items()], required=True, default='square')
+    layout = fields.Selection(
+        [(key, label) for key, label in imagegen.LAYOUTS.items()], string='Style', required=True, default='bold')
+    text_size = fields.Selection(
+        [('small', 'Small'), ('medium', 'Medium'), ('large', 'Large')], required=True, default='medium')
+    logo_position = fields.Selection([
+        ('brand', 'As in Branding'),
+        ('top_left', 'Top left'),
+        ('top_right', 'Top right'),
+        ('bottom_left', 'Bottom left'),
+        ('bottom_right', 'Bottom right'),
+        ('none', 'No logo'),
+    ], required=True, default='brand')
+    show_footer = fields.Boolean(
+        'Show Footer', default=lambda self: self._default_show_footer(),
+        help='Brand name, handle and tagline at the bottom of the image.')
     instruction = fields.Text(
         'Extra Instructions', help='Optional guidance for the AI, e.g. "focus on the discount".')
     headline = fields.Text()
@@ -55,6 +70,12 @@ class MedsosImageWizard(models.TransientModel):
     def _default_has_brand(self):
         content = self.env['medsos.content'].browse(self.env.context.get('default_content_id'))
         return bool(content.exists() and self.env['medsos.brand']._for_company(content.company_id))
+
+    @api.model
+    def _default_show_footer(self):
+        content = self.env['medsos.content'].browse(self.env.context.get('default_content_id'))
+        brand = self.env['medsos.brand']._for_company(content.company_id) if content.exists() else False
+        return brand.show_footer if brand else True
 
     @api.depends('content_id')
     def _compute_brand_id(self):
@@ -104,6 +125,11 @@ class MedsosImageWizard(models.TransientModel):
             preset = imagegen.PRESETS.get(self.color_mode) or imagegen.PRESETS[imagegen.DEFAULT_PRESET]
             params['color_a'], params['color_b'] = preset[1], preset[2]
             params['text_color'] = None
+        params['layout'] = self.layout
+        params['text_scale'] = self.text_size
+        params['show_footer'] = self.show_footer
+        if self.logo_position != 'brand':
+            params['logo_position'] = self.logo_position
         return params
 
     def _render(self):
@@ -111,7 +137,8 @@ class MedsosImageWizard(models.TransientModel):
         _label, width, height = imagegen.SIZES[self.size]
         return imagegen.render(width, height, self.headline, self.support, self.cta, **self._render_kwargs())
 
-    @api.depends('headline', 'support', 'cta', 'color_mode', 'size', 'brand_id')
+    @api.depends('headline', 'support', 'cta', 'color_mode', 'size', 'brand_id', 'layout', 'text_size',
+                 'logo_position', 'show_footer')
     def _compute_preview(self):
         for wizard in self:
             if not imagegen.clean_text(wizard.headline):

@@ -225,7 +225,7 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     text_w = width - 2 * margin
 
     # "split": the supporting text, the call to action and the footer sit on a light panel
-    panel_top = int(height * 0.6) if split else None
+    panel_top = int(height * (0.6 if height / width > 1.3 else 0.5)) if split else None
     if split:
         draw.rectangle((0, panel_top, width, height), fill=(255, 255, 255, 244))
         head_ink, body_ink, footer_ink, footer_soft = ink, (63, 63, 70, 255), (24, 24, 27, 255), (113, 113, 122, 255)

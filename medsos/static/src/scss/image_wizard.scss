@@ -40,6 +40,10 @@
     .o_medsos_placeholder { padding-top: 0.5rem; }
 
     .o_medsos_preview {
+        // stays in view while the dialog is scrolled
+        position: sticky;
+        top: 0;
+        z-index: 1;
         display: flex;
         justify-content: center;
         align-items: flex-start;
@@ -85,3 +89,37 @@
         background: #ddd2d9;
     }
 }
+
+// Mini drawings of the layout styles
+.o_medsos_layout_icon {
+    position: relative;
+    display: block;
+    width: 52px;
+    height: 36px;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #818cf8, #6d28d9);
+    overflow: hidden;
+    i { position: absolute; left: 6px; display: block; height: 4px; border-radius: 2px; background: #fff; }
+    &.o_medsos_layout_bold {
+        i:nth-child(1) { top: 7px; width: 34px; height: 6px; }
+        i:nth-child(2) { top: 16px; width: 26px; height: 6px; }
+        i:nth-child(3) { top: 26px; width: 14px; height: 4px; opacity: 0.7; }
+    }
+    &.o_medsos_layout_minimal {
+        i:nth-child(1) { top: 8px; width: 10px; height: 3px; }
+        i:nth-child(2) { top: 16px; width: 30px; height: 3px; opacity: 0.85; }
+        i:nth-child(3) { top: 23px; width: 20px; height: 2px; opacity: 0.6; }
+    }
+    &.o_medsos_layout_quote {
+        i:nth-child(1) { top: 5px; left: 21px; width: 10px; height: 8px; border-radius: 50%; opacity: 0.9; }
+        i:nth-child(2) { top: 18px; left: 9px; width: 34px; height: 3px; }
+        i:nth-child(3) { top: 25px; left: 14px; width: 24px; height: 2px; opacity: 0.6; }
+    }
+    &.o_medsos_layout_split {
+        &::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: #f8f9fa; }
+        i:nth-child(1) { top: 7px; width: 32px; height: 6px; }
+        i:nth-child(2) { top: 21px; width: 28px; height: 3px; background: #6c757d; z-index: 1; }
+        i:nth-child(3) { top: 28px; width: 16px; height: 4px; background: #6d28d9; z-index: 1; }
+    }
+}
+.o_medsos_choice.active .o_medsos_layout_icon { box-shadow: 0 0 0 2px #fff; }

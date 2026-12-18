@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 12:29+0000\n"
-"PO-Revision-Date: 2026-12-18 12:29+0000\n"
+"POT-Creation-Date: 2026-12-18 21:15+0000\n"
+"PO-Revision-Date: 2026-12-18 21:15+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -345,7 +345,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
-msgid "<i class=\"fa fa-magic me-1\"/>Suggestion"
+msgid "<i class=\"fa fa-magic me-1\"/><span>Suggestion</span>"
 msgstr ""
 
 #. module: medsos
@@ -398,12 +398,24 @@ msgid "<span class=\"o_medsos_step_no\">3</span>"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<span class=\"o_medsos_step_no\">4</span>"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "<span class=\"text-danger ms-2\" invisible=\"not is_over_limit\">\n"
 "                                    Caption exceeds the platform limit!\n"
 "                                </span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"<span>Extra Instructions</span>\n"
+"                                    <i class=\"fa fa-check-circle text-success ms-1\" invisible=\"not instruction\" title=\"Instructions written\"/>"
 msgstr ""
 
 #. module: medsos
@@ -667,6 +679,11 @@ msgid "Address for privacy questions and data deletion requests."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Advanced"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "After posting, TikTok can take a few minutes to process the content before it\n"
@@ -795,6 +812,11 @@ msgid "Archived"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__brand
+msgid "As in Branding"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Ask the AI for a different text"
 msgstr ""
@@ -889,12 +911,19 @@ msgid "Body"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__bold
+msgid "Bold"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_left
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__bottom_left
 msgid "Bottom left"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_right
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__bottom_right
 msgid "Bottom right"
 msgstr ""
 
@@ -925,6 +954,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_brand__show_footer
+#: model:ir.model.fields,help:medsos.field_medsos_image_wizard__show_footer
 msgid "Brand name, handle and tagline at the bottom of the image."
 msgstr ""
 
@@ -1833,13 +1863,6 @@ msgid "Extra Instructions"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
-msgid ""
-"Extra Instructions\n"
-"                                    <i class=\"fa fa-check-circle text-success ms-1\" invisible=\"not instruction\" title=\"Instructions written\"/>"
-msgstr ""
-
-#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook
 #: model:medsos.platform,name:medsos.platform_facebook
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
@@ -2550,6 +2573,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__large
+msgid "Large"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__last_error
 msgid "Last Error"
 msgstr ""
@@ -2886,6 +2914,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo_position
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__logo_position
 msgid "Logo Position"
 msgstr ""
 
@@ -2999,6 +3028,11 @@ msgid "Media Type"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__medium
+msgid "Medium"
+msgstr ""
+
+#. module: medsos
 #: model:res.groups.privilege,name:medsos.privilege_medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Medsos"
@@ -3066,6 +3100,11 @@ msgstr ""
 msgid ""
 "Meta offers no Instagram login without a Facebook Page. If the account is not linked to a\n"
 "                        Page yet, link it first in the Instagram settings (a new Page is free)."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__minimal
+msgid "Minimal"
 msgstr ""
 
 #. module: medsos
@@ -3238,6 +3277,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__none
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__none
 msgid "No logo"
 msgstr ""
 
@@ -4069,6 +4109,11 @@ msgid "Publishing to the platform..."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__quote
+msgid "Quote"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__raleway
 msgid "Raleway"
 msgstr ""
@@ -4460,6 +4505,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__show_footer
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__show_footer
 msgid "Show Footer"
 msgstr ""
 
@@ -4477,6 +4523,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__size
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Size"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__text_size__small
+msgid "Small"
 msgstr ""
 
 #. module: medsos
@@ -4526,6 +4577,11 @@ msgstr ""
 msgid ""
 "Source content (title, summary, body, link) is sent to the selected provider"
 " when you generate content."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__layout__split
+msgid "Split"
 msgstr ""
 
 #. module: medsos
@@ -4630,7 +4686,9 @@ msgid "Story / Reel 1080x1920"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__layout
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Style"
 msgstr ""
 
@@ -4741,6 +4799,16 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__text_color
 msgid "Text Color"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__text_size
+msgid "Text Size"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Text size"
 msgstr ""
 
 #. module: medsos
@@ -5241,11 +5309,13 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_left
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__top_left
 msgid "Top left"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_right
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__top_right
 msgid "Top right"
 msgstr ""
 

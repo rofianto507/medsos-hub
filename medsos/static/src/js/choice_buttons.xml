@@ -12,6 +12,15 @@
                           t-attf-style="background: linear-gradient(135deg, #{item.a}, #{item.b});"/>
                     <span class="o_medsos_choice_label" t-out="item.label"/>
                 </t>
+                <t t-elif="style === 'layout'">
+                    <span class="o_medsos_layout_icon" t-att-class="'o_medsos_layout_' + item.key">
+                        <i/><i/><i/>
+                    </span>
+                    <span class="o_medsos_choice_label" t-out="item.label"/>
+                </t>
+                <t t-elif="style === 'plain'">
+                    <span class="o_medsos_choice_label px-2" t-out="item.label"/>
+                </t>
                 <t t-else="">
                     <span class="o_medsos_shape" t-attf-style="aspect-ratio: #{item.ratio};"/>
                     <span class="o_medsos_choice_label fw-bold" t-out="item.label"/>

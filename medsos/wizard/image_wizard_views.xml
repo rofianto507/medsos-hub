@@ -44,7 +44,7 @@
                             </group>
                             <details>
                                 <summary class="text-primary small">
-                                    Extra Instructions
+                                    <span>Extra Instructions</span>
                                     <i class="fa fa-check-circle text-success ms-1" invisible="not instruction"
                                        title="Instructions written"/>
                                 </summary>
@@ -57,24 +57,46 @@
                             </details>
                         </div>
 
-                        <!-- 2. Colors -->
+                        <!-- 2. Style -->
                         <div class="o_medsos_step">
                             <div class="d-flex align-items-center mb-2">
                                 <span class="o_medsos_step_no">2</span>
+                                <h5 class="mb-0">Style</h5>
+                            </div>
+                            <field name="layout" widget="medsos_choice_buttons"
+                                   options="{'style': 'layout'}" nolabel="1"/>
+                        </div>
+
+                        <!-- 3. Colors -->
+                        <div class="o_medsos_step">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="o_medsos_step_no">3</span>
                                 <h5 class="mb-0">Colors</h5>
                             </div>
                             <field name="color_mode" widget="medsos_choice_buttons"
                                    options="{'style': 'swatch'}" nolabel="1"/>
                         </div>
 
-                        <!-- 3. Size -->
+                        <!-- 4. Size -->
                         <div class="o_medsos_step">
                             <div class="d-flex align-items-center mb-2">
-                                <span class="o_medsos_step_no">3</span>
+                                <span class="o_medsos_step_no">4</span>
                                 <h5 class="mb-0">Size</h5>
                             </div>
                             <field name="size" widget="medsos_choice_buttons"
                                    options="{'style': 'shape'}" nolabel="1"/>
+                            <details class="mt-3">
+                                <summary class="text-primary small">Advanced</summary>
+                                <div class="mt-2">
+                                    <div class="mb-1 small fw-bold">Text size</div>
+                                    <field name="text_size" widget="medsos_choice_buttons"
+                                           options="{'style': 'plain'}" nolabel="1"/>
+                                    <group class="mt-2">
+                                        <field name="logo_position"/>
+                                        <field name="show_footer"/>
+                                    </group>
+                                </div>
+                            </details>
                         </div>
                     </div>
 
@@ -91,7 +113,7 @@
                         </div>
                         <div class="o_medsos_suggestion text-muted small text-center mt-2"
                              invisible="suggest_count &lt; 1 or not preview">
-                            <i class="fa fa-magic me-1"/>Suggestion <field name="suggest_count"/>
+                            <i class="fa fa-magic me-1"/><span>Suggestion</span> <field name="suggest_count"/>
                         </div>
                     </div>
                 </div>
