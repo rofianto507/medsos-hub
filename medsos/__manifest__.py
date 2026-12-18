@@ -43,6 +43,7 @@ Medsos Hub - Social Media Content Hub
         'data/ir_cron.xml',
         'wizard/generate_wizard_views.xml',
         'wizard/publish_wizard_views.xml',
+        'wizard/image_wizard_views.xml',
         'wizard/connect_wizard_views.xml',
         'views/platform_views.xml',
         'views/account_views.xml',

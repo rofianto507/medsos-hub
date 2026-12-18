@@ -263,6 +263,26 @@ def parse_variants(text):
     return result
 
 
+def parse_image_text(text):
+    """Read the answer of the image text suggestion: ``{"headline": "...", "support": "...",
+    "cta": "..."}``. Returns a dict with the three keys (empty string when missing)."""
+    text = re.sub(r'^```(?:json)?\s*|\s*```$', '', (text or '').strip(), flags=re.IGNORECASE)
+    data = None
+    try:
+        data = json.loads(text)
+    except ValueError:
+        match = re.search(r'\{.*\}', text, re.DOTALL)
+        if match:
+            try:
+                data = json.loads(match.group(0))
+            except ValueError:
+                data = None
+    if not isinstance(data, dict) or not isinstance(data.get('headline'), str) or not data['headline'].strip():
+        raise MedsosApiError('The AI answer could not be read (expected JSON with a "headline").')
+    return {key: (data.get(key) or '').strip() if isinstance(data.get(key) or '', str) else ''
+            for key in ('headline', 'support', 'cta')}
+
+
 def parse_comment_analysis(text):
     """Read the answer of the comment analysis.
 

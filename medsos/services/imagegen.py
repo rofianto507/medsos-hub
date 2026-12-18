@@ -44,6 +44,18 @@ MAX_LOGO_SIDE = 512
 MAX_TEXT_LENGTH = 600
 
 
+# emoji and symbols that the fonts above cannot draw (they would show as empty boxes)
+_UNDRAWABLE = re.compile('[\U00010000-\U0010ffff\u2190-\u21ff\u2300-\u23ff\u2600-\u27bf\u2b00-\u2bff'
+                         '\ufe00-\ufe0f\u200d\ud800-\udfff]')
+
+
+def clean_text(text):
+    """Text that the fonts can draw: no emoji, no markdown emphasis, no stray spaces."""
+    text = _UNDRAWABLE.sub('', text or '')
+    text = re.sub(r'[*_`#]+', '', text)
+    return re.sub(r'[ \t]+', ' ', text).strip()
+
+
 def hex_to_rgb(value, fallback='#6D28D9'):
     value = value if value and HEX_RE.match(value) else fallback
     return tuple(int(value[i:i + 2], 16) for i in (1, 3, 5))
@@ -156,9 +168,9 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     :param logo: bytes of the logo image, or None
     :param logo_position: top_left, top_right, bottom_left, bottom_right or none
     """
-    headline = (headline or '').strip()[:MAX_TEXT_LENGTH]
-    support = (support or '').strip()[:MAX_TEXT_LENGTH]
-    cta = (cta or '').strip()[:80]
+    headline = clean_text(headline)[:MAX_TEXT_LENGTH]
+    support = clean_text(support)[:MAX_TEXT_LENGTH]
+    cta = clean_text(cta)[:80]
     if not headline:
         raise ValueError('The image needs a headline.')
     if font not in FONTS:

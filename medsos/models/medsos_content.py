@@ -181,6 +181,18 @@ class MedsosContent(models.Model):
             'context': {'default_content_id': self.id},
         }
 
+    def action_open_image_wizard(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Generate Image'),
+            'res_model': 'medsos.image.wizard',
+            'view_mode': 'form',
+            'views': [(False, 'form')],
+            'target': 'new',
+            'context': {'default_content_id': self.id},
+        }
+
     def action_view_media(self):
         self.ensure_one()
         return {
@@ -240,6 +252,8 @@ class MedsosMedia(models.Model):
     alt_text = fields.Char('Alt Text')
     duration = fields.Integer('Duration (s)', help='Video duration in seconds.')
     video_url = fields.Char(compute='_compute_video_url')
+    ai_generated = fields.Boolean(
+        'Generated Image', readonly=True, copy=False, help='Image made by the Generate Image wizard.')
 
     @api.depends('file', 'media_type', 'write_date')
     def _compute_video_url(self):

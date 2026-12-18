@@ -79,3 +79,26 @@
     border-radius: 6px;
     background: #000;
 }
+
+// "AI" badge on the images made by the Generate Image wizard
+.o_medsos_gallery .o_medsos_ai {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+}
+
+// Preview of the Generate Image wizard: keep the ratio of every format (square, story, landscape)
+.o_medsos_image_preview {
+    display: block;
+    text-align: center;
+
+    img {
+        width: auto !important;
+        height: auto !important;
+        max-width: 100% !important;
+        max-height: 60vh !important;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+    }
+}

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_medsos_image_wizard_form" model="ir.ui.view">
+        <field name="name">medsos.image.wizard.form</field>
+        <field name="model">medsos.image.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Image">
+                <field name="content_id" invisible="1"/>
+                <field name="brand_id" invisible="1"/>
+                <field name="previous_headlines" invisible="1"/>
+                <div class="alert alert-info" role="status" invisible="brand_id">
+                    This company has no branding yet: a preset is used. Set it up in
+                    Configuration > Branding to use your logo, colors and tagline.
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <group>
+                            <field name="color_mode"/>
+                            <field name="size"/>
+                            <field name="instruction" placeholder="e.g. focus on the discount"/>
+                            <field name="ai_info"/>
+                        </group>
+                        <button name="action_suggest" type="object" class="btn btn-primary mb-3"
+                                icon="fa-magic" string="Suggest Text" invisible="headline"
+                                title="The AI picks fitting sentences from the content"/>
+                        <button name="action_suggest" type="object" class="btn btn-secondary mb-3"
+                                icon="fa-refresh" string="Another Sentence" invisible="not headline"
+                                title="Ask the AI for a different text"/>
+                        <group>
+                            <field name="headline" placeholder="Main sentence of the image"/>
+                            <field name="support" placeholder="Optional supporting sentence"/>
+                            <field name="cta" placeholder="Optional, e.g. Learn more"/>
+                        </group>
+                    </div>
+                    <div class="col-md-6">
+                        <field name="preview" widget="image" nolabel="1" class="o_medsos_image_preview"
+                               invisible="not preview"/>
+                        <div class="text-muted text-center mt-5" invisible="preview">
+                            The preview appears here once there is a headline.
+                        </div>
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_add_media" type="object" string="Add to Media"
+                            class="btn btn-primary" data-hotkey="q" invisible="not preview"/>
+                    <button string="Cancel" class="btn btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>
