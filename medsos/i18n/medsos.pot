@@ -2643,11 +2643,6 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
-msgid "Open"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Delete"
 msgstr ""
 

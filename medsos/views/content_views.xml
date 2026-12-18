@@ -95,21 +95,21 @@
                                 No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot
                                 publish without one.
                             </div>
-                            <field name="media_ids" mode="kanban" class="o_medsos_gallery">
+                            <field name="media_ids" mode="kanban" widget="medsos_media_x2many" class="o_medsos_gallery">
                                 <kanban default_order="sequence, id">
                                     <field name="sequence" widget="handle"/>
                                     <field name="avatar_128"/>
                                     <field name="media_type"/>
                                     <field name="duration"/>
                                     <templates>
-                                        <t t-name="menu">
-                                            <a role="menuitem" type="open" class="dropdown-item">Open</a>
-                                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
-                                        </t>
                                         <t t-name="card">
                                             <div class="o_medsos_thumb position-relative">
                                                 <field name="avatar_128" widget="image"
                                                        options="{'size': [180, 180]}"/>
+                                                <a type="delete" class="o_medsos_del btn btn-sm btn-light"
+                                                   title="Delete" role="button">
+                                                    <i class="fa fa-trash"/>
+                                                </a>
                                                 <span t-if="record.media_type.raw_value == 'video'"
                                                       class="o_medsos_play badge text-bg-dark">
                                                     <i class="fa fa-play me-1"/><t t-if="record.duration.raw_value"

@@ -51,6 +51,21 @@
         }
     }
 
+    // delete button on the thumbnail: shown when the pointer is over the card
+    .o_medsos_del {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        opacity: 0;
+        transition: opacity 0.15s;
+        &:hover { color: #dc3545; }
+    }
+    .o_kanban_record:hover .o_medsos_del,
+    .o_medsos_del:focus { opacity: 1; }
+    @media (hover: none) {
+        .o_medsos_del { opacity: 1; }
+    }
+
     // thumbnails can be dragged to change the order
     .o_draggable { cursor: grab; }
 }
