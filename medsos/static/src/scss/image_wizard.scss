@@ -123,3 +123,58 @@
     }
 }
 .o_medsos_choice.active .o_medsos_layout_icon { box-shadow: 0 0 0 2px #fff; }
+
+// Mini drawings of the background patterns
+.o_medsos_pattern_icon {
+    display: block;
+    width: 52px;
+    height: 36px;
+    border-radius: 6px;
+    background-color: #6d28d9;
+    background-image: linear-gradient(135deg, #818cf8, #6d28d9);
+    &.o_medsos_pattern_bubbles {
+        background-image:
+            radial-gradient(circle at 88% 8%, rgba(255, 255, 255, 0.4) 0 13px, transparent 14px),
+            radial-gradient(circle at 8% 100%, rgba(255, 255, 255, 0.3) 0 11px, transparent 12px),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+    &.o_medsos_pattern_dots {
+        background-image:
+            radial-gradient(rgba(255, 255, 255, 0.75) 1.4px, transparent 2px),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+        background-size: 8px 8px, auto;
+    }
+    &.o_medsos_pattern_grid {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+        background-size: 9px 9px, 9px 9px, auto;
+    }
+    &.o_medsos_pattern_stripes {
+        background-image:
+            repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.3) 0 3px, transparent 3px 9px),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+    &.o_medsos_pattern_waves {
+        background-image:
+            radial-gradient(ellipse at 25% 125%, rgba(255, 255, 255, 0.5) 0 42%, transparent 43%),
+            radial-gradient(ellipse at 75% 135%, rgba(255, 255, 255, 0.35) 0 48%, transparent 49%),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+    &.o_medsos_pattern_rings {
+        background-image:
+            repeating-radial-gradient(circle at 92% 6%, transparent 0 6px, rgba(255, 255, 255, 0.5) 6px 7px),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+    &.o_medsos_pattern_geometric {
+        background-image:
+            linear-gradient(225deg, rgba(255, 255, 255, 0.38) 0 34%, transparent 34%),
+            linear-gradient(45deg, rgba(255, 255, 255, 0.26) 0 26%, transparent 26%),
+            linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+    &.o_medsos_pattern_none {
+        background-image: linear-gradient(135deg, #818cf8, #6d28d9);
+    }
+}
+.o_medsos_choice.active .o_medsos_pattern_icon { box-shadow: 0 0 0 2px #fff; }

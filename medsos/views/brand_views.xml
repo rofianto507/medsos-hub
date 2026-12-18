@@ -35,6 +35,7 @@
                             <field name="font"/>
                             <field name="text_align"/>
                             <field name="logo_position"/>
+                            <field name="pattern"/>
                             <field name="show_footer"/>
                         </group>
                     </group>

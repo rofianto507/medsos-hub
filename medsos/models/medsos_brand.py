@@ -36,6 +36,9 @@ class MedsosBrand(models.Model):
         ('bottom_right', 'Bottom right'),
         ('none', 'No logo'),
     ], default='top_left', required=True)
+    pattern = fields.Selection(
+        [(key, label) for key, label in imagegen.PATTERNS.items()], default='bubbles', required=True,
+        help='Pattern drawn over the gradient. It can be changed for each image.')
     show_footer = fields.Boolean(
         'Show Footer', default=True, help='Brand name, handle and tagline at the bottom of the image.')
     preview = fields.Image(compute='_compute_preview', max_width=540, max_height=540)
@@ -50,7 +53,7 @@ class MedsosBrand(models.Model):
                     raise ValidationError(_('Colors must look like #RRGGBB, for example #6D28D9.'))
 
     @api.depends('name', 'logo', 'primary_color', 'secondary_color', 'text_color', 'tagline', 'handle',
-                 'font', 'text_align', 'logo_position', 'show_footer')
+                 'font', 'text_align', 'logo_position', 'show_footer', 'pattern')
     def _compute_preview(self):
         for brand in self:
             try:
@@ -76,6 +79,7 @@ class MedsosBrand(models.Model):
             'tagline': self.tagline or '',
             'handle': self.handle or '',
             'show_footer': self.show_footer,
+            'pattern': self.pattern,
         }
 
     @api.model

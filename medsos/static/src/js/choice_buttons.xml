@@ -18,6 +18,10 @@
                     </span>
                     <span class="o_medsos_choice_label" t-out="item.label"/>
                 </t>
+                <t t-elif="style === 'pattern'">
+                    <span class="o_medsos_pattern_icon" t-att-class="'o_medsos_pattern_' + item.key"/>
+                    <span class="o_medsos_choice_label" t-out="item.label"/>
+                </t>
                 <t t-elif="style === 'plain'">
                     <span class="o_medsos_choice_label px-2" t-out="item.label"/>
                 </t>

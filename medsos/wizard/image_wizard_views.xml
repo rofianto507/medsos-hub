@@ -77,10 +77,20 @@
                                    options="{'style': 'swatch'}" nolabel="1"/>
                         </div>
 
-                        <!-- 4. Size -->
+                        <!-- 4. Pattern -->
                         <div class="o_medsos_step">
                             <div class="d-flex align-items-center mb-2">
                                 <span class="o_medsos_step_no">4</span>
+                                <h5 class="mb-0">Pattern</h5>
+                            </div>
+                            <field name="pattern" widget="medsos_choice_buttons"
+                                   options="{'style': 'pattern'}" nolabel="1"/>
+                        </div>
+
+                        <!-- 5. Size -->
+                        <div class="o_medsos_step">
+                            <div class="d-flex align-items-center mb-2">
+                                <span class="o_medsos_step_no">5</span>
                                 <h5 class="mb-0">Size</h5>
                             </div>
                             <field name="size" widget="medsos_choice_buttons"

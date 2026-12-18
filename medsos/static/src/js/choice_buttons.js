@@ -10,6 +10,7 @@ import { standardFieldProps } from "@web/views/fields/standard_field_props";
  *   (list of {key, label, a, b});
  * - style "shape": one button per image format, with a small box of the same proportions;
  * - style "layout": one button per layout style, with a small drawing of it;
+ * - style "pattern": one button per background pattern, with a small drawing of it;
  * - style "plain": one text button per choice.
  */
 export class MedsosChoiceButtons extends Component {
@@ -35,7 +36,7 @@ export class MedsosChoiceButtons extends Component {
             landscape: { label: _t("Landscape"), hint: _t("Link preview"), ratio: "1.91 / 1" },
         };
         const selection = this.props.record.fields[this.props.name].selection || [];
-        if (this.style === "plain" || this.style === "layout") {
+        if (["plain", "layout", "pattern"].includes(this.style)) {
             return selection.map(([key, label]) => ({ key, label }));
         }
         return selection.map(([key, label]) => ({ key, ...(shapes[key] || { label, hint: "", ratio: "1 / 1" }) }));

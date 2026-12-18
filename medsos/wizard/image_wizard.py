@@ -35,6 +35,9 @@ class MedsosImageWizard(models.TransientModel):
         [(key, value[0]) for key, value in imagegen.SIZES.items()], required=True, default='square')
     layout = fields.Selection(
         [(key, label) for key, label in imagegen.LAYOUTS.items()], string='Style', required=True, default='bold')
+    pattern = fields.Selection(
+        [(key, label) for key, label in imagegen.PATTERNS.items()], required=True,
+        default=lambda self: self._default_brand_value('pattern', 'bubbles'))
     text_size = fields.Selection(
         [('small', 'Small'), ('medium', 'Medium'), ('large', 'Large')], required=True, default='medium')
     logo_position = fields.Selection([
@@ -72,10 +75,15 @@ class MedsosImageWizard(models.TransientModel):
         return bool(content.exists() and self.env['medsos.brand']._for_company(content.company_id))
 
     @api.model
-    def _default_show_footer(self):
+    def _default_brand_value(self, name, fallback):
+        """Value of a field of the brand of the content, for the defaults of the wizard."""
         content = self.env['medsos.content'].browse(self.env.context.get('default_content_id'))
         brand = self.env['medsos.brand']._for_company(content.company_id) if content.exists() else False
-        return brand.show_footer if brand else True
+        return brand[name] if brand else fallback
+
+    @api.model
+    def _default_show_footer(self):
+        return self._default_brand_value('show_footer', True)
 
     @api.depends('content_id')
     def _compute_brand_id(self):
@@ -126,6 +134,7 @@ class MedsosImageWizard(models.TransientModel):
             params['color_a'], params['color_b'] = preset[1], preset[2]
             params['text_color'] = None
         params['layout'] = self.layout
+        params['pattern'] = self.pattern
         params['text_scale'] = self.text_size
         params['show_footer'] = self.show_footer
         if self.logo_position != 'brand':
@@ -138,7 +147,7 @@ class MedsosImageWizard(models.TransientModel):
         return imagegen.render(width, height, self.headline, self.support, self.cta, **self._render_kwargs())
 
     @api.depends('headline', 'support', 'cta', 'color_mode', 'size', 'brand_id', 'layout', 'text_size',
-                 'logo_position', 'show_footer')
+                 'logo_position', 'show_footer', 'pattern')
     def _compute_preview(self):
         for wizard in self:
             if not imagegen.clean_text(wizard.headline):

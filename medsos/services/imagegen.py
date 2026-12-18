@@ -4,6 +4,7 @@ No AI image model and no network call: the picture is drawn in-process, in a few
 milliseconds. The fonts are the ones Odoo itself ships (web/static/fonts/google).
 """
 import io
+import math
 import re
 from functools import lru_cache
 
@@ -37,6 +38,17 @@ LAYOUTS = {
     'minimal': 'Minimal',
     'quote': 'Quote',
     'split': 'Split',
+}
+# key -> label
+PATTERNS = {
+    'bubbles': 'Bubbles',
+    'dots': 'Dots',
+    'grid': 'Grid',
+    'stripes': 'Stripes',
+    'waves': 'Waves',
+    'rings': 'Rings',
+    'geometric': 'Geometric',
+    'none': 'None',
 }
 TEXT_SCALES = {'small': 0.8, 'medium': 1.0, 'large': 1.2}
 
@@ -95,15 +107,77 @@ def _gradient(width, height, color_a, color_b):
                            Image.new('RGB', (width, height), color_a), mask)
 
 
-def _decorate(img, light):
-    """Two soft translucent circles: it avoids a flat look without competing with the text."""
+def _decorate(img, light, pattern='bubbles'):
+    """Pattern drawn over the gradient, soft enough not to compete with the text. It is drawn at twice
+    the size and scaled down, so that the edges are smooth."""
+    if pattern not in PATTERNS or pattern == 'none':
+        return img
     width, height = img.size
-    overlay = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    k = 2
+    w, h = width * k, height * k
+    u = min(w, h)
+    overlay = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    tone = (255, 255, 255, 38) if not light else (0, 0, 0, 22)
-    r = int(min(width, height) * 0.55)
-    draw.ellipse((width - r * 0.8, -r * 0.45, width + r * 0.2, r * 0.55 + r * 0.0), fill=tone)
-    draw.ellipse((-r * 0.35, height - r * 0.55, r * 0.65, height + r * 0.45), fill=tone)
+    rgb = (0, 0, 0) if light else (255, 255, 255)
+
+    def tone(alpha):
+        return rgb + (int(alpha),)
+
+    if pattern == 'bubbles':
+        r = int(u * 0.55)
+        draw.ellipse((w - r * 0.8, -r * 0.45, w + r * 0.2, r * 0.55), fill=tone(38 if not light else 22))
+        draw.ellipse((-r * 0.35, h - r * 0.55, r * 0.65, h + r * 0.45), fill=tone(38 if not light else 22))
+    elif pattern == 'dots':
+        step, radius = u * 0.055, u * 0.0065
+        diag = (w * w + h * h) ** 0.5
+        y = step / 2
+        while y < h:
+            x = step / 2
+            while x < w:
+                fade = max(0.0, 1 - (((w - x) ** 2 + y ** 2) ** 0.5) / (diag * 0.95))
+                if fade > 0.05:
+                    draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=tone(130 * fade))
+                x += step
+            y += step
+    elif pattern == 'grid':
+        step, line = u * 0.09, max(2, int(u * 0.0025))
+        x = step / 2
+        while x < w:
+            draw.line((x, 0, x, h), fill=tone(34), width=line)
+            x += step
+        y = step / 2
+        while y < h:
+            draw.line((0, y, w, y), fill=tone(34), width=line)
+            y += step
+    elif pattern == 'stripes':
+        step, line = u * 0.085, max(3, int(u * 0.022))
+        x = -h
+        while x < w:
+            draw.line((x, h, x + h, 0), fill=tone(26), width=line)
+            x += step
+    elif pattern == 'waves':
+        for i, (base, alpha) in enumerate(((0.70, 26), (0.79, 32), (0.88, 40))):
+            amp, period = u * 0.035, w / (1.3 + i * 0.4)
+            points = [(0, h)]
+            x = 0
+            while x <= w + 8:
+                points.append((x, h * base + amp * math.sin(2 * math.pi * x / period + i * 1.7)))
+                x += 8
+            points.append((w, h))
+            draw.polygon(points, fill=tone(alpha))
+    elif pattern == 'rings':
+        line = max(3, int(u * 0.0045))
+        for cx, cy, gap, count, alpha in ((w * 0.94, h * 0.06, u * 0.13, 7, 70), (w * 0.04, h * 0.97, u * 0.11, 5, 45)):
+            for n in range(1, count + 1):
+                r = gap * n
+                draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=tone(alpha), width=line)
+    elif pattern == 'geometric':
+        draw.polygon([(w, 0), (w, h * 0.48), (w * 0.52, 0)], fill=tone(34 if not light else 20))
+        draw.polygon([(0, h), (0, h * 0.58), (w * 0.4, h)], fill=tone(28 if not light else 16))
+        d = u * 0.07
+        cx, cy = w * 0.86, h * 0.8
+        draw.polygon([(cx, cy - d), (cx + d, cy), (cx, cy + d), (cx - d, cy)], fill=tone(40 if not light else 24))
+    overlay = overlay.resize((width, height), Image.LANCZOS)
     return Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB')
 
 
@@ -180,7 +254,7 @@ def _stack(blocks, gap, top, bottom):
 def render(width, height, headline, support='', cta='', *, color_a=None, color_b=None,
            text_color=None, font='montserrat', align='left', logo=None, logo_position='top_left',
            brand_name='', tagline='', handle='', show_footer=True, layout='bold',
-           text_scale='medium', quality=92):
+           text_scale='medium', pattern='bubbles', quality=92):
     """Return the JPEG bytes of the image.
 
     :param headline: main sentence (required)
@@ -190,6 +264,7 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
     :param logo_position: top_left, top_right, bottom_left, bottom_right or none
     :param layout: bold, minimal, quote or split (see LAYOUTS)
     :param text_scale: small, medium or large (see TEXT_SCALES)
+    :param pattern: pattern over the gradient (see PATTERNS)
     """
     headline = clean_text(headline)[:MAX_TEXT_LENGTH]
     support = clean_text(support)[:MAX_TEXT_LENGTH]
@@ -214,7 +289,7 @@ def render(width, height, headline, support='', cta='', *, color_a=None, color_b
         ink = (24, 24, 27) if light_bg else (255, 255, 255)
     soft_ink = ink + (215,)
 
-    img = _decorate(_gradient(width, height, rgb_a, rgb_b), light_bg)
+    img = _decorate(_gradient(width, height, rgb_a, rgb_b), light_bg, pattern)
     draw = ImageDraw.Draw(img, 'RGBA')
 
     unit = min(width, height)

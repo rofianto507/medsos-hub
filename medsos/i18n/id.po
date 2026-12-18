@@ -5051,3 +5051,67 @@ msgstr "Ukuran Teks"
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Text size"
 msgstr "Ukuran teks"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<i class=\"fa fa-magic me-1\"/><span>Suggestion</span>"
+msgstr "<i class=\"fa fa-magic me-1\"/><span>Saran</span>"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid ""
+"<span>Extra Instructions</span>\n"
+"                                    <i class=\"fa fa-check-circle text-success ms-1\" invisible=\"not instruction\" title=\"Instructions written\"/>"
+msgstr ""
+"<span>Instruksi Tambahan</span>\n"
+"                                    <i class=\"fa fa-check-circle text-success ms-1\" invisible=\"not instruction\" title=\"Instructions written\"/>"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__bubbles model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__bubbles
+msgid "Bubbles"
+msgstr "Gelembung"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__dots model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__dots
+msgid "Dots"
+msgstr "Titik"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__geometric model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__geometric
+msgid "Geometric"
+msgstr "Geometris"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__grid model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__grid
+msgid "Grid"
+msgstr "Kisi"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__none model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__none
+msgid "None"
+msgstr "Tanpa"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__pattern model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__pattern model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Pattern"
+msgstr "Pola"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__pattern
+msgid "Pattern drawn over the gradient. It can be changed for each image."
+msgstr "Pola yang digambar di atas gradasi. Dapat diubah untuk setiap gambar."
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__rings model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__rings
+msgid "Rings"
+msgstr "Cincin"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__stripes model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__stripes
+msgid "Stripes"
+msgstr "Garis Miring"
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__waves model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__waves
+msgid "Waves"
+msgstr "Gelombang"

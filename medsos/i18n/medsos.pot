@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 21:15+0000\n"
-"PO-Revision-Date: 2026-12-18 21:15+0000\n"
+"POT-Creation-Date: 2026-12-18 23:24+0000\n"
+"PO-Revision-Date: 2026-12-18 23:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -400,6 +400,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "<span class=\"o_medsos_step_no\">4</span>"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "<span class=\"o_medsos_step_no\">5</span>"
 msgstr ""
 
 #. module: medsos
@@ -995,6 +1000,12 @@ msgstr ""
 #: model:ir.ui.menu,name:medsos.menu_medsos_brand
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
 msgid "Branding"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__bubbles
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__bubbles
+msgid "Bubbles"
 msgstr ""
 
 #. module: medsos
@@ -1735,6 +1746,12 @@ msgid "Distributed"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__dots
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__dots
+msgid "Dots"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_content__state__draft
@@ -2162,6 +2179,12 @@ msgid "Generator Notes"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__geometric
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__geometric
+msgid "Geometric"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Get a key at"
 msgstr ""
@@ -2176,6 +2199,12 @@ msgstr ""
 msgid ""
 "Google gave access to this YouTube channel. Click \"Add Account\" to manage it here. A\n"
 "                            channel already connected is updated with a new token."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__grid
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__grid
+msgid "Grid"
 msgstr ""
 
 #. module: medsos
@@ -3323,6 +3352,12 @@ msgid "No video was published in this period."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__none
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__none
+msgid "None"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Not Analyzed"
 msgstr ""
@@ -3668,6 +3703,18 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Paste your API key."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__pattern
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__pattern
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+msgid "Pattern"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_brand__pattern
+msgid "Pattern drawn over the gradient. It can be changed for each image."
 msgstr ""
 
 #. module: medsos
@@ -4289,6 +4336,12 @@ msgid "Rewriting the caption with AI..."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__rings
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__rings
+msgid "Rings"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__font__roboto
 msgid "Roboto"
 msgstr ""
@@ -4683,6 +4736,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__size__story
 msgid "Story / Reel 1080x1920"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__stripes
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__stripes
+msgid "Stripes"
 msgstr ""
 
 #. module: medsos
@@ -5524,6 +5583,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_generated__notes
 msgid "Warnings raised while the caption was generated."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__waves
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__waves
+msgid "Waves"
 msgstr ""
 
 #. module: medsos
