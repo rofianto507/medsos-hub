@@ -181,6 +181,17 @@ class MedsosContent(models.Model):
             'context': {'default_content_id': self.id},
         }
 
+    def action_view_media(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Media'),
+            'res_model': 'medsos.media',
+            'view_mode': 'list,form',
+            'domain': [('content_id', '=', self.id)],
+            'context': {'default_content_id': self.id},
+        }
+
     def action_view_generated(self):
         self.ensure_one()
         return {

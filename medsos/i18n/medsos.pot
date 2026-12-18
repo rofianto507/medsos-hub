@@ -2642,6 +2642,26 @@ msgid "Max. Video Duration (s)"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+msgid "Open"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+msgid "Delete"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid "Duration"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid "No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot publish without one."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__media_mode
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids

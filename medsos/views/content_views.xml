@@ -44,6 +44,10 @@
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_media"
+                                icon="fa-picture-o">
+                            <field name="media_count" widget="statinfo" string="Media"/>
+                        </button>
                         <button class="oe_stat_button" type="object" name="action_view_generated"
                                 icon="fa-magic">
                             <field name="generated_count" widget="statinfo" string="Generated"/>
@@ -87,18 +91,35 @@
                             <label for="body"/>
                             <field name="body" placeholder="Full content (article, script, press release)..."/>
                             <label for="media_ids"/>
-                            <field name="media_ids">
-                                <list>
+                            <div class="alert alert-info" role="status" invisible="media_ids">
+                                No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot
+                                publish without one.
+                            </div>
+                            <field name="media_ids" mode="kanban" class="o_medsos_gallery">
+                                <kanban default_order="sequence, id">
                                     <field name="sequence" widget="handle"/>
-                                    <field name="avatar_128" widget="image" options="{'size': [64, 64]}"
-                                           string="Preview" readonly="1" force_save="1"/>
-                                    <field name="name"/>
+                                    <field name="avatar_128"/>
                                     <field name="media_type"/>
-                                    <field name="file" filename="file_name"/>
-                                    <field name="file_name" column_invisible="1"/>
-                                    <field name="duration" optional="hide"/>
-                                    <field name="alt_text" optional="hide"/>
-                                </list>
+                                    <field name="duration"/>
+                                    <templates>
+                                        <t t-name="menu">
+                                            <a role="menuitem" type="open" class="dropdown-item">Open</a>
+                                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                                        </t>
+                                        <t t-name="card">
+                                            <div class="o_medsos_thumb position-relative">
+                                                <field name="avatar_128" widget="image"
+                                                       options="{'size': [180, 180]}"/>
+                                                <span t-if="record.media_type.raw_value == 'video'"
+                                                      class="o_medsos_play badge text-bg-dark">
+                                                    <i class="fa fa-play me-1"/><t t-if="record.duration.raw_value"
+                                                        t-esc="record.duration.raw_value + ' s'"/>
+                                                </span>
+                                            </div>
+                                            <field name="name" class="fw-bold text-truncate d-block mt-1"/>
+                                        </t>
+                                    </templates>
+                                </kanban>
                             </field>
                         </page>
                         <page string="Generated" name="generated">

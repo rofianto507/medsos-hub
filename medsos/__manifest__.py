@@ -62,6 +62,7 @@ Medsos Hub - Social Media Content Hub
             'medsos/static/src/js/slow_actions.js',
             'medsos/static/src/scss/generate_wizard.scss',
             'medsos/static/src/scss/post_form.scss',
+            'medsos/static/src/scss/media_gallery.scss',
             # ECharts / flatpickr (static/lib) are loaded by the dashboard itself, on demand.
             'medsos/static/src/dashboard/dashboard.js',
             'medsos/static/src/dashboard/dashboard.xml',
