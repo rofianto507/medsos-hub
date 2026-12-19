@@ -56,7 +56,7 @@
                                     <field name="code"/>
                                     <t t-if="record.category_id.raw_value"> · <field name="category_id"/></t>
                                 </div>
-                                <div class="d-flex align-items-center gap-3 small">
+                                <div class="d-flex align-items-center gap-3 small o_medsos_card_foot">
                                     <span title="Media"><i class="fa fa-picture-o me-1"/><t t-esc="record.media_count.value"/></span>
                                     <span title="Generated"><i class="fa fa-magic me-1"/><t t-esc="record.generated_count.value"/></span>
                                     <span title="Published" class="text-success"><i class="fa fa-check-circle me-1"/><t t-esc="record.published_post_count.value"/></span>

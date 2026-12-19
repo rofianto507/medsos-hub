@@ -5135,3 +5135,107 @@ msgstr "Media pertama yang punya thumbnail, ditampilkan di kartu kanban."
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__published_platforms
 msgid "Published Platforms"
 msgstr "Platform Terbit"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+msgid "Engagement rate"
+msgstr "Engagement rate"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+msgid "No analytics yet"
+msgstr "Belum ada analitik"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+msgid ""
+"No media yet. Add an image or a video: Instagram, TikTok and YouTube cannot\n"
+"                                publish without one."
+msgstr "Belum ada media. Tambahkan gambar atau video: Instagram, TikTok, dan YouTube tidak dapat memublikasikan tanpa media."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+msgid "Open"
+msgstr "Buka"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_post__display_date
+msgid "Published date once published, otherwise the scheduled date."
+msgstr "Tanggal terbit jika sudah terbit, jika belum tanggal jadwal."
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
+msgid "The numbers appear here once a post of this content has been published."
+msgstr "Angka akan tampil di sini setelah salah satu post dari konten ini terbit."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "ER"
+msgstr "ER"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "Growth Since Publishing"
+msgstr "Pertumbuhan Sejak Terbit"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "Last update:"
+msgstr "Pembaruan terakhir:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "No interactions yet"
+msgstr "Belum ada interaksi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "avg. of posts with interactions"
+msgstr "rata-rata post yang punya interaksi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "engagement / audience"
+msgstr "engagement / audiens"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "from %s posts"
+msgstr "dari %s post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "from 1 post"
+msgstr "dari 1 post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "interactions"
+msgstr "interaksi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "not reported"
+msgstr "tidak dilaporkan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "people reached"
+msgstr "orang terjangkau"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0
+msgid "total interactions"
+msgstr "total interaksi"

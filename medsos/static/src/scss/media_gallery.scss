@@ -130,13 +130,14 @@
 
 // ── Source Content kanban ───────────────────────────────────────────
 .o_medsos_content_kanban,
-.o_medsos_generated_kanban {
+.o_medsos_generated_kanban,
+.o_medsos_post_kanban {
     .o_medsos_card_cover {
         width: 72px;
         height: 72px;
         overflow: hidden;
         border-radius: 6px;
-        background: var(--bs-gray-200);
+        background: #e9ecef;
 
         img {
             width: 100%;
@@ -150,7 +151,7 @@
         justify-content: center;
         height: 100%;
         font-size: 1.75rem;
-        color: var(--bs-gray-500);
+        color: #adb5bd;
     }
     .o_medsos_card_body {
         min-width: 0;
@@ -163,10 +164,26 @@
     }
 }
 
-.o_medsos_generated_kanban .o_medsos_card_caption {
+.o_medsos_generated_kanban .o_medsos_card_caption,
+.o_medsos_post_kanban .o_medsos_card_caption {
     display: -webkit-box;
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
     white-space: pre-line;
+}
+
+// bottom row of the content / generated / post cards: every item on the same centre line
+.o_medsos_card_foot {
+    > *,
+    .o_field_widget,
+    .o_field_badge {
+        display: flex;
+        align-items: center;
+        margin: 0;
+        line-height: 1.2;
+    }
+    img {
+        display: block;
+    }
 }

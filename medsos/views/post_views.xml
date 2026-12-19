@@ -13,12 +13,17 @@
                     <button name="action_publish_now" type="object" string="Publish Now"/>
                     <button name="action_fetch_insights" type="object" string="Fetch Insights"/>
                 </header>
-                <field name="name"/>
+                <field name="content_id" string="Source Content"/>
+                <field name="variant_no" string="#" optional="show"/>
                 <field name="account_id"/>
-                <field name="platform_id" optional="show"/>
+                <field name="platform_id" widget="badge" optional="show"/>
                 <field name="post_type_label" string="Post Type" optional="show"/>
-                <field name="scheduled_date"/>
-                <field name="published_date" optional="show"/>
+                <field name="display_date" optional="show"/>
+                <field name="scheduled_date" optional="hide"/>
+                <field name="published_date" optional="hide"/>
+                <field name="caption_preview" optional="hide"/>
+                <field name="name" optional="hide"/>
+                <field name="external_url" string="Link" widget="url" text="Open" optional="show"/>
                 <field name="impressions" optional="hide"/>
                 <field name="reach" optional="show"/>
                 <field name="views" optional="hide"/>
@@ -40,33 +45,67 @@
         <field name="name">medsos.post.kanban</field>
         <field name="model">medsos.post</field>
         <field name="arch" type="xml">
-            <kanban highlight_color="color" default_group_by="state" sample="1"
+            <kanban highlight_color="color" sample="1" class="o_medsos_post_kanban"
                     group_create="0" group_edit="0" group_delete="0" records_draggable="0">
                 <field name="state"/>
+                <field name="platform_id"/>
+                <field name="platform_icon_class"/>
+                <field name="platform_brand_color"/>
+                <field name="platform_has_icon"/>
+                <field name="cover_media_id"/>
+                <field name="display_date"/>
+                <field name="caption"/>
+                <field name="post_type_label"/>
                 <field name="allows_derived_metrics"/>
                 <templates>
                     <t t-name="card">
-                        <field name="account_id" class="fw-bold"/>
-                        <field name="content_id" class="text-muted"/>
-                        <field name="caption" class="small text-truncate" style="max-height: 3em;"/>
-                        <div class="small mt-1">
-                            <i class="fa fa-clock-o me-1" title="Scheduled"/><field name="scheduled_date"/>
+                        <div class="d-flex gap-3">
+                            <div class="o_medsos_card_cover flex-shrink-0">
+                                <img t-if="record.cover_media_id.raw_value" alt=""
+                                     t-attf-src="/web/image/medsos.media/#{record.cover_media_id.raw_value}/avatar_128"/>
+                                <div t-else="" class="o_medsos_card_nocover">
+                                    <i class="fa fa-file-text-o"/>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 o_medsos_card_body">
+                                <div class="o_medsos_card_title fw-bold">
+                                    <field name="content_id"/>
+                                </div>
+                                <div class="text-muted small mb-1">
+                                    <field name="account_id"/> · #<field name="variant_no" class="d-inline"/>
+                                </div>
+                                <div class="o_medsos_card_caption text-muted small" t-if="record.caption.raw_value">
+                                    <field name="caption"/>
+                                </div>
+                            </div>
                         </div>
-                        <div class="small" invisible="state != 'published'">
+                        <div class="d-flex align-items-center gap-3 small mt-2" t-if="record.state.raw_value == 'published'">
                             <t t-if="record.allows_derived_metrics.raw_value">
-                                <i class="fa fa-eye me-1" title="Reach"/><field name="reach"/>
-                                <i class="fa fa-heart ms-2 me-1" title="Engagement"/><field name="engagement"/>
-                                <span class="ms-2"><field name="engagement_rate"/> %</span>
+                                <span title="Reach"><i class="fa fa-eye me-1"/><field name="reach" class="d-inline"/></span>
+                                <span title="Engagement"><i class="fa fa-heart-o me-1"/><field name="engagement" class="d-inline"/></span>
+                                <span title="Engagement rate"><field name="engagement_rate" class="d-inline"/> %</span>
                             </t>
                             <t t-else="">
-                                <i class="fa fa-eye me-1" title="Views"/><field name="views"/>
-                                <i class="fa fa-thumbs-up ms-2 me-1" title="Likes"/><field name="likes"/>
+                                <span title="Views"><i class="fa fa-eye me-1"/><field name="views" class="d-inline"/></span>
+                                <span title="Likes"><i class="fa fa-thumbs-o-up me-1"/><field name="likes" class="d-inline"/></span>
                             </t>
                         </div>
-                        <footer class="pt-1">
-                            <field name="platform_id" class="badge text-bg-light"/>
-                            <field name="user_id" widget="many2one_avatar_user" class="ms-auto"/>
-                        </footer>
+                        <div class="d-flex align-items-center gap-3 small mt-2 o_medsos_card_foot">
+                            <span class="badge text-bg-light text-nowrap" t-esc="record.post_type_label.raw_value"/>
+                            <span class="text-muted text-nowrap" t-if="record.display_date.raw_value">
+                                <i class="fa fa-clock-o me-1"/><field name="display_date" class="d-inline"/>
+                            </span>
+                            <field name="state" widget="badge" class="ms-auto"
+                                   decoration-success="state == 'published'" decoration-danger="state == 'failed'"
+                                   decoration-info="state == 'scheduled'" decoration-warning="state == 'publishing'"/>
+                            <span t-att-title="record.platform_id.value">
+                                <img t-if="record.platform_has_icon.raw_value"
+                                     t-att-src="'/web/image/medsos.platform/' + record.platform_id.raw_value + '/icon/64x64'"
+                                     alt="" style="width: 16px; height: 16px; object-fit: contain;"/>
+                                <i t-else="" t-attf-class="fa #{record.platform_icon_class.raw_value || 'fa-share-alt'}"
+                                   t-attf-style="color: #{record.platform_brand_color.raw_value || '#6c757d'};"/>
+                            </span>
+                        </div>
                     </t>
                 </templates>
             </kanban>

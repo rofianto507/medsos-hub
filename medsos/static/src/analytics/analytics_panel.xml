@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="medsos.AnalyticsPanel">
+        <div class="o_medsos_analytics" t-ref="root">
+            <t t-if="state.data and state.data.posts.length">
+                <div class="o_medsos_an_kpis">
+                    <div t-foreach="kpis" t-as="kpi" t-key="kpi.key" class="o_medsos_an_kpi">
+                        <div class="o_medsos_an_icon"
+                             t-attf-style="color: {{kpi.color}}; background: {{kpi.background}};">
+                            <i t-attf-class="fa {{kpi.icon}}"/>
+                        </div>
+                        <div class="o_medsos_an_kpi_body">
+                            <div class="o_medsos_an_label" t-esc="kpi.label"/>
+                            <div class="o_medsos_an_value" t-esc="kpi.value"/>
+                            <div class="o_medsos_an_sub" t-esc="kpi.sub"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_medsos_an_row">
+                    <div class="o_medsos_an_card o_medsos_an_trend">
+                        <div class="o_medsos_an_head">
+                            <span>Growth Since Publishing</span>
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-secondary"
+                                        t-att-class="{ active: state.metric === 'visibility' }"
+                                        t-on-click="() => state.metric = 'visibility'"
+                                        t-esc="visibilityLabel"/>
+                                <button type="button" class="btn btn-secondary"
+                                        t-att-class="{ active: state.metric === 'engagement' }"
+                                        t-on-click="() => state.metric = 'engagement'">Engagement</button>
+                            </div>
+                        </div>
+                        <div class="o_medsos_an_chart" t-ref="chartTrend"/>
+                    </div>
+                    <div class="o_medsos_an_card o_medsos_an_split">
+                        <div class="o_medsos_an_head"><span>Interactions</span></div>
+                        <div t-if="hasInteractions" class="o_medsos_an_donut" t-ref="chartSplit"/>
+                        <div t-else="" class="o_medsos_an_none">No interactions yet</div>
+                        <div class="o_medsos_an_legend">
+                            <div t-foreach="split" t-as="item" t-key="item.key"
+                                 t-att-class="{ 'o_medsos_an_zero': !item.value }">
+                                <span class="o_medsos_an_dot" t-attf-style="background: {{item.color}};"/>
+                                <span t-esc="item.label"/>
+                                <b class="ms-auto" t-esc="int(item.value)"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_medsos_an_card">
+                    <div class="o_medsos_an_head">
+                        <span>Published Posts</span>
+                        <small t-if="state.data.last_update" class="text-muted fw-normal">
+                            <span>Last update:</span> <t t-esc="state.data.last_update"/>
+                        </small>
+                    </div>
+                    <div class="o_medsos_an_scroll">
+                        <table class="o_medsos_an_table">
+                            <thead>
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Published</th>
+                                    <th class="o_medsos_an_barcol" t-esc="visibilityLabel"/>
+                                    <th class="text-end">Likes</th>
+                                    <th class="text-end">Comments</th>
+                                    <th class="text-end">Engagement</th>
+                                    <th class="text-end">ER</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="state.data.posts" t-as="post" t-key="post.id"
+                                    t-on-click="() => this.openPost(post)">
+                                    <td class="fw-bold" t-esc="post.account"/>
+                                    <td class="text-nowrap" t-esc="post.published"/>
+                                    <td class="o_medsos_an_barcol">
+                                        <div class="o_medsos_an_bar">
+                                            <div><span t-att-style="barWidth(post)"/></div>
+                                            <b t-esc="int(post.visibility)"/>
+                                        </div>
+                                    </td>
+                                    <td class="text-end" t-esc="int(post.likes)"/>
+                                    <td class="text-end" t-esc="int(post.comments)"/>
+                                    <td class="text-end" t-esc="int(post.engagement)"/>
+                                    <td class="text-end" t-esc="post.visibility ? rate(post.rate) : '—'"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

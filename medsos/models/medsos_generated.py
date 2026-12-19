@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_datetime
 
 from .medsos_post import POST_TYPES, post_type_label
 from .medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS
@@ -160,6 +161,54 @@ class MedsosGenerated(models.Model):
                 raise UserError(self.env._(
                     '"%(name)s" cannot be deleted: it has scheduled or published posts. '
                     'Cancel or delete those posts first.', name=rec.name))
+
+    # ── Analytics tab ─────────────────────────────────────────────────
+    def get_analytics_data(self):
+        """Data of the Analytics tab (widget ``medsos_analytics_panel``)."""
+        self.ensure_one()
+        posts = self.post_ids.filtered(
+            lambda p: p.state == 'published' and p.platform_code not in NO_DERIVED_METRIC_PLATFORMS
+        ).sorted(lambda p: (p.published_date or p.create_date, p.id))
+        # not every platform reports views: use the first audience metric that has numbers
+        visibility = next((f for f in ('views', 'impressions', 'reach') if any(posts.mapped(f))), 'views')
+
+        def chart_date(value):
+            return fields.Datetime.to_string(fields.Datetime.context_timestamp(self, value))
+
+        accounts = [post.account_id for post in posts]
+        result = []
+        for post in posts:
+            published = post.published_date or post.create_date
+            published_label = format_datetime(self.env, published, dt_format='short')
+            trend = [{'date': chart_date(published), 'visibility': 0, 'engagement': 0}]
+            trend += [{
+                'date': chart_date(insight.date),
+                'visibility': insight[visibility],
+                'engagement': insight.engagement,
+            } for insight in post.insight_ids.sorted(lambda i: (i.date, i.id)) if insight.date >= published]
+            name = post.account_id.display_name
+            result.append({
+                'id': post.id,
+                'account': name,
+                # the same account can have published this content twice
+                'label': f'{name} ({published_label})' if accounts.count(post.account_id) > 1 else name,
+                'published': published_label,
+                'visibility': post[visibility],
+                'likes': post.likes,
+                'comments': post.comments,
+                'engagement': post.engagement,
+                'rate': post.engagement_rate,
+                'trend': trend,
+            })
+        updates = [d for d in posts.mapped('last_insight_date') if d]
+        return {
+            'visibility_field': visibility,
+            'totals': {name: sum(posts.mapped(name)) for name in (
+                'views', 'impressions', 'reach', 'likes', 'comments', 'shares', 'saves', 'engagement')},
+            'rate': self.avg_engagement_rate,
+            'last_update': format_datetime(self.env, max(updates), dt_format='short') if updates else False,
+            'posts': result,
+        }
 
     # ── Actions ───────────────────────────────────────────────────────
     def action_open_publish_wizard(self):

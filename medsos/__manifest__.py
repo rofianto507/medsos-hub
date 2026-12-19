@@ -72,7 +72,10 @@ Medsos Hub - Social Media Content Hub
             'medsos/static/src/scss/post_form.scss',
             'medsos/static/src/scss/media_gallery.scss',
             'medsos/static/src/scss/image_wizard.scss',
-            # ECharts / flatpickr (static/lib) are loaded by the dashboard itself, on demand.
+            # ECharts / flatpickr (static/lib) are loaded on demand by the dashboard and the panel.
+            'medsos/static/src/analytics/analytics_panel.js',
+            'medsos/static/src/analytics/analytics_panel.xml',
+            'medsos/static/src/analytics/analytics_panel.scss',
             'medsos/static/src/dashboard/dashboard.js',
             'medsos/static/src/dashboard/dashboard.xml',
             'medsos/static/src/dashboard/dashboard.scss',

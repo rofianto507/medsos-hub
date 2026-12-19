@@ -1,0 +1,93 @@
+// Analytics tab of a generated content (same look as the KPI dashboard).
+.o_widget_medsos_analytics_panel { display: block; width: 100%; }
+
+.o_medsos_analytics {
+    $line: #e5e7eb;
+    $muted: #6b7280;
+
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 8px 0 16px;
+    color: #1f2937;
+
+    .o_medsos_an_card, .o_medsos_an_kpi {
+        background: #fff;
+        border: 1px solid $line;
+        border-radius: 8px;
+        min-width: 0;
+    }
+    .o_medsos_an_kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
+    .o_medsos_an_kpi {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px;
+    }
+    .o_medsos_an_icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 44px;
+        height: 44px;
+        border-radius: 8px;
+        font-size: 18px;
+    }
+    .o_medsos_an_kpi_body { min-width: 0; }
+    .o_medsos_an_label { font-size: 12px; font-weight: 500; color: $muted; }
+    .o_medsos_an_value { font-size: 24px; font-weight: 700; line-height: 1.25; }
+    .o_medsos_an_sub { font-size: 11px; color: $muted; }
+
+    .o_medsos_an_row { display: flex; flex-wrap: wrap; gap: 16px; }
+    .o_medsos_an_trend { flex: 2 1 360px; }
+    .o_medsos_an_split { flex: 1 1 220px; }
+    .o_medsos_an_card { padding: 16px; }
+    .o_medsos_an_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-height: 31px;
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .o_medsos_an_chart { width: 100%; height: 260px; }
+    .o_medsos_an_donut { width: 100%; height: 150px; }
+    .o_medsos_an_none {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 150px;
+        color: $muted;
+    }
+    .o_medsos_an_legend {
+        margin-top: 14px;
+        font-size: 13px;
+        > div { display: flex; align-items: center; gap: 8px; padding: 2px 0; }
+        .o_medsos_an_zero { color: #9ca3af; }
+    }
+    .o_medsos_an_dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .o_medsos_an_scroll { overflow-x: auto; }
+    .o_medsos_an_table {
+        width: 100%;
+        font-size: 13px;
+        th, td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; }
+        th { font-size: 12px; font-weight: 500; color: $muted; white-space: nowrap; }
+        tbody tr { cursor: pointer; &:hover { background: #f9fafb; } }
+        tbody tr:last-child td { border-bottom: 0; }
+    }
+    .o_medsos_an_barcol { min-width: 130px; }
+    .o_medsos_an_bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        > div { flex: 1; height: 6px; border-radius: 3px; background: #f0eff5; overflow: hidden; }
+        span { display: block; height: 100%; border-radius: 3px; background: #71639e; }
+    }
+}

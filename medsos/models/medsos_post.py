@@ -97,6 +97,15 @@ class MedsosPost(models.Model):
     char_count = fields.Integer('Characters', compute='_compute_char_count')
     char_limit = fields.Integer(related='platform_id.max_caption_length')
     is_over_limit = fields.Boolean(compute='_compute_char_count')
+    variant_no = fields.Integer(related='generated_id.variant_no', string='Variant')
+    cover_media_id = fields.Many2one('medsos.media', compute='_compute_cover_media_id',
+                                     help='First media with a thumbnail, shown on the kanban card.')
+    platform_icon_class = fields.Char(related='platform_id.icon_class')
+    platform_brand_color = fields.Char(related='platform_id.brand_color')
+    platform_has_icon = fields.Boolean(compute='_compute_platform_has_icon')
+    caption_preview = fields.Char('Caption', compute='_compute_caption_preview')
+    display_date = fields.Datetime('Date', compute='_compute_display_date',
+                                   help='Published date once published, otherwise the scheduled date.')
 
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -366,6 +375,28 @@ class MedsosPost(models.Model):
             rec.last_insight_date = latest.date if latest else False
             for fname in INSIGHT_FIELDS:
                 rec[fname] = latest[fname] if latest else 0
+
+    @api.depends('media_ids.avatar_128', 'media_ids.sequence')
+    def _compute_cover_media_id(self):
+        for rec in self:
+            rec.cover_media_id = rec.media_ids.sorted(lambda m: (m.sequence, m.id)).filtered(
+                'avatar_128')[:1]
+
+    @api.depends('platform_id.icon')
+    def _compute_platform_has_icon(self):
+        for rec in self:
+            rec.platform_has_icon = bool(rec.platform_id.icon)
+
+    @api.depends('caption')
+    def _compute_caption_preview(self):
+        for rec in self:
+            text = ' '.join((rec.caption or '').split())
+            rec.caption_preview = text[:140] + ('…' if len(text) > 140 else '')
+
+    @api.depends('published_date', 'scheduled_date')
+    def _compute_display_date(self):
+        for rec in self:
+            rec.display_date = rec.published_date or rec.scheduled_date
 
     @api.depends('platform_code')
     def _compute_allows_derived_metrics(self):

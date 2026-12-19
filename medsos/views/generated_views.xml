@@ -68,14 +68,15 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="d-flex align-items-center gap-3 small mt-2">
+                        <div class="d-flex align-items-center gap-3 small mt-2 o_medsos_card_foot"
+                             t-if="record.published_count.raw_value > 0 and record.platform_code.raw_value != 'youtube'">
+                            <span title="Views"><i class="fa fa-eye me-1"/><t t-esc="record.total_views.value"/></span>
+                            <span title="Likes"><i class="fa fa-heart-o me-1"/><t t-esc="record.total_likes.value"/></span>
+                            <span title="Comments"><i class="fa fa-comment-o me-1"/><t t-esc="record.total_comments.value"/></span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 small mt-2 o_medsos_card_foot">
                             <span class="badge text-bg-light" t-esc="record.post_type_label.raw_value"/>
                             <span class="text-muted text-nowrap">#<field name="variant_no" class="d-inline"/></span>
-                            <t t-if="record.published_count.raw_value > 0 and record.platform_code.raw_value != 'youtube'">
-                                <span title="Views"><i class="fa fa-eye me-1"/><t t-esc="record.total_views.value"/></span>
-                                <span title="Likes"><i class="fa fa-heart-o me-1"/><t t-esc="record.total_likes.value"/></span>
-                                <span title="Comments"><i class="fa fa-comment-o me-1"/><t t-esc="record.total_comments.value"/></span>
-                            </t>
                             <field name="state" widget="badge" class="ms-auto"
                                    decoration-success="state == 'published'"
                                    decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
@@ -176,21 +177,16 @@
                         </page>
                         <page string="Analytics" name="analytics" invisible="platform_code == 'youtube'">
                             <field name="platform_code" invisible="1"/>
-                            <group>
-                                <group string="Visibility">
-                                    <field name="total_impressions"/>
-                                    <field name="total_reach"/>
-                                    <field name="total_views"/>
-                                </group>
-                                <group string="Interactions">
-                                    <field name="total_likes"/>
-                                    <field name="total_comments"/>
-                                    <field name="total_shares"/>
-                                    <field name="total_saves"/>
-                                    <field name="total_engagement"/>
-                                    <field name="avg_engagement_rate"/>
-                                </group>
-                            </group>
+                            <div class="o_medsos_empty text-center py-5" invisible="published_count &gt; 0">
+                                <i class="fa fa-bar-chart fa-3x text-muted mb-3"/>
+                                <h4>No analytics yet</h4>
+                                <p class="text-muted">
+                                    The numbers appear here once a post of this content has been published.
+                                </p>
+                                <button name="action_open_publish_wizard" type="object"
+                                        string="Schedule / Publish" class="btn btn-primary"/>
+                            </div>
+                            <widget name="medsos_analytics_panel" invisible="published_count == 0"/>
                         </page>
                     </notebook>
                 </sheet>
