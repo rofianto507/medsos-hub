@@ -127,3 +127,37 @@
         box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
     }
 }
+
+// ── Source Content kanban ───────────────────────────────────────────
+.o_medsos_content_kanban {
+    .o_medsos_card_cover {
+        width: 72px;
+        height: 72px;
+        overflow: hidden;
+        border-radius: 6px;
+        background: var(--bs-gray-200);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+    .o_medsos_card_nocover {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+        font-size: 1.75rem;
+        color: var(--bs-gray-500);
+    }
+    .o_medsos_card_body {
+        min-width: 0;
+    }
+    .o_medsos_card_title {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+}

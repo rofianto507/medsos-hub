@@ -69,6 +69,9 @@ class MedsosContent(models.Model):
     media_ids = fields.One2many('medsos.media', 'content_id', string='Media')
     media_count = fields.Integer(compute='_compute_media_count')
     cover_image = fields.Binary(compute='_compute_cover_image')
+    cover_media_id = fields.Many2one('medsos.media', compute='_compute_cover_media_id',
+                                     help='First media with a thumbnail, shown on the kanban card.')
+    published_platforms = fields.Json(compute='_compute_published_platforms')
     user_id = fields.Many2one('res.users', string='Author', default=lambda self: self.env.user,
                               tracking=True)
     company_id = fields.Many2one('res.company', required=True,
@@ -80,7 +83,8 @@ class MedsosContent(models.Model):
         ('ready', 'Ready'),
         ('done', 'Distributed'),
         ('cancel', 'Cancelled'),
-    ], default='draft', required=True, tracking=True, copy=False)
+    ], default='draft', required=True, tracking=True, copy=False,
+        group_expand='_read_group_expand_state')
 
     generated_ids = fields.One2many('medsos.generated', 'content_id', string='Generated Content')
     generated_count = fields.Integer(compute='_compute_generated_count')
@@ -123,6 +127,28 @@ class MedsosContent(models.Model):
         for rec in self:
             image = rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file)[:1]
             rec.cover_image = image.file if image else False
+
+    @api.model
+    def _read_group_expand_state(self, states, domain):
+        # always show every column in the kanban, even the empty ones
+        return [key for key, _label in self._fields['state'].selection]
+
+    @api.depends('media_ids.avatar_128', 'media_ids.sequence')
+    def _compute_cover_media_id(self):
+        for rec in self:
+            rec.cover_media_id = rec.media_ids.sorted(lambda m: (m.sequence, m.id)).filtered(
+                'avatar_128')[:1]
+
+    @api.depends('post_ids.state', 'post_ids.platform_id')
+    def _compute_published_platforms(self):
+        for rec in self:
+            platforms = rec.post_ids.filtered(lambda p: p.state == 'published').platform_id
+            rec.published_platforms = [{
+                'id': p.id,
+                'name': p.name,
+                'icon_class': p.icon_class or 'fa-share-alt',
+                'color': p.brand_color or '#6c757d',
+            } for p in platforms.sorted(lambda p: (p.sequence, p.id))]
 
     @api.depends('generated_ids')
     def _compute_generated_count(self):

@@ -5115,3 +5115,23 @@ msgstr "Garis Miring"
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__pattern__waves model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__pattern__waves
 msgid "Waves"
 msgstr "Gelombang"
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban
+msgid "Cover"
+msgstr "Sampul"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__cover_media_id
+msgid "Cover Media"
+msgstr "Media Sampul"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_content__cover_media_id
+msgid "First media with a thumbnail, shown on the kanban card."
+msgstr "Media pertama yang punya thumbnail, ditampilkan di kartu kanban."
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__published_platforms
+msgid "Published Platforms"
+msgstr "Platform Terbit"
