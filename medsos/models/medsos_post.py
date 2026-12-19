@@ -2,8 +2,6 @@ import json
 import logging
 from datetime import timedelta
 
-from markupsafe import Markup
-
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_datetime
@@ -173,8 +171,6 @@ class MedsosPost(models.Model):
     positive_count = fields.Integer('Positive', compute='_compute_comment_stats')
     neutral_count = fields.Integer('Neutral', compute='_compute_comment_stats')
     negative_count = fields.Integer('Negative', compute='_compute_comment_stats')
-    sentiment_bar = fields.Html(compute='_compute_comment_stats', sanitize=False,
-                                help='Share of positive / neutral / negative comments as one bar.')
     comments_fetched_date = fields.Datetime('Comments Fetched On', readonly=True, copy=False)
     comments_analyzed_date = fields.Datetime('Comments Analyzed On', readonly=True, copy=False)
     response_summary = fields.Text('Public Response Summary', readonly=True, copy=False,
@@ -204,38 +200,6 @@ class MedsosPost(models.Model):
             rec.positive_count = len(comments.filtered(lambda c: c.sentiment == 'positive'))
             rec.neutral_count = len(comments.filtered(lambda c: c.sentiment == 'neutral'))
             rec.negative_count = len(comments.filtered(lambda c: c.sentiment == 'negative'))
-            rec.sentiment_bar = rec._sentiment_bar_html()
-
-    def _sentiment_bar_html(self):
-        """One stacked bar: positive / neutral / negative / not analyzed, with a legend."""
-        self.ensure_one()
-        total = self.fetched_comment_count
-        if not total:
-            return False
-        parts = [
-            ('bg-success', self.env._('Positive'), self.positive_count),
-            ('bg-info', self.env._('Neutral'), self.neutral_count),
-            ('bg-danger', self.env._('Negative'), self.negative_count),
-            ('bg-secondary', self.env._('Not analyzed'),
-             total - self.positive_count - self.neutral_count - self.negative_count),
-        ]
-        segments, legend = [], []
-        for css, label, count in parts:
-            if not count:
-                continue
-            percent = round(count * 100 / total)
-            segments.append(Markup(
-                '<div class="progress-bar {css}" role="progressbar" style="width: {width}%" '
-                'title="{label}: {count}"></div>').format(
-                    css=css, width=count * 100 / total, label=label, count=count))
-            legend.append(Markup(
-                '<span class="me-3 text-nowrap"><span class="badge rounded-pill {css} me-1">&nbsp;</span>'
-                '{label} <b>{count}</b> <span class="text-muted">({percent}%)</span></span>').format(
-                    css=css, label=label, count=count, percent=percent))
-        return Markup(
-            '<div class="progress mb-2" style="height: 18px;">{segments}</div>'
-            '<div class="d-flex flex-wrap">{legend}</div>').format(
-                segments=Markup('').join(segments), legend=Markup('').join(legend))
 
     @api.depends('tiktok_privacy_options', 'media_ids.media_type')
     def _compute_tiktok_hints(self):
@@ -476,6 +440,35 @@ class MedsosPost(models.Model):
             **{name: insight[name] for name in INSIGHT_FIELDS},
         } for insight in self.insight_ids.sorted(lambda i: (i.date, i.id), reverse=True)]
         return data
+
+    def get_comments_data(self):
+        """Data of the Comments tab (widget ``medsos_comments_panel``), newest comment first."""
+        self.ensure_one()
+
+        def label(date):
+            return format_datetime(self.env, date, dt_format='short') if date else False
+
+        derived = self.allows_derived_metrics
+        comments = self.comment_ids.sorted(
+            lambda c: (c.created_time or c.create_date, c.id), reverse=True)
+        return {
+            'derived': derived,
+            'summary': derived and self.response_summary,
+            'analyzed': derived and label(self.comments_analyzed_date),
+            'fetched': label(self.comments_fetched_date),
+            'pending': len(comments.filtered(lambda c: c.message and not c.sentiment)) if derived else 0,
+            'comments': [{
+                'id': comment.id,
+                'parent_id': comment.parent_id.id,
+                'author': comment.author_name,
+                'message': comment.message,
+                'date': label(comment.created_time),
+                'likes': comment.like_count,
+                # the link comes from the platform: only web addresses are opened
+                'url': (comment.permalink_url or '').startswith('https://') and comment.permalink_url,
+                'sentiment': derived and comment.sentiment,
+            } for comment in comments],
+        }
 
     def _analytics_data(self, rate):
         """KPIs, growth per post and totals of the posts, for ``medsos_analytics_panel``.

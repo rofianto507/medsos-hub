@@ -129,3 +129,71 @@
         span { display: block; height: 100%; border-radius: 3px; background: #71639e; }
     }
 }
+
+// Comments tab of a post
+.o_widget_medsos_comments_panel { display: block; width: 100%; }
+
+.o_medsos_comments {
+    .o_medsos_cm_sentiment { flex: 1 1 220px; }
+    .o_medsos_cm_summary { flex: 2 1 360px; }
+    .o_medsos_cm_chart { width: 100%; height: 130px; }
+    .o_medsos_cm_text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; }
+    .o_medsos_cm_pending {
+        margin-top: 14px;
+        padding: 8px 12px;
+        border-radius: 6px;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 13px;
+    }
+    .o_medsos_cm_filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        button {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            background: #fff;
+            color: #374151;
+            font-size: 13px;
+            font-weight: 400;
+            &:hover { background: #f9fafb; }
+            &.active { border-color: #71639e; background: #f0eff5; color: #4c3f78; }
+        }
+    }
+    .o_medsos_cm_thread { padding: 14px 0; border-top: 1px solid #f3f4f6; }
+    .o_medsos_cm_replies {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 14px 0 0 17px;
+        padding-left: 29px;
+        border-left: 2px solid #e5e7eb;
+    }
+    .o_medsos_cm_item { display: flex; gap: 12px; }
+    .o_medsos_cm_avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 36px;
+        height: 36px;
+        border-radius: 50%;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .o_medsos_cm_body { flex: 1; min-width: 0; }
+    .o_medsos_cm_meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 2px 12px;
+        small { color: #6b7280; }
+        a { font-size: 12px; }
+    }
+    .o_medsos_cm_tag { display: inline-flex; align-items: center; gap: 5px; }
+}

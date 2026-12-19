@@ -311,44 +311,9 @@
                                     The comments are listed as the platform gives them. Its policies do not
                                     allow sentiment analysis or an AI summary without a separate approval.
                                 </div>
-                                <div class="o_medsos_summary rounded border-start border-4 border-primary bg-light p-3 mb-3"
-                                     invisible="not response_summary">
-                                    <div class="d-flex align-items-center mb-1">
-                                        <span class="fw-bold me-auto">Public Response Summary</span>
-                                        <span class="small text-muted" invisible="not comments_analyzed_date">
-                                            Analyzed <field name="comments_analyzed_date" widget="datetime"/>
-                                        </span>
-                                    </div>
-                                    <field name="response_summary" nolabel="1"/>
-                                </div>
-                                <div class="alert alert-light border" role="status"
-                                     invisible="response_summary or not allows_derived_metrics">
-                                    No summary yet. Click "Fetch Insights", then "Analyze Comments".
-                                </div>
-                                <div class="mb-3" invisible="not fetched_comment_count or not allows_derived_metrics">
-                                    <div class="d-flex align-items-center mb-1">
-                                        <span class="fw-bold me-auto">Sentiment</span>
-                                        <span class="small text-muted" invisible="not comments_fetched_date">
-                                            <field name="fetched_comment_count"/> comments, fetched
-                                            <field name="comments_fetched_date" widget="datetime"/>
-                                        </span>
-                                    </div>
-                                    <field name="sentiment_bar" nolabel="1"/>
-                                </div>
-                                <field name="comment_ids" readonly="1">
-                                    <list decoration-muted="is_reply">
-                                        <field name="sentiment" widget="badge"
-                                               column_invisible="not parent.allows_derived_metrics"
-                                               decoration-success="sentiment == 'positive'"
-                                               decoration-danger="sentiment == 'negative'"
-                                               decoration-info="sentiment == 'neutral'"/>
-                                        <field name="author_name"/>
-                                        <field name="message" class="text-wrap"/>
-                                        <field name="is_reply" column_invisible="1"/>
-                                        <field name="like_count" string="Likes"/>
-                                        <field name="created_time" string="Date"/>
-                                    </list>
-                                </field>
+                                <field name="comments_fetched_date" invisible="1"/>
+                                <field name="comments_analyzed_date" invisible="1"/>
+                                <widget name="medsos_comments_panel"/>
                             </div>
                         </page>
                         <page string="API Log" name="logs">

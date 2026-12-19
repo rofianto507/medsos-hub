@@ -547,7 +547,7 @@ msgstr "Kredensial"
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__display_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date model:ir.model.fields,field_description:medsos.field_medsos_post_log__date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__display_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date model:ir.model.fields,field_description:medsos.field_medsos_post_log__date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
 msgstr "Tanggal"
 
@@ -968,7 +968,7 @@ msgstr "Kosongkan agar hashtag dipakai di semua platform."
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Likes"
 msgstr "Suka"
 
@@ -2729,15 +2729,13 @@ msgstr "Adalah Balasan"
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Negative"
 msgstr "Negatif"
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Neutral"
 msgstr "Netral"
 
@@ -2758,8 +2756,7 @@ msgstr "ID Komentar di Platform"
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Positive"
 msgstr "Positif"
 
@@ -2775,7 +2772,8 @@ msgid "Public Response"
 msgstr "Respon Publik"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary
 msgid "Public Response Summary"
 msgstr "Ringkasan Respon Publik"
 
@@ -2795,7 +2793,8 @@ msgid "Reply To"
 msgstr "Membalas"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__sentiment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post_comment__sentiment model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Sentiment"
 msgstr "Sentimen"
 
@@ -2820,51 +2819,16 @@ msgid "Written by the AI from the comments of the post."
 msgstr "Ditulis oleh AI dari komentar postingan."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "<span class=\"fw-bold me-auto\">Public Response Summary</span>"
-msgstr "<span class=\"fw-bold me-auto\">Ringkasan Respon Publik</span>"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Analyzed"
 msgstr "Dianalisis"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "<span class=\"fw-bold me-auto\">Sentiment</span>"
-msgstr "<span class=\"fw-bold me-auto\">Sentimen</span>"
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Not analyzed"
-msgstr "Belum dianalisis"
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__sentiment_bar
-msgid "Sentiment Bar"
-msgstr "Bar Sentimen"
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_post__sentiment_bar
-msgid "Share of positive / neutral / negative comments as one bar."
-msgstr "Proporsi komentar positif / netral / negatif dalam satu bar."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "comments, fetched"
-msgstr "komentar, diambil"
 
 #. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Insights and comments updated. New comments: %s."
 msgstr "Insight dan komentar diperbarui. Komentar baru: %s."
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "No summary yet. Click \"Fetch Insights\", then \"Analyze Comments\"."
-msgstr "Belum ada ringkasan. Klik \"Ambil Insight\", lalu \"Analisis Komentar\"."
 
 #. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
@@ -5203,7 +5167,7 @@ msgstr "Pertumbuhan Sejak Terbit"
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Last update:"
 msgstr "Pembaruan terakhir:"
 
@@ -5278,3 +5242,63 @@ msgstr "Angka Setiap Pengambilan"
 #: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
 msgid "since the previous fetch"
 msgstr "sejak pengambilan sebelumnya"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "%s new comments are not analyzed yet. Click \"Analyze Comments\"."
+msgstr "%s komentar baru belum dianalisis. Klik \"Analisis Komentar\"."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "1 new comment is not analyzed yet. Click \"Analyze Comments\"."
+msgstr "1 komentar baru belum dianalisis. Klik \"Analisis Komentar\"."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "All"
+msgstr "Semua"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No comments with this sentiment"
+msgstr "Tidak ada komentar dengan sentimen ini"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No comments yet. Click \"Fetch Insights\" to read them from the platform."
+msgstr "Belum ada komentar. Klik \"Ambil Insight\" untuk mengambilnya dari platform."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No summary yet. Click \"Analyze Comments\" to let the AI read the comments."
+msgstr "Belum ada ringkasan. Klik \"Analisis Komentar\" agar AI membaca komentarnya."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No text (sticker or image)"
+msgstr "Tanpa teks (stiker atau gambar)"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Open comment"
+msgstr "Buka komentar"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Show More"
+msgstr "Tampilkan Lebih Banyak"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Unknown author"
+msgstr "Penulis tidak diketahui"

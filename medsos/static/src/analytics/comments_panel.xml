@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="medsos.CommentsPanel">
+        <div class="o_medsos_analytics o_medsos_comments" t-ref="root">
+            <div t-if="state.data and !state.data.comments.length" class="text-center text-muted py-5">
+                <i class="fa fa-comments-o fa-3x mb-3"/>
+                <p>No comments yet. Click "Fetch Insights" to read them from the platform.</p>
+            </div>
+            <t t-elif="state.data">
+                <div t-if="state.data.derived" class="o_medsos_an_row">
+                    <div t-if="hasSentiment" class="o_medsos_an_card o_medsos_cm_sentiment">
+                        <div class="o_medsos_an_head"><span>Sentiment</span></div>
+                        <div class="o_medsos_cm_chart" t-ref="chart"/>
+                        <div class="o_medsos_an_legend">
+                            <div t-foreach="sentiments" t-as="item" t-key="item.key"
+                                 t-att-class="{ 'o_medsos_an_zero': !item.count }">
+                                <span class="o_medsos_an_dot" t-attf-style="background: {{item.color}};"/>
+                                <span t-esc="item.label"/>
+                                <b class="ms-auto" t-esc="int(item.count)"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_medsos_an_card o_medsos_cm_summary">
+                        <div class="o_medsos_an_head">
+                            <span><i class="fa fa-magic me-2"/>Public Response Summary</span>
+                            <small t-if="state.data.analyzed" class="text-muted fw-normal">
+                                <span>Analyzed</span> <t t-esc="state.data.analyzed"/>
+                            </small>
+                        </div>
+                        <div t-if="state.data.summary" class="o_medsos_cm_text" t-esc="state.data.summary"/>
+                        <div t-else="" class="text-muted">
+                            No summary yet. Click "Analyze Comments" to let the AI read the comments.
+                        </div>
+                        <div t-if="state.data.summary and state.data.pending" class="o_medsos_cm_pending">
+                            <i class="fa fa-info-circle me-2"/><t t-esc="pendingLabel"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_medsos_an_card">
+                    <div class="o_medsos_an_head flex-wrap">
+                        <div class="o_medsos_cm_filters">
+                            <button t-foreach="filters" t-as="item" t-key="item.key" type="button"
+                                    t-att-class="{ active: item.key === state.filter }"
+                                    t-att-aria-pressed="item.key === state.filter ? 'true' : 'false'"
+                                    t-on-click="() => this.setFilter(item.key)">
+                                <span t-if="item.color" class="o_medsos_an_dot" t-attf-style="background: {{item.color}};"/>
+                                <span t-esc="item.label"/>
+                                <b t-esc="int(item.count)"/>
+                            </button>
+                        </div>
+                        <small t-if="state.data.fetched" class="text-muted fw-normal">
+                            <span>Last update:</span> <t t-esc="state.data.fetched"/>
+                        </small>
+                    </div>
+                    <div t-if="!visibleThreads.length" class="text-center text-muted py-4">No comments with this sentiment</div>
+                    <div t-foreach="visibleThreads" t-as="thread" t-key="thread.comment.id" class="o_medsos_cm_thread">
+                        <t t-call="medsos.Comment"><t t-set="comment" t-value="thread.comment"/></t>
+                        <div t-if="thread.replies.length" class="o_medsos_cm_replies">
+                            <t t-foreach="thread.replies" t-as="reply" t-key="reply.id">
+                                <t t-call="medsos.Comment"><t t-set="comment" t-value="reply"/></t>
+                            </t>
+                        </div>
+                    </div>
+                    <div t-if="threads.length > state.limit" class="text-center pt-3">
+                        <button type="button" class="btn btn-secondary btn-sm" t-on-click="showMore">Show More</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="medsos.Comment">
+        <t t-set="sentiment" t-value="sentimentOf(comment)"/>
+        <div class="o_medsos_cm_item">
+            <div class="o_medsos_cm_avatar" t-att-style="avatarStyle(comment)" t-esc="initials(comment)"/>
+            <div class="o_medsos_cm_body">
+                <div class="o_medsos_cm_meta">
+                    <b t-if="comment.author" t-esc="comment.author"/>
+                    <b t-else="">Unknown author</b>
+                    <small t-esc="comment.date"/>
+                    <small t-if="sentiment" class="o_medsos_cm_tag">
+                        <span class="o_medsos_an_dot" t-attf-style="background: {{sentiment.color}};"/>
+                        <t t-esc="sentiment.label"/>
+                    </small>
+                </div>
+                <div t-if="comment.message" class="o_medsos_cm_text" t-esc="comment.message"/>
+                <div t-else="" class="text-muted fst-italic">No text (sticker or image)</div>
+                <div class="o_medsos_cm_meta" t-if="comment.likes or comment.url">
+                    <small t-if="comment.likes"><i class="fa fa-thumbs-o-up me-1"/><t t-esc="int(comment.likes)"/></small>
+                    <a t-if="comment.url" t-att-href="comment.url" target="_blank" rel="noopener noreferrer">Open comment</a>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

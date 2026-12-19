@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 11:14+0000\n"
-"PO-Revision-Date: 2026-12-19 11:14+0000\n"
+"POT-Creation-Date: 2026-12-19 11:34+0000\n"
+"PO-Revision-Date: 2026-12-19 11:34+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -214,6 +214,12 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "%s new comments are not analyzed yet. Click \"Analyze Comments\"."
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "%s of them have a warning, please check."
@@ -262,6 +268,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 msgid "1 account"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "1 new comment is not analyzed yet. Click \"Analyze Comments\"."
 msgstr ""
 
 #. module: medsos
@@ -336,16 +348,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "<i class=\"fa fa-refresh me-1\"/>Rewrite"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "<span class=\"fw-bold me-auto\">Public Response Summary</span>"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "<span class=\"fw-bold me-auto\">Sentiment</span>"
 msgstr ""
 
 #. module: medsos
@@ -680,6 +682,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
+msgid "All"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "All accounts"
 msgstr ""
@@ -753,7 +761,8 @@ msgid "Analyze Comments"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Analyzed"
 msgstr ""
 
@@ -1600,7 +1609,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__date
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
 msgstr ""
@@ -2700,6 +2708,7 @@ msgstr ""
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Last update:"
 msgstr ""
 
@@ -2762,7 +2771,6 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Likes"
 msgstr ""
@@ -3242,8 +3250,7 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__negative_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__negative
@@ -3253,8 +3260,7 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__neutral_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__neutral
@@ -3321,8 +3327,20 @@ msgid "No category"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No comments with this sentiment"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_post_comment
 msgid "No comments yet"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No comments yet. Click \"Fetch Insights\" to read them from the platform."
 msgstr ""
 
 #. module: medsos
@@ -3386,8 +3404,16 @@ msgid "No posts were published in this period."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "No summary yet. Click \"Fetch Insights\", then \"Analyze Comments\"."
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid ""
+"No summary yet. Click \"Analyze Comments\" to let the AI read the comments."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "No text (sticker or image)"
 msgstr ""
 
 #. module: medsos
@@ -3422,12 +3448,6 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__draft
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search
 msgid "Not Published"
-msgstr ""
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Not analyzed"
 msgstr ""
 
 #. module: medsos
@@ -3642,6 +3662,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Open all"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Open comment"
 msgstr ""
 
 #. module: medsos
@@ -3891,8 +3917,7 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
+#: code:addons/medsos/static/src/analytics/comments_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__positive_count
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_comment__sentiment__positive
@@ -4090,6 +4115,8 @@ msgid "Public Response"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__response_summary
 msgid "Public Response Summary"
 msgstr ""
@@ -4569,14 +4596,11 @@ msgid "Selected Count"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__sentiment
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 msgid "Sentiment"
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__sentiment_bar
-msgid "Sentiment Bar"
 msgstr ""
 
 #. module: medsos
@@ -4602,11 +4626,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Set the scheduled date of \"%s\" first."
-msgstr ""
-
-#. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_post__sentiment_bar
-msgid "Share of positive / neutral / negative comments as one bar."
 msgstr ""
 
 #. module: medsos
@@ -4650,6 +4669,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__show_limit
 msgid "Show Limit"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Show More"
 msgstr ""
 
 #. module: medsos
@@ -5563,6 +5588,12 @@ msgid "Unique people who saw the posts"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/comments_panel.xml:0
+msgid "Unknown author"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__youtube_privacy__unlisted
 msgid "Unlisted"
 msgstr ""
@@ -5923,11 +5954,6 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "comment sentiment"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
-msgid "comments, fetched"
 msgstr ""
 
 #. module: medsos
