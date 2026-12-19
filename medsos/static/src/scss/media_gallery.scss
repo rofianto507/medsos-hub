@@ -129,7 +129,8 @@
 }
 
 // ── Source Content kanban ───────────────────────────────────────────
-.o_medsos_content_kanban {
+.o_medsos_content_kanban,
+.o_medsos_generated_kanban {
     .o_medsos_card_cover {
         width: 72px;
         height: 72px;
@@ -160,4 +161,12 @@
         -webkit-box-orient: vertical;
         overflow: hidden;
     }
+}
+
+.o_medsos_generated_kanban .o_medsos_card_caption {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: pre-line;
 }

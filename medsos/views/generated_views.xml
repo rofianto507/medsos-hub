@@ -8,16 +8,18 @@
             <list string="Generated Content"
                   decoration-success="state == 'published'" decoration-danger="state == 'failed'"
                   decoration-info="state == 'scheduled'">
-                <field name="name"/>
-                <field name="content_id" optional="hide"/>
-                <field name="platform_id"/>
+                <field name="content_id" string="Source Content"/>
+                <field name="variant_no" string="#" optional="show"/>
+                <field name="platform_id" widget="badge"/>
                 <field name="platform_code" column_invisible="1"/>
                 <field name="post_type_label" string="Post Type" optional="show"/>
-                <field name="post_count" string="Posts"/>
-                <field name="published_count" string="Published" optional="show"/>
-                <field name="total_views" string="Views" optional="show" invisible="platform_code == 'youtube'"/>
-                <field name="total_likes" string="Likes" optional="show" invisible="platform_code == 'youtube'"/>
-                <field name="total_comments" string="Comments" optional="show" invisible="platform_code == 'youtube'"/>
+                <field name="caption_preview" optional="show"/>
+                <field name="name" optional="hide"/>
+                <field name="post_count" string="Posts" optional="hide"/>
+                <field name="published_count" string="Published" optional="hide"/>
+                <field name="total_views" string="Views" optional="hide" invisible="platform_code == 'youtube'"/>
+                <field name="total_likes" string="Likes" optional="hide" invisible="platform_code == 'youtube'"/>
+                <field name="total_comments" string="Comments" optional="hide" invisible="platform_code == 'youtube'"/>
                 <field name="total_shares" string="Shares" optional="hide" invisible="platform_code == 'youtube'"/>
                 <field name="total_reach" string="Reach" optional="hide" invisible="platform_code == 'youtube'"/>
                 <field name="avg_engagement_rate" string="ER %" optional="hide" invisible="platform_code == 'youtube'"/>
@@ -26,6 +28,69 @@
                        decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
                        decoration-warning="state == 'partial'"/>
             </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_generated_kanban" model="ir.ui.view">
+        <field name="name">medsos.generated.kanban</field>
+        <field name="model">medsos.generated</field>
+        <field name="arch" type="xml">
+            <kanban class="o_medsos_generated_kanban"
+                    group_create="false" quick_create="false">
+                <field name="platform_id"/>
+                <field name="platform_code"/>
+                <field name="platform_icon_class"/>
+                <field name="platform_has_icon"/>
+                <field name="platform_brand_color"/>
+                <field name="cover_media_id"/>
+                <field name="caption"/>
+                <field name="post_type_label"/>
+                <field name="published_count"/>
+                <field name="total_views"/>
+                <field name="total_likes"/>
+                <field name="total_comments"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex gap-3">
+                            <div class="o_medsos_card_cover flex-shrink-0">
+                                <img t-if="record.cover_media_id.raw_value" alt=""
+                                     t-attf-src="/web/image/medsos.media/#{record.cover_media_id.raw_value}/avatar_128"/>
+                                <div t-else="" class="o_medsos_card_nocover">
+                                    <i class="fa fa-file-text-o"/>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 o_medsos_card_body">
+                                <div class="o_medsos_card_title fw-bold mb-1">
+                                    <field name="content_id"/>
+                                </div>
+                                <div class="o_medsos_card_caption text-muted small" t-if="record.caption.raw_value">
+                                    <t t-esc="record.caption.raw_value"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 small mt-2">
+                            <span class="badge text-bg-light" t-esc="record.post_type_label.raw_value"/>
+                            <span class="text-muted text-nowrap">#<field name="variant_no" class="d-inline"/></span>
+                            <t t-if="record.published_count.raw_value > 0 and record.platform_code.raw_value != 'youtube'">
+                                <span title="Views"><i class="fa fa-eye me-1"/><t t-esc="record.total_views.value"/></span>
+                                <span title="Likes"><i class="fa fa-heart-o me-1"/><t t-esc="record.total_likes.value"/></span>
+                                <span title="Comments"><i class="fa fa-comment-o me-1"/><t t-esc="record.total_comments.value"/></span>
+                            </t>
+                            <field name="state" widget="badge" class="ms-auto"
+                                   decoration-success="state == 'published'"
+                                   decoration-danger="state == 'failed'" decoration-info="state == 'scheduled'"
+                                   decoration-warning="state == 'partial'"/>
+                            <span t-att-title="record.platform_id.value">
+                                <img t-if="record.platform_has_icon.raw_value"
+                                     t-att-src="'/web/image/medsos.platform/' + record.platform_id.raw_value + '/icon/64x64'"
+                                     alt="" style="width: 16px; height: 16px; object-fit: contain;"/>
+                                <i t-else="" t-attf-class="fa #{record.platform_icon_class.raw_value || 'fa-share-alt'}"
+                                   t-attf-style="color: #{record.platform_brand_color.raw_value || '#6c757d'};"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
         </field>
     </record>
 
@@ -142,6 +207,7 @@
                 <field name="name"/>
                 <field name="content_id"/>
                 <field name="platform_id"/>
+                <field name="caption"/>
                 <filter name="draft" string="Not Published" domain="[('state', '=', 'draft')]"/>
                 <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'scheduled')]"/>
                 <filter name="published" string="Published" domain="[('state', '=', 'published')]"/>
@@ -158,7 +224,7 @@
     <record id="action_medsos_generated" model="ir.actions.act_window">
         <field name="name">Generated Content</field>
         <field name="res_model">medsos.generated</field>
-        <field name="view_mode">list,form</field>
+        <field name="view_mode">kanban,list,form</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No generated content yet</p>
             <p>Open a source content and click "Generate Content" to create a caption for each platform.</p>

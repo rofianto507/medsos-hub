@@ -139,13 +139,14 @@ class MedsosContent(models.Model):
             rec.cover_media_id = rec.media_ids.sorted(lambda m: (m.sequence, m.id)).filtered(
                 'avatar_128')[:1]
 
-    @api.depends('post_ids.state', 'post_ids.platform_id')
+    @api.depends('post_ids.state', 'post_ids.platform_id', 'post_ids.platform_id.icon')
     def _compute_published_platforms(self):
         for rec in self:
             platforms = rec.post_ids.filtered(lambda p: p.state == 'published').platform_id
             rec.published_platforms = [{
                 'id': p.id,
                 'name': p.name,
+                'has_icon': bool(p.icon),
                 'icon_class': p.icon_class or 'fa-share-alt',
                 'color': p.brand_color or '#6c757d',
             } for p in platforms.sorted(lambda p: (p.sequence, p.id))]

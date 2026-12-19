@@ -28,7 +28,7 @@
         <field name="name">medsos.content.kanban</field>
         <field name="model">medsos.content</field>
         <field name="arch" type="xml">
-            <kanban class="o_medsos_content_kanban" default_group_by="state" group_create="false"
+            <kanban class="o_medsos_content_kanban" group_create="false"
                     quick_create="false" default_order="create_date desc, id desc">
                 <field name="state"/>
                 <field name="cover_media_id"/>
@@ -60,12 +60,19 @@
                                     <span title="Media"><i class="fa fa-picture-o me-1"/><t t-esc="record.media_count.value"/></span>
                                     <span title="Generated"><i class="fa fa-magic me-1"/><t t-esc="record.generated_count.value"/></span>
                                     <span title="Published" class="text-success"><i class="fa fa-check-circle me-1"/><t t-esc="record.published_post_count.value"/></span>
-                                    <span class="ms-auto d-flex gap-1">
-                                        <i t-foreach="record.published_platforms.raw_value or []" t-as="platform"
-                                           t-key="platform.id"
-                                           t-attf-class="fa #{platform.icon_class}"
-                                           t-att-title="platform.name"
-                                           t-attf-style="color: #{platform.color};"/>
+                                    <field name="state" widget="badge" class="ms-auto"
+                                           decoration-info="state == 'ready'" decoration-success="state == 'done'"/>
+                                    <span class="d-flex gap-1">
+                                        <t t-foreach="record.published_platforms.raw_value or []" t-as="platform"
+                                           t-key="platform.id">
+                                            <img t-if="platform.has_icon"
+                                                 t-att-src="'/web/image/medsos.platform/' + platform.id + '/icon/64x64'"
+                                                 t-att-title="platform.name" alt=""
+                                                 style="width: 16px; height: 16px; object-fit: contain;"/>
+                                            <i t-else="" t-attf-class="fa #{platform.icon_class}"
+                                               t-att-title="platform.name"
+                                               t-attf-style="color: #{platform.color};"/>
+                                        </t>
                                     </span>
                                 </div>
                             </div>

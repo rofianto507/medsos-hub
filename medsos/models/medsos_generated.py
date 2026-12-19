@@ -19,8 +19,12 @@ class MedsosGenerated(models.Model):
     content_id = fields.Many2one('medsos.content', string='Source Content', required=True,
                                  index=True, ondelete='cascade', tracking=True)
     platform_id = fields.Many2one('medsos.platform', required=True, index=True,
+                                  group_expand='_read_group_expand_platform',
                                   ondelete='restrict', tracking=True)
     platform_code = fields.Selection(related='platform_id.code', store=True)
+    platform_icon_class = fields.Char(related='platform_id.icon_class')
+    platform_has_icon = fields.Boolean(compute='_compute_platform_has_icon')
+    platform_brand_color = fields.Char(related='platform_id.brand_color')
     company_id = fields.Many2one(related='content_id.company_id', store=True)
     color = fields.Integer(related='platform_id.color')
     user_id = fields.Many2one('res.users', string='Responsible',
@@ -33,6 +37,9 @@ class MedsosGenerated(models.Model):
     caption = fields.Text()
     link_url = fields.Char('Link')
     media_ids = fields.Many2many('medsos.media', string='Media')
+    caption_preview = fields.Char('Caption', compute='_compute_caption_preview')
+    cover_media_id = fields.Many2one('medsos.media', compute='_compute_cover_media_id',
+                                     help='First media with a thumbnail, shown on the kanban card.')
     char_count = fields.Integer('Characters', compute='_compute_char_count')
     char_limit = fields.Integer(related='platform_id.max_caption_length')
     is_over_limit = fields.Boolean(compute='_compute_char_count')
@@ -81,6 +88,28 @@ class MedsosGenerated(models.Model):
             rec.total_engagement = sum(posts.mapped('engagement'))
             rates = [r for r in posts.mapped('engagement_rate') if r]
             rec.avg_engagement_rate = sum(rates) / len(rates) if rates else 0.0
+
+    @api.model
+    def _read_group_expand_platform(self, platforms, domain):
+        # one kanban column per platform, even without generated content
+        return self.env['medsos.platform'].search([])
+
+    @api.depends('platform_id.icon')
+    def _compute_platform_has_icon(self):
+        for rec in self:
+            rec.platform_has_icon = bool(rec.platform_id.icon)
+
+    @api.depends('caption')
+    def _compute_caption_preview(self):
+        for rec in self:
+            text = ' '.join((rec.caption or '').split())
+            rec.caption_preview = text[:140] + ('…' if len(text) > 140 else '')
+
+    @api.depends('media_ids.avatar_128', 'media_ids.sequence')
+    def _compute_cover_media_id(self):
+        for rec in self:
+            rec.cover_media_id = rec.media_ids.sorted(lambda m: (m.sequence, m.id)).filtered(
+                'avatar_128')[:1]
 
     @api.depends('post_type', 'platform_code')
     def _compute_post_type_label(self):
