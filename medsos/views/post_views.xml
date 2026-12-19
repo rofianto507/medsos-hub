@@ -298,39 +298,8 @@
                             </div>
                             <field name="platform_code" invisible="1"/>
                             <field name="allows_derived_metrics" invisible="1"/>
-                            <group>
-                                <group string="Visibility">
-                                    <field name="impressions" invisible="not allows_derived_metrics"/>
-                                    <field name="reach"/>
-                                    <field name="views"/>
-                                    <field name="clicks"/>
-                                </group>
-                                <group string="Interactions">
-                                    <field name="likes"/>
-                                    <field name="comments"/>
-                                    <field name="shares"/>
-                                    <field name="saves" invisible="platform_code in ('facebook', 'threads')"/>
-                                    <field name="engagement" invisible="not allows_derived_metrics"/>
-                                    <field name="engagement_rate" invisible="not allows_derived_metrics"/>
-                                    <field name="last_insight_date"/>
-                                </group>
-                            </group>
-                            <field name="insight_ids" readonly="1">
-                                <list>
-                                    <field name="date"/>
-                                    <field name="impressions" string="Impr."/>
-                                    <field name="reach"/>
-                                    <field name="views"/>
-                                    <field name="likes"/>
-                                    <field name="comments" string="Comm."/>
-                                    <field name="shares"/>
-                                    <field name="saves" string="Saves" optional="hide"/>
-                                    <field name="engagement" string="Eng."
-                                           column_invisible="not parent.allows_derived_metrics"/>
-                                    <field name="engagement_rate" string="ER %"
-                                           column_invisible="not parent.allows_derived_metrics"/>
-                                </list>
-                            </field>
+                            <field name="last_insight_date" invisible="1"/>
+                            <widget name="medsos_analytics_panel"/>
                         </page>
                         <page string="Comments" name="comments" invisible="state != 'published'">
                             <field name="supports_comments" invisible="1"/>

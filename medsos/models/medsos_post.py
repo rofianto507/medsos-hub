@@ -6,6 +6,7 @@ from markupsafe import Markup
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import format_datetime
 
 from ..services.base import MedsosApiError, MedsosPublishPending
 from ..services.llm import get_llm, parse_comment_analysis
@@ -461,6 +462,73 @@ class MedsosPost(models.Model):
                 errors += rec._video_errors()
             if errors:
                 raise UserError('%s:\n- %s' % (rec.display_name, '\n- '.join(errors)))
+
+    # ── Analytics panel ───────────────────────────────────────────────
+    def get_analytics_data(self):
+        """Data of the Insights tab (widget ``medsos_analytics_panel``)."""
+        self.ensure_one()
+        data = self._analytics_data(self.engagement_rate)
+        data['history'] = [{
+            'id': insight.id,
+            'date': format_datetime(self.env, insight.date, dt_format='short'),
+            'label': '\n'.join(format_datetime(self.env, insight.date, dt_format=f) for f in ('d MMM', 'HH:mm')),
+            'visibility': insight[data['visibility_field']],
+            **{name: insight[name] for name in INSIGHT_FIELDS},
+        } for insight in self.insight_ids.sorted(lambda i: (i.date, i.id), reverse=True)]
+        return data
+
+    def _analytics_data(self, rate):
+        """KPIs, growth per post and totals of the posts, for ``medsos_analytics_panel``.
+
+        Totals only make sense for posts whose platform allows derived metrics; a single YouTube
+        post is fine because its totals are the reported numbers themselves.
+        """
+        posts = self.sorted(lambda p: (p.published_date or p.create_date, p.id))
+        # not every platform reports views: use the first audience metric that has numbers
+        visibility = next((f for f in ('views', 'impressions', 'reach') if any(posts.mapped(f))), 'views')
+
+        def chart_date(value):
+            return fields.Datetime.to_string(fields.Datetime.context_timestamp(self, value))
+
+        def point(date, record=None):
+            return {'date': chart_date(date), **{
+                name: record[field] if record else 0
+                for name, field in (('visibility', visibility), ('engagement', 'engagement'))}}
+
+        accounts = [post.account_id for post in posts]
+        result = []
+        for post in posts:
+            published = post.published_date or post.create_date
+            published_label = format_datetime(self.env, published, dt_format='short')
+            name = post.account_id.display_name
+            result.append({
+                'id': post.id,
+                'account': name,
+                # the same account can have published this content twice
+                'label': f'{name} ({published_label})' if accounts.count(post.account_id) > 1 else name,
+                'published': published_label,
+                'visibility': post[visibility],
+                'likes': post.likes,
+                'comments': post.comments,
+                'engagement': post.engagement,
+                'rate': post.engagement_rate,
+                'trend': [point(published)] + [
+                    point(insight.date, insight)
+                    for insight in post.insight_ids.sorted(lambda i: (i.date, i.id))
+                    if insight.date >= published],
+            })
+        updates = [date for date in posts.mapped('last_insight_date') if date]
+        return {
+            'derived': all(posts.mapped('allows_derived_metrics')),
+            'has_saves': not all(code in ('facebook', 'threads') for code in posts.mapped('platform_code')),
+            'visibility_field': visibility,
+            'totals': {name: sum(posts.mapped(name)) for name in (
+                'views', 'impressions', 'reach', 'likes', 'comments', 'shares', 'saves', 'clicks', 'engagement')},
+            'rate': rate,
+            'last_update': format_datetime(self.env, max(updates), dt_format='short') if updates else False,
+            'posts': result,
+            'history': False,
+        }
 
     # ── Actions ───────────────────────────────────────────────────────
     def action_schedule(self):

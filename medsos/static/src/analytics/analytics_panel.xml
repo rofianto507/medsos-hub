@@ -2,7 +2,13 @@
 <templates xml:space="preserve">
     <t t-name="medsos.AnalyticsPanel">
         <div class="o_medsos_analytics" t-ref="root">
-            <t t-if="state.data and state.data.posts.length">
+            <div t-if="state.data and state.data.history and !state.data.history.length"
+                 class="text-center text-muted py-5">
+                <i class="fa fa-bar-chart fa-3x mb-3"/>
+                <p>No insights yet. Click "Fetch Insights" to read the numbers from the platform.</p>
+            </div>
+            <t t-elif="state.data and state.data.history" t-call="medsos.PostInsights"/>
+            <t t-elif="state.data and state.data.posts.length">
                 <div class="o_medsos_an_kpis">
                     <div t-foreach="kpis" t-as="kpi" t-key="kpi.key" class="o_medsos_an_kpi">
                         <div class="o_medsos_an_icon"
@@ -21,15 +27,7 @@
                     <div class="o_medsos_an_card o_medsos_an_trend">
                         <div class="o_medsos_an_head">
                             <span>Growth Since Publishing</span>
-                            <div class="btn-group btn-group-sm">
-                                <button type="button" class="btn btn-secondary"
-                                        t-att-class="{ active: state.metric === 'visibility' }"
-                                        t-on-click="() => state.metric = 'visibility'"
-                                        t-esc="visibilityLabel"/>
-                                <button type="button" class="btn btn-secondary"
-                                        t-att-class="{ active: state.metric === 'engagement' }"
-                                        t-on-click="() => state.metric = 'engagement'">Engagement</button>
-                            </div>
+                            <t t-call="medsos.AnalyticsSwitch"/>
                         </div>
                         <div class="o_medsos_an_chart" t-ref="chartTrend"/>
                     </div>
@@ -89,6 +87,114 @@
                     </div>
                 </div>
             </t>
+        </div>
+    </t>
+
+    <t t-name="medsos.AnalyticsSwitch">
+        <div class="btn-group btn-group-sm">
+            <button t-foreach="metrics" t-as="item" t-key="item.key"
+                    type="button" class="btn btn-secondary"
+                    t-att-class="{ active: item.key === metric.key }"
+                    t-on-click="() => state.metric = item.key"
+                    t-esc="item.label"/>
+        </div>
+    </t>
+
+    <!-- Insights tab of a post: a coloured panel with the numbers, then what every fetch returned -->
+    <t t-name="medsos.PostInsights">
+        <div class="o_medsos_an_row">
+            <div class="o_medsos_an_hero">
+                <div class="o_medsos_an_hero_label">
+                    <i class="fa fa-eye me-2"/><t t-esc="visibilityLabel"/>
+                </div>
+                <div class="o_medsos_an_hero_value" t-esc="int(history[0].visibility)"/>
+                <div class="o_medsos_an_hero_delta">
+                    <t t-if="history[0].visibilityDelta">
+                        <b t-esc="history[0].visibilityDelta"/> <span>since the previous fetch</span>
+                    </t>
+                </div>
+                <div class="o_medsos_an_hero_stats">
+                    <div t-foreach="stats" t-as="stat" t-key="stat.key">
+                        <span t-esc="stat.label"/>
+                        <b t-esc="stat.value"/>
+                    </div>
+                </div>
+            </div>
+            <div class="o_medsos_an_card o_medsos_an_trend">
+                <div class="o_medsos_an_head">
+                    <span>Numbers at Each Fetch</span>
+                    <t t-call="medsos.AnalyticsSwitch"/>
+                </div>
+                <div class="o_medsos_an_chart" t-ref="chartTrend"/>
+            </div>
+        </div>
+
+        <div t-if="state.data.derived" class="o_medsos_an_card">
+            <div class="o_medsos_an_head"><span>Interactions</span></div>
+            <div class="o_medsos_an_bars">
+                <t t-foreach="split" t-as="item" t-key="item.key">
+                    <span t-esc="item.label"/>
+                    <div><span t-att-style="splitWidth(item)"/></div>
+                    <b t-esc="int(item.value)"/>
+                </t>
+            </div>
+        </div>
+
+        <div class="o_medsos_an_card">
+            <div class="o_medsos_an_head">
+                <span>Insight History</span>
+                <small class="text-muted fw-normal">
+                    <span>Last update:</span> <t t-esc="state.data.last_update"/>
+                </small>
+            </div>
+            <div class="o_medsos_an_scroll">
+                    <table class="o_medsos_an_table o_medsos_an_history">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th class="text-end" t-esc="visibilityLabel"/>
+                                <t t-if="state.data.derived">
+                                    <th t-if="state.data.totals.reach and state.data.visibility_field !== 'reach'"
+                                        class="text-end">Reach</th>
+                                    <th t-if="state.data.totals.clicks" class="text-end">Clicks</th>
+                                </t>
+                                <th class="text-end">Likes</th>
+                                <th class="text-end">Comments</th>
+                                <t t-if="state.data.derived">
+                                    <th class="text-end">Shares</th>
+                                    <th t-if="state.data.has_saves" class="text-end">Saves</th>
+                                    <th class="text-end">Engagement</th>
+                                    <th class="text-end">ER</th>
+                                </t>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="history" t-as="row" t-key="row.id">
+                                <td class="text-nowrap" t-esc="row.date"/>
+                                <td class="text-end text-nowrap">
+                                    <small class="o_medsos_an_delta" t-esc="row.visibilityDelta"/>
+                                    <b t-esc="int(row.visibility)"/>
+                                </td>
+                                <t t-if="state.data.derived">
+                                    <td t-if="state.data.totals.reach and state.data.visibility_field !== 'reach'"
+                                        class="text-end" t-esc="int(row.reach)"/>
+                                    <td t-if="state.data.totals.clicks" class="text-end" t-esc="int(row.clicks)"/>
+                                </t>
+                                <td class="text-end" t-esc="int(row.likes)"/>
+                                <td class="text-end" t-esc="int(row.comments)"/>
+                                <t t-if="state.data.derived">
+                                    <td class="text-end" t-esc="int(row.shares)"/>
+                                    <td t-if="state.data.has_saves" class="text-end" t-esc="int(row.saves)"/>
+                                    <td class="text-end text-nowrap">
+                                        <small class="o_medsos_an_delta" t-esc="row.engagementDelta"/>
+                                        <b t-esc="int(row.engagement)"/>
+                                    </td>
+                                    <td class="text-end" t-esc="row.visibility ? rate(row.engagement_rate) : '—'"/>
+                                </t>
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
         </div>
     </t>
 </templates>

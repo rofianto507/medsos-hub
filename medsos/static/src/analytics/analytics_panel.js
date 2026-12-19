@@ -2,6 +2,7 @@ import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { loadJS } from "@web/core/assets";
 import { _t } from "@web/core/l10n/translation";
+import { useRecordObserver } from "@web/model/relational_model/utils";
 import { formatFloat, formatInteger } from "@web/views/fields/formatters";
 import { standardWidgetProps } from "@web/views/widgets/standard_widget_props";
 import {
@@ -10,7 +11,6 @@ import {
     onPatched,
     onWillStart,
     onWillUnmount,
-    onWillUpdateProps,
     useRef,
     useState,
 } from "@odoo/owl";
@@ -24,9 +24,10 @@ const TOOLTIP = {
 };
 
 /**
- * Analytics tab of a generated content: KPIs, growth of every published post, split of the
- * interactions and a table of the posts. Data comes from medsos.generated.get_analytics_data;
- * ECharts is loaded only when the tab is opened.
+ * Analytics tab of a generated content (compares its posts) and Insights tab of a post (what
+ * every fetch returned). The two layouts differ on purpose, see the templates.
+ * Data comes from get_analytics_data of the model; ECharts is loaded only when the tab is opened.
+ * YouTube does not allow derived metrics: only the numbers it reports are shown.
  */
 export class MedsosAnalyticsPanel extends Component {
     static template = "medsos.AnalyticsPanel";
@@ -40,13 +41,11 @@ export class MedsosAnalyticsPanel extends Component {
         this.refs = { trend: useRef("chartTrend"), split: useRef("chartSplit") };
         this.charts = {};
 
-        onWillStart(() =>
-            Promise.all([
-                loadJS("/medsos/static/lib/echarts/echarts.min.js"),
-                this.loadData(this.props.record.resId),
-            ])
+        onWillStart(() => loadJS("/medsos/static/lib/echarts/echarts.min.js"));
+        // also reloads after Fetch Insights and when the pager changes the record
+        useRecordObserver((record) =>
+            this.loadData(record.resModel, record.resId, record.data.last_insight_date)
         );
-        onWillUpdateProps((nextProps) => this.loadData(nextProps.record.resId));
         onMounted(() => {
             this.renderCharts();
             this.resizeObserver = new ResizeObserver(() =>
@@ -61,9 +60,9 @@ export class MedsosAnalyticsPanel extends Component {
         });
     }
 
-    async loadData(resId) {
+    async loadData(resModel, resId) {
         this.state.data = resId
-            ? await this.orm.call("medsos.generated", "get_analytics_data", [[resId]])
+            ? await this.orm.call(resModel, "get_analytics_data", [[resId]])
             : null;
     }
 
@@ -94,10 +93,7 @@ export class MedsosAnalyticsPanel extends Component {
                 color: "#71639e",
                 background: "#f0eff5",
                 value: this.int(totals[field]),
-                sub:
-                    posts.length > 1
-                        ? _t("from %s posts", posts.length)
-                        : _t("from 1 post"),
+                sub: posts.length > 1 ? _t("from %s posts", posts.length) : _t("from 1 post"),
             },
         ];
         if (field !== "reach") {
@@ -135,18 +131,74 @@ export class MedsosAnalyticsPanel extends Component {
         return cards;
     }
 
+    /** Numbers of the coloured panel of a post, under the main one. */
+    get stats() {
+        const { derived, totals, rate, visibility_field: field } = this.state.data;
+        if (!derived) {
+            return [
+                { key: "likes", label: _t("Likes"), value: this.int(totals.likes) },
+                { key: "comments", label: _t("Comments"), value: this.int(totals.comments) },
+            ];
+        }
+        const stats = [
+            { key: "rate", label: _t("Engagement Rate"), value: totals[field] ? this.rate(rate) : "—" },
+            { key: "engagement", label: _t("Engagement"), value: this.int(totals.engagement) },
+            { key: "clicks", label: _t("Clicks"), value: this.int(totals.clicks) },
+        ];
+        if (field !== "reach") {
+            const reported = totals.reach > 0 || !totals[field];
+            stats.push({
+                key: "reach",
+                label: _t("Reach"),
+                value: reported ? this.int(totals.reach) : _t("not reported"),
+            });
+        }
+        return stats;
+    }
+
+    /** Metrics of the chart switch. */
+    get metrics() {
+        return [
+            { key: "visibility", label: this.visibilityLabel },
+            this.state.data.derived
+                ? { key: "engagement", label: _t("Engagement") }
+                : { key: "likes", label: _t("Likes") },
+        ];
+    }
+
+    get metric() {
+        return this.metrics.find((m) => m.key === this.state.metric) || this.metrics[0];
+    }
+
+    /** Snapshots, newest first, with the change since the previous one. */
+    get history() {
+        const { derived, history } = this.state.data;
+        return history.map((row, index) => {
+            const previous = derived && history[index + 1];
+            const delta = (key) => {
+                const change = previous ? row[key] - previous[key] : 0;
+                return change ? (change > 0 ? `+${this.int(change)}` : this.int(change)) : "";
+            };
+            return { ...row, visibilityDelta: delta("visibility"), engagementDelta: delta("engagement") };
+        });
+    }
+
     get split() {
-        const { totals } = this.state.data;
+        const { has_saves: hasSaves, totals } = this.state.data;
         return [
             { key: "likes", label: _t("Likes"), value: totals.likes, color: COLORS[0] },
             { key: "comments", label: _t("Comments"), value: totals.comments, color: COLORS[1] },
             { key: "shares", label: _t("Shares"), value: totals.shares, color: COLORS[2] },
             { key: "saves", label: _t("Saves"), value: totals.saves, color: COLORS[3] },
-        ];
+        ].filter((item) => item.key !== "saves" || hasSaves);
     }
 
     get hasInteractions() {
         return this.split.some((item) => item.value);
+    }
+
+    splitWidth(item) {
+        return `width: ${(item.value / Math.max(...this.split.map((i) => i.value), 1)) * 100}%; background: ${item.color};`;
     }
 
     barWidth(post) {
@@ -178,10 +230,54 @@ export class MedsosAnalyticsPanel extends Component {
     }
 
     renderCharts() {
-        this.renderTrend();
-        this.renderSplit();
+        if (this.state.data?.history) {
+            this.renderFetches();
+        } else {
+            this.renderTrend();
+            this.renderSplit();
+        }
     }
 
+    /** Post: one column per fetch. */
+    renderFetches() {
+        const chart = this._chart("trend");
+        if (!chart) {
+            return;
+        }
+        const rows = [...this.state.data.history].reverse();
+        chart.setOption(
+            {
+                tooltip: { ...TOOLTIP, trigger: "axis", axisPointer: { type: "shadow" } },
+                grid: { left: 8, right: 8, top: 24, bottom: 4, containLabel: true },
+                xAxis: {
+                    type: "category",
+                    data: rows.map((row) => row.label),
+                    axisLine: { lineStyle: { color: "#e5e7eb" } },
+                    axisTick: { show: false },
+                    axisLabel: { color: MUTED, fontSize: 11, lineHeight: 15 },
+                },
+                yAxis: {
+                    type: "value",
+                    minInterval: 1,
+                    axisLabel: { color: MUTED, fontSize: 11 },
+                    splitLine: { lineStyle: { color: "#f3f4f6" } },
+                },
+                series: [
+                    {
+                        name: this.metric.label,
+                        type: "bar",
+                        data: rows.map((row) => row[this.metric.key]),
+                        barMaxWidth: 44,
+                        itemStyle: { color: "#0d9488", borderRadius: [4, 4, 0, 0] },
+                        label: { show: rows.length <= 12, position: "top", color: "#1f2937", fontWeight: 600 },
+                    },
+                ],
+            },
+            true
+        );
+    }
+
+    /** Generated content: one line per post. */
     renderTrend() {
         const chart = this._chart("trend");
         if (!chart) {
@@ -220,7 +316,7 @@ export class MedsosAnalyticsPanel extends Component {
                 series: posts.map((post) => ({
                     name: post.label,
                     type: "line",
-                    data: post.trend.map((point) => [point.date, point[this.state.metric]]),
+                    data: post.trend.map((point) => [point.date, point[this.metric.key]]),
                     symbolSize: 7,
                     lineStyle: { width: 2 },
                     areaStyle: single ? { opacity: 0.12 } : undefined,

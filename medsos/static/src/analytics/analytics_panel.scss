@@ -1,4 +1,4 @@
-// Analytics tab of a generated content (same look as the KPI dashboard).
+// Analytics tab of a generated content and Insights tab of a post (same look as the KPI dashboard).
 .o_widget_medsos_analytics_panel { display: block; width: 100%; }
 
 .o_medsos_analytics {
@@ -73,7 +73,7 @@
     }
     .o_medsos_an_dot { width: 8px; height: 8px; border-radius: 50%; }
 
-    .o_medsos_an_scroll { overflow-x: auto; }
+    .o_medsos_an_scroll { overflow: auto; max-height: 360px; }
     .o_medsos_an_table {
         width: 100%;
         font-size: 13px;
@@ -82,6 +82,44 @@
         tbody tr { cursor: pointer; &:hover { background: #f9fafb; } }
         tbody tr:last-child td { border-bottom: 0; }
     }
+    // Insights tab of a post
+    .o_medsos_an_hero {
+        flex: 1 1 220px;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        border-radius: 8px;
+        background: #5b4e86;
+        color: #fff;
+    }
+    .o_medsos_an_hero_label { font-size: 13px; font-weight: 500; }
+    .o_medsos_an_hero_value { font-size: 52px; font-weight: 700; line-height: 1.15; }
+    .o_medsos_an_hero_delta { min-height: 20px; font-size: 12px; color: #e4dff2; }
+    .o_medsos_an_hero_stats {
+        margin-top: auto;
+        padding-top: 16px;
+        > div {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 13px;
+        }
+    }
+    .o_medsos_an_bars {
+        display: grid;
+        grid-template-columns: max-content 1fr max-content;
+        align-items: center;
+        gap: 12px 14px;
+        font-size: 13px;
+        > div { height: 14px; border-radius: 4px; background: #f3f4f6; overflow: hidden; }
+        > div > span { display: block; height: 100%; border-radius: 4px; }
+    }
+    .o_medsos_an_history {
+        thead th { position: sticky; top: 0; background: #fff; }
+        tbody tr { cursor: default; }
+    }
+    .o_medsos_an_delta { margin-right: 4px; color: $muted; }
     .o_medsos_an_barcol { min-width: 130px; }
     .o_medsos_an_bar {
         display: flex;

@@ -112,7 +112,7 @@ msgid "AI Creativity"
 msgstr "Kreativitas AI"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_info model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__ai_model model:ir.model.fields,field_description:medsos.field_medsos_generated__ai_model model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_anthropic model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_gemini model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_openai model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_info model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__ai_model model:ir.model.fields,field_description:medsos.field_medsos_generated__ai_model model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__ai_info model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_anthropic model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_gemini model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_openai model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "AI Model"
 msgstr "Model AI"
 
@@ -152,7 +152,8 @@ msgid "Access Token"
 msgstr "Access Token"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__account_id model:ir.model.fields,field_description:medsos.field_medsos_post__account_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__account_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__account_id model:ir.model.fields,field_description:medsos.field_medsos_post__account_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__account_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__account_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Account"
 msgstr "Akun"
 
@@ -317,12 +318,12 @@ msgid "Business Account"
 msgstr "Akun Bisnis"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__cta
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__cta model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__cta
 msgid "Call to Action"
 msgstr "Call to Action"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Cancel"
 msgstr "Batal"
 
@@ -332,7 +333,7 @@ msgid "Cancelled"
 msgstr "Dibatalkan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__caption model:ir.model.fields,field_description:medsos.field_medsos_generated__caption model:ir.model.fields,field_description:medsos.field_medsos_post__caption
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__caption model:ir.model.fields,field_description:medsos.field_medsos_generated__caption model:ir.model.fields,field_description:medsos.field_medsos_generated__caption_preview model:ir.model.fields,field_description:medsos.field_medsos_post__caption model:ir.model.fields,field_description:medsos.field_medsos_post__caption_preview
 msgid "Caption"
 msgstr "Caption"
 
@@ -415,7 +416,8 @@ msgid "Clickable Link in Caption"
 msgstr "Link Bisa Diklik di Caption"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__clicks model:ir.model.fields,field_description:medsos.field_medsos_post_insight__clicks
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__clicks model:ir.model.fields,field_description:medsos.field_medsos_post_insight__clicks
 msgid "Clicks"
 msgstr "Klik"
 
@@ -430,13 +432,14 @@ msgid "Color Index"
 msgstr "Indeks Warna"
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__comments model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: code:addons/medsos/models/medsos_post.py:0 code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__comments model:ir.model.fields,field_description:medsos.field_medsos_post_insight__comments model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Comments"
 msgstr "Komentar"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id model:ir.model.fields,field_description:medsos.field_medsos_content__company_id model:ir.model.fields,field_description:medsos.field_medsos_content_category__company_id model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id model:ir.model.fields,field_description:medsos.field_medsos_hashtag__company_id model:ir.model.fields,field_description:medsos.field_medsos_media__company_id model:ir.model.fields,field_description:medsos.field_medsos_post__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_log__company_id model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__company_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id model:ir.model.fields,field_description:medsos.field_medsos_brand__company_id model:ir.model.fields,field_description:medsos.field_medsos_content__company_id model:ir.model.fields,field_description:medsos.field_medsos_content_category__company_id model:ir.model.fields,field_description:medsos.field_medsos_generated__company_id model:ir.model.fields,field_description:medsos.field_medsos_hashtag__company_id model:ir.model.fields,field_description:medsos.field_medsos_media__company_id model:ir.model.fields,field_description:medsos.field_medsos_post__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__company_id model:ir.model.fields,field_description:medsos.field_medsos_post_log__company_id model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__company_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Company"
 msgstr "Perusahaan"
 
@@ -473,7 +476,7 @@ msgid "Container / Publish ID"
 msgstr "ID Container / Publish"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__content_id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__content_id model:ir.model.fields,field_description:medsos.field_medsos_media__content_id model:ir.ui.menu,name:medsos.menu_medsos_content_root model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__content_id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__content_id model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__content_id model:ir.model.fields,field_description:medsos.field_medsos_media__content_id model:ir.ui.menu,name:medsos.menu_medsos_content_root model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Content"
 msgstr "Konten"
 
@@ -523,12 +526,12 @@ msgid "Created On"
 msgstr "Dibuat Pada"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generated__create_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_uid model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid model:ir.model.fields,field_description:medsos.field_medsos_brand__create_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content__create_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_uid model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_uid model:ir.model.fields,field_description:medsos.field_medsos_generated__create_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_uid model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__create_uid model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_uid
 msgid "Created by"
 msgstr "Dibuat oleh"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date model:ir.model.fields,field_description:medsos.field_medsos_content__create_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_date model:ir.model.fields,field_description:medsos.field_medsos_generated__create_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_date model:ir.model.fields,field_description:medsos.field_medsos_media__create_date model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date model:ir.model.fields,field_description:medsos.field_medsos_post__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date model:ir.model.fields,field_description:medsos.field_medsos_brand__create_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date model:ir.model.fields,field_description:medsos.field_medsos_content__create_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__create_date model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__create_date model:ir.model.fields,field_description:medsos.field_medsos_generated__create_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_date model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__create_date model:ir.model.fields,field_description:medsos.field_medsos_media__create_date model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date model:ir.model.fields,field_description:medsos.field_medsos_post__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_date
 msgid "Created on"
 msgstr "Dibuat pada"
 
@@ -543,7 +546,8 @@ msgid "Credentials"
 msgstr "Kredensial"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date model:ir.model.fields,field_description:medsos.field_medsos_post_log__date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__display_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date model:ir.model.fields,field_description:medsos.field_medsos_post_log__date model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
 msgstr "Tanggal"
 
@@ -575,7 +579,7 @@ msgid "Disabled"
 msgstr "Nonaktif"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name model:ir.model.fields,field_description:medsos.field_medsos_company_guard__display_name model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__display_name model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name model:ir.model.fields,field_description:medsos.field_medsos_content__display_name model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name model:ir.model.fields,field_description:medsos.field_medsos_dashboard__display_name model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name model:ir.model.fields,field_description:medsos.field_medsos_generated__display_name model:ir.model.fields,field_description:medsos.field_medsos_hashtag__display_name model:ir.model.fields,field_description:medsos.field_medsos_media__display_name model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name model:ir.model.fields,field_description:medsos.field_medsos_post__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_comment__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name model:ir.model.fields,field_description:medsos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name model:ir.model.fields,field_description:medsos.field_medsos_brand__display_name model:ir.model.fields,field_description:medsos.field_medsos_company_guard__display_name model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__display_name model:ir.model.fields,field_description:medsos.field_medsos_content__display_name model:ir.model.fields,field_description:medsos.field_medsos_content_category__display_name model:ir.model.fields,field_description:medsos.field_medsos_dashboard__display_name model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__display_name model:ir.model.fields,field_description:medsos.field_medsos_generated__display_name model:ir.model.fields,field_description:medsos.field_medsos_hashtag__display_name model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_media__display_name model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name model:ir.model.fields,field_description:medsos.field_medsos_post__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_comment__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__display_name model:ir.model.fields,field_description:medsos.field_res_config_settings__display_name
 msgid "Display Name"
 msgstr "Nama Tampilan"
 
@@ -602,7 +606,7 @@ msgstr "Endpoint"
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__engagement model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__engagement model:ir.model.fields,field_description:medsos.field_medsos_post_insight__engagement model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Engagement"
 msgstr "Engagement"
 
@@ -632,7 +636,7 @@ msgid "Expiring Soon"
 msgstr "Segera Kedaluwarsa"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__instruction
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__instruction model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__instruction
 msgid "Extra Instructions"
 msgstr "Instruksi Tambahan"
 
@@ -747,7 +751,7 @@ msgid "Generate Preview"
 msgstr "Generate Preview"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__generated_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__generated_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list
 msgid "Generated"
 msgstr "Hasil Generate"
 
@@ -803,7 +807,7 @@ msgid "Humorous"
 msgstr "Humoris"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__id model:ir.model.fields,field_description:medsos.field_medsos_company_guard__id model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__id model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id model:ir.model.fields,field_description:medsos.field_medsos_content__id model:ir.model.fields,field_description:medsos.field_medsos_content_category__id model:ir.model.fields,field_description:medsos.field_medsos_dashboard__id model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id model:ir.model.fields,field_description:medsos.field_medsos_generated__id model:ir.model.fields,field_description:medsos.field_medsos_hashtag__id model:ir.model.fields,field_description:medsos.field_medsos_media__id model:ir.model.fields,field_description:medsos.field_medsos_platform__id model:ir.model.fields,field_description:medsos.field_medsos_post__id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id model:ir.model.fields,field_description:medsos.field_medsos_post_log__id model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id model:ir.model.fields,field_description:medsos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__id model:ir.model.fields,field_description:medsos.field_medsos_brand__id model:ir.model.fields,field_description:medsos.field_medsos_company_guard__id model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__id model:ir.model.fields,field_description:medsos.field_medsos_content__id model:ir.model.fields,field_description:medsos.field_medsos_content_category__id model:ir.model.fields,field_description:medsos.field_medsos_dashboard__id model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__id model:ir.model.fields,field_description:medsos.field_medsos_generated__id model:ir.model.fields,field_description:medsos.field_medsos_hashtag__id model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_media__id model:ir.model.fields,field_description:medsos.field_medsos_platform__id model:ir.model.fields,field_description:medsos.field_medsos_post__id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id model:ir.model.fields,field_description:medsos.field_medsos_post_log__id model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__id model:ir.model.fields,field_description:medsos.field_res_config_settings__id
 msgid "ID"
 msgstr ""
 
@@ -833,7 +837,8 @@ msgid "Image"
 msgstr "Gambar"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__impressions model:ir.model.fields,field_description:medsos.field_medsos_post_insight__impressions
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 model:ir.model.fields,field_description:medsos.field_medsos_post__impressions model:ir.model.fields,field_description:medsos.field_medsos_post_insight__impressions
 msgid "Impressions"
 msgstr "Impresi"
 
@@ -863,7 +868,8 @@ msgid "Insight Analysis"
 msgstr "Analisis Insight"
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_post_insight model:ir.model.fields,field_description:medsos.field_medsos_post__insight_ids model:ir.ui.menu,name:medsos.menu_medsos_insight
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.actions.act_window,name:medsos.action_medsos_post_insight model:ir.model.fields,field_description:medsos.field_medsos_post__insight_ids model:ir.ui.menu,name:medsos.menu_medsos_insight
 msgid "Insight History"
 msgstr "Riwayat Insight"
 
@@ -900,7 +906,8 @@ msgid "Instructions given to the AI that describe the style of this platform. Le
 msgstr "Instruksi untuk AI yang menjelaskan gaya platform ini. Kosongkan untuk memakai prompt bawaan."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
 msgid "Interactions"
 msgstr "Interaksi"
 
@@ -945,12 +952,12 @@ msgid "Last Sync"
 msgstr "Sinkron Terakhir"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generated__write_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_uid model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid model:ir.model.fields,field_description:medsos.field_medsos_brand__write_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content__write_uid model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_uid model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_uid model:ir.model.fields,field_description:medsos.field_medsos_generated__write_uid model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_uid model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__write_uid model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_uid
 msgid "Last Updated by"
 msgstr "Terakhir Diperbarui oleh"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date model:ir.model.fields,field_description:medsos.field_medsos_content__write_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_date model:ir.model.fields,field_description:medsos.field_medsos_generated__write_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_date model:ir.model.fields,field_description:medsos.field_medsos_media__write_date model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date model:ir.model.fields,field_description:medsos.field_medsos_post__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date model:ir.model.fields,field_description:medsos.field_medsos_brand__write_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date model:ir.model.fields,field_description:medsos.field_medsos_content__write_date model:ir.model.fields,field_description:medsos.field_medsos_content_category__write_date model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__write_date model:ir.model.fields,field_description:medsos.field_medsos_generated__write_date model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_date model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__write_date model:ir.model.fields,field_description:medsos.field_medsos_media__write_date model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date model:ir.model.fields,field_description:medsos.field_medsos_post__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
 msgid "Last Updated on"
 msgstr "Terakhir Diperbarui pada"
 
@@ -960,7 +967,8 @@ msgid "Leave empty to use the hashtag on every platform."
 msgstr "Kosongkan agar hashtag dipakai di semua platform."
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__likes model:ir.model.fields,field_description:medsos.field_medsos_post_comment__like_count model:ir.model.fields,field_description:medsos.field_medsos_post_insight__likes model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Likes"
 msgstr "Suka"
 
@@ -970,7 +978,7 @@ msgid "Limits"
 msgstr "Batasan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generated__link_url model:ir.model.fields,field_description:medsos.field_medsos_post__link_url model:ir.model.fields,field_description:medsos.field_medsos_post_comment__permalink_url
+#: model:ir.model.fields,field_description:medsos.field_medsos_generated__link_url model:ir.model.fields,field_description:medsos.field_medsos_post__link_url model:ir.model.fields,field_description:medsos.field_medsos_post_comment__permalink_url model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Link"
 msgstr "Link"
 
@@ -1042,7 +1050,8 @@ msgid "Delete the media \"%s\"? It is removed from this content when you save it
 msgstr "Hapus media \"%s\"? Media dihapus dari konten ini saat Anda menyimpannya."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.js:0 model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
 msgid "Delete"
 msgstr "Hapus"
 
@@ -1057,7 +1066,8 @@ msgid "No media yet. Add an image or a video: Instagram, TikTok and YouTube cann
 msgstr "Belum ada media. Tambahkan gambar atau video: Instagram, TikTok, dan YouTube tidak bisa memublikasikan tanpa media."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__media_mode model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generated__media_ids model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
+#. odoo-python
+#: code:addons/medsos/models/medsos_content.py:0 model:ir.model.fields,field_description:medsos.field_medsos_content__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__media_mode model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__media_ids model:ir.model.fields,field_description:medsos.field_medsos_generated__media_ids model:ir.model.fields,field_description:medsos.field_medsos_post__media_ids model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_media_form
 msgid "Media"
 msgstr "Media"
 
@@ -1442,7 +1452,7 @@ msgid "Posts"
 msgstr "Postingan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128 model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__preview model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__preview model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128 model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Preview"
 msgstr "Preview"
 
@@ -1473,7 +1483,8 @@ msgid "Publish this post to the platform now?"
 msgstr "Publikasikan postingan ini ke platform sekarang?"
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields.selection,name:medsos.selection__medsos_generated__state__published model:ir.model.fields.selection,name:medsos.selection__medsos_post__state__published model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
 msgid "Published"
 msgstr "Terpublikasi"
 
@@ -1545,7 +1556,7 @@ msgstr "Respons Mentah"
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__reach model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__reach model:ir.model.fields,field_description:medsos.field_medsos_post_insight__reach model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Reach"
 msgstr "Jangkauan"
 
@@ -1686,7 +1697,8 @@ msgid "Set the scheduled date of \"%s\" first."
 msgstr "Isi tanggal jadwal \"%s\" terlebih dahulu."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__shares model:ir.model.fields,field_description:medsos.field_medsos_post_insight__shares model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__shares model:ir.model.fields,field_description:medsos.field_medsos_post_insight__shares model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "Shares"
 msgstr "Dibagikan"
 
@@ -1721,7 +1733,7 @@ msgid "Social Media Post"
 msgstr "Postingan Media Sosial"
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_content model:ir.model.fields,field_description:medsos.field_medsos_generated__content_id model:ir.model.fields,field_description:medsos.field_medsos_post__content_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__content_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__content_id
+#: model:ir.model,name:medsos.model_medsos_content model:ir.model.fields,field_description:medsos.field_medsos_generated__content_id model:ir.model.fields,field_description:medsos.field_medsos_post__content_id model:ir.model.fields,field_description:medsos.field_medsos_post_comment__content_id model:ir.model.fields,field_description:medsos.field_medsos_post_insight__content_id model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Source Content"
 msgstr "Konten Sumber"
 
@@ -1779,7 +1791,8 @@ msgid "Stored as a system parameter. Source content is sent to this provider whe
 msgstr "Disimpan sebagai parameter sistem. Konten sumber dikirim ke penyedia ini saat Anda generate konten."
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/choice_buttons.js:0 model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__story model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__story
 msgid "Story"
 msgstr "Story"
 
@@ -1967,7 +1980,7 @@ msgid "Valid"
 msgstr "Valid"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__variant_no model:ir.model.fields,field_description:medsos.field_medsos_generated__variant_no
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__variant_no model:ir.model.fields,field_description:medsos.field_medsos_generated__variant_no model:ir.model.fields,field_description:medsos.field_medsos_post__variant_no
 msgid "Variant"
 msgstr "Varian"
 
@@ -1977,6 +1990,7 @@ msgid "Variants per Platform"
 msgstr "Varian per Platform"
 
 #. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_platform__support_video model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard_line__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_generated__post_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__video model:ir.model.fields.selection,name:medsos.selection__medsos_post__post_type__video
 msgid "Video"
 msgstr "Video"
@@ -1987,12 +2001,13 @@ msgid "Video duration in seconds."
 msgstr "Durasi video dalam detik."
 
 #. module: medsos
-#: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__views model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_post__views model:ir.model.fields,field_description:medsos.field_medsos_post_insight__views model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_kanban model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_kanban
 msgid "Views"
 msgstr "Tayangan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_post__youtube_privacy model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__youtube_privacy
 msgid "Visibility"
 msgstr "Visibilitas"
 
@@ -2499,7 +2514,7 @@ msgstr "dipilih"
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
+#: code:addons/medsos/wizard/generate_wizard.py:0 code:addons/medsos/wizard/image_wizard.py:0
 msgid "Not configured (Settings > Medsos)"
 msgstr "Belum diatur (Pengaturan > Medsos)"
 
@@ -2509,7 +2524,7 @@ msgid "Provider and model from Settings > Medsos that will write the captions."
 msgstr "Penyedia dan model dari Pengaturan > Medsos yang akan menulis caption."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_list
 msgid "ER %"
 msgstr "ER %"
 
@@ -2521,7 +2536,7 @@ msgid ""
 msgstr "Tinjau caption tiap platform pada tab masing-masing. Klik kartu untuk mengedit, dan matikan yang tidak ingin disimpan."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,field_description:medsos.field_medsos_platform__brand_color
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_brand_color model:ir.model.fields,field_description:medsos.field_medsos_platform__brand_color model:ir.model.fields,field_description:medsos.field_medsos_post__platform_brand_color
 msgid "Brand Color"
 msgstr "Warna Merek"
 
@@ -2531,7 +2546,7 @@ msgid "Followers Display"
 msgstr "Tampilan Followers"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,help:medsos.field_medsos_platform__icon_class
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,help:medsos.field_medsos_generated__platform_icon_class model:ir.model.fields,help:medsos.field_medsos_platform__icon_class model:ir.model.fields,help:medsos.field_medsos_post__platform_icon_class
 msgid "Font Awesome icon shown on account cards without a photo, e.g. fa-youtube-play."
 msgstr "Ikon Font Awesome yang tampil di kartu akun tanpa foto, mis. fa-youtube-play."
 
@@ -2541,12 +2556,12 @@ msgid "Generate a token with the permissions this account needs."
 msgstr "Buat token dengan izin yang dibutuhkan akun ini."
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,help:medsos.field_medsos_platform__brand_color
+#: model:ir.model.fields,help:medsos.field_medsos_account__platform_brand_color model:ir.model.fields,help:medsos.field_medsos_generated__platform_brand_color model:ir.model.fields,help:medsos.field_medsos_platform__brand_color model:ir.model.fields,help:medsos.field_medsos_post__platform_brand_color
 msgid "Hex color of the platform, e.g. #1877F2."
 msgstr "Warna hex platform, mis. #1877F2."
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,field_description:medsos.field_medsos_platform__icon_class
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_icon_class model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_icon_class model:ir.model.fields,field_description:medsos.field_medsos_platform__icon_class model:ir.model.fields,field_description:medsos.field_medsos_post__platform_icon_class
 msgid "Icon Class"
 msgstr "Kelas Ikon"
 
@@ -2626,7 +2641,7 @@ msgid "Token expires in %s day(s)"
 msgstr "Token berakhir dalam %s hari"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_has_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_has_icon model:ir.model.fields,field_description:medsos.field_medsos_generated__platform_has_icon model:ir.model.fields,field_description:medsos.field_medsos_post__platform_has_icon
 msgid "Platform Has Icon"
 msgstr "Platform Punya Ikon"
 
@@ -2652,7 +2667,8 @@ msgid "Impr."
 msgstr "Impr."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/analytics/analytics_panel.xml:0
 msgid "Saves"
 msgstr "Simpanan"
 
@@ -3762,7 +3778,7 @@ msgstr "Tren Engagement & Jangkauan"
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: code:addons/medsos/static/src/analytics/analytics_panel.js:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Engagement Rate"
 msgstr "Tingkat Engagement"
 
@@ -3887,7 +3903,7 @@ msgstr "Posting di waktu yang berbeda-beda untuk menemukan waktu terbaik Anda."
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0 code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Published Posts"
 msgstr "Post Terpublikasi"
 
@@ -4259,6 +4275,7 @@ msgid "Who can watch the video on YouTube. YouTube can still keep a video privat
 msgstr "Siapa yang bisa menonton video di YouTube. YouTube tetap bisa menjadikan video privat, tergantung pengaturan channel."
 
 #. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0 model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube model:medsos.platform,name:medsos.platform_youtube model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "YouTube"
 msgstr "YouTube"
@@ -4559,17 +4576,18 @@ msgid "A supporting sentence from your content."
 msgstr "Kalimat pendukung dari konten Anda."
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_left
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_left model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__bottom_left
 msgid "Bottom left"
 msgstr "Kiri bawah"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_right
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__bottom_right model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__bottom_right
 msgid "Bottom right"
 msgstr "Kanan bawah"
 
 #. module: medsos
-#: model:ir.model,name:medsos.model_medsos_brand
+#. odoo-python
+#: code:addons/medsos/wizard/image_wizard.py:0 model:ir.model,name:medsos.model_medsos_brand model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__brand_id
 msgid "Brand"
 msgstr "Merek"
 
@@ -4579,12 +4597,13 @@ msgid "Brand Name"
 msgstr "Nama Merek"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_brand__show_footer
+#: model:ir.model.fields,help:medsos.field_medsos_brand__show_footer model:ir.model.fields,help:medsos.field_medsos_image_wizard__show_footer
 msgid "Brand name, handle and tagline at the bottom of the image."
 msgstr "Nama merek, handle, dan tagline di bagian bawah gambar."
 
 #. module: medsos
-#: model:ir.actions.act_window,name:medsos.action_medsos_brand model:ir.ui.menu,name:medsos.menu_medsos_brand model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_list
+#. odoo-python
+#: code:addons/medsos/models/medsos_brand.py:0 model:ir.actions.server,name:medsos.action_medsos_brand_open model:ir.ui.menu,name:medsos.menu_medsos_brand model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
 msgid "Branding"
 msgstr "Branding"
 
@@ -4594,7 +4613,7 @@ msgid "Center"
 msgstr "Tengah"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__color_mode model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Colors"
 msgstr "Warna"
 
@@ -4646,7 +4665,7 @@ msgid "Logo"
 msgstr "Logo"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo_position
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__logo_position model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__logo_position
 msgid "Logo Position"
 msgstr "Posisi Logo"
 
@@ -4656,7 +4675,7 @@ msgid "Logo, colors, tagline and font. They are used to generate images from you
 msgstr "Logo, warna, tagline, dan font. Semuanya dipakai untuk membuat gambar dari konten Anda."
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__none
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__none model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__none
 msgid "No logo"
 msgstr "Tanpa logo"
 
@@ -4676,7 +4695,7 @@ msgid "Set up the branding of your company"
 msgstr "Atur branding perusahaan Anda"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_brand__show_footer
+#: model:ir.model.fields,field_description:medsos.field_medsos_brand__show_footer model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__show_footer
 msgid "Show Footer"
 msgstr "Tampilkan Footer"
 
@@ -4691,7 +4710,7 @@ msgid "Square or horizontal logo with a transparent background works best."
 msgstr "Logo persegi atau horizontal dengan latar transparan hasilnya paling baik."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__layout model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Style"
 msgstr "Gaya"
 
@@ -4729,12 +4748,12 @@ msgid "This company already has a brand."
 msgstr "Perusahaan ini sudah memiliki branding."
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_left
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_left model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__top_left
 msgid "Top left"
 msgstr "Kiri atas"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_right
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_brand__logo_position__top_right model:ir.model.fields.selection,name:medsos.selection__medsos_image_wizard__logo_position__top_right
 msgid "Top right"
 msgstr "Kanan atas"
 
@@ -4787,7 +4806,8 @@ msgid "Brand, reversed"
 msgstr "Merek, dibalik"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/media_x2many.xml:0
 msgid "Create an image from this content, with the colors of your branding"
 msgstr "Buat gambar dari konten ini, dengan warna branding Anda"
 
@@ -4797,8 +4817,9 @@ msgid "Earlier suggestions, so the AI does not repeat them."
 msgstr "Saran sebelumnya, agar AI tidak mengulanginya."
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
-#: code:addons/medsos/models/medsos_content.py:0 code:addons/medsos/wizard/image_wizard.py:0 model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
+#: code:addons/medsos/models/medsos_content.py:0 code:addons/medsos/static/src/js/media_x2many.xml:0 code:addons/medsos/wizard/image_wizard.py:0 model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Generate Image"
 msgstr "Buat Gambar"
 
@@ -4863,7 +4884,7 @@ msgid "Previous Headlines"
 msgstr "Judul Sebelumnya"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__size
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__size model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Size"
 msgstr "Ukuran"
 
@@ -5122,12 +5143,12 @@ msgid "Cover"
 msgstr "Sampul"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_content__cover_media_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_content__cover_media_id model:ir.model.fields,field_description:medsos.field_medsos_generated__cover_media_id model:ir.model.fields,field_description:medsos.field_medsos_post__cover_media_id
 msgid "Cover Media"
 msgstr "Media Sampul"
 
 #. module: medsos
-#: model:ir.model.fields,help:medsos.field_medsos_content__cover_media_id
+#: model:ir.model.fields,help:medsos.field_medsos_content__cover_media_id model:ir.model.fields,help:medsos.field_medsos_generated__cover_media_id model:ir.model.fields,help:medsos.field_medsos_post__cover_media_id
 msgid "First media with a thumbnail, shown on the kanban card."
 msgstr "Media pertama yang punya thumbnail, ditampilkan di kartu kanban."
 
@@ -5154,7 +5175,7 @@ msgid ""
 msgstr "Belum ada media. Tambahkan gambar atau video: Instagram, TikTok, dan YouTube tidak dapat memublikasikan tanpa media."
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Open"
 msgstr "Buka"
 
@@ -5239,3 +5260,21 @@ msgstr "orang terjangkau"
 #: code:addons/medsos/static/src/analytics/analytics_panel.js:0
 msgid "total interactions"
 msgstr "total interaksi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "No insights yet. Click \"Fetch Insights\" to read the numbers from the platform."
+msgstr "Belum ada insight. Klik \"Fetch Insights\" untuk membaca angka dari platform."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "Numbers at Each Fetch"
+msgstr "Angka Setiap Pengambilan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
+msgid "since the previous fetch"
+msgstr "sejak pengambilan sebelumnya"
