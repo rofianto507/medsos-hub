@@ -35,7 +35,8 @@ class MedsosPublishWizard(models.TransientModel):
         ('schedule', 'Schedule'),
         ('now', 'Publish Now'),
     ], default='schedule', required=True)
-    scheduled_date = fields.Datetime('Schedule From')
+    scheduled_date = fields.Datetime(
+        'Schedule From', default=lambda self: self._next_full_hour(fields.Datetime.now()))
     interval_minutes = fields.Integer(
         'Interval Between Accounts (min)', default=0,
         help='Spread the posts: each next account is scheduled N minutes after the previous one.')
@@ -66,6 +67,12 @@ class MedsosPublishWizard(models.TransientModel):
     tiktok_info_error = fields.Char(compute='_compute_tiktok_info', store=True)
     tiktok_privacy_hint = fields.Char('Allowed Viewers', compute='_compute_tiktok_hints')
     tiktok_is_video = fields.Boolean(compute='_compute_tiktok_hints')
+
+    def _next_full_hour(self, now):
+        """07:43 gives 08:00, in the user's time zone. An empty date would make the date picker
+        propose the current hour (07:00), which has already passed."""
+        local = fields.Datetime.context_timestamp(self, now)
+        return now - timedelta(minutes=local.minute, seconds=now.second) + timedelta(hours=1)
 
     @api.depends('generated_id')
     def _compute_panel_data(self):
