@@ -33,5 +33,16 @@
             <field name="interval_type">days</field>
             <field name="active" eval="True"/>
         </record>
+
+        <record id="ir_cron_medsos_profile" model="ir.cron">
+            <field name="name">Medsos: Refresh Account Profiles</field>
+            <field name="model_id" ref="model_medsos_account"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_refresh_profiles()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
     </data>
 </odoo>

@@ -1,0 +1,91 @@
+// Statistics tab of an account; the cards come from analytics_panel.scss
+.o_widget_medsos_account_panel { display: block; width: 100%; }
+
+.o_medsos_account_panel {
+    .o_medsos_ac_bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    // the five cards fit on one line next to the chatter
+    .o_medsos_an_kpis { grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)); gap: 12px; }
+    .o_medsos_an_kpi { gap: 10px; padding: 12px; }
+    .o_medsos_an_icon { flex-basis: 36px; height: 36px; font-size: 15px; }
+    .o_medsos_an_split { flex-basis: 280px; }
+    .o_medsos_an_head { flex-wrap: wrap; }
+    .o_medsos_ac_growth, .o_medsos_ac_heat { width: 100%; height: 220px; }
+    .o_medsos_ac_best {
+        padding: 2px 10px;
+        border-radius: 12px;
+        background: #f0eff5;
+        color: #4c3f78;
+        font-size: 12px;
+    }
+    .o_medsos_ac_link { cursor: pointer; &:hover { background: #f9fafb; } }
+    .o_medsos_ac_list {
+        font-size: 13px;
+        > div {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 4px;
+            border-top: 1px solid #f3f4f6;
+            &:first-child { border-top: 0; }
+            > i { color: #6b7280; }
+            > b { margin-left: auto; text-align: right; }
+        }
+        > .text-danger > i { color: inherit; }
+    }
+    .o_medsos_ac_posts {
+        > div {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 4px;
+            border-top: 1px solid #f3f4f6;
+            cursor: pointer;
+            &:first-child { border-top: 0; }
+            &:hover { background: #f9fafb; }
+        }
+        img, .o_medsos_ac_noimg {
+            flex: 0 0 48px;
+            width: 48px;
+            height: 48px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+        .o_medsos_ac_noimg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+            color: #9ca3af;
+        }
+    }
+    .o_medsos_ac_post {
+        flex: 1;
+        min-width: 0;
+        small { display: block; font-size: 11px; }
+        small > span { margin-right: 10px; }
+    }
+    .o_medsos_ac_caption { overflow: hidden; font-size: 13px; white-space: nowrap; text-overflow: ellipsis; }
+    .o_medsos_ac_score {
+        text-align: right;
+        b { display: block; font-size: 16px; line-height: 1.2; }
+        small { font-size: 11px; }
+    }
+    .o_medsos_ac_compare {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-size: 13px;
+        > div { display: grid; grid-template-columns: 1fr max-content; gap: 4px 12px; }
+        > div > div { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #f3f4f6; overflow: hidden; }
+        > div > div > span { display: block; height: 100%; border-radius: 4px; background: #c4bdd8; }
+        .o_medsos_ac_current { font-weight: 600; }
+        .o_medsos_ac_current > div > span { background: #71639e; }
+        .o_medsos_ac_average { padding-top: 10px; border-top: 1px solid #f3f4f6; color: #6b7280; }
+    }
+}

@@ -271,6 +271,8 @@ class MedsosAccount(models.Model):
             except requests.RequestException as e:
                 _logger.info('Medsos: cannot download avatar for %s: %s', self.name, e)
         self.write(vals)
+        if profile.get('followers_count') is not None:
+            self._record_stat()
 
     def action_test_connection(self):
         self.ensure_one()

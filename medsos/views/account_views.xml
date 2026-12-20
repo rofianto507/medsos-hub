@@ -147,14 +147,6 @@
                                 icon="fa-paper-plane">
                             <field name="post_count" widget="statinfo" string="Posts"/>
                         </button>
-                        <button class="oe_stat_button" type="object" name="action_view_posts"
-                                icon="fa-line-chart" invisible="platform_code == 'youtube'">
-                            <field name="avg_engagement_rate" widget="statinfo" string="Avg. ER %"/>
-                        </button>
-                        <button class="oe_stat_button" type="object" name="action_view_posts"
-                                icon="fa-eye" invisible="platform_code == 'youtube'">
-                            <field name="total_reach" widget="statinfo" string="Reach"/>
-                        </button>
                     </div>
                     <field name="token_status" invisible="1"/>
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger"
@@ -182,20 +174,8 @@
                         </group>
                     </group>
                     <notebook>
-                        <page string="Statistics" name="stats">
-                            <group>
-                                <group>
-                                    <field name="followers_count"/>
-                                    <field name="following_count" invisible="platform_code == 'facebook'"/>
-                                    <field name="media_count"/>
-                                </group>
-                                <group>
-                                    <field name="published_count"/>
-                                    <field name="total_reach" invisible="platform_code == 'youtube'"/>
-                                    <field name="total_engagement" invisible="platform_code == 'youtube'"/>
-                                    <field name="avg_engagement_rate" invisible="platform_code == 'youtube'"/>
-                                </group>
-                            </group>
+                        <page string="Statistics" name="stats" invisible="not id">
+                            <widget name="medsos_account_panel"/>
                         </page>
                         <page string="Credentials" name="credentials"
                               groups="medsos.group_medsos_manager">

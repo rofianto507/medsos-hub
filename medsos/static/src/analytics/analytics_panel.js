@@ -15,9 +15,9 @@ import {
     useState,
 } from "@odoo/owl";
 
-const COLORS = ["#71639e", "#0d9488", "#d97706", "#2563eb", "#db2777", "#65a30d"];
-const MUTED = "#6b7280";
-const TOOLTIP = {
+export const COLORS = ["#71639e", "#0d9488", "#d97706", "#2563eb", "#db2777", "#65a30d"];
+export const MUTED = "#6b7280";
+export const TOOLTIP = {
     backgroundColor: "#1f2937e6",
     borderColor: "#1f2937",
     textStyle: { color: "#fff", fontSize: 12 },

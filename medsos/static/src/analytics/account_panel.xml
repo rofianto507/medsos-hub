@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Statistics tab of an account -->
+    <t t-name="medsos.AccountPanel">
+        <div class="o_medsos_analytics o_medsos_account_panel" t-ref="root">
+            <t t-if="state.data">
+                <div class="o_medsos_ac_bar">
+                    <small class="text-muted">
+                        <t t-if="state.data.last_sync">
+                            <span>Profile updated:</span> <t t-esc="state.data.last_sync"/>
+                        </t>
+                        <t t-else="">Profile not read yet</t>
+                    </small>
+                    <div class="btn-group btn-group-sm">
+                        <button t-foreach="periods" t-as="period" t-key="period.days"
+                                type="button" class="btn btn-secondary"
+                                t-att-class="{ active: period.days === state.days }"
+                                t-on-click="() => this.setPeriod(period.days)"
+                                t-esc="period.label"/>
+                    </div>
+                </div>
+
+                <div class="o_medsos_an_kpis">
+                    <div t-foreach="kpis" t-as="kpi" t-key="kpi.key" class="o_medsos_an_kpi">
+                        <div class="o_medsos_an_icon"
+                             t-attf-style="color: {{kpi.color}}; background: {{kpi.background}};">
+                            <i t-attf-class="fa {{kpi.icon}}"/>
+                        </div>
+                        <div class="o_medsos_an_kpi_body">
+                            <div class="o_medsos_an_label" t-esc="kpi.label"/>
+                            <div class="o_medsos_an_value" t-esc="kpi.value"/>
+                            <div class="o_medsos_an_sub" t-esc="kpi.sub"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_medsos_an_row">
+                    <div t-if="state.data.derived and state.data.reports" class="o_medsos_an_card o_medsos_an_trend">
+                        <div class="o_medsos_an_head">
+                            <span>Performance per Post</span>
+                            <t t-if="state.data.posts.length" t-call="medsos.AnalyticsSwitch"/>
+                        </div>
+                        <div t-if="state.data.posts.length" class="o_medsos_an_chart" t-ref="chartPosts"/>
+                        <div t-else="" class="o_medsos_an_none">No posts published in this period</div>
+                    </div>
+                    <div t-elif="!state.data.reports" class="o_medsos_an_card o_medsos_an_trend">
+                        <div class="o_medsos_an_none">This platform does not share post statistics with other apps.</div>
+                    </div>
+                    <t t-else="" t-call="medsos.AccountPosts"/>
+
+                    <div class="o_medsos_an_card o_medsos_an_split">
+                        <div class="o_medsos_an_head"><span>Account Activity</span></div>
+                        <div class="o_medsos_ac_list">
+                            <div t-foreach="activity" t-as="item" t-key="item.key"
+                                 t-att-class="{ 'o_medsos_ac_link': item.open, 'text-danger': item.danger }"
+                                 t-on-click="() => item.open and item.open()">
+                                <i t-attf-class="fa fa-fw {{item.icon}}"/>
+                                <span t-esc="item.label"/>
+                                <b t-esc="item.value"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div t-if="state.data.derived and state.data.reports" class="o_medsos_an_row">
+                    <div class="o_medsos_an_card o_medsos_an_trend">
+                        <div class="o_medsos_an_head">
+                            <span>Follower Growth</span>
+                            <span t-if="state.data.growth.length > 1"
+                                  t-att-class="{ 'text-success': growthChange.up, 'text-danger': growthChange.down }"
+                                  t-esc="growthChange.value"/>
+                        </div>
+                        <div t-if="state.data.growth.length > 1" class="o_medsos_ac_growth" t-ref="chartGrowth"/>
+                        <div t-else="" class="o_medsos_an_none flex-column text-center">
+                            <t t-if="growthStart">
+                                <div><span>Recording since</span> <b t-esc="growthStart"/></div>
+                            </t>
+                            <small>The followers are stored once a day. The chart appears from the second day.</small>
+                        </div>
+                    </div>
+                    <t t-call="medsos.AccountPosts"/>
+                </div>
+
+                <div t-if="state.data.derived and state.data.reports" class="o_medsos_an_row">
+                    <div class="o_medsos_an_card o_medsos_an_trend">
+                        <div class="o_medsos_an_head">
+                            <span>Best Time to Post</span>
+                            <span t-if="state.data.best_time.cells.length" class="o_medsos_ac_best" t-esc="bestTimeLabel"/>
+                        </div>
+                        <div t-if="state.data.best_time.cells.length" class="o_medsos_ac_heat" t-ref="chartBestTime"/>
+                        <div t-else="" class="o_medsos_an_none flex-column text-center">
+                            <div>Not enough data yet</div>
+                            <small>
+                                <span>Posts with statistics needed:</span> <t t-esc="state.data.best_time.posts"/> / <t t-esc="state.data.best_time.needed"/>
+                            </small>
+                        </div>
+                    </div>
+                    <div class="o_medsos_an_card o_medsos_an_split">
+                        <div class="o_medsos_an_head"><span>Compared to Your Other Accounts</span></div>
+                        <div t-if="state.data.comparison" class="o_medsos_ac_compare">
+                            <div t-foreach="state.data.comparison.rows" t-as="row" t-key="row.id"
+                                 t-att-class="{ 'o_medsos_ac_current': row.current }">
+                                <span class="text-truncate" t-esc="row.name"/><b t-esc="rate(row.rate)"/>
+                                <div><span t-att-style="comparisonWidth(row.rate)"/></div>
+                            </div>
+                            <div class="o_medsos_ac_average">
+                                <span>Average of the others</span><b t-esc="rate(state.data.comparison.average)"/>
+                            </div>
+                        </div>
+                        <div t-else="" class="o_medsos_an_none text-center">
+                            No other account of this platform has engagement in this period
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Best posts; YouTube: the newest videos, because its videos may not be ranked -->
+    <t t-name="medsos.AccountPosts">
+        <div class="o_medsos_an_card"
+             t-att-class="state.data.derived ? 'o_medsos_an_split' : 'o_medsos_an_trend'">
+            <div class="o_medsos_an_head">
+                <span t-if="state.data.derived">Best Posts</span>
+                <span t-else="">Latest Videos</span>
+            </div>
+            <div t-if="topPosts.length" class="o_medsos_ac_posts">
+                <div t-foreach="topPosts" t-as="post" t-key="post.id" t-on-click="() => this.openPost(post)">
+                    <img t-if="post.cover" t-attf-src="/web/image/medsos.media/{{post.cover}}/avatar_128" alt=""/>
+                    <div t-else="" class="o_medsos_ac_noimg"><i class="fa fa-file-text-o"/></div>
+                    <div class="o_medsos_ac_post">
+                        <div class="o_medsos_ac_caption" t-esc="post.caption"/>
+                        <small class="text-muted">
+                            <span><i class="fa fa-eye" title="Views"/> <t t-esc="int(state.data.derived ? post.visibility : post.views)"/></span>
+                            <span><i class="fa fa-heart-o" title="Likes"/> <t t-esc="int(post.likes)"/></span>
+                            <span><i class="fa fa-comment-o" title="Comments"/> <t t-esc="int(post.comments)"/></span>
+                        </small>
+                        <small class="text-muted" t-esc="post.date"/>
+                    </div>
+                    <div t-if="state.data.derived" class="o_medsos_ac_score">
+                        <b t-esc="int(post.engagement)"/>
+                        <small class="text-muted" t-esc="rate(post.rate)"/>
+                    </div>
+                </div>
+            </div>
+            <div t-elif="state.data.derived" class="o_medsos_an_none text-center">No post with interactions in this period</div>
+            <div t-else="" class="o_medsos_an_none">No posts published in this period</div>
+        </div>
+    </t>
+</templates>
