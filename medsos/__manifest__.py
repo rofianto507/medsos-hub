@@ -56,6 +56,7 @@ Medsos Hub - Social Media Content Hub
         'views/comment_views.xml',
         'views/res_config_settings_views.xml',
         'views/dashboard_views.xml',
+        'views/subscription_views.xml',
         'views/menu.xml',
     ],
     'assets': {

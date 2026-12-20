@@ -25,6 +25,37 @@ $medsos-line: #f3f4f6;
         margin-bottom: 20px;
         box-shadow: $medsos-card-shadow;
     }
+    .o_medsos_plan {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px 32px;
+        background: #fff;
+        border-radius: 10px;
+        padding: 12px 20px;
+        margin-bottom: 20px;
+        box-shadow: $medsos-card-shadow;
+        font-size: 13px;
+    }
+    .o_medsos_plan_warn { background: #fffbeb; }
+    .o_medsos_plan_name {
+        flex: 1 1 220px;
+        > b { font-size: 15px; }
+        > div { color: $medsos-muted; font-size: 12px; }
+    }
+    .o_medsos_plan_item {
+        flex: 1 1 160px;
+        > div:first-child { display: flex; justify-content: space-between; gap: 8px; }
+    }
+    .o_medsos_plan_bar {
+        height: 6px;
+        margin-top: 5px;
+        border-radius: 3px;
+        background: #e5e7eb;
+        overflow: hidden;
+        > span { display: block; height: 100%; border-radius: 3px; background: #71639e; }
+        > span.o_medsos_plan_full { background: #dc2626; }
+    }
     .o_medsos_filters {
         display: flex;
         align-items: center;

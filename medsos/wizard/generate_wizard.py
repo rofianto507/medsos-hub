@@ -58,6 +58,13 @@ class MedsosGenerateWizard(models.TransientModel):
     line_linkedin_ids = fields.One2many(
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'linkedin')])
 
+    ai_left = fields.Char('AI Generations', compute='_compute_ai_left')
+
+    @api.depends('content_id.company_id')
+    def _compute_ai_left(self):
+        for wizard in self:
+            wizard.ai_left = self.env['medsos.subscription']._ai_left_label(wizard.content_id.company_id)
+
     @api.depends('line_ids.include', 'line_facebook_ids.include', 'line_instagram_ids.include',
                  'line_threads_ids.include', 'line_x_ids.include', 'line_tiktok_ids.include',
                  'line_linkedin_ids.include', 'line_youtube_ids.include')
@@ -307,6 +314,8 @@ class MedsosGenerateWizard(models.TransientModel):
         self.ensure_one()
         if not self.platform_ids:
             raise UserError(self.env._('Select at least one platform.'))
+        company = self.content_id.company_id
+        self.env['medsos.subscription']._check_ai(company, len(self.platform_ids))
         try:
             llm = get_llm(self.env)
         except MedsosApiError as e:
@@ -321,6 +330,7 @@ class MedsosGenerateWizard(models.TransientModel):
         self.line_ids.unlink()
         self.write({'line_ids': lines, 'step': 'preview'})
         self.line_ids.write({'ai_model': llm.model})
+        self.env['medsos.ai.usage']._record(company, 'caption', self.platform_ids, llm.model)
         warned = len(self.line_ids.filtered('warning'))
         message = self.env._('%(count)s caption(s) generated for %(platforms)s platform(s).',
                              count=len(self.line_ids), platforms=len(self.platform_ids))
@@ -399,6 +409,8 @@ class MedsosGenerateWizardLine(models.TransientModel):
         """Rewrite only this caption (the other captions of the platform are not repeated)."""
         self.ensure_one()
         wizard = self.wizard_id
+        company = wizard.content_id.company_id
+        self.env['medsos.subscription']._check_ai(company)
         try:
             llm = get_llm(self.env)
         except MedsosApiError as e:
@@ -409,6 +421,7 @@ class MedsosGenerateWizardLine(models.TransientModel):
             raise UserError(self.env._('The AI returned no new caption. Please try again.'))
         vals = wizard._build_line_vals(self.platform_id, captions[0], self.variant_no)
         self.write({'caption': captions[0], 'warning': vals['warning'], 'ai_model': llm.model})
+        self.env['medsos.ai.usage']._record(company, 'caption', self.platform_id, llm.model)
         return wizard._reopen_with_message(self.env._('Caption #%s rewritten.', self.variant_no))
 
     @api.depends('post_type', 'platform_code')

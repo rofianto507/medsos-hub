@@ -6,6 +6,7 @@ from . import test_public_pages
 from . import test_access
 from . import test_video_checks
 from . import test_post_flow
+from . import test_subscription
 from . import test_dashboard
 from . import test_threads_tiktok
 from . import test_instagram

@@ -76,6 +76,21 @@
             <t t-elif="state.data">
                 <t t-set="kpi" t-value="state.data.kpi"/>
 
+                <!-- Plan of the customer: only for companies with a subscription -->
+                <div t-if="state.data.plan" class="o_medsos_plan" t-att-class="{ 'o_medsos_plan_warn': planWarning }">
+                    <div class="o_medsos_plan_name">
+                        <b t-esc="state.data.plan.name"/>
+                        <span t-if="state.data.plan.state === 'trial'" class="badge rounded-pill text-bg-info ms-2">Trial</span>
+                        <div t-esc="planDate"/>
+                    </div>
+                    <div t-foreach="planUsage" t-as="item" t-key="item.key" class="o_medsos_plan_item">
+                        <div><span t-esc="item.label"/><b t-esc="item.text"/></div>
+                        <div t-if="item.max" class="o_medsos_plan_bar">
+                            <span t-attf-class="{{item.full ? 'o_medsos_plan_full' : ''}}" t-attf-style="width: {{item.percent}}%;"/>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- KPI cards -->
                 <div class="o_medsos_kpi_grid">
                     <t t-call="medsos.KpiCard">

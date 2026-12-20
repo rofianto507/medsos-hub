@@ -36,6 +36,7 @@
                             </div>
                             <div class="o_medsos_ai_note" invisible="not ai_ready">
                                 <field name="ai_info" nolabel="1"/>
+                                <span invisible="not ai_left"> · <field name="ai_left" nolabel="1"/></span>
                             </div>
                             <group>
                                 <field name="headline" placeholder="Main sentence of the image"/>

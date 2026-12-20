@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Plans -->
+    <record id="view_medsos_plan_list" model="ir.ui.view">
+        <field name="name">medsos.plan.list</field>
+        <field name="model">medsos.plan</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="currency_id" groups="base.group_multi_currency"/>
+                <field name="price"/>
+                <field name="max_companies"/>
+                <field name="max_accounts"/>
+                <field name="max_users"/>
+                <field name="max_ai"/>
+                <field name="note" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_medsos_plan" model="ir.actions.act_window">
+        <field name="name">Plans</field>
+        <field name="res_model">medsos.plan</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first plan</p>
+            <p>Plans are optional. They limit what a customer can use. 0 means unlimited.</p>
+        </field>
+    </record>
+
+    <!-- Subscriptions -->
+    <record id="view_medsos_subscription_list" model="ir.ui.view">
+        <field name="name">medsos.subscription.list</field>
+        <field name="model">medsos.subscription</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="is_over_limit" decoration-muted="state == 'expired'">
+                <field name="is_over_limit" column_invisible="1"/>
+                <field name="name"/>
+                <field name="plan_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'running'"
+                       decoration-info="state == 'trial'" decoration-danger="state == 'expired'"/>
+                <field name="date_end" widget="remaining_days"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="price"/>
+                <field name="company_ids" widget="many2many_tags" optional="hide"/>
+                <field name="account_count"/>
+                <field name="user_count"/>
+                <field name="ai_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_subscription_form" model="ir.ui.view">
+        <field name="name">medsos.subscription.form</field>
+        <field name="model">medsos.subscription</field>
+        <field name="arch" type="xml">
+            <form string="Subscription">
+                <header>
+                    <button name="action_renew_month" type="object" string="Renew 1 Month" class="btn-primary"/>
+                    <button name="action_renew_year" type="object" string="Renew 1 Year"/>
+                    <field name="state" widget="badge" decoration-success="state == 'running'"
+                           decoration-info="state == 'trial'" decoration-danger="state == 'expired'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" type="object" name="action_view_ai_usage" icon="fa-magic">
+                            <field name="ai_count" widget="statinfo" string="AI This Month"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="is_over_limit" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" placeholder="Customer name"/></h1></div>
+                    <div class="alert alert-warning" role="alert" invisible="not is_over_limit">
+                        This customer uses more than the plan allows. Nothing is removed, but nothing can be added.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="plan_id" options="{'no_create': True}"/>
+                            <field name="price"/>
+                            <field name="trial"/>
+                            <field name="company_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <group string="Used and allowed (0 = unlimited)">
+                        <group>
+                            <label for="max_companies" string="Companies"/>
+                            <div class="d-flex gap-1"><field name="company_count" class="oe_inline"/> / <field name="max_companies" class="oe_inline"/></div>
+                            <label for="max_accounts" string="Social Media Accounts"/>
+                            <div class="d-flex gap-1"><field name="account_count" class="oe_inline"/> / <field name="max_accounts" class="oe_inline"/></div>
+                        </group>
+                        <group>
+                            <label for="max_users" string="Users"/>
+                            <div class="d-flex gap-1"><field name="user_count" class="oe_inline"/> / <field name="max_users" class="oe_inline"/></div>
+                            <label for="max_ai" string="AI Generations per Month"/>
+                            <div class="d-flex gap-1"><field name="ai_count" class="oe_inline"/> / <field name="max_ai" class="oe_inline"/></div>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Internal notes: agreed price, payment, contact..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medsos_subscription_search" model="ir.ui.view">
+        <field name="name">medsos.subscription.search</field>
+        <field name="model">medsos.subscription</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="company_ids"/>
+                <field name="plan_id"/>
+                <filter name="ending" string="Ends Within 7 Days"
+                        domain="[('date_end', '&gt;=', 'today'), ('date_end', '&lt;=', '+7d')]"/>
+                <filter name="expired" string="Expired" domain="[('date_end', '&lt;', 'today')]"/>
+                <filter name="trial" string="Trial" domain="[('trial', '=', True)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_plan" string="Plan" context="{'group_by': 'plan_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_medsos_subscription" model="ir.actions.act_window">
+        <field name="name">Subscriptions</field>
+        <field name="res_model">medsos.subscription</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a customer</p>
+            <p>A subscription applies the limits of a plan to the companies of a customer.
+               Companies without a subscription have no limits.</p>
+        </field>
+    </record>
+
+    <!-- AI usage (read only) -->
+    <record id="view_medsos_ai_usage_list" model="ir.ui.view">
+        <field name="name">medsos.ai.usage.list</field>
+        <field name="model">medsos.ai.usage</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="date"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <field name="kind"/>
+                <field name="platform_id"/>
+                <field name="ai_model" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_medsos_ai_usage_pivot" model="ir.ui.view">
+        <field name="name">medsos.ai.usage.pivot</field>
+        <field name="model">medsos.ai.usage</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="company_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_medsos_ai_usage" model="ir.actions.act_window">
+        <field name="name">AI Usage</field>
+        <field name="res_model">medsos.ai.usage</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+
+</odoo>

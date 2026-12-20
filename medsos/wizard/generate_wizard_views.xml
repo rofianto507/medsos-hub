@@ -101,6 +101,7 @@
                         <field name="tone"/>
                         <field name="media_mode"/>
                         <field name="ai_info" readonly="1"/>
+                        <field name="ai_left" invisible="not ai_left"/>
                     </group>
                     <group>
                         <field name="instruction" placeholder="Optional: e.g. mention the 20% discount..."/>

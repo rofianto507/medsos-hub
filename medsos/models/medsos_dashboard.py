@@ -176,6 +176,7 @@ class MedsosDashboard(models.AbstractModel):
             'platform_id': platform_id,
             'account_id': account_id,
             'kpi': kpi,
+            'plan': self.env['medsos.subscription']._usage_data(self.env.company),
             'trend': self._trend(posts, d_from, d_to),
             'by_platform': self._by_platform(metric_posts),
             'best_time': self._best_time(metric_posts),

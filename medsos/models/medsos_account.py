@@ -174,8 +174,32 @@ class MedsosAccount(models.Model):
             res['active']['readonly'] = True
         return res
 
+    # ── Plan of the customer ──────────────────────────────────────────
+    def _in_use(self):
+        """The accounts that count for the plan: (account, company) pairs."""
+        return {(a.id, a.company_id.id) for a in self if a.active and a.state != 'disabled'}
+
+    def _check_plan(self, added):
+        companies = self.env['res.company'].browse({company_id for _account_id, company_id in added})
+        for company in companies:
+            self.env['medsos.subscription']._of(company)._check_accounts()
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        accounts = super().create(vals_list)
+        accounts._check_plan(accounts._in_use())
+        return accounts
+
     # ── Disconnecting ─────────────────────────────────────────────────
     def write(self, vals):
+        if not {'active', 'state', 'company_id'} & vals.keys():
+            return super().write(vals)
+        before = self._in_use()
+        result = self._write_disconnecting(vals)
+        self._check_plan(self._in_use() - before)
+        return result
+
+    def _write_disconnecting(self, vals):
         if 'active' in vals and not vals['active']:
             archived = self.filtered('active')
             if archived:

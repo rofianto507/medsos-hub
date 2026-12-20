@@ -556,6 +556,42 @@ export class MedsosDashboard extends Component {
         return `${this.weekdays[best[1]]} ${String(best[0]).padStart(2, "0")}:00`;
     }
 
+    // ── Plan of the customer ────────────────────────────────────────
+    get planUsage() {
+        const { plan } = this.state.data;
+        return [
+            ["ai", _t("AI generations this month")],
+            ["accounts", _t("Accounts")],
+            ["users", _t("Users")],
+        ].map(([key, label]) => {
+            const [used, max] = plan[key];
+            return {
+                key,
+                label,
+                max,
+                text: max ? `${used} / ${max}` : `${used}`,
+                percent: max ? Math.min(100, Math.round((used / max) * 100)) : 0,
+                full: max && used >= max,
+            };
+        });
+    }
+
+    get planDate() {
+        const { state, date_end: date, days_left: days } = this.state.data.plan;
+        if (!date) {
+            return "";
+        }
+        if (state === "expired") {
+            return _t("Ended on %s. Renew to continue.", date);
+        }
+        return days <= 7 ? _t("Valid until %(date)s, %(days)s days left", { date, days }) : _t("Valid until %s", date);
+    }
+
+    get planWarning() {
+        const { date_end: date, days_left: days } = this.state.data.plan;
+        return Boolean(date) && days <= 7;
+    }
+
     get accountsLabel() {
         const count = this.state.data.kpi.accounts;
         return count === 1 ? _t("1 account") : _t("%(count)s accounts", { count });

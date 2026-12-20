@@ -4,6 +4,9 @@ access_medsos_platform_manager,medsos.platform manager,model_medsos_platform,gro
 access_medsos_account_user,medsos.account user,model_medsos_account,group_medsos_user,1,0,0,0
 access_medsos_account_manager,medsos.account manager,model_medsos_account,group_medsos_manager,1,1,1,1
 access_medsos_account_stat_user,medsos.account.stat user,model_medsos_account_stat,group_medsos_user,1,0,0,0
+access_medsos_plan_manager,medsos.plan manager,model_medsos_plan,group_medsos_manager,1,1,1,1
+access_medsos_subscription_manager,medsos.subscription manager,model_medsos_subscription,group_medsos_manager,1,1,1,1
+access_medsos_ai_usage_manager,medsos.ai.usage manager,model_medsos_ai_usage,group_medsos_manager,1,0,0,0
 access_medsos_content_category_user,medsos.content.category user,model_medsos_content_category,group_medsos_user,1,0,0,0
 access_medsos_content_category_manager,medsos.content.category manager,model_medsos_content_category,group_medsos_manager,1,1,1,1
 access_medsos_hashtag_user,medsos.hashtag user,model_medsos_hashtag,group_medsos_user,1,1,1,0

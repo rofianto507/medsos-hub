@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 02:29+0000\n"
-"PO-Revision-Date: 2026-12-20 02:29+0000\n"
+"POT-Creation-Date: 2026-12-20 04:06+0000\n"
+"PO-Revision-Date: 2026-12-20 04:06+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -101,6 +101,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid "%(left)s of %(limit)s left this month"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/wizard/generate_wizard.py:0
 msgid "%(name)s was not used: %(platform)s allows at most %(max)s media."
 msgstr ""
@@ -153,6 +159,12 @@ msgstr ""
 msgid ""
 "%(ok)s post(s) published, %(failed)s failed. Open the failed post to see "
 "why."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid "%(plan)s allows %(limit)s company(ies)."
 msgstr ""
 
 #. module: medsos
@@ -268,6 +280,22 @@ msgstr ""
 msgid ""
 ".\n"
 "                                Google offers a free usage tier for testing (limits apply)."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_plan__max_accounts
+#: model:ir.model.fields,help:medsos.field_medsos_plan__max_ai
+#: model:ir.model.fields,help:medsos.field_medsos_plan__max_companies
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__max_accounts
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__max_ai
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__max_companies
+msgid "0 = unlimited"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_plan__max_users
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__max_users
+msgid "0 = unlimited. Medsos managers are not counted."
 msgstr ""
 
 #. module: medsos
@@ -427,8 +455,29 @@ msgstr ""
 
 #. module: medsos
 #. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid ""
+"A company can have one subscription only: \"%s\" already covers one of these"
+" companies."
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.constraint,message:medsos.constraint_medsos_plan_limits_positive
+#: model:ir.model.constraint,message:medsos.constraint_medsos_subscription_limits_positive
+msgid "A limit cannot be negative."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "A new access token has been stored."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_subscription
+msgid ""
+"A subscription applies the limits of a plan to the companies of a customer.\n"
+"               Companies without a subscription have no limits."
 msgstr ""
 
 #. module: medsos
@@ -459,6 +508,19 @@ msgid "AI Creativity"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_left
+#: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__ai_left
+msgid "AI Generations"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__max_ai
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "AI Generations per Month"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__ai_model
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_info
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__ai_model
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__ai_model
@@ -480,6 +542,31 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_provider
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "AI Provider"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "AI This Month"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+#: model:ir.actions.act_window,name:medsos.action_medsos_ai_usage
+#: model:ir.model,name:medsos.model_medsos_ai_usage
+#: model:ir.ui.menu,name:medsos.menu_medsos_ai_usage
+msgid "AI Usage"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__ai_count
+msgid "AI Used This Month"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "AI generations this month"
 msgstr ""
 
 #. module: medsos
@@ -593,6 +680,11 @@ msgid "Accounts Disconnected"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__account_count
+msgid "Accounts Used"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__action
 msgid "Action"
 msgstr ""
@@ -602,6 +694,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_needaction
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_needaction
 msgid "Action Needed"
 msgstr ""
 
@@ -610,7 +703,10 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__active
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__active
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__active
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__active
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__active
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_subscription__state__running
 msgid "Active"
 msgstr ""
 
@@ -619,6 +715,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_ids
 msgid "Activities"
 msgstr ""
 
@@ -627,6 +724,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_exception_decoration
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_exception_decoration
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_decoration
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr ""
 
@@ -635,6 +733,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_state
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_state
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_state
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_state
 msgid "Activity State"
 msgstr ""
 
@@ -643,6 +742,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_type_icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_type_icon
 msgid "Activity Type Icon"
 msgstr ""
 
@@ -664,6 +764,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
 msgid "Add Selected Pages"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_subscription
+msgid "Add a customer"
 msgstr ""
 
 #. module: medsos
@@ -839,6 +944,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_hashtag_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_search
 msgid "Archived"
 msgstr ""
 
@@ -857,6 +964,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_attachment_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_attachment_count
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_attachment_count
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_attachment_count
 msgid "Attachment Count"
 msgstr ""
 
@@ -1089,6 +1197,11 @@ msgid "Callback URL"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__price
+msgid "Can differ from the plan, for example for an early customer."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_select
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_connect_wizard_start
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
@@ -1111,6 +1224,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__caption_preview
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__caption
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__caption_preview
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_ai_usage__kind__caption
 msgid "Caption"
 msgstr ""
 
@@ -1336,6 +1450,11 @@ msgid "Comment"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_ai_usage__kind__comments
+msgid "Comment Analysis"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__created_time
 msgid "Commented On"
 msgstr ""
@@ -1374,8 +1493,21 @@ msgid "Commercial Content"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__max_companies
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__company_ids
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Companies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__company_count
+msgid "Companies Used"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__company_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__company_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__company_id
@@ -1608,6 +1740,11 @@ msgid "Create content, generate, schedule and publish posts, read analytics."
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_plan
+msgid "Create your first plan"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_content
 msgid "Create your first source content"
 msgstr ""
@@ -1620,6 +1757,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_uid
@@ -1632,18 +1770,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__create_uid
 msgid "Created by"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__create_date
@@ -1656,12 +1797,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__create_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__create_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__create_date
 msgid "Created on"
 msgstr ""
 
@@ -1681,8 +1824,34 @@ msgid "Credentials"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__currency_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__currency_id
+msgid "Currency"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__medsos_llm_model_custom
 msgid "Custom Model Name"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__name
+msgid "Customer"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_plan
+msgid "Customer Plan"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_medsos_subscription
+msgid "Customer Subscription"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Customer name"
 msgstr ""
 
 #. module: medsos
@@ -1700,6 +1869,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__date
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__display_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__date
@@ -1816,6 +1986,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_company_guard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__display_name
@@ -1830,14 +2001,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__display_name
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__display_name
 #: model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__display_name
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:medsos.field_res_users__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -1903,8 +2077,19 @@ msgid "Email of the main company"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Ended on %s. Renew to continue."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Endpoints"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_search
+msgid "Ends Within 7 Days"
 msgstr ""
 
 #. module: medsos
@@ -1979,6 +2164,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__token_status__expired
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_subscription__state__expired
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_search
 msgid "Expired"
 msgstr ""
 
@@ -2157,6 +2344,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_follower_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_follower_ids
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post__tiktok_privacy_level__follower_of_creator
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__tiktok_privacy_level__follower_of_creator
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
@@ -2168,6 +2356,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_partner_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_partner_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_partner_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_partner_ids
 msgid "Followers (Partners)"
 msgstr ""
 
@@ -2206,6 +2395,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__activity_type_icon
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_type_icon
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_type_icon
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
@@ -2218,6 +2408,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__tone__formal
 #: model:ir.model.fields.selection,name:medsos.selection__res_config_settings__medsos_default_tone__formal
 msgid "Formal"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__trial
+msgid "Free Trial"
 msgstr ""
 
 #. module: medsos
@@ -2385,6 +2580,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__has_message
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__has_message
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__has_message
 msgid "Has Message"
 msgstr ""
 
@@ -2438,6 +2634,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_company_guard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__id
@@ -2452,14 +2649,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__id
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__id
 #: model:ir.model.fields,field_description:medsos.field_medsos_youtube_sums__id
 #: model:ir.model.fields,field_description:medsos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:medsos.field_res_users__id
 msgid "ID"
 msgstr ""
 
@@ -2476,6 +2676,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_exception_icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__icon
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_exception_icon
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_exception_icon
 msgid "Icon"
 msgstr ""
 
@@ -2492,6 +2693,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_icon
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_icon
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_icon
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr ""
 
@@ -2505,6 +2707,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__message_needaction
 #: model:ir.model.fields,help:medsos.field_medsos_generated__message_needaction
 #: model:ir.model.fields,help:medsos.field_medsos_post__message_needaction
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr ""
 
@@ -2513,6 +2716,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__message_has_error
 #: model:ir.model.fields,help:medsos.field_medsos_generated__message_has_error
 #: model:ir.model.fields,help:medsos.field_medsos_post__message_has_error
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__message_has_error
 msgid "If checked, some messages have a delivery error."
 msgstr ""
 
@@ -2520,6 +2724,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__support_image
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_media__media_type__image
 msgid "Image"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_ai_usage__kind__image
+msgid "Image Text"
 msgstr ""
 
 #. module: medsos
@@ -2713,6 +2922,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Internal notes: agreed price, payment, contact..."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__interval_minutes
 msgid "Interval Between Accounts (min)"
 msgstr ""
@@ -2722,6 +2936,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_is_follower
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_is_follower
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_is_follower
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_is_follower
 msgid "Is Follower"
 msgstr ""
 
@@ -2729,6 +2944,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__is_over_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__is_over_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__is_over_limit
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__is_over_limit
 msgid "Is Over Limit"
 msgstr ""
 
@@ -2746,6 +2962,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model,name:medsos.model_medsos_company_guard
 msgid "Keep records inside the allowed companies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__kind
+msgid "Kind"
 msgstr ""
 
 #. module: medsos
@@ -2806,6 +3027,7 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_uid
@@ -2818,18 +3040,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_uid
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_uid
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__write_uid
 msgid "Last Updated by"
 msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_account_stat__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__write_date
@@ -2842,13 +3067,20 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_insight__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__write_date
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__write_date
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__date_end
+msgid "Last day. Empty = no end."
 msgstr ""
 
 #. module: medsos
@@ -3199,6 +3431,26 @@ msgid "Max Video Duration (s)"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__max_ai
+msgid "Max. AI Generations"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__max_accounts
+msgid "Max. Accounts"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__max_companies
+msgid "Max. Companies"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__max_users
+msgid "Max. Users"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_max_duration
 msgid "Max. Video Duration (s)"
 msgstr ""
@@ -3312,6 +3564,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_has_error
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_has_error
 msgid "Message Delivery error"
 msgstr ""
 
@@ -3320,6 +3573,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_ids
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_ids
 msgid "Messages"
 msgstr ""
 
@@ -3389,6 +3643,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__my_activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__my_activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__my_activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr ""
 
@@ -3408,6 +3663,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__name
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__name
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__name
 msgid "Name"
@@ -3455,6 +3711,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_date_deadline
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_date_deadline
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr ""
 
@@ -3463,6 +3720,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_summary
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_summary
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_summary
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_summary
 msgid "Next Activity Summary"
 msgstr ""
 
@@ -3471,6 +3729,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_type_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_type_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_type_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_type_id
 msgid "Next Activity Type"
 msgstr ""
 
@@ -3685,7 +3944,9 @@ msgid "Not scheduled: %s"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__note
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__note
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__note
 msgid "Notes"
 msgstr ""
 
@@ -3716,6 +3977,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_needaction_counter
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_needaction_counter
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_needaction_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_needaction_counter
 msgid "Number of Actions"
 msgstr ""
 
@@ -3729,6 +3991,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_has_error_counter
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__message_has_error_counter
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_has_error_counter
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_has_error_counter
 msgid "Number of errors"
 msgstr ""
 
@@ -3737,6 +4000,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__message_needaction_counter
 #: model:ir.model.fields,help:medsos.field_medsos_generated__message_needaction_counter
 #: model:ir.model.fields,help:medsos.field_medsos_post__message_needaction_counter
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr ""
 
@@ -3745,6 +4009,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__message_has_error_counter
 #: model:ir.model.fields,help:medsos.field_medsos_generated__message_has_error_counter
 #: model:ir.model.fields,help:medsos.field_medsos_post__message_has_error_counter
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr ""
 
@@ -4059,7 +4324,26 @@ msgid "Picture Url"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__plan_id
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_search
+msgid "Plan"
+msgstr ""
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_plan
+#: model:ir.ui.menu,name:medsos.menu_medsos_plan
+msgid "Plans"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.actions.act_window,help:medsos.action_medsos_plan
+msgid ""
+"Plans are optional. They limit what a customer can use. 0 means unlimited."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__platform_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard_line__platform_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__platform_id
@@ -4296,6 +4580,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__previous_headlines
 msgid "Previous Headlines"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__price
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__price
+msgid "Price per Month"
 msgstr ""
 
 #. module: medsos
@@ -4628,6 +4918,16 @@ msgid "Reload from TikTok"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Renew 1 Month"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Renew 1 Year"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__reply_count
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_list
 msgid "Replies"
@@ -4670,6 +4970,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__activity_user_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__activity_user_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__activity_user_id
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__activity_user_id
 msgid "Responsible User"
 msgstr ""
 
@@ -4896,6 +5197,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content_category__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_hashtag__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__sequence
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__sequence
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__sequence
 msgid "Sequence"
 msgstr ""
@@ -4994,6 +5296,12 @@ msgid "Social Media (Medsos)"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__max_accounts
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Social Media Accounts"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model,name:medsos.model_medsos_account
 msgid "Social Media Business Account"
 msgstr ""
@@ -5068,6 +5376,7 @@ msgid "Square or horizontal logo with a transparent background works best."
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__date_start
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__start
 msgid "Start"
 msgstr ""
@@ -5077,6 +5386,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__state
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__state
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__state
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__state
 msgid "State"
 msgstr ""
 
@@ -5099,6 +5409,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__activity_state
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_state
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_state
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -5163,6 +5474,17 @@ msgstr ""
 #: code:addons/medsos/static/src/analytics/account_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Subscribers"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Subscription"
+msgstr ""
+
+#. module: medsos
+#: model:ir.actions.act_window,name:medsos.action_medsos_subscription
+#: model:ir.ui.menu,name:medsos.menu_medsos_subscription
+msgid "Subscriptions"
 msgstr ""
 
 #. module: medsos
@@ -5414,6 +5736,11 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__company_ids
+msgid "The limits apply to these companies together."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_connect_wizard__company_id
 msgid "The new accounts belong to this company: only its users see them."
 msgstr ""
@@ -5422,6 +5749,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form
 msgid ""
 "The numbers appear here once a post of this content has been published."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid "The plan of \"%(customer)s\" allows %(limit)s user(s)."
 msgstr ""
 
 #. module: medsos
@@ -5488,6 +5821,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid ""
 "The service that writes the captions. Each provider needs its own API key."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid "The subscription cannot end before it starts."
 msgstr ""
 
 #. module: medsos
@@ -5579,6 +5918,13 @@ msgstr ""
 msgid ""
 "This content already has a post (draft, scheduled or published) for: %s. "
 "Cancel that post first, or generate a new variant to post it again."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid ""
+"This customer uses more than the plan allows. Nothing is removed, but "
+"nothing can be added."
 msgstr ""
 
 #. module: medsos
@@ -5896,6 +6242,14 @@ msgid "Total number of videos on the channel."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.xml:0
+#: model:ir.model.fields.selection,name:medsos.selection__medsos_subscription__state__trial
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_search
+msgid "Trial"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_post__tiktok_disclose_content
 #: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__tiktok_disclose_content
 msgid "Turn on if this post promotes yourself, a third party, or both."
@@ -5906,6 +6260,7 @@ msgstr ""
 #: model:ir.model.fields,help:medsos.field_medsos_content__activity_exception_decoration
 #: model:ir.model.fields,help:medsos.field_medsos_generated__activity_exception_decoration
 #: model:ir.model.fields,help:medsos.field_medsos_post__activity_exception_decoration
+#: model:ir.model.fields,help:medsos.field_medsos_subscription__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr ""
 
@@ -5932,6 +6287,13 @@ msgid "Unlisted"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Used and allowed (0 = unlimited)"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model,name:medsos.model_res_users
+#: model:ir.model.fields,field_description:medsos.field_medsos_ai_usage__user_id
 #: model:res.groups,name:medsos.group_medsos_user
 msgid "User"
 msgstr ""
@@ -5942,8 +6304,38 @@ msgid "Username"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_plan__max_users
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
+msgid "Users"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__user_count
+msgid "Users Used"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__token_status__valid
 msgid "Valid"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_subscription__date_end
+msgid "Valid Until"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Valid until %(date)s, %(days)s days left"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0
+msgid "Valid until %s"
 msgstr ""
 
 #. module: medsos
@@ -6242,6 +6634,31 @@ msgid "Your headline appears here"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid ""
+"Your plan allows %s social media accounts. Disconnect an account you no "
+"longer use, select fewer accounts, or ask for a larger plan."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid ""
+"Your plan ended on %s. Your data is safe, and posts that are already "
+"scheduled are still published. Renew the plan to continue."
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid ""
+"Your plan has %(left)s of %(limit)s AI generations left this month, and this"
+" needs %(wanted)s. Choose fewer platforms, wait for next month, or ask for a"
+" larger plan."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "Your post will be labeled \"Paid partnership\"."
@@ -6300,6 +6717,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "comment sentiment"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_subscription.py:0
+msgid "company_id"
 msgstr ""
 
 #. module: medsos

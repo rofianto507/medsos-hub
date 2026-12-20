@@ -438,6 +438,11 @@ class MedsosPost(models.Model):
             if errors:
                 raise UserError('%s:\n- %s' % (rec.display_name, '\n- '.join(errors)))
 
+    def _check_plan(self):
+        """Not part of ``_check_publishable``: what is already scheduled is still published."""
+        for company in self.company_id:
+            self.env['medsos.subscription']._of(company)._check_running()
+
     # ── Analytics panel ───────────────────────────────────────────────
     def get_analytics_data(self):
         """Data of the Insights tab (widget ``medsos_analytics_panel``)."""
@@ -541,6 +546,7 @@ class MedsosPost(models.Model):
                 raise UserError(self.env._('Set the scheduled date of "%s" first.', rec.display_name))
             if rec.state not in ('draft', 'failed'):
                 raise UserError(self.env._('Only draft or failed posts can be scheduled.'))
+        self._check_plan()
         self._check_publishable()
         self.write({'state': 'scheduled', 'error_message': False})
 
@@ -549,6 +555,7 @@ class MedsosPost(models.Model):
             if rec.state not in ('draft', 'scheduled', 'failed', 'publishing'):
                 raise UserError(self.env._('Post "%s" cannot be published in its current state.',
                                            rec.display_name))
+        self._check_plan()
         self._check_publishable()
         for rec in self:
             rec._publish()
@@ -642,6 +649,7 @@ class MedsosPost(models.Model):
         if not comments:
             raise UserError(self.env._('There are no comments to analyze. Click "Fetch Insights" first.'))
         comments = comments[-ANALYZE_COMMENT_LIMIT:]
+        self.env['medsos.subscription']._check_ai(self.company_id)
         try:
             llm = get_llm(self.env)
             numbered = list(enumerate(comments, 1))
@@ -653,6 +661,7 @@ class MedsosPost(models.Model):
         for number, comment in numbered:
             if number in labels:
                 comment.write({'sentiment': labels[number]})
+        self.env['medsos.ai.usage']._record(self.company_id, 'comments', self.platform_id, llm.model)
         self.write({'response_summary': summary or False,
                     'comments_analyzed_date': fields.Datetime.now()})
         return self._notify(self.env._('Comments'), self.env._(

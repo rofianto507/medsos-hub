@@ -60,6 +60,7 @@ class MedsosImageWizard(models.TransientModel):
     suggest_count = fields.Integer('Suggestions', readonly=True, default=0)
     swatches = fields.Json(compute='_compute_swatches')
     ai_info = fields.Char('AI Model', compute='_compute_ai_info')
+    ai_left = fields.Char('AI Generations', compute='_compute_ai_left')
     ai_ready = fields.Boolean(compute='_compute_ai_info')
     preview = fields.Image(compute='_compute_preview', store=True, max_width=720, max_height=720)
 
@@ -107,6 +108,10 @@ class MedsosImageWizard(models.TransientModel):
             items += [{'key': key, 'label': value[0], 'a': value[1], 'b': value[2]}
                       for key, value in imagegen.PRESETS.items()]
             wizard.swatches = items
+
+    def _compute_ai_left(self):
+        for wizard in self:
+            wizard.ai_left = self.env['medsos.subscription']._ai_left_label(wizard.content_id.company_id)
 
     def _compute_ai_info(self):
         configured = bool(self.env['ir.config_parameter'].sudo().get_param('medsos.llm_api_key'))
@@ -182,11 +187,14 @@ class MedsosImageWizard(models.TransientModel):
     def action_suggest(self):
         """One AI call: one suggestion of text. Pressing it again asks for a different one."""
         self.ensure_one()
+        company = self.content_id.company_id
+        self.env['medsos.subscription']._check_ai(company)
         try:
             llm = get_llm(self.env)
             text = parse_image_text(llm.complete(*self._build_prompts()))
         except MedsosApiError as e:
             raise UserError(str(e)) from e
+        self.env['medsos.ai.usage']._record(company, 'image', ai_model=llm.model)
         previous = [line for line in (self.previous_headlines or '').splitlines() if line]
         if self.headline:
             previous.append(' '.join(self.headline.split()))
