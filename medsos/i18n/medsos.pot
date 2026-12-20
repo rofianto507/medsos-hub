@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-19 11:34+0000\n"
-"PO-Revision-Date: 2026-12-19 11:34+0000\n"
+"POT-Creation-Date: 2026-12-20 00:24+0000\n"
+"PO-Revision-Date: 2026-12-20 00:24+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -555,6 +555,7 @@ msgstr ""
 #. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
 #: code:addons/medsos/wizard/connect_wizard.py:0
 #: model:ir.actions.act_window,name:medsos.action_medsos_account
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids
@@ -745,6 +746,24 @@ msgid "Already Connected As"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already has a post"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already published"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already scheduled"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_media__alt_text
 msgid "Alt Text"
 msgstr ""
@@ -881,6 +900,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Best Time to Post"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Best average engagement of your posts in the last 90 days"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Best time: %s"
 msgstr ""
 
 #. module: medsos
@@ -1161,8 +1192,26 @@ msgid "Characters"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Choose a date"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Choose a date and time"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Choose an AI provider."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Choose when to publish."
 msgstr ""
 
 #. module: medsos
@@ -1175,6 +1224,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Clear All"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Clear all"
 msgstr ""
 
 #. module: medsos
@@ -1319,11 +1374,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.ui.menu,name:medsos.menu_medsos_config
 msgid "Configuration"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
-msgid "Confirm"
 msgstr ""
 
 #. module: medsos
@@ -1611,6 +1661,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_comment_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_insight_search
 msgid "Date"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Date and time"
 msgstr ""
 
 #. module: medsos
@@ -2027,6 +2083,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Fix this in the content first"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__message_follower_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_content__message_follower_ids
@@ -2206,6 +2268,12 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Get a key at"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Goes live right away"
 msgstr ""
 
 #. module: medsos
@@ -2416,6 +2484,12 @@ msgid "Impressions, or views when the platform gives no impressions"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "In 1 hour"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid ""
 "In the Google Cloud Console, create a project, enable the \"YouTube Data API v3\",\n"
@@ -2597,6 +2671,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_comment__is_reply
 msgid "Is Reply"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Just now"
 msgstr ""
 
 #. module: medsos
@@ -3177,6 +3257,12 @@ msgid "Minimal"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Minutes between accounts"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__mode
 msgid "Mode"
 msgstr ""
@@ -3249,6 +3335,12 @@ msgid "Name of the main company"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Needs to be reconnected"
+msgstr ""
+
+#. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/comments_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
@@ -3307,6 +3399,20 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__token_status__none
 msgid "No Token"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid ""
+"No account of this platform is connected yet. Connect one in the Accounts "
+"menu."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "No account selected"
 msgstr ""
 
 #. module: medsos
@@ -3458,6 +3564,12 @@ msgid "Not configured (Settings > Medsos)"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Not scheduled yet"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Not scheduled: %s"
@@ -3585,13 +3697,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/res_config_settings.py:0
 msgid "Only administrators can change these settings."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
-msgid ""
-"Only connected accounts of the same platform as the generated content can be selected.\n"
-"                    One post is created per account."
 msgstr ""
 
 #. module: medsos
@@ -3759,6 +3864,11 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_connect_wizard__line_ids
 msgid "Pages"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__panel_data
+msgid "Panel Data"
 msgstr ""
 
 #. module: medsos
@@ -4048,6 +4158,8 @@ msgid ""
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_brand__preview
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__preview
@@ -4129,6 +4241,14 @@ msgid "Publish"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Publish %s Posts Now"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
@@ -4489,10 +4609,18 @@ msgid "Saving the posts. Publishing to the platform can take a moment..."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Schedule"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Schedule %s Posts"
 msgstr ""
 
 #. module: medsos
@@ -4512,6 +4640,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__scheduled_date
 msgid "Schedule From"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Schedule Post"
 msgstr ""
 
 #. module: medsos
@@ -4555,6 +4689,12 @@ msgid "Secondary Color"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "See more"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_connect_wizard__step__select
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__select
 msgid "Select"
@@ -4566,13 +4706,21 @@ msgid "Select All"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Select all"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/connect_wizard.py:0
 msgid "Select at least one Page."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Select at least one account."
 msgstr ""
@@ -4675,6 +4823,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Show More"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Show less"
 msgstr ""
 
 #. module: medsos
@@ -5070,6 +5224,12 @@ msgid "The business that runs this installation, named on the public pages."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "The caption and media are ready for this platform."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "The comments are listed as the platform gives them. Its policies do not\n"
@@ -5279,6 +5439,12 @@ msgid "This post has no public URL yet."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "This time has already passed: the posts will be published right away."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__threads
 #: model:medsos.platform,name:medsos.platform_threads
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
@@ -5464,6 +5630,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_account.py:0
 msgid "Token expires in %s day(s)"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Tomorrow 08:00"
 msgstr ""
 
 #. module: medsos
@@ -5720,6 +5892,18 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__website_url
 msgid "Website"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__panel_data
+msgid ""
+"What the panel of the wizard shows: preview, accounts, checks, best time."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "When"
 msgstr ""
 
 #. module: medsos
@@ -5998,6 +6182,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/analytics_panel.js:0
 msgid "engagement / audience"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "followers"
 msgstr ""
 
 #. module: medsos

@@ -1,0 +1,259 @@
+// Wizard "Schedule / Publish" (publish_panel.js)
+.o_widget_medsos_publish_panel { display: block; width: 100%; }
+
+.o_medsos_publish {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    button { text-align: left; }
+    small { color: #6b7280; }
+
+    .o_medsos_pb_left { flex: 1 1 260px; min-width: 0; }
+    .o_medsos_pb_right {
+        display: flex;
+        flex: 2 1 400px;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+    }
+    .o_medsos_pb_title {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        color: #374151;
+        font-weight: 600;
+    }
+    .o_medsos_pb_link {
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #71639e;
+        font-size: 13px;
+        font-weight: 500;
+        &:hover { text-decoration: underline; }
+    }
+
+    // Preview
+    .o_medsos_pb_post {
+        overflow: hidden;
+        padding-bottom: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #fff;
+    }
+    .o_medsos_pb_author { display: flex; align-items: center; gap: 12px; padding: 12px 16px; }
+    .o_medsos_pb_names {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-width: 0;
+        line-height: 1.35;
+        b, small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        b { font-weight: 600; }
+    }
+    .o_medsos_pb_caption {
+        margin: 0 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        &.o_medsos_pb_clamp {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 6;
+        }
+    }
+    .o_medsos_pb_url {
+        overflow: hidden;
+        padding: 6px 16px 0;
+        color: #6b7280;
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .o_medsos_pb_media {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+        margin: 12px 0 -12px;
+        > div {
+            position: relative;
+            aspect-ratio: 1;
+            overflow: hidden;
+            background: #e5e7eb;
+        }
+        img { width: 100%; height: 100%; object-fit: cover; }
+        i, span {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+        }
+        i { font-size: 44px; text-shadow: 0 1px 6px rgba(0, 0, 0, .5); }
+        span { background: rgba(0, 0, 0, .5); font-size: 22px; font-weight: 600; }
+        &.o_medsos_pb_media_1 {
+            grid-template-columns: 1fr;
+            // the whole picture, in its own proportions
+            > div { aspect-ratio: auto; min-height: 120px; max-height: 340px; }
+            img { display: block; height: auto; max-height: 340px; object-fit: contain; }
+        }
+        &.o_medsos_pb_media_3 > div:first-child { grid-column: span 2; aspect-ratio: 2; }
+    }
+
+    // Profile picture with the logo of the platform
+    .o_medsos_pb_avatar {
+        position: relative;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        > img:first-child, > span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            box-shadow: 0 0 0 1px #e5e7eb;
+            object-fit: cover;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .o_medsos_pb_platform {
+            position: absolute;
+            right: -4px;
+            bottom: -3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            background: #fff;
+            font-size: 13px;
+            object-fit: contain;
+        }
+    }
+
+    // Accounts
+    .o_medsos_pb_accounts {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 8px;
+        max-height: 250px;
+        overflow-y: auto;
+    }
+    .o_medsos_pb_account, .o_medsos_pb_modes button {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        background: #fff;
+        color: #1f2937;
+        &:hover:not(:disabled) { border-color: #a9a1c4; }
+        &.active { border-color: #71639e; background: #f6f5f9; }
+        &:disabled {
+            background: #f9fafb;
+            cursor: not-allowed;
+            .o_medsos_pb_avatar { filter: grayscale(1); opacity: .55; }
+            b { color: #6b7280; }
+        }
+    }
+    .o_medsos_pb_check {
+        color: #d1d5db;
+        font-size: 20px;
+        &.fa-check-circle { color: #71639e; }
+    }
+
+    // Mode and time
+    .o_medsos_pb_modes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        i { width: 22px; color: #9ca3af; font-size: 20px; text-align: center; }
+        .active i { color: #71639e; }
+        span { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+        b { font-weight: 600; }
+    }
+    .o_medsos_pb_when {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px 24px;
+        margin-top: 14px;
+        label { flex: 1 1 180px; margin: 0; }
+        label > span { display: block; color: #6b7280; font-size: 12px; }
+        .o_input {
+            width: 100%;
+            padding: 4px 0;
+            border: 0;
+            border-bottom: 1px solid #d1d5db;
+            border-radius: 0;
+            background: none;
+            &:focus { border-color: #71639e; outline: 0; }
+        }
+    }
+    .o_medsos_pb_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+        button {
+            padding: 3px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 16px;
+            background: #fff;
+            color: #374151;
+            font-size: 13px;
+            &:hover { background: #f9fafb; }
+            &.active { border-color: #71639e; background: #f0eff5; color: #4c3f78; }
+        }
+        .fa-star { color: #d97706; }
+    }
+    .o_medsos_pb_timeline {
+        max-height: 190px;
+        margin-top: 14px;
+        padding: 4px 12px;
+        overflow-y: auto;
+        border-radius: 8px;
+        background: #f9fafb;
+        > div { display: flex; align-items: center; gap: 12px; padding: 6px 0; font-size: 13px; }
+        > div > span:not(.o_medsos_pb_avatar) {
+            flex: 1;
+            overflow: hidden;
+            min-width: 0;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        b { font-weight: 600; }
+        .o_medsos_pb_avatar {
+            flex-basis: 26px;
+            width: 26px;
+            height: 26px;
+            > span { font-size: 10px; }
+            .o_medsos_pb_platform { display: none; }
+        }
+    }
+
+    // Checks
+    .o_medsos_pb_note {
+        display: flex;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #f3f4f6;
+        color: #374151;
+        font-size: 13px;
+        > i { margin-top: 3px; }
+        &.o_medsos_pb_error { background: #fef2f2; color: #991b1b; }
+        &.o_medsos_pb_warning { background: #fffbeb; color: #92400e; }
+        &.o_medsos_pb_ok { background: #ecfdf5; color: #065f46; }
+    }
+}

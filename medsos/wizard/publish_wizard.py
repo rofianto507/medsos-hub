@@ -3,8 +3,15 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
+from ..models.medsos_dashboard import POST_FIELDS
 from ..models.medsos_post import TIKTOK_PRIVACY
+from ..models.medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS
 from ..services.base import MedsosApiError
+
+# Best time to post: how far to look back, and how many posts make the answer meaningful.
+BEST_TIME_DAYS = 90
+BEST_TIME_MIN_POSTS = 5
+BEST_TIME_MIN_PER_HOUR = 2
 
 # Choices the user makes for TikTok (copied to every post created by the wizard).
 TIKTOK_CHOICES = ('tiktok_privacy_level', 'tiktok_allow_comment', 'tiktok_allow_duet',
@@ -33,6 +40,10 @@ class MedsosPublishWizard(models.TransientModel):
         'Interval Between Accounts (min)', default=0,
         help='Spread the posts: each next account is scheduled N minutes after the previous one.')
 
+    panel_data = fields.Json(
+        compute='_compute_panel_data',
+        help='What the panel of the wizard shows: preview, accounts, checks, best time.')
+
     # ── TikTok Direct Post settings (same meaning as on medsos.post) ──
     platform_code = fields.Selection(related='generated_id.platform_id.code')
     tiktok_privacy_level = fields.Selection(TIKTOK_PRIVACY, 'Who Can View')
@@ -55,6 +66,91 @@ class MedsosPublishWizard(models.TransientModel):
     tiktok_info_error = fields.Char(compute='_compute_tiktok_info', store=True)
     tiktok_privacy_hint = fields.Char('Allowed Viewers', compute='_compute_tiktok_hints')
     tiktok_is_video = fields.Boolean(compute='_compute_tiktok_hints')
+
+    @api.depends('generated_id')
+    def _compute_panel_data(self):
+        Post = self.env['medsos.post']
+        for wiz in self:
+            generated = wiz.generated_id
+            if not generated:
+                wiz.panel_data = False
+                continue
+            platform = generated.platform_id
+            wiz.panel_data = {
+                'platform': {
+                    'id': platform.id,
+                    'name': platform.name,
+                    'has_icon': bool(platform.icon),
+                    'icon_class': platform.icon_class or 'fa fa-share-alt',
+                    'color': platform.brand_color or '#71639e',
+                },
+                'caption': generated.caption or '',
+                'link_url': generated.link_url or '',
+                'media': [{
+                    'id': media.id,
+                    'is_video': media.media_type == 'video',
+                    'has_thumbnail': bool(media.avatar_128),
+                } for media in generated.media_ids.sorted(lambda m: (m.sequence, m.id))],
+                'accounts': wiz._panel_accounts(),
+                'errors': Post._content_errors(generated) or Post._video_errors(generated),
+                'best_time': wiz._panel_best_time(),
+            }
+
+    def _panel_accounts(self):
+        """Accounts of the platform, in the order the posts are scheduled (see ``action_confirm``).
+        ``blocked`` tells why an account cannot be selected."""
+        self.ensure_one()
+        generated = self.generated_id
+        post_of = {post.account_id.id: post for post in generated.post_ids.filtered(
+            lambda p: p.state not in ('cancelled', 'failed'))}
+        reasons = {
+            'scheduled': self.env._('Already scheduled'),
+            'published': self.env._('Already published'),
+        }
+        accounts = self.env['medsos.account'].search([
+            ('platform_id', '=', generated.platform_id.id),
+            ('state', 'in', ('connected', 'error')),
+            ('company_id', '=', generated.company_id.id),
+        ]).sorted('name')
+        result = []
+        for account in accounts:
+            blocked = False
+            if account.id in post_of:
+                blocked = reasons.get(post_of[account.id].state) or self.env._('Already has a post')
+            elif account.state != 'connected':
+                blocked = self.env._('Needs to be reconnected')
+            result.append({
+                'id': account.id,
+                'name': account.name,
+                'has_avatar': bool(account.avatar),
+                'stamp': int(account.write_date.timestamp()),
+                'followers': account.followers_display if account.followers_count else False,
+                'blocked': blocked,
+                'warning': account.token_note or False,
+            })
+        return result
+
+    def _panel_best_time(self):
+        """Weekday (0 = Monday) and hour with the best average engagement on this platform, in the
+        user's time zone; False when there are too few posts to tell."""
+        self.ensure_one()
+        platform = self.generated_id.platform_id
+        if platform.code in NO_DERIVED_METRIC_PLATFORMS:
+            return False
+        posts = self.env['medsos.post'].search_read([
+            ('platform_id', '=', platform.id),
+            ('company_id', '=', self.generated_id.company_id.id),
+            ('state', '=', 'published'),
+            ('published_date', '>=', fields.Datetime.now() - timedelta(days=BEST_TIME_DAYS)),
+        ], POST_FIELDS)
+        if len(posts) < BEST_TIME_MIN_POSTS:
+            return False
+        cells = [cell for cell in self.env['medsos.dashboard']._best_time(posts)['cells']
+                 if cell[3] >= BEST_TIME_MIN_PER_HOUR and cell[2] > 0]
+        if not cells:
+            return False
+        hour, weekday = max(cells, key=lambda cell: cell[2])[:2]
+        return {'weekday': weekday, 'hour': hour}
 
     @api.depends('account_ids', 'platform_code')
     def _compute_tiktok_info(self):

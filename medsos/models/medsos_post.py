@@ -272,19 +272,20 @@ class MedsosPost(models.Model):
                                          name=video.name, duration=duration))
         return errors
 
-    def _video_errors(self):
+    def _video_errors(self, source=None):
         """Videos the platform would refuse or not treat as intended, found before uploading (an upload
         can cost a lot of time, and on YouTube a part of the daily quota). TikTok has its own checks."""
-        self.ensure_one()
-        platform = self.platform_id
+        source = source or self
+        source.ensure_one()
+        platform = source.platform_id
         errors = []
         if platform.code == 'tiktok':
             return errors
-        for video in self.media_ids.filtered(lambda m: m.media_type == 'video'):
+        for video in source.media_ids.filtered(lambda m: m.media_type == 'video'):
             info = video._video_info() or {}
             duration = round(info.get('duration') or 0) or video.duration
             if platform.code == 'youtube':
-                if self.post_type == 'video':  # a regular video: no limit worth checking here
+                if source.post_type == 'video':  # a regular video: no limit worth checking here
                     continue
                 limit = platform.max_video_duration or YOUTUBE_SHORT_SECONDS
                 if duration and duration > limit:
@@ -384,41 +385,51 @@ class MedsosPost(models.Model):
                 self.env.add_to_compute(insights._fields[name], insights)
 
     # ── Validation ────────────────────────────────────────────────────
+    def _content_errors(self, source):
+        """Rules of the platform on the caption and media of ``source``: a post, or the generated
+        content it will be made from (the publish wizard shows them before the posts exist)."""
+        source.ensure_one()
+        platform = source.platform_id
+        errors = []
+        if not source.caption and not source.media_ids:
+            errors.append(self.env._('Caption or media is required.'))
+        if source.is_over_limit:
+            errors.append(self.env._('Caption is %(count)s characters, the limit is %(limit)s.',
+                                     count=source.char_count, limit=source.char_limit))
+        videos = source.media_ids.filtered(lambda m: m.media_type == 'video')
+        if not source.media_ids and not platform.support_text_only:
+            errors.append(self.env._('%s requires at least one media.', platform.name))
+        if videos and not platform.support_video:
+            errors.append(self.env._('%s does not support video.', platform.name))
+        if len(source.media_ids) > 1 and not platform.support_carousel:
+            errors.append(self.env._('%s supports only one media per post.', platform.name))
+        if platform.max_media_count and len(source.media_ids) > platform.max_media_count:
+            errors.append(self.env._('%(platform)s allows at most %(count)s media.',
+                                     platform=platform.name, count=platform.max_media_count))
+        if platform.code == 'instagram':
+            # Instagram accepts JPEG only: PNG, WebP, GIF... are converted when the post is sent
+            for media in source.media_ids.filtered(lambda m: m.media_type == 'image' and m.file):
+                mimetype = media._get_attachment().mimetype
+                if mimetype and mimetype not in JPEG_CONVERTIBLE:
+                    errors.append(self.env._(
+                        'Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), '
+                        '"%(name)s" is %(type)s.', name=media.name, type=mimetype))
+        if platform.code == 'linkedin' and videos and (len(videos) > 1 or len(source.media_ids) > 1):
+            errors.append(self.env._('LinkedIn posts either one video or images, not both.'))
+        if source.post_type == 'carousel' and len(source.media_ids) < 2:
+            errors.append(self.env._('A carousel needs at least 2 media.'))
+        if source.post_type in ('reel', 'video') and not videos:
+            errors.append(self.env._('Post type "%s" needs a video.', source.post_type))
+        return errors
+
     def _check_publishable(self):
         for rec in self:
             platform = rec.platform_id
             errors = []
             if rec.account_id.state != 'connected':
                 errors.append(self.env._('Account "%s" is not connected.', rec.account_id.name))
-            if not rec.caption and not rec.media_ids:
-                errors.append(self.env._('Caption or media is required.'))
-            if rec.is_over_limit:
-                errors.append(self.env._('Caption is %(count)s characters, the limit is %(limit)s.',
-                                         count=rec.char_count, limit=rec.char_limit))
+            errors += self._content_errors(rec)
             videos = rec.media_ids.filtered(lambda m: m.media_type == 'video')
-            if not rec.media_ids and not platform.support_text_only:
-                errors.append(self.env._('%s requires at least one media.', platform.name))
-            if videos and not platform.support_video:
-                errors.append(self.env._('%s does not support video.', platform.name))
-            if len(rec.media_ids) > 1 and not platform.support_carousel:
-                errors.append(self.env._('%s supports only one media per post.', platform.name))
-            if platform.max_media_count and len(rec.media_ids) > platform.max_media_count:
-                errors.append(self.env._('%(platform)s allows at most %(count)s media.',
-                                         platform=platform.name, count=platform.max_media_count))
-            if platform.code == 'instagram':
-                # Instagram accepts JPEG only: PNG, WebP, GIF... are converted when the post is sent
-                for media in rec.media_ids.filtered(lambda m: m.media_type == 'image' and m.file):
-                    mimetype = media._get_attachment().mimetype
-                    if mimetype and mimetype not in JPEG_CONVERTIBLE:
-                        errors.append(self.env._(
-                            'Instagram accepts JPEG images (PNG, WebP and GIF are converted for you), '
-                            '"%(name)s" is %(type)s.', name=media.name, type=mimetype))
-            if platform.code == 'linkedin' and videos and (len(videos) > 1 or len(rec.media_ids) > 1):
-                errors.append(self.env._('LinkedIn posts either one video or images, not both.'))
-            if rec.post_type == 'carousel' and len(rec.media_ids) < 2:
-                errors.append(self.env._('A carousel needs at least 2 media.'))
-            if rec.post_type in ('reel', 'video') and not videos:
-                errors.append(self.env._('Post type "%s" needs a video.', rec.post_type))
             # A publication already started on TikTok is only being followed up.
             if platform.code == 'tiktok' and not errors and not rec.external_container_id:
                 errors += rec._tiktok_errors()

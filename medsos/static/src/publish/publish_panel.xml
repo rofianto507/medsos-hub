@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="medsos.PublishPanel">
+        <div t-if="data" class="o_medsos_publish">
+            <!-- Preview -->
+            <div class="o_medsos_pb_left">
+                <div class="o_medsos_pb_title">Preview</div>
+                <div class="o_medsos_pb_post">
+                    <div class="o_medsos_pb_author">
+                        <t t-if="previewAccount">
+                            <t t-call="medsos.PublishAvatar"><t t-set="account" t-value="previewAccount"/></t>
+                        </t>
+                        <div class="o_medsos_pb_names">
+                            <b t-if="previewAccount" t-esc="previewAccount.name"/>
+                            <b t-else="" class="text-muted">No account selected</b>
+                            <small><t t-esc="data.platform.name"/> · <t t-esc="previewTime"/></small>
+                        </div>
+                    </div>
+                    <div t-if="data.caption" class="o_medsos_pb_caption"
+                         t-att-class="{ o_medsos_pb_clamp: isLongCaption and !state.expanded }"
+                         t-esc="data.caption"/>
+                    <button t-if="isLongCaption" type="button" class="o_medsos_pb_link px-3"
+                            t-on-click="() => this.state.expanded = !this.state.expanded">
+                        <t t-if="state.expanded">Show less</t><t t-else="">See more</t>
+                    </button>
+                    <div t-if="data.link_url" class="o_medsos_pb_url"><i class="fa fa-link me-1"/><t t-esc="data.link_url"/></div>
+                    <div t-if="data.media.length" t-attf-class="o_medsos_pb_media o_medsos_pb_media_{{previewMedia.length}}">
+                        <div t-foreach="previewMedia" t-as="media" t-key="media.id">
+                            <img t-if="!media.is_video or media.has_thumbnail" t-att-src="mediaUrl(media)" alt=""/>
+                            <i t-if="media.is_video" class="fa fa-play-circle"/>
+                            <span t-if="media_last and hiddenMedia">+<t t-esc="hiddenMedia"/></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="o_medsos_pb_right">
+                <!-- Accounts -->
+                <section>
+                    <div class="o_medsos_pb_title">
+                        <span>Accounts</span>
+                        <button t-if="selectable.length > 1" type="button" class="o_medsos_pb_link" t-on-click="toggleAll">
+                            <t t-if="allSelected">Clear all</t><t t-else="">Select all</t>
+                        </button>
+                    </div>
+                    <div t-if="!data.accounts.length" class="text-muted">
+                        No account of this platform is connected yet. Connect one in the Accounts menu.
+                    </div>
+                    <div class="o_medsos_pb_accounts">
+                        <button t-foreach="data.accounts" t-as="account" t-key="account.id" type="button"
+                                class="o_medsos_pb_account" role="checkbox"
+                                t-att-class="{ active: isSelected(account) }"
+                                t-att-aria-checked="isSelected(account) ? 'true' : 'false'"
+                                t-att-disabled="account.blocked ? true : undefined"
+                                t-on-click="() => this.toggle(account)">
+                            <t t-call="medsos.PublishAvatar"/>
+                            <div class="o_medsos_pb_names">
+                                <b t-esc="account.name" t-att-title="account.name"/>
+                                <small t-if="account.blocked" t-esc="account.blocked"/>
+                                <small t-elif="account.followers"><t t-esc="account.followers"/> <span>followers</span></small>
+                                <small t-else="" t-esc="data.platform.name"/>
+                            </div>
+                            <i t-if="!account.blocked" class="o_medsos_pb_check fa"
+                               t-att-class="isSelected(account) ? 'fa-check-circle' : 'fa-circle-thin'"/>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Mode and time -->
+                <section>
+                    <div class="o_medsos_pb_title">When</div>
+                    <div class="o_medsos_pb_modes" role="radiogroup">
+                        <button t-foreach="modes" t-as="item" t-key="item.key" type="button" role="radio"
+                                t-att-class="{ active: item.key === mode }"
+                                t-att-aria-checked="item.key === mode ? 'true' : 'false'"
+                                t-on-click="() => this.setMode(item.key)">
+                            <i class="fa" t-att-class="item.icon"/>
+                            <span><b t-esc="item.label"/><small t-esc="item.hint"/></span>
+                        </button>
+                    </div>
+                    <t t-if="mode === 'schedule'">
+                        <div class="o_medsos_pb_when">
+                            <label>
+                                <span>Date and time</span>
+                                <DateTimeInput type="'datetime'" format="'d LLL yyyy HH:mm'" value="record.data.scheduled_date"
+                                               placeholder.translate="Choose a date" onApply.bind="setDate"/>
+                            </label>
+                            <label t-if="selected.length > 1">
+                                <span>Minutes between accounts</span>
+                                <input type="number" min="0" step="5" class="o_input"
+                                       t-att-value="record.data.interval_minutes" t-on-change="setInterval"/>
+                            </label>
+                        </div>
+                        <div class="o_medsos_pb_chips">
+                            <button t-foreach="quickTimes" t-as="item" t-key="item.key" type="button"
+                                    t-att-class="{ active: isQuickTime(item) }" t-att-title="item.title"
+                                    t-on-click="() => this.setDate(item.date)">
+                                <i t-if="item.icon" class="fa me-1" t-att-class="item.icon"/><t t-esc="item.label"/>
+                            </button>
+                        </div>
+                        <div t-if="timeline.length" class="o_medsos_pb_timeline">
+                            <div t-foreach="timeline" t-as="row" t-key="row.account.id">
+                                <t t-call="medsos.PublishAvatar"><t t-set="account" t-value="row.account"/></t>
+                                <span t-esc="row.account.name"/>
+                                <b t-esc="row.time"/>
+                            </div>
+                        </div>
+                    </t>
+                </section>
+
+                <!-- Checks -->
+                <div t-if="data.errors.length" class="o_medsos_pb_note o_medsos_pb_error" role="alert">
+                    <i class="fa fa-times-circle"/>
+                    <div>
+                        <b>Fix this in the content first</b>
+                        <div t-foreach="data.errors" t-as="message" t-key="message_index" t-esc="message"/>
+                    </div>
+                </div>
+                <div t-if="warnings.length" class="o_medsos_pb_note o_medsos_pb_warning" role="status">
+                    <i class="fa fa-exclamation-triangle"/>
+                    <div><div t-foreach="warnings" t-as="message" t-key="message_index" t-esc="message"/></div>
+                </div>
+                <div t-if="!data.errors.length and missing" class="o_medsos_pb_note" role="status">
+                    <i class="fa fa-info-circle"/><div t-esc="missing"/>
+                </div>
+                <div t-if="isReady and !warnings.length" class="o_medsos_pb_note o_medsos_pb_ok" role="status">
+                    <i class="fa fa-check-circle"/><div>The caption and media are ready for this platform.</div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="medsos.PublishAvatar">
+        <span class="o_medsos_pb_avatar">
+            <img t-if="account.has_avatar" t-att-src="avatarUrl(account)" alt=""/>
+            <span t-else="" t-att-style="avatarStyle(account)" t-esc="initials(account)"/>
+            <img t-if="data.platform.has_icon" class="o_medsos_pb_platform" alt=""
+                 t-attf-src="/web/image/medsos.platform/{{data.platform.id}}/icon"/>
+            <i t-else="" class="o_medsos_pb_platform" t-att-class="data.platform.icon_class"
+               t-attf-style="color: {{data.platform.color}};"/>
+        </span>
+    </t>
+
+    <t t-name="medsos.PublishButton">
+        <button type="button" class="btn btn-primary" t-att-disabled="isReady ? undefined : true" t-on-click="confirm">
+            <i class="fa me-2" t-att-class="isNow ? 'fa-paper-plane' : 'fa-calendar'"/><t t-esc="label"/>
+        </button>
+    </t>
+</templates>

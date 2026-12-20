@@ -193,7 +193,7 @@ msgstr "Nama akun"
 #. module: medsos
 #. odoo-javascript
 #. odoo-python
-#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/wizard/connect_wizard.py:0 model:ir.actions.act_window,name:medsos.action_medsos_account model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__account_ids model:ir.ui.menu,name:medsos.menu_medsos_account model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
+#: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/publish/publish_panel.xml:0 code:addons/medsos/wizard/connect_wizard.py:0 model:ir.actions.act_window,name:medsos.action_medsos_account model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__account_ids model:ir.ui.menu,name:medsos.menu_medsos_account model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
 msgid "Accounts"
 msgstr "Akun"
 
@@ -452,11 +452,6 @@ msgstr "Pengaturan Konfigurasi"
 #: model:ir.ui.menu,name:medsos.menu_medsos_config
 msgid "Configuration"
 msgstr "Konfigurasi"
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
-msgid "Confirm"
-msgstr "Konfirmasi"
 
 #. module: medsos
 #. odoo-python
@@ -1277,13 +1272,6 @@ msgid "OAuth Token URL"
 msgstr "URL Token OAuth"
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
-msgid ""
-"Only connected accounts of the same platform as the generated content can be selected.\n"
-"                    One post is created per account."
-msgstr "Hanya akun terhubung dengan platform yang sama dengan konten generate yang dapat dipilih. Satu postingan dibuat untuk setiap akun."
-
-#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "Only draft or failed posts can be scheduled."
@@ -1452,7 +1440,8 @@ msgid "Posts"
 msgstr "Postingan"
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_brand__preview model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__preview model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128 model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0 model:ir.model.fields,field_description:medsos.field_medsos_brand__preview model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__line_ids model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__preview model:ir.model.fields,field_description:medsos.field_medsos_media__avatar_128 model:ir.model.fields.selection,name:medsos.selection__medsos_generate_wizard__step__preview model_terms:ir.ui.view,arch_db:medsos.view_medsos_brand_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Preview"
 msgstr "Preview"
 
@@ -1473,7 +1462,8 @@ msgid "Publish"
 msgstr "Publikasi"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0 model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Publish Now"
 msgstr "Publikasi Sekarang"
 
@@ -1626,7 +1616,8 @@ msgid "Saves / Bookmarks"
 msgstr "Simpan / Bookmark"
 
 #. module: medsos
-#: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0 model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__schedule model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Schedule"
 msgstr "Jadwalkan"
 
@@ -1668,8 +1659,9 @@ msgid "Select"
 msgstr "Pilih"
 
 #. module: medsos
+#. odoo-javascript
 #. odoo-python
-#: code:addons/medsos/wizard/publish_wizard.py:0
+#: code:addons/medsos/static/src/publish/publish_panel.js:0 code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Select at least one account."
 msgstr "Pilih minimal satu akun."
 
@@ -5302,3 +5294,193 @@ msgstr "Tampilkan Lebih Banyak"
 #: code:addons/medsos/static/src/analytics/comments_panel.xml:0
 msgid "Unknown author"
 msgstr "Penulis tidak diketahui"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already has a post"
+msgstr "Sudah punya post"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already published"
+msgstr "Sudah terbit"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Already scheduled"
+msgstr "Sudah dijadwalkan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Best average engagement of your posts in the last 90 days"
+msgstr "Rata-rata engagement terbaik dari post Anda dalam 90 hari terakhir"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Best time: %s"
+msgstr "Jam terbaik: %s"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Choose a date"
+msgstr "Pilih tanggal"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Choose a date and time"
+msgstr "Pilih tanggal dan jam"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Choose when to publish."
+msgstr "Pilih waktu terbitnya."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Clear all"
+msgstr "Kosongkan pilihan"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Date and time"
+msgstr "Tanggal dan jam"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Fix this in the content first"
+msgstr "Perbaiki dulu di kontennya"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Goes live right away"
+msgstr "Langsung tayang"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "In 1 hour"
+msgstr "1 jam lagi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Just now"
+msgstr "Baru saja"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Minutes between accounts"
+msgstr "Jeda antar akun (menit)"
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/publish_wizard.py:0
+msgid "Needs to be reconnected"
+msgstr "Perlu dihubungkan ulang"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "No account of this platform is connected yet. Connect one in the Accounts menu."
+msgstr "Belum ada akun platform ini yang terhubung. Hubungkan lewat menu Akun."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "No account selected"
+msgstr "Belum ada akun dipilih"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Not scheduled yet"
+msgstr "Belum dijadwalkan"
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__panel_data
+msgid "Panel Data"
+msgstr "Data Panel"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Publish %s Posts Now"
+msgstr "Publikasikan %s Post Sekarang"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Schedule %s Posts"
+msgstr "Jadwalkan %s Post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Schedule Post"
+msgstr "Jadwalkan Post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "See more"
+msgstr "Lihat selengkapnya"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Select all"
+msgstr "Pilih semua"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Show less"
+msgstr "Ringkas"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "The caption and media are ready for this platform."
+msgstr "Caption dan media sudah siap untuk platform ini."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "This time has already passed: the posts will be published right away."
+msgstr "Waktu ini sudah lewat: post akan langsung diterbitkan."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Tomorrow 08:00"
+msgstr "Besok 08.00"
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__panel_data
+msgid "What the panel of the wizard shows: preview, accounts, checks, best time."
+msgstr "Isi panel wizard: pratinjau, akun, pemeriksaan, jam terbaik."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "When"
+msgstr "Waktu"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "followers"
+msgstr "pengikut"
