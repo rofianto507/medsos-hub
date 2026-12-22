@@ -186,4 +186,16 @@
     img {
         display: block;
     }
+    // counters never break into "1 / 3"; the row wraps instead
+    > span {
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+}
+.o_medsos_card_plats {
+    line-height: 1;
+    img,
+    i {
+        flex-shrink: 0;
+    }
 }

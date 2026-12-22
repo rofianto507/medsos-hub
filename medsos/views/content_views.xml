@@ -56,24 +56,25 @@
                                     <field name="code"/>
                                     <t t-if="record.category_id.raw_value"> · <field name="category_id"/></t>
                                 </div>
-                                <div class="d-flex align-items-center gap-3 small o_medsos_card_foot">
+                                <div class="d-flex flex-wrap align-items-center column-gap-3 row-gap-1 small o_medsos_card_foot">
                                     <span title="Media"><i class="fa fa-picture-o me-1"/><t t-esc="record.media_count.value"/></span>
                                     <span title="Generated"><i class="fa fa-magic me-1"/><t t-esc="record.generated_count.value"/></span>
                                     <span title="Published" class="text-success"><i class="fa fa-check-circle me-1"/><t t-esc="record.published_post_count.value"/></span>
                                     <field name="state" widget="badge" class="ms-auto"
                                            decoration-info="state == 'ready'" decoration-success="state == 'done'"/>
-                                    <span class="d-flex gap-1">
-                                        <t t-foreach="record.published_platforms.raw_value or []" t-as="platform"
-                                           t-key="platform.id">
-                                            <img t-if="platform.has_icon"
-                                                 t-att-src="'/web/image/medsos.platform/' + platform.id + '/icon/64x64'"
-                                                 t-att-title="platform.name" alt=""
-                                                 style="width: 16px; height: 16px; object-fit: contain;"/>
-                                            <i t-else="" t-attf-class="fa #{platform.icon_class}"
-                                               t-att-title="platform.name"
-                                               t-attf-style="color: #{platform.color};"/>
-                                        </t>
-                                    </span>
+                                </div>
+                                <div t-if="record.published_platforms.raw_value and record.published_platforms.raw_value.length"
+                                     class="d-flex flex-wrap gap-1 mt-2 o_medsos_card_plats">
+                                    <t t-foreach="record.published_platforms.raw_value or []" t-as="platform"
+                                       t-key="platform.id">
+                                        <img t-if="platform.has_icon"
+                                             t-att-src="'/web/image/medsos.platform/' + platform.id + '/icon/64x64'"
+                                             t-att-title="platform.name" alt=""
+                                             style="width: 16px; height: 16px; object-fit: contain;"/>
+                                        <i t-else="" t-attf-class="fa #{platform.icon_class}"
+                                           t-att-title="platform.name"
+                                           t-attf-style="color: #{platform.color};"/>
+                                    </t>
                                 </div>
                             </div>
                         </div>
