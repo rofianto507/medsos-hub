@@ -256,6 +256,12 @@ choose for each post. Nothing is posted without your action.</li>
 <li>An access token and a refresh token, used only for the actions above and renewed automatically.</li>
 </ul>
 <p>We do not receive your TikTok password, your private messages, or videos of other users.</p>
+<p>You can stop this access at any time: delete or archive the account in Medsos Hub (its
+tokens are then removed), or revoke the permission in the TikTok app under Settings and privacy,
+Security &amp; permissions, Apps and services permissions. To have the stored data deleted, follow the
+<a href="/medsos/data-deletion">Data Deletion</a> instructions. TikTok features are also subject to the
+<a href="https://www.tiktok.com/legal/page/global/terms-of-service/en">TikTok Terms of Service</a> and the
+<a href="https://www.tiktok.com/legal/page/global/privacy-policy/en">TikTok Privacy Policy</a>.</p>
 <h2>Data we receive from Instagram</h2>
 <p>When you connect a Facebook Page with "Continue with Facebook", the Instagram professional (Business or
 Creator) account linked to that Page can be connected too. You choose the Page and the permissions
