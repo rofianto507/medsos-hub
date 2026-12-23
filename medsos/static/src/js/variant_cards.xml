@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.VariantCards">
+        <div class="o_medsos_variants">
+            <ul class="nav nav-tabs o_medsos_variant_tabs">
+                <li t-foreach="platforms" t-as="platform" t-key="platform.id" class="nav-item">
+                    <a class="nav-link" t-att-class="{ active: platform.id === current.id }" href="#" role="tab"
+                       t-on-click.prevent="() => this.selectPlatform(platform.id)">
+                        <img t-att-src="platformIcon(platform.id)" alt=""/>
+                        <span t-esc="platform.name"/>
+                        <i t-if="platform.warnings" class="fa fa-exclamation-triangle text-danger" title="Warning"/>
+                    </a>
+                </li>
+            </ul>
+            <div class="o_medsos_variants_head text-muted small mb-2">
+                <span><t t-esc="selectedCount"/> / <t t-esc="lines.length"/> selected</span>
+                <span t-if="warningCount" class="text-danger fw-bold ms-3">
+                    <i class="fa fa-exclamation-triangle me-1" title="Warning"/><t t-esc="warningCount"/> to check
+                </span>
+            </div>
+            <div class="o_medsos_variant_grid">
+                <div t-foreach="lines" t-as="line" t-key="line.id" class="o_medsos_variant"
+                     t-att-class="{ excluded: !line.data.include }">
+                    <div class="o_medsos_variant_top">
+                        <label class="o_medsos_variant_use" title="Include this variant">
+                            <input type="checkbox" t-att-checked="line.data.include"
+                                   t-on-change="() => this.toggle(line)"/>
+                            <span class="fw-bold">Variant #<t t-esc="line.data.variant_no"/></span>
+                        </label>
+                        <span class="badge rounded-pill text-bg-light me-auto" t-esc="line.data.post_type_label"/>
+                        <button type="button" class="btn btn-sm btn-link py-0" t-on-click.stop.prevent="() => this.only(line)"
+                                title="Include only this variant of the platform">Use only this</button>
+                        <button type="button" class="btn btn-sm btn-link py-0" t-on-click.stop.prevent="() => this.rewrite(line)"
+                                title="Rewrite only this caption with the AI">
+                            <i class="fa fa-refresh me-1"/>Rewrite
+                        </button>
+                    </div>
+                    <textarea class="o_medsos_variant_text" t-att-value="line.data.caption"
+                              t-on-change="(ev) => this.onCaptionChange(line, ev)" rows="7"/>
+                    <div t-if="line.data.media_ids.currentIds.length" class="o_medsos_variant_media">
+                        <img t-foreach="line.data.media_ids.currentIds" t-as="mid" t-key="mid"
+                             t-att-src="thumbUrl(mid)" alt=""/>
+                    </div>
+                    <div class="o_medsos_variant_rules">
+                        <span t-foreach="rules(line)" t-as="rule" t-key="rule_index"
+                              t-att-class="rule.ok ? 'ok' : 'bad'">
+                            <i t-att-class="rule.ok ? 'fa fa-check' : 'fa fa-times'"/>
+                            <t t-esc="rule.text"/>
+                        </span>
+                    </div>
+                    <div t-if="line.data.warning" class="alert alert-warning small mt-2 mb-0 p-2" role="alert">
+                        <t t-esc="line.data.warning"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

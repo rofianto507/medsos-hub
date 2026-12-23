@@ -205,7 +205,7 @@ class MedsosContent(models.Model):
             'res_model': 'medsos.generate.wizard',
             'view_mode': 'form',
             'target': 'new',
-            'context': {'default_content_id': self.id},
+            'context': {'default_content_id': self.id, 'dialog_size': 'extra-large'},
         }
 
     def action_open_image_wizard(self):

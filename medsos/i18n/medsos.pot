@@ -488,6 +488,7 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "AI"
 msgstr ""
 
@@ -4994,6 +4995,8 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
 msgid "Rewrite only this caption with the AI"
 msgstr ""
 
@@ -6347,6 +6350,8 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
 msgid "Variant #"
 msgstr ""
 
@@ -6429,6 +6434,8 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__warning
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
 msgid "Warning"
 msgstr ""
 
@@ -6875,6 +6882,8 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
 msgid "selected"
 msgstr ""
 
@@ -6900,4 +6909,164 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "vs previous period"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Source content:"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Choose the platforms"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Extra instructions (optional)"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "e.g. mention the 20% discount, or target small business owners"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "The AI writes every caption following the rules and the style of its platform. You review and edit them on the next step; scheduling and publishing come afterwards."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Advanced settings"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Max %s characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "1 hashtag"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Max %s hashtags"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Video only"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "1 media only"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "Needs a photo or video"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Platform cards"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.xml:0
+msgid "Select all platforms"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "AI model"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%(count)s / %(limit)s characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%s characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%(count)s / %(limit)s hashtags"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%s media"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "Caption cards"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "to check"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Use only this"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Rewrite"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Include this variant"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Include only this variant of the platform"
+msgstr ""
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "This will use %(count)s of your AI generations (one per platform)."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Review the captions of each platform in its tab. Edit a caption right in its card and switch off the variants you do not want to keep."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Write all the captions again? The edits you made are lost, and it uses one AI generation per platform."
 msgstr ""

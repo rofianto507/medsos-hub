@@ -34,3 +34,175 @@
         display: none;
     }
 }
+
+// Generate Content wizard, first step.
+.o_medsos_gen {
+    .o_medsos_gen_title {
+        font-weight: 600;
+        margin: 0.25rem 0 0.5rem;
+    }
+    .o_medsos_gen_source {
+        color: #6c757d;
+        margin-bottom: 0.75rem;
+    }
+    .o_medsos_gen_instruction textarea {
+        min-height: 72px;
+    }
+    details.o_medsos_gen_more {
+        margin-top: 1rem;
+        > summary {
+            cursor: pointer;
+            color: var(--o-brand-primary, #714b67);
+            font-weight: 600;
+            padding: 0.25rem 0;
+        }
+    }
+}
+
+.o_medsos_platform_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.o_medsos_platform_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+    text-align: left;
+    border: 2px solid #dee2e6;
+    border-radius: 10px;
+    background: #fff;
+    &:hover { border-color: #adb5bd; }
+    &.active {
+        border-color: var(--o-brand-primary, #714b67);
+        background: rgba(113, 75, 103, 0.06);
+    }
+    .o_medsos_platform_icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        color: #fff;
+        font-size: 16px;
+    }
+    .o_medsos_platform_name { font-weight: 600; }
+    .o_medsos_platform_rules {
+        display: flex;
+        flex-direction: column;
+        font-size: 0.75rem;
+        color: #6c757d;
+        line-height: 1.35;
+    }
+    .o_medsos_platform_check {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        font-size: 18px;
+        color: var(--o-brand-primary, #714b67);
+    }
+}
+
+.o_field_medsos_platform_picker,
+.o_medsos_platforms {
+    display: block;
+    width: 100%;
+}
+
+.o_medsos_platform_card .o_medsos_platform_img {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    object-fit: contain;
+}
+
+// Compact choice buttons in the advanced settings (10 variant counts fit in fewer rows).
+.o_medsos_gen .o_medsos_choices .o_medsos_choice {
+    min-width: 40px;
+    padding: 4px 10px;
+}
+
+// Preview: caption cards edited in place.
+.o_medsos_variant_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+    gap: 12px;
+}
+
+.o_medsos_variant {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    background: #fff;
+    &.excluded { opacity: 0.55; }
+    .o_medsos_variant_top {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        .o_medsos_variant_use {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            cursor: pointer;
+        }
+    }
+    .o_medsos_variant_text {
+        width: 100%;
+        min-height: 150px;
+        padding: 8px 10px;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        resize: vertical;
+        field-sizing: content;
+        line-height: 1.45;
+        &:focus {
+            outline: none;
+            border-color: var(--o-brand-primary, #714b67);
+        }
+    }
+    .o_medsos_variant_media img {
+        width: 44px;
+        height: 44px;
+        margin-right: 6px;
+        border-radius: 6px;
+        object-fit: cover;
+    }
+    .o_medsos_variant_rules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        span {
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            &.ok { background: #e6f4ea; color: #1e7e34; }
+            &.bad { background: #fdecea; color: #c62828; font-weight: 600; }
+        }
+    }
+}
+
+// Tabs of the preview: one per platform, with the icon set in Configuration > Platforms.
+.o_medsos_variant_tabs {
+    margin-bottom: 12px;
+    .nav-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+        .badge { font-weight: 500; }
+    }
+}

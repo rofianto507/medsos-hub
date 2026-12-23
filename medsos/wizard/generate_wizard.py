@@ -1,3 +1,5 @@
+import re
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -7,6 +9,7 @@ from ..services.llm import PROVIDERS, get_llm, parse_variants
 from ..services.prompts import TONES, VARIANT_COUNTS
 
 SHOWN_LIMIT_MAX = 5000
+HASHTAG_RE = re.compile(r'(?<!\w)#\w+', re.UNICODE)
 
 
 class MedsosGenerateWizard(models.TransientModel):
@@ -59,6 +62,14 @@ class MedsosGenerateWizard(models.TransientModel):
         'medsos.generate.wizard.line', 'wizard_id', domain=[('platform_code', '=', 'linkedin')])
 
     ai_left = fields.Char('AI Generations', compute='_compute_ai_left')
+    ai_cost = fields.Char('AI Cost', compute='_compute_ai_cost')
+
+    @api.depends('platform_ids')
+    def _compute_ai_cost(self):
+        for wizard in self:
+            count = len(wizard.platform_ids)
+            wizard.ai_cost = self.env._(
+                'This will use %(count)s of your AI generations (one per platform).', count=count) if count else False
 
     @api.depends('content_id.company_id')
     def _compute_ai_left(self):
@@ -266,9 +277,6 @@ class MedsosGenerateWizard(models.TransientModel):
             warnings.append(self.env._('The AI wrote only %(got)s of the %(wanted)s requested variants. '
                                        'Click Regenerate to try again.',
                                        got=int(self.count) - shortfall, wanted=self.count))
-        if platform.max_caption_length and len(caption) > platform.max_caption_length:
-            warnings.append(self.env._('Caption is longer than the %s limit, please shorten it.',
-                                       platform.name))
         rotating = self.media_mode == 'rotate' and len(all_media) > 1
         warnings += [text for kind, text in unused if not (rotating and kind == 'single')]
         if not media and not platform.support_text_only:
@@ -293,6 +301,7 @@ class MedsosGenerateWizard(models.TransientModel):
             'views': [(False, 'form')],
             'target': 'new',
             'name': self.env._('Generate Content'),
+            'context': {'dialog_size': 'extra-large'},
         }
 
     def _reopen_with_message(self, message, notif_type='success'):
@@ -331,7 +340,7 @@ class MedsosGenerateWizard(models.TransientModel):
         self.write({'line_ids': lines, 'step': 'preview'})
         self.line_ids.write({'ai_model': llm.model})
         self.env['medsos.ai.usage']._record(company, 'caption', self.platform_ids, llm.model)
-        warned = len(self.line_ids.filtered('warning'))
+        warned = len(self.line_ids.filtered(lambda l: l.warning or l.is_over_limit or l.is_over_hashtags))
         message = self.env._('%(count)s caption(s) generated for %(platforms)s platform(s).',
                              count=len(self.line_ids), platforms=len(self.platform_ids))
         if warned:
@@ -401,9 +410,18 @@ class MedsosGenerateWizardLine(models.TransientModel):
         compute='_compute_char_count',
         help='The limit is only shown when it is tight enough to matter (e.g. 280 for X, not 63,206).')
     char_percent = fields.Integer(compute='_compute_char_count')
+    hashtag_count = fields.Integer(compute='_compute_char_count')
+    hashtag_limit = fields.Integer(related='platform_id.max_hashtags')
+    is_over_hashtags = fields.Boolean(compute='_compute_char_count')
+    needs_media = fields.Boolean(compute='_compute_needs_media')
     media_ids = fields.Many2many('medsos.media', string='Media')
     ai_model = fields.Char('AI Model')
     warning = fields.Text()
+
+    @api.depends('platform_id.support_text_only')
+    def _compute_needs_media(self):
+        for line in self:
+            line.needs_media = not line.platform_id.support_text_only
 
     def action_regenerate(self):
         """Rewrite only this caption (the other captions of the platform are not repeated)."""
@@ -429,7 +447,7 @@ class MedsosGenerateWizardLine(models.TransientModel):
         for line in self:
             line.post_type_label = post_type_label(self.env, line.platform_code, line.post_type)
 
-    @api.depends('caption', 'platform_id.max_caption_length')
+    @api.depends('caption', 'platform_id.max_caption_length', 'platform_id.max_hashtags')
     def _compute_char_count(self):
         for line in self:
             line.char_count = len(line.caption or '')
@@ -437,3 +455,5 @@ class MedsosGenerateWizardLine(models.TransientModel):
             line.is_over_limit = bool(limit and line.char_count > limit)
             line.show_limit = bool(limit and limit <= SHOWN_LIMIT_MAX)
             line.char_percent = min(100, round(line.char_count * 100 / limit)) if limit else 0
+            line.hashtag_count = len(HASHTAG_RE.findall(line.caption or ''))
+            line.is_over_hashtags = bool(line.hashtag_limit and line.hashtag_count > line.hashtag_limit)

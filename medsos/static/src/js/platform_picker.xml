@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.PlatformPicker">
+        <div class="o_medsos_platforms">
+            <div class="o_medsos_platform_cards">
+                <button t-foreach="state.platforms" t-as="platform" t-key="platform.id" type="button"
+                        class="o_medsos_platform_card" t-att-class="{ active: isSelected(platform) }"
+                        t-att-disabled="props.readonly"
+                        t-on-click.stop.prevent="() => this.toggle(platform)">
+                    <img t-if="iconUrl(platform)" class="o_medsos_platform_img" t-att-src="iconUrl(platform)" alt=""/>
+                    <span t-else="" class="o_medsos_platform_icon"
+                          t-attf-style="background: #{platform.brand_color or '#6c757d'};">
+                        <i t-attf-class="fa #{platform.icon_class or 'fa-share-alt'}"/>
+                    </span>
+                    <span class="o_medsos_platform_name" t-out="platform.name"/>
+                    <span class="o_medsos_platform_rules">
+                        <span t-foreach="rules(platform)" t-as="rule" t-key="rule_index" t-out="rule"/>
+                    </span>
+                    <i t-if="isSelected(platform)" class="fa fa-check-circle o_medsos_platform_check"/>
+                </button>
+            </div>
+            <button type="button" class="btn btn-link btn-sm px-0 mt-1" t-att-disabled="props.readonly"
+                    t-on-click.stop.prevent="toggleAll">
+                <t t-if="allSelected">Clear all</t>
+                <t t-else="">Select all platforms</t>
+            </button>
+        </div>
+    </t>
+
+</templates>

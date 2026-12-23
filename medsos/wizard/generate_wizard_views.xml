@@ -90,33 +90,41 @@
         <field name="arch" type="xml">
             <form string="Generate Content">
                 <field name="step" invisible="1"/>
-                <group invisible="step != 'select'">
-                    <group>
-                        <field name="content_id" readonly="1"/>
-                        <field name="platform_ids" widget="many2many_tags"
-                               options="{'color_field': 'color', 'no_create': True}"/>
-                        <field name="count"/>
-                        <field name="language_id" options="{'no_create': True, 'no_open': True}"
-                               placeholder="Auto (same as source content)"/>
-                        <field name="tone"/>
-                        <field name="media_mode"/>
-                        <field name="ai_info" readonly="1"/>
-                        <field name="ai_left" invisible="not ai_left"/>
-                    </group>
-                    <group>
-                        <field name="instruction" placeholder="Optional: e.g. mention the 20% discount..."/>
-                    </group>
-                </group>
-                <div invisible="step != 'select'" class="text-muted">
-                    The AI writes the selected number of different captions for each platform, following the
-                    prompt of that platform. This can take a few seconds per platform. You can review and edit
-                    every caption on the next step. Scheduling and publishing to the accounts is done
-                    afterwards, from the generated content.
+                <div invisible="step != 'select'" class="o_medsos_gen">
+                    <div class="o_medsos_gen_source d-flex gap-1">
+                        <div>Source content:</div>
+                        <field name="content_id" readonly="1" class="oe_inline fw-bold"/>
+                    </div>
+                    <div class="o_medsos_gen_title">Choose the platforms</div>
+                    <field name="platform_ids" widget="medsos_platform_picker" nolabel="1"/>
+                    <div invisible="not ai_cost" class="small mt-1">
+                        <i class="fa fa-bolt text-warning me-1" title="AI"/><field name="ai_cost" readonly="1" class="oe_inline"/>
+                    </div>
+                    <div class="o_medsos_gen_title mt-3">Extra instructions (optional)</div>
+                    <field name="instruction" nolabel="1" class="o_medsos_gen_instruction"
+                           placeholder="e.g. mention the 20% discount, or target small business owners"/>
+                    <div class="text-muted small mt-2 d-flex gap-2">
+                        <i class="fa fa-info-circle mt-1" title="Info"/>
+                        <div>The AI writes every caption following the rules and the style of its platform. You review and edit them on the next step; scheduling and publishing come afterwards.</div>
+                    </div>
+                    <details class="o_medsos_gen_more">
+                        <summary>Advanced settings</summary>
+                        <group class="mt-2">
+                            <group>
+                                <field name="count" widget="medsos_choice_buttons" options="{'style': 'plain'}"/>
+                                <field name="tone" widget="medsos_choice_buttons" options="{'style': 'plain'}"/>
+                                <field name="media_mode" widget="medsos_choice_buttons" options="{'style': 'plain'}"/>
+                            </group>
+                            <group>
+                                <field name="language_id" options="{'no_create': True, 'no_open': True}"
+                                       placeholder="Auto (same as source content)"/>
+                            </group>
+                        </group>
+                    </details>
                 </div>
                 <div invisible="step != 'preview'">
                     <div class="text-muted mb-2">
-                        Review the captions of each platform in its tab. Click a card to edit it, and switch
-                        off the ones you do not want to keep.
+                        Review the captions of each platform in its tab. Edit a caption right in its card and switch off the variants you do not want to keep.
                     </div>
                     <div class="d-flex align-items-center gap-2 mb-2">
                         <button name="action_select_all" type="object" string="Select All"
@@ -127,36 +135,21 @@
                             <field name="selected_count"/> / <field name="lines_count"/> selected
                         </span>
                     </div>
-                    <notebook>
-                        <page string="Facebook" name="page_facebook" invisible="not line_facebook_ids">
-                            <field name="line_facebook_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="Instagram" name="page_instagram" invisible="not line_instagram_ids">
-                            <field name="line_instagram_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="Threads" name="page_threads" invisible="not line_threads_ids">
-                            <field name="line_threads_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="X (Twitter)" name="page_x" invisible="not line_x_ids">
-                            <field name="line_x_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="TikTok" name="page_tiktok" invisible="not line_tiktok_ids">
-                            <field name="line_tiktok_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="YouTube" name="page_youtube" invisible="not line_youtube_ids">
-                            <field name="line_youtube_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                        <page string="LinkedIn" name="page_linkedin" invisible="not line_linkedin_ids">
-                            <field name="line_linkedin_ids" nolabel="1" mode="kanban" class="o_medsos_lines"
-                                   context="{'kanban_view_ref': 'medsos.view_medsos_generate_line_kanban', 'form_view_ref': 'medsos.view_medsos_generate_line_form'}"/>
-                        </page>
-                    </notebook>
+                    <field name="line_ids" nolabel="1" widget="medsos_variant_cards">
+                        <list>
+                            <field name="platform_id"/>
+                            <field name="include"/>
+                            <field name="variant_no"/>
+                            <field name="post_type_label"/>
+                            <field name="caption"/>
+                            <field name="char_limit"/>
+                            <field name="show_limit"/>
+                            <field name="hashtag_limit"/>
+                            <field name="needs_media"/>
+                            <field name="media_ids"/>
+                            <field name="warning"/>
+                        </list>
+                    </field>
                 </div>
                 <footer>
                     <button name="action_generate_preview" type="object" string="Generate Preview"
@@ -164,10 +157,15 @@
                     <button name="action_create_generated" type="object" string="Create Generated Content"
                             class="btn-primary" invisible="step != 'preview'"/>
                     <button name="action_generate_preview" type="object" string="Regenerate"
-                            invisible="step != 'preview'"/>
+                            invisible="step != 'preview'"
+                            confirm="Write all the captions again? The edits you made are lost, and it uses one AI generation per platform."/>
                     <button name="action_back" type="object" string="Back"
                             invisible="step != 'preview'"/>
                     <button special="cancel" string="Cancel"/>
+                    <span class="ms-auto small text-muted">
+                        <i class="fa fa-magic me-1" title="AI model"/><field name="ai_info" readonly="1" class="oe_inline"/>
+                        <span invisible="not ai_left"> · <field name="ai_left" class="oe_inline"/></span>
+                    </span>
                 </footer>
             </form>
         </field>
