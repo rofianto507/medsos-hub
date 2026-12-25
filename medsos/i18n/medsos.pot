@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0-20251204\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-20 04:06+0000\n"
-"PO-Revision-Date: 2026-12-20 04:06+0000\n"
+"POT-Creation-Date: 2026-12-25 22:33+0000\n"
+"PO-Revision-Date: 2026-12-25 22:33+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -79,6 +79,18 @@ msgid ""
 "\"Different media per variant\": each variant of a platform starts with "
 "another media of the source content (platforms that publish a single media "
 "use a different one per variant; carousels get another cover)."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%(count)s / %(limit)s characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%(count)s / %(limit)s hashtags"
 msgstr ""
 
 #. module: medsos
@@ -206,6 +218,12 @@ msgid "%s account(s) connected."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%s characters"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/models/medsos_post.py:0
 msgid "%s comment(s) analyzed."
@@ -229,6 +247,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.js:0
 msgid "%s in total on the platform"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "%s media"
 msgstr ""
 
 #. module: medsos
@@ -306,6 +330,18 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "1 hashtag"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "1 media only"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/analytics/comments_panel.js:0
 msgid "1 new comment is not analyzed yet. Click \"Analyze Comments\"."
 msgstr ""
@@ -343,6 +379,11 @@ msgid "90 days"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "<i class=\"fa fa-bolt text-warning me-1\" title=\"AI\"/>"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_kanban
 msgid "<i class=\"fa fa-building-o me-1\" title=\"Company (Partner)\"/>"
 msgstr ""
@@ -367,8 +408,18 @@ msgid "<i class=\"fa fa-exclamation-triangle me-1\"/><b>AI is not set up yet.</b
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "<i class=\"fa fa-info-circle mt-1\" title=\"Info\"/>"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "<i class=\"fa fa-lock me-1\"/>Key saved"
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "<i class=\"fa fa-magic me-1\" title=\"AI model\"/>"
 msgstr ""
 
 #. module: medsos
@@ -474,6 +525,12 @@ msgid "A new access token has been stored."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "A published post cannot be moved to another date."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_subscription
 msgid ""
 "A subscription applies the limits of a plan to the companies of a customer.\n"
@@ -488,7 +545,6 @@ msgstr ""
 
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_form
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "AI"
 msgstr ""
 
@@ -501,6 +557,11 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "AI Content Generator"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard__ai_cost
+msgid "AI Cost"
 msgstr ""
 
 #. module: medsos
@@ -662,6 +723,7 @@ msgstr ""
 #. module: medsos
 #. odoo-javascript
 #. odoo-python
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 #: code:addons/medsos/static/src/publish/publish_panel.xml:0
 #: code:addons/medsos/wizard/connect_wizard.py:0
@@ -795,6 +857,11 @@ msgid "Advanced"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Advanced settings"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid ""
 "After posting, TikTok can take a few minutes to process the content before it\n"
@@ -811,6 +878,7 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.js:0
 #: code:addons/medsos/static/src/analytics/comments_panel.js:0
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 msgid "All"
 msgstr ""
 
@@ -929,6 +997,12 @@ msgid "Anthropic (Claude)"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Any day %s"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__app_id
 msgid "App ID / Client Key"
 msgstr ""
@@ -999,6 +1073,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "%(average)s interactions/post · %(count)s posts"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.xml:0
 msgid "Average of the others"
 msgstr ""
@@ -1034,8 +1114,25 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Based on all %s accounts, last 90 days"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Based on the selected accounts, last 90 days"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.xml:0
 msgid "Best Posts"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__best_time_data
+msgid "Best Time Data"
 msgstr ""
 
 #. module: medsos
@@ -1047,14 +1144,8 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
-#: code:addons/medsos/static/src/publish/publish_panel.js:0
-msgid "Best average engagement of your posts in the last 90 days"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/publish/publish_panel.js:0
-msgid "Best time: %s"
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Best times"
 msgstr ""
 
 #. module: medsos
@@ -1248,15 +1339,15 @@ msgid "Caption Language"
 msgstr ""
 
 #. module: medsos
-#. odoo-python
-#: code:addons/medsos/models/medsos_post.py:0
-msgid "Caption is %(count)s characters, the limit is %(limit)s."
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "Caption cards"
 msgstr ""
 
 #. module: medsos
 #. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "Caption is longer than the %s limit, please shorten it."
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Caption is %(count)s characters, the limit is %(limit)s."
 msgstr ""
 
 #. module: medsos
@@ -1353,8 +1444,25 @@ msgid "Choose a date and time"
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Choose a time in the future for a scheduled post."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.res_config_settings_view_form_medsos
 msgid "Choose an AI provider."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Choose the TikTok settings in the post details before publishing."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Choose the platforms"
 msgstr ""
 
 #. module: medsos
@@ -1377,6 +1485,7 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.xml:0
 #: code:addons/medsos/static/src/publish/publish_panel.xml:0
 msgid "Clear all"
 msgstr ""
@@ -1485,6 +1594,12 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__comments_fetched_date
 msgid "Comments Fetched On"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Comments:"
 msgstr ""
 
 #. module: medsos
@@ -2145,6 +2260,12 @@ msgid "Engagement rate"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Engagement:"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_account__state__error
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__status__error
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
@@ -2182,9 +2303,13 @@ msgid "Extra Instructions"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Extra instructions (optional)"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__facebook
 #: model:medsos.platform,name:medsos.platform_facebook
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Facebook"
 msgstr ""
 
@@ -2239,6 +2364,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0
 msgid "Failed Posts"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
+msgid "Failed posts"
 msgstr ""
 
 #. module: medsos
@@ -2591,6 +2722,11 @@ msgid "Hashtag"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__hashtag_count
+msgid "Hashtag Count"
+msgstr ""
+
+#. module: medsos
 #: model:ir.actions.act_window,name:medsos.action_medsos_hashtag
 #: model:ir.model,name:medsos.model_medsos_hashtag
 #: model:ir.ui.menu,name:medsos.menu_medsos_hashtag
@@ -2797,6 +2933,18 @@ msgid "Include"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Include only this variant of the platform"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Include this variant"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_post_log__status__info
 msgid "Info"
 msgstr ""
@@ -2860,7 +3008,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__instagram
 #: model:medsos.platform,name:medsos.platform_instagram
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Instagram"
 msgstr ""
 
@@ -2939,6 +3086,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__message_is_follower
 #: model:ir.model.fields,field_description:medsos.field_medsos_subscription__message_is_follower
 msgid "Is Follower"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__is_over_hashtags
+msgid "Is Over Hashtags"
 msgstr ""
 
 #. module: medsos
@@ -3174,6 +3326,12 @@ msgid "Likes + comments + shares + saves"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Likes:"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form
 msgid "Limits"
 msgstr ""
@@ -3240,7 +3398,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__linkedin
 #: model:medsos.platform,name:medsos.platform_linkedin
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "LinkedIn"
 msgstr ""
 
@@ -3409,6 +3566,18 @@ msgid "Mark as Ready"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Max %s characters"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Max %s hashtags"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__char_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__char_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__max_caption_length
@@ -3417,6 +3586,7 @@ msgid "Max Caption Length"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__hashtag_limit
 #: model:ir.model.fields,field_description:medsos.field_medsos_platform__max_hashtags
 msgid "Max Hashtags"
 msgstr ""
@@ -3676,6 +3846,18 @@ msgid "Name of the main company"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__needs_media
+msgid "Needs Media"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+#: code:addons/medsos/static/src/js/variant_cards.js:0
+msgid "Needs a photo or video"
+msgstr ""
+
+#. module: medsos
 #. odoo-python
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Needs to be reconnected"
@@ -3775,6 +3957,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/medsos/models/medsos_dashboard.py:0
 msgid "No category"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid ""
+"No clear best time yet: at least two posts in the same hour are needed to "
+"compare."
 msgstr ""
 
 #. module: medsos
@@ -4093,8 +4283,20 @@ msgid "Only published posts have insights."
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
+msgid "Only this"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
 msgid "Open"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Open Details"
 msgstr ""
 
 #. module: medsos
@@ -4198,11 +4400,6 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_image_wizard_form
 msgid "Optional, e.g. Learn more"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Optional: e.g. mention the 20% discount..."
 msgstr ""
 
 #. module: medsos
@@ -4393,6 +4590,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_account__fb_user_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_deletion_request__platform_user_id
 msgid "Platform User ID"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Platform cards"
 msgstr ""
 
 #. module: medsos
@@ -4673,6 +4876,8 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
 #: code:addons/medsos/static/src/publish/publish_panel.js:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
@@ -4682,8 +4887,20 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+msgid "Publish Post"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Publish posts at different times to find your best moment."
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+msgid "Publish this post to %(account)s (%(platform)s) now?"
 msgstr ""
 
 #. module: medsos
@@ -4846,6 +5063,12 @@ msgid "Reach"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Reach:"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 msgid "Reading comments is not available yet for this platform."
 msgstr ""
@@ -4976,6 +5199,12 @@ msgid "Responsible User"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Retry"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__retry_count
 msgid "Retry Count"
 msgstr ""
@@ -4989,14 +5218,20 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid ""
-"Review the captions of each platform in its tab. Click a card to edit it, and switch\n"
-"                        off the ones you do not want to keep."
+"Review the captions of each platform in its tab. Edit a caption right in its"
+" card and switch off the variants you do not want to keep."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Rewrite"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "Rewrite only this caption with the AI"
 msgstr ""
 
@@ -5154,6 +5389,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/publish/publish_panel.xml:0
 msgid "Select all"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.xml:0
+msgid "Select all platforms"
 msgstr ""
 
 #. module: medsos
@@ -5326,6 +5567,11 @@ msgid "Social Media Post"
 msgstr ""
 
 #. module: medsos
+#: model:ir.model.fields,field_description:medsos.field_medsos_post__sort_date
+msgid "Sort Date"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model,name:medsos.model_medsos_content
 #: model:ir.model.fields,field_description:medsos.field_medsos_generated__content_id
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__content_id
@@ -5348,6 +5594,11 @@ msgstr ""
 msgid ""
 "Source content (title, summary, body, link) is sent to the selected provider"
 " when you generate content."
+msgstr ""
+
+#. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "Source content:"
 msgstr ""
 
 #. module: medsos
@@ -5399,6 +5650,8 @@ msgid "Statistics"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search
@@ -5503,6 +5756,14 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_image_wizard__suggest_count
 msgid "Suggestions"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid ""
+"Suggestions from your own results appear after %(needed)s posts older than "
+"48 hours (now: %(count)s)."
 msgstr ""
 
 #. module: medsos
@@ -5629,10 +5890,9 @@ msgstr ""
 #. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid ""
-"The AI writes the selected number of different captions for each platform, following the\n"
-"                    prompt of that platform. This can take a few seconds per platform. You can review and edit\n"
-"                    every caption on the next step. Scheduling and publishing to the accounts is done\n"
-"                    afterwards, from the generated content."
+"The AI writes every caption following the rules and the style of its "
+"platform. You review and edit them on the next step; scheduling and "
+"publishing come afterwards."
 msgstr ""
 
 #. module: medsos
@@ -5954,9 +6214,14 @@ msgid "This time has already passed: the posts will be published right away."
 msgstr ""
 
 #. module: medsos
+#. odoo-python
+#: code:addons/medsos/wizard/generate_wizard.py:0
+msgid "This will use %(count)s of your AI generations (one per platform)."
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__threads
 #: model:medsos.platform,name:medsos.platform_threads
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Threads"
 msgstr ""
 
@@ -5988,7 +6253,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__tiktok
 #: model:medsos.platform,name:medsos.platform_tiktok
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_publish_wizard_form
 msgid "TikTok"
@@ -6079,6 +6343,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__tiktok_stitch_disabled
 #: model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__tiktok_stitch_disabled
 msgid "Tiktok Stitch Disabled"
+msgstr ""
+
+#. module: medsos
+#: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__best_time_data
+msgid ""
+"Times suggested from the results of earlier posts of the selected accounts."
 msgstr ""
 
 #. module: medsos
@@ -6290,6 +6560,12 @@ msgid "Unlisted"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "Use only this"
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_subscription_form
 msgid "Used and allowed (0 = unlimited)"
 msgstr ""
@@ -6349,9 +6625,9 @@ msgid "Variant"
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/variant_cards.xml:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_line_kanban
 msgid "Variant #"
 msgstr ""
 
@@ -6391,6 +6667,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/js/platform_picker.js:0
+msgid "Video only"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "Videos"
 msgstr ""
@@ -6416,6 +6698,12 @@ msgstr ""
 
 #. module: medsos
 #. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+msgid "View on %s"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.xml:0
 #: code:addons/medsos/static/src/analytics/analytics_panel.js:0
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
@@ -6428,14 +6716,20 @@ msgid "Views"
 msgstr ""
 
 #. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Views:"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post__youtube_privacy
 msgid "Visibility"
 msgstr ""
 
 #. module: medsos
-#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__warning
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/variant_cards.xml:0
+#: model:ir.model.fields,field_description:medsos.field_medsos_generate_wizard_line__warning
 msgid "Warning"
 msgstr ""
 
@@ -6457,8 +6751,7 @@ msgstr ""
 
 #. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_publish_wizard__panel_data
-msgid ""
-"What the panel of the wizard shows: preview, accounts, checks, best time."
+msgid "What the panel of the wizard shows: preview, accounts, checks."
 msgstr ""
 
 #. module: medsos
@@ -6514,6 +6807,13 @@ msgid "Wizard"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid ""
+"Write all the captions again? The edits you made are lost, and it uses one "
+"AI generation per platform."
+msgstr ""
+
+#. module: medsos
 #: model_terms:ir.actions.act_window,help:medsos.action_medsos_content
 msgid "Write once, then generate ready-to-publish posts for every platform."
 msgstr ""
@@ -6543,7 +6843,6 @@ msgstr ""
 #. module: medsos
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__x
 #: model:medsos.platform,name:medsos.platform_x
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "X (Twitter)"
 msgstr ""
 
@@ -6602,7 +6901,6 @@ msgstr ""
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 #: model:ir.model.fields.selection,name:medsos.selection__medsos_platform__code__youtube
 #: model:medsos.platform,name:medsos.platform_youtube
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "YouTube"
 msgstr ""
 
@@ -6759,6 +7057,11 @@ msgid "e.g. gemini-2.5-flash"
 msgstr ""
 
 #. module: medsos
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
+msgid "e.g. mention the 20% discount, or target small business owners"
+msgstr ""
+
+#. module: medsos
 #: model:ir.model.fields,help:medsos.field_medsos_account__parent_external_id
 msgid "e.g. the Facebook Page ID linked to an Instagram Business account."
 msgstr ""
@@ -6881,9 +7184,9 @@ msgid "post(s). More posts give a more reliable picture."
 msgstr ""
 
 #. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 #. odoo-javascript
 #: code:addons/medsos/static/src/js/variant_cards.xml:0
+#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "selected"
 msgstr ""
 
@@ -6891,6 +7194,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/analytics_panel.xml:0
 msgid "since the previous fetch"
+msgstr ""
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/js/variant_cards.xml:0
+msgid "to check"
 msgstr ""
 
 #. module: medsos
@@ -6909,164 +7218,4 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/medsos/static/src/dashboard/dashboard.xml:0
 msgid "vs previous period"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Source content:"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Choose the platforms"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Extra instructions (optional)"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "e.g. mention the 20% discount, or target small business owners"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "The AI writes every caption following the rules and the style of its platform. You review and edit them on the next step; scheduling and publishing come afterwards."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Advanced settings"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "Max %s characters"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "1 hashtag"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "Max %s hashtags"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "Video only"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "1 media only"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "Needs a photo or video"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.js:0
-msgid "Platform cards"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/platform_picker.xml:0
-msgid "Select all platforms"
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "AI model"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "%(count)s / %(limit)s characters"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "%s characters"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "%(count)s / %(limit)s hashtags"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "%s media"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.js:0
-msgid "Caption cards"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.xml:0
-msgid "to check"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.xml:0
-msgid "Use only this"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.xml:0
-msgid "Rewrite"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.xml:0
-msgid "Include this variant"
-msgstr ""
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/js/variant_cards.xml:0
-msgid "Include only this variant of the platform"
-msgstr ""
-
-#. module: medsos
-#. odoo-python
-#: code:addons/medsos/wizard/generate_wizard.py:0
-msgid "This will use %(count)s of your AI generations (one per platform)."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Review the captions of each platform in its tab. Edit a caption right in its card and switch off the variants you do not want to keep."
-msgstr ""
-
-#. module: medsos
-#: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
-msgid "Write all the captions again? The edits you made are lost, and it uses one AI generation per platform."
 msgstr ""

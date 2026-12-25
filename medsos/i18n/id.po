@@ -194,6 +194,7 @@ msgstr "Nama akun"
 #. odoo-javascript
 #. odoo-python
 #: code:addons/medsos/static/src/dashboard/dashboard.js:0 code:addons/medsos/static/src/publish/publish_panel.xml:0 code:addons/medsos/wizard/connect_wizard.py:0 model:ir.actions.act_window,name:medsos.action_medsos_account model:ir.model.fields,field_description:medsos.field_medsos_platform__account_ids model:ir.model.fields,field_description:medsos.field_medsos_publish_wizard__account_ids model:ir.ui.menu,name:medsos.menu_medsos_account model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_list model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_platform_list
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 msgid "Accounts"
 msgstr "Akun"
 
@@ -1464,6 +1465,8 @@ msgstr "Publikasi"
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/publish/publish_panel.js:0 model:ir.model.fields.selection,name:medsos.selection__medsos_publish_wizard__mode__now model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_form model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_list
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
 msgid "Publish Now"
 msgstr "Publikasi Sekarang"
 
@@ -1756,6 +1759,8 @@ msgstr "Statistik"
 
 #. module: medsos
 #: model:ir.model.fields,field_description:medsos.field_medsos_post_log__status model_terms:ir.ui.view,arch_db:medsos.view_medsos_account_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_content_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_generated_search model_terms:ir.ui.view,arch_db:medsos.view_medsos_post_search
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 msgid "Status"
 msgstr "Status"
 
@@ -5259,6 +5264,7 @@ msgstr "1 komentar baru belum dianalisis. Klik \"Analisis Komentar\"."
 #. module: medsos
 #. odoo-javascript
 #: code:addons/medsos/static/src/analytics/account_panel.js:0 code:addons/medsos/static/src/analytics/comments_panel.js:0
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
 msgid "All"
 msgstr "Semua"
 
@@ -5321,18 +5327,6 @@ msgstr "Sudah terbit"
 #: code:addons/medsos/wizard/publish_wizard.py:0
 msgid "Already scheduled"
 msgstr "Sudah dijadwalkan"
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/publish/publish_panel.js:0
-msgid "Best average engagement of your posts in the last 90 days"
-msgstr "Rata-rata engagement terbaik dari post Anda dalam 90 hari terakhir"
-
-#. module: medsos
-#. odoo-javascript
-#: code:addons/medsos/static/src/publish/publish_panel.js:0
-msgid "Best time: %s"
-msgstr "Jam terbaik: %s"
 
 #. module: medsos
 #. odoo-javascript
@@ -6137,3 +6131,137 @@ msgstr "Tinjau caption tiap platform di tab-nya. Ubah caption langsung di kartun
 #: model_terms:ir.ui.view,arch_db:medsos.view_medsos_generate_wizard_form
 msgid "Write all the captions again? The edits you made are lost, and it uses one AI generation per platform."
 msgstr "Tulis ulang semua caption? Perubahan yang Anda buat akan hilang, dan ini memakai satu generate AI per platform."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "A published post cannot be moved to another date."
+msgstr "Post yang sudah terbit tidak bisa dipindah ke tanggal lain."
+
+#. module: medsos
+#. odoo-python
+#: code:addons/medsos/models/medsos_post.py:0
+msgid "Choose a time in the future for a scheduled post."
+msgstr "Pilih waktu di masa depan untuk post terjadwal."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+#, python-format
+msgid "View on %s"
+msgstr "Lihat di %s"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+#, python-format
+msgid "Publish this post to %(account)s (%(platform)s) now?"
+msgstr "Terbitkan post ini ke %(account)s (%(platform)s) sekarang?"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.js:0
+msgid "Publish Post"
+msgstr "Terbitkan Post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Retry"
+msgstr "Coba Lagi"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Open Details"
+msgstr "Buka Detail"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Reach:"
+msgstr "Jangkauan:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Engagement:"
+msgstr "Interaksi:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Views:"
+msgstr "Tayangan:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Likes:"
+msgstr "Suka:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Comments:"
+msgstr "Komentar:"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar.xml:0
+msgid "Choose the TikTok settings in the post details before publishing."
+msgstr "Pilih pengaturan TikTok di detail post sebelum menerbitkan."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
+msgid "Only this"
+msgstr "Hanya ini"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/calendar/post_calendar_filters.xml:0
+msgid "Failed posts"
+msgstr "Ada post gagal"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Any day %s"
+msgstr "Setiap hari %s"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "%(average)s interactions/post · %(count)s posts"
+msgstr "%(average)s interaksi/post · %(count)s post"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Based on all %s accounts, last 90 days"
+msgstr "Dari semua akun %s, 90 hari terakhir"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Based on the selected accounts, last 90 days"
+msgstr "Dari akun yang dipilih, 90 hari terakhir"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.xml:0
+msgid "Best times"
+msgstr "Waktu terbaik"
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "No clear best time yet: at least two posts in the same hour are needed to compare."
+msgstr "Belum ada waktu terbaik yang jelas: perlu minimal dua post di jam yang sama untuk dibandingkan."
+
+#. module: medsos
+#. odoo-javascript
+#: code:addons/medsos/static/src/publish/publish_panel.js:0
+msgid "Suggestions from your own results appear after %(needed)s posts older than 48 hours (now: %(count)s)."
+msgstr "Rekomendasi dari hasil Anda muncul setelah %(needed)s post yang berumur lebih dari 48 jam (sekarang: %(count)s)."

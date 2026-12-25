@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.PostCalendarSidePanel">
+        <div class="o_calendar_sidebar_container d-print-none position-relative w-100 w-md-auto bg-view overflow-x-hidden overflow-y-auto">
+            <div class="o_calendar_sidebar">
+                <DatePicker t-if="showDatePicker" t-props="datePickerProps"/>
+
+                <div class="o_medsos_filters px-3 pb-3">
+                    <div class="o_medsos_filters_title">Status</div>
+                    <div class="d-flex flex-wrap gap-1">
+                        <button t-foreach="props.model.statusFilters" t-as="status" t-key="status.state"
+                                type="button" t-att-aria-pressed="status.active ? 'true' : 'false'"
+                                t-attf-class="o_medsos_status o_medsos_status_#{status.state} #{status.active ? '' : 'o_medsos_off'}"
+                                t-on-click="() => props.model.toggleState(status.state)">
+                            <span class="o_medsos_dot"/>
+                            <span t-esc="status.label"/>
+                            <b t-esc="status.count"/>
+                        </button>
+                    </div>
+
+                    <div class="o_medsos_filters_title d-flex justify-content-between mt-3">
+                        <span>Accounts</span>
+                        <button t-if="props.model.hasHiddenAccounts" type="button" class="btn btn-link btn-sm p-0"
+                                t-on-click="() => props.model.setAccountsShown(props.model.data.accounts.map((a) => a.id), true)">All</button>
+                    </div>
+                    <t t-foreach="props.model.platformFilters" t-as="platform" t-key="platform.id">
+                        <div class="o_medsos_row o_medsos_row_platform">
+                            <i t-attf-class="o_medsos_caret fa fa-fw #{platform.collapsed ? 'fa-caret-right' : 'fa-caret-down'}"
+                               t-on-click="() => props.model.togglePlatformList(platform.id)"/>
+                            <label>
+                                <input type="checkbox" class="form-check-input" t-att-checked="platform.active"
+                                       t-att-indeterminate="platform.partial"
+                                       t-on-change="(ev) => this.toggleAccounts(platform.accounts, ev)"/>
+                                <img t-if="platform.iconUrl" t-att-src="platform.iconUrl" class="o_medsos_row_icon" alt=""/>
+                                <i t-else="" class="fa fa-share-alt o_medsos_row_icon"/>
+                                <span class="o_medsos_row_name" t-esc="platform.name"/>
+                            </label>
+                            <span class="o_medsos_count" t-esc="platform.count"/>
+                        </div>
+                        <t t-if="!platform.collapsed">
+                            <div t-foreach="platform.accounts" t-as="account" t-key="account.id"
+                                 class="o_medsos_row o_medsos_row_account">
+                                <label>
+                                    <input type="checkbox" class="form-check-input" t-att-checked="account.active"
+                                           t-on-change="(ev) => this.toggleAccounts([account], ev)"/>
+                                    <img t-if="account.avatarUrl" t-att-src="account.avatarUrl" class="o_medsos_row_avatar" alt=""/>
+                                    <span t-else="" class="o_medsos_row_avatar" t-esc="account.name.slice(0, 1).toUpperCase()"/>
+                                    <span class="o_medsos_row_name" t-att-title="account.name" t-esc="account.name"/>
+                                </label>
+                                <button type="button" class="btn btn-link btn-sm p-0 o_medsos_only"
+                                        t-on-click="() => props.model.showOnlyAccount(account.id)">Only this</button>
+                                <i t-if="account.failed" class="fa fa-exclamation-triangle text-danger" title="Failed posts"/>
+                                <span class="o_medsos_count" t-esc="account.count"/>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

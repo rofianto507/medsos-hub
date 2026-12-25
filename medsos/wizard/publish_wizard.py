@@ -1,9 +1,9 @@
+from collections import defaultdict
 from datetime import timedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
-from ..models.medsos_dashboard import POST_FIELDS
 from ..models.medsos_post import TIKTOK_PRIVACY
 from ..models.medsos_youtube_sums import NO_DERIVED_METRIC_PLATFORMS
 from ..services.base import MedsosApiError
@@ -12,6 +12,9 @@ from ..services.base import MedsosApiError
 BEST_TIME_DAYS = 90
 BEST_TIME_MIN_POSTS = 5
 BEST_TIME_MIN_PER_HOUR = 2
+BEST_TIME_MAX_SUGGESTIONS = 3
+# Younger posts are still collecting interactions: comparing them would be misleading.
+BEST_TIME_MIN_AGE_HOURS = 48
 
 # Choices the user makes for TikTok (copied to every post created by the wizard).
 TIKTOK_CHOICES = ('tiktok_privacy_level', 'tiktok_allow_comment', 'tiktok_allow_duet',
@@ -43,7 +46,10 @@ class MedsosPublishWizard(models.TransientModel):
 
     panel_data = fields.Json(
         compute='_compute_panel_data',
-        help='What the panel of the wizard shows: preview, accounts, checks, best time.')
+        help='What the panel of the wizard shows: preview, accounts, checks.')
+    best_time_data = fields.Json(
+        compute='_compute_best_time_data',
+        help='Times suggested from the results of earlier posts of the selected accounts.')
 
     # ── TikTok Direct Post settings (same meaning as on medsos.post) ──
     platform_code = fields.Selection(related='generated_id.platform_id.code')
@@ -100,7 +106,6 @@ class MedsosPublishWizard(models.TransientModel):
                 } for media in generated.media_ids.sorted(lambda m: (m.sequence, m.id))],
                 'accounts': wiz._panel_accounts(),
                 'errors': Post._content_errors(generated) or Post._video_errors(generated),
-                'best_time': wiz._panel_best_time(),
             }
 
     def _panel_accounts(self):
@@ -137,27 +142,63 @@ class MedsosPublishWizard(models.TransientModel):
             })
         return result
 
-    def _panel_best_time(self):
-        """Weekday (0 = Monday) and hour with the best average engagement on this platform, in the
-        user's time zone; False when there are too few posts to tell."""
+    @api.depends('generated_id', 'account_ids')
+    def _compute_best_time_data(self):
+        for wiz in self:
+            wiz.best_time_data = wiz._best_time_data()
+
+    def _best_time_data(self):
+        """Suggested times from the selected accounts; when their posts do not tell enough, from
+        all accounts of the platform. Without a suggestion, ``count`` / ``needed`` say why."""
         self.ensure_one()
         platform = self.generated_id.platform_id
-        if platform.code in NO_DERIVED_METRIC_PLATFORMS:
+        if not platform or platform.code in NO_DERIVED_METRIC_PLATFORMS:
             return False
-        posts = self.env['medsos.post'].search_read([
+        now = fields.Datetime.now()
+        domain = [
             ('platform_id', '=', platform.id),
             ('company_id', '=', self.generated_id.company_id.id),
             ('state', '=', 'published'),
-            ('published_date', '>=', fields.Datetime.now() - timedelta(days=BEST_TIME_DAYS)),
-        ], POST_FIELDS)
-        if len(posts) < BEST_TIME_MIN_POSTS:
-            return False
-        cells = [cell for cell in self.env['medsos.dashboard']._best_time(posts)['cells']
-                 if cell[3] >= BEST_TIME_MIN_PER_HOUR and cell[2] > 0]
-        if not cells:
-            return False
-        hour, weekday = max(cells, key=lambda cell: cell[2])[:2]
-        return {'weekday': weekday, 'hour': hour}
+            ('published_date', '>=', now - timedelta(days=BEST_TIME_DAYS)),
+            ('published_date', '<=', now - timedelta(hours=BEST_TIME_MIN_AGE_HOURS)),
+        ]
+        scopes = [('platform', domain)]
+        accounts = self.account_ids._origin
+        if accounts:
+            scopes.insert(0, ('accounts', domain + [('account_id', 'in', accounts.ids)]))
+        count = 0
+        for scope, scope_domain in scopes:
+            posts = self.env['medsos.post'].search_read(scope_domain, ['published_date', 'engagement'])
+            count = len(posts)
+            if count >= BEST_TIME_MIN_POSTS:
+                suggestions = self._best_time_suggestions(posts)
+                if suggestions:
+                    return {'scope': scope, 'suggestions': suggestions}
+        # ``count`` is the one of the whole platform, the widest scope
+        return {'suggestions': [], 'count': count, 'needed': BEST_TIME_MIN_POSTS}
+
+    def _best_time_suggestions(self, posts):
+        """First the best weekday + hour slots, then the best hours of any day. A slot or hour
+        needs ``BEST_TIME_MIN_PER_HOUR`` posts and at least one interaction."""
+        slots, hours = defaultdict(list), defaultdict(list)
+        for post in posts:
+            local = self.env['medsos.dashboard']._local(post['published_date'])
+            slots[(local.weekday(), local.hour)].append(post['engagement'])
+            hours[(False, local.hour)].append(post['engagement'])
+        result = []
+        for groups in (slots, hours):
+            ranked = sorted(
+                ((sum(values) / len(values), len(values), key) for key, values in groups.items()
+                 if len(values) >= BEST_TIME_MIN_PER_HOUR and sum(values) > 0),
+                key=lambda item: item[:2], reverse=True)
+            for average, total, (weekday, hour) in ranked:
+                if len(result) == BEST_TIME_MAX_SUGGESTIONS:
+                    break
+                if all(item['hour'] != hour for item in result):
+                    # weekday: 0 = Monday, False = any day
+                    result.append({'weekday': weekday, 'hour': hour,
+                                   'average': round(average, 1), 'posts': total})
+        return result
 
     @api.depends('account_ids', 'platform_code')
     def _compute_tiktok_info(self):

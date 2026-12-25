@@ -215,7 +215,35 @@
             &:hover { background: #f9fafb; }
             &.active { border-color: #71639e; background: #f0eff5; color: #4c3f78; }
         }
+    }
+    .o_medsos_pb_best {
+        margin-top: 14px;
         .fa-star { color: #d97706; }
+    }
+    .o_medsos_pb_best_title {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0 6px;
+        margin-bottom: 6px;
+        font-size: 13px;
+    }
+    .o_medsos_pb_best_list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+        gap: 8px;
+        button {
+            display: flex;
+            flex-direction: column;
+            padding: 8px 12px;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            background: #fff;
+            color: #1f2937;
+            line-height: 1.35;
+            &:hover { border-color: #a9a1c4; }
+            &.active { border-color: #71639e; background: #f6f5f9; }
+        }
     }
     .o_medsos_pb_timeline {
         max-height: 190px;

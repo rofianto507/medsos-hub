@@ -18,7 +18,7 @@
                 <field name="account_id"/>
                 <field name="platform_id" widget="badge" optional="show"/>
                 <field name="post_type_label" string="Post Type" optional="show"/>
-                <field name="display_date" optional="show"/>
+                <field name="display_date" optional="show" readonly="1"/>
                 <field name="scheduled_date" optional="hide"/>
                 <field name="published_date" optional="hide"/>
                 <field name="caption_preview" optional="hide"/>
@@ -119,12 +119,17 @@
         <field name="name">medsos.post.calendar</field>
         <field name="model">medsos.post</field>
         <field name="arch" type="xml">
-            <calendar string="Publishing Calendar" date_start="scheduled_date" color="account_id"
-                      mode="month" quick_create="0" event_open_popup="1">
-                <field name="account_id" filters="1"/>
-                <field name="platform_id" filters="1"/>
+            <calendar string="Publishing Calendar" date_start="display_date" js_class="medsos_post_calendar"
+                      mode="month" quick_create="0" event_open_popup="1" event_limit="3">
+                <field name="account_id"/>
+                <field name="platform_id"/>
                 <field name="post_type"/>
                 <field name="state"/>
+                <field name="content_id" invisible="1"/>
+                <field name="caption" invisible="1"/>
+                <field name="cover_media_id" invisible="1"/>
+                <field name="platform_icon_class" invisible="1"/>
+                <field name="platform_has_icon" invisible="1"/>
             </calendar>
         </field>
     </record>

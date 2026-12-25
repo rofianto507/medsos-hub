@@ -74,6 +74,12 @@ Medsos Hub - Social Media Content Hub
             'medsos/static/src/js/media_video_player.xml',
             'medsos/static/src/js/slow_actions.js',
             'medsos/static/src/scss/generate_wizard.scss',
+            'medsos/static/src/calendar/post_calendar_filters.js',
+            'medsos/static/src/calendar/post_calendar_filters.xml',
+            'medsos/static/src/calendar/post_calendar_filters.scss',
+            'medsos/static/src/calendar/post_calendar.js',
+            'medsos/static/src/calendar/post_calendar.xml',
+            'medsos/static/src/calendar/post_calendar.scss',
             'medsos/static/src/scss/media_gallery.scss',
             'medsos/static/src/scss/image_wizard.scss',
             # ECharts / flatpickr (static/lib) are loaded on demand by the dashboard and the panel.

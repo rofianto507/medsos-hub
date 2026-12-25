@@ -150,7 +150,7 @@ export class MedsosPublishPanel extends Component {
 
     get quickTimes() {
         const now = DateTime.local().startOf("minute");
-        const items = [
+        return [
             { key: "hour", label: _t("In 1 hour"), date: now.plus({ hours: 1 }) },
             {
                 key: "tomorrow",
@@ -158,22 +158,49 @@ export class MedsosPublishPanel extends Component {
                 date: now.plus({ days: 1 }).set({ hour: 8, minute: 0 }),
             },
         ];
-        const best = this.data.best_time;
-        if (best) {
-            let date = now.set({ hour: best.hour, minute: 0 });
-            date = date.plus({ days: (best.weekday + 1 - date.weekday + 7) % 7 });
-            if (date <= now) {
-                date = date.plus({ days: 7 });
+    }
+
+    // ── Best time ───────────────────────────────────────────────────
+    get bestTime() {
+        return this.record.data.best_time_data;
+    }
+
+    /** The suggestions of the server, each with its next occurrence. */
+    get suggestions() {
+        const now = DateTime.local().startOf("minute");
+        return (this.bestTime?.suggestions || []).map((item) => {
+            const anyDay = item.weekday === false;
+            let date = now.set({ hour: item.hour, minute: 0 });
+            if (!anyDay) {
+                date = date.plus({ days: (item.weekday + 1 - date.weekday + 7) % 7 });
             }
-            items.push({
-                key: "best",
-                icon: "fa-star",
-                label: _t("Best time: %s", date.toFormat("ccc HH:mm")),
-                title: _t("Best average engagement of your posts in the last 90 days"),
+            if (date <= now) {
+                date = date.plus({ days: anyDay ? 1 : 7 });
+            }
+            const time = date.toFormat("HH:mm");
+            return {
+                key: `${item.weekday}-${item.hour}`,
+                label: anyDay ? _t("Any day %s", time) : date.toFormat("cccc HH:mm"),
+                detail: _t("%(average)s interactions/post · %(count)s posts", {
+                    average: item.average,
+                    count: item.posts,
+                }),
                 date,
-            });
-        }
-        return items;
+            };
+        });
+    }
+
+    get bestTimeSource() {
+        return this.bestTime.scope === "accounts"
+            ? _t("Based on the selected accounts, last 90 days")
+            : _t("Based on all %s accounts, last 90 days", this.data.platform.name);
+    }
+
+    get bestTimeMissing() {
+        const { count, needed } = this.bestTime;
+        return count < needed
+            ? _t("Suggestions from your own results appear after %(needed)s posts older than 48 hours (now: %(count)s).", { needed, count })
+            : _t("No clear best time yet: at least two posts in the same hour are needed to compare.");
     }
 
     isQuickTime(item) {

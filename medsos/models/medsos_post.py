@@ -71,7 +71,8 @@ class MedsosPost(models.Model):
     _company_source = 'account_id'
     _youtube_summed_fields = ('impressions', 'reach', 'views', 'likes', 'comments', 'shares', 'saves',
                               'clicks', 'engagement', 'engagement_rate')
-    _order = 'scheduled_date desc, id desc'
+    # Not 'scheduled_date desc': empty values sort first there, which buries scheduled posts.
+    _order = 'sort_date desc, id desc'
     _check_company_auto = True
 
     name = fields.Char(compute='_compute_name', store=True, readonly=False)
@@ -104,7 +105,9 @@ class MedsosPost(models.Model):
     platform_has_icon = fields.Boolean(compute='_compute_platform_has_icon')
     caption_preview = fields.Char('Caption', compute='_compute_caption_preview')
     display_date = fields.Datetime('Date', compute='_compute_display_date',
+                                   inverse='_inverse_display_date', store=True,
                                    help='Published date once published, otherwise the scheduled date.')
+    sort_date = fields.Datetime(compute='_compute_sort_date', store=True, index=True)
 
     state = fields.Selection([
         ('draft', 'Draft'),
@@ -363,6 +366,21 @@ class MedsosPost(models.Model):
     def _compute_display_date(self):
         for rec in self:
             rec.display_date = rec.published_date or rec.scheduled_date
+
+    def _inverse_display_date(self):
+        """Moving a post on the calendar reschedules it."""
+        for rec in self:
+            if rec.state in ('publishing', 'published'):
+                raise UserError(self.env._('A published post cannot be moved to another date.'))
+            if rec.state == 'scheduled' and (
+                    not rec.display_date or rec.display_date < fields.Datetime.now()):
+                raise UserError(self.env._('Choose a time in the future for a scheduled post.'))
+            rec.scheduled_date = rec.display_date
+
+    @api.depends('published_date', 'scheduled_date')
+    def _compute_sort_date(self):
+        for rec in self:
+            rec.sort_date = rec.published_date or rec.scheduled_date or rec.create_date
 
     @api.depends('platform_code')
     def _compute_allows_derived_metrics(self):

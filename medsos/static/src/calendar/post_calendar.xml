@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="medsos.PostCalendarEvent">
+        <div class="o_medsos_event_card">
+            <img t-if="card.coverUrl" class="o_medsos_event_cover" t-att-src="card.coverUrl" alt=""/>
+            <span t-else="" class="o_medsos_event_cover"><i class="fa fa-file-text-o"/></span>
+            <div class="o_medsos_event_info">
+                <div class="o_medsos_event_meta">
+                    <img t-if="card.iconUrl" class="o_medsos_event_icon" t-att-src="card.iconUrl" alt=""/>
+                    <i t-else="" t-att-class="card.iconClass"/>
+                    <span class="fw-bold" t-esc="card.time"/>
+                    <span class="o_medsos_event_account" t-esc="card.account"/>
+                </div>
+                <div class="o_event_title o_medsos_event_title" t-esc="card.heading"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="medsos.PostCalendarPopover">
+        <div class="o_medsos_pop card-header d-flex align-items-center gap-2 py-2">
+            <img t-if="iconUrl" class="o_medsos_pop_icon" t-att-src="iconUrl" alt=""/>
+            <i t-else="" t-att-class="post.platform_icon_class or 'fa fa-share-alt'"/>
+            <span class="fw-bold text-truncate" t-esc="account"/>
+            <span class="text-muted text-nowrap" t-esc="post.post_type_label"/>
+            <span t-attf-class="badge ms-auto o_medsos_pop_state o_medsos_pop_#{post.state}" t-esc="stateLabel"/>
+            <span class="o_cw_popover_close ms-2" t-on-click.stop="() => props.close()">
+                <i class="fc-close fc-icon fc-icon-x"/>
+            </span>
+        </div>
+        <div class="o_cw_body">
+            <t t-call="{{ constructor.subTemplates.body }}"/>
+            <div class="card-footer d-flex gap-2 border-top">
+                <t t-call="{{ constructor.subTemplates.footer }}"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="medsos.PostCalendarPopoverBody">
+        <div class="o_medsos_pop o_medsos_pop_body">
+            <div t-if="thumbs.length" class="d-flex align-items-center gap-2 mb-2">
+                <img t-foreach="thumbs" t-as="mediaId" t-key="mediaId" class="o_medsos_pop_thumb"
+                     t-attf-src="/web/image/medsos.media/#{mediaId}/avatar_128" alt=""/>
+                <span t-if="moreThumbs" class="text-muted fw-bold">+<t t-esc="moreThumbs"/></span>
+            </div>
+            <div class="fw-bold o_medsos_pop_heading" t-esc="heading"/>
+            <div t-if="post.caption" class="o_medsos_pop_caption text-muted" t-esc="post.caption"/>
+            <div t-if="dateText" class="mt-2">
+                <i class="fa fa-fw fa-clock-o text-muted me-1"/><t t-esc="dateText"/>
+            </div>
+            <div t-if="post.state == 'failed' and post.error_message" class="alert alert-danger o_medsos_pop_error mt-2 mb-0">
+                <t t-esc="post.error_message"/>
+            </div>
+            <div t-if="post.state == 'published'" class="d-flex gap-3 mt-2">
+                <t t-if="post.allows_derived_metrics">
+                    <span>Reach: <b t-esc="post.reach"/></span>
+                    <span>Engagement: <b t-esc="post.engagement"/></span>
+                </t>
+                <t t-else="">
+                    <span>Views: <b t-esc="post.views"/></span>
+                    <span>Likes: <b t-esc="post.likes"/></span>
+                    <span>Comments: <b t-esc="post.comments"/></span>
+                </t>
+            </div>
+            <div t-if="post.platform_code == 'tiktok' and ['draft', 'scheduled', 'failed'].includes(post.state)"
+                 class="text-muted small mt-2">Choose the TikTok settings in the post details before publishing.</div>
+        </div>
+    </t>
+
+    <t t-name="medsos.PostCalendarPopoverFooter">
+        <button t-if="canPublish" type="button" class="btn btn-primary" t-on-click="onPublish">
+            <t t-if="post.state == 'failed'">Retry</t>
+            <t t-else="">Publish Now</t>
+        </button>
+        <a t-if="post.state == 'published' and post.external_url" class="btn btn-primary"
+           t-att-href="post.external_url" target="_blank" rel="noopener noreferrer" t-esc="viewLabel"/>
+        <button type="button" class="btn btn-secondary o_cw_popover_edit" t-on-click="onEditEvent">Open Details</button>
+    </t>
+
+</templates>

@@ -1,0 +1,126 @@
+// Filters of the publishing calendar: status buttons and accounts grouped by platform.
+.o_calendar_sidebar .o_medsos_filters {
+    .o_medsos_filters_title {
+        font-weight: $font-weight-bold;
+        margin-bottom: 0.5rem;
+    }
+
+    .o_medsos_status {
+        --o-medsos-state: #{$o-main-text-color};
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 2px 8px;
+        border: 1px solid var(--o-medsos-state);
+        border-radius: 1rem;
+        background: color-mix(in srgb, var(--o-medsos-state) 12%, #{$o-view-background-color});
+        color: $body-color;
+
+        &.o_medsos_status_scheduled { --o-medsos-state: #{$info}; }
+        &.o_medsos_status_published { --o-medsos-state: #{$success}; }
+        &.o_medsos_status_failed { --o-medsos-state: #{$danger}; }
+        &.o_medsos_status_publishing { --o-medsos-state: #{$warning}; }
+        &.o_medsos_status_draft { --o-medsos-state: #{$gray-600}; }
+
+        .o_medsos_dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--o-medsos-state);
+        }
+
+        &.o_medsos_off {
+            opacity: 0.55;
+            border-style: dashed;
+            background: transparent;
+
+            .o_medsos_dot {
+                background: transparent;
+                border: 1px solid var(--o-medsos-state);
+            }
+        }
+    }
+
+    .o_medsos_row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 28px;
+
+        label {
+            display: flex;
+            flex: 1;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .form-check-input {
+            flex: none;
+            margin: 0;
+        }
+    }
+
+    .o_medsos_row_platform {
+        font-weight: $font-weight-bold;
+        margin-top: 4px;
+    }
+
+    .o_medsos_row_account {
+        padding-left: 1.75rem;
+    }
+
+    .o_medsos_caret {
+        cursor: pointer;
+    }
+
+    .o_medsos_row_icon,
+    .o_medsos_row_avatar {
+        flex: none;
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
+
+    .o_medsos_row_avatar {
+        object-fit: cover;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.7rem;
+        background: $gray-200;
+    }
+
+    .o_medsos_row_name {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .o_medsos_count {
+        flex: none;
+        min-width: 1.5rem;
+        text-align: right;
+        color: $text-muted;
+    }
+
+    .o_medsos_only {
+        flex: none;
+        visibility: hidden;
+    }
+
+    .o_medsos_row_account:hover .o_medsos_only,
+    .o_medsos_only:focus-visible {
+        visibility: visible;
+    }
+
+    // no hover on touch screens
+    @media (hover: none) {
+        .o_medsos_only {
+            visibility: visible;
+        }
+    }
+}

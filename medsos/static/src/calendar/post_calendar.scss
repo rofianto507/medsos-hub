@@ -1,0 +1,126 @@
+// Cards of the publishing calendar: the left edge and tint tell the state of the post.
+.o_calendar_widget .fc-event.o_medsos_event {
+    --o-medsos-state: #{$gray-600};
+    border: 0;
+    border-left: 4px solid var(--o-medsos-state);
+    border-radius: $border-radius;
+    background: color-mix(in srgb, var(--o-medsos-state) 12%, #{$o-view-background-color});
+    margin-bottom: 2px;
+
+    .fc-bg {
+        display: none;
+    }
+
+    // Odoo limits month events to one line of text (max-height: 1.2em), with a heavier selector.
+    .fc-event-main {
+        display: block !important;
+        max-height: none !important;
+        line-height: normal !important;
+        padding: 3px 4px;
+        overflow: hidden;
+        color: $body-color;
+    }
+
+    // Published posts are always in the past: do not fade them out.
+    &.o_past_event::after {
+        display: none;
+    }
+
+    &.o_medsos_event_scheduled { --o-medsos-state: #{$info}; }
+    &.o_medsos_event_publishing { --o-medsos-state: #{$warning}; }
+    &.o_medsos_event_published { --o-medsos-state: #{$success}; }
+    &.o_medsos_event_failed { --o-medsos-state: #{$danger}; }
+}
+
+.o_medsos_event_card {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+
+    .o_medsos_event_cover {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        object-fit: cover;
+        border-radius: $border-radius-sm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: $o-view-background-color;
+        color: $text-muted;
+    }
+
+    .o_medsos_event_info {
+        min-width: 0;
+        line-height: 1.3;
+    }
+
+    .o_medsos_event_meta {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+
+    .o_medsos_event_icon {
+        width: 14px;
+        height: 14px;
+        object-fit: contain;
+    }
+
+    .o_medsos_event_account,
+    .o_medsos_event_title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .o_medsos_event_account {
+        color: $text-muted;
+    }
+}
+
+// Popover of a post.
+.o_cw_popover .o_medsos_pop {
+    .o_medsos_pop_icon {
+        width: 18px;
+        height: 18px;
+        object-fit: contain;
+    }
+
+    .o_medsos_pop_state {
+        --o-medsos-state: #{$o-main-text-color};
+        background: color-mix(in srgb, var(--o-medsos-state) 15%, #{$o-view-background-color});
+        color: var(--o-medsos-state);
+
+        &.o_medsos_pop_scheduled { --o-medsos-state: #{$info}; }
+        &.o_medsos_pop_publishing { --o-medsos-state: #{$warning}; }
+        &.o_medsos_pop_published { --o-medsos-state: #{$success}; }
+        &.o_medsos_pop_failed { --o-medsos-state: #{$danger}; }
+    }
+}
+
+.o_medsos_pop_body {
+    padding: 0.75rem 1rem;
+
+    .o_medsos_pop_thumb {
+        width: 84px;
+        height: 84px;
+        object-fit: cover;
+        border-radius: $border-radius;
+    }
+
+    .o_medsos_pop_caption {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 4;
+        overflow: hidden;
+    }
+
+    .o_medsos_pop_error {
+        max-height: 6rem;
+        overflow: auto;
+        padding: 0.5rem 0.75rem;
+    }
+}

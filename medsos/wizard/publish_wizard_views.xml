@@ -12,6 +12,7 @@
                 <field name="scheduled_date" invisible="1"/>
                 <field name="interval_minutes" invisible="1"/>
                 <field name="panel_data" invisible="1"/>
+                <field name="best_time_data" invisible="1"/>
                 <widget name="medsos_publish_panel"/>
                 <div invisible="platform_code != 'tiktok' or not account_ids">
                     <field name="platform_code" invisible="1"/>
